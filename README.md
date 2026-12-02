@@ -31,7 +31,33 @@ Connect the GitHub repository `cgonzalez1917/Neta-Nerd`.
 | Build command | *(leave empty)* |
 | Build output directory | `/` |
 
-A merge to `main` republishes the site. Contributors do not push to `main`. Open a pull request from a `bot/<name>-<topic>` branch and Cristian merges it. See `CONTRIBUTING.md`. There is no Node build and no environment variable.
+A merge to `main` republishes the site. Contributors do not push to `main`. Open a pull request from a `bot/<name>-<topic>` branch and Cristian merges it. See `CONTRIBUTING.md`. There is no Node build. The static site has no required environment variable. Sign-in uses three Cloudflare Pages secrets, below.
+
+## Sign-in
+
+`functions/api/auth/` checks a 4–6 digit PIN for Angelo or Cristian and sets an HttpOnly session cookie. The browser never sees a PIN hash. Do not commit a PIN, a hash, or `SESSION_SECRET`.
+
+In Cloudflare Pages → Settings → Environment variables, add these as encrypted secrets:
+
+| Name | Value |
+| --- | --- |
+| `PIN_HASH_ANGELO` | `pbkdf2:100000:<hex-salt>:<hex-hash>` |
+| `PIN_HASH_CRISTIAN` | `pbkdf2:100000:<hex-salt>:<hex-hash>` |
+| `SESSION_SECRET` | long random string |
+
+The hash is PBKDF2-SHA256, 100000 iterations, a 16-byte salt, and a 32-byte hash. Generate one hash (do not commit the output):
+
+```bash
+node -e 'const c=require("crypto");const pin=process.argv[1];const s=c.randomBytes(16);const h=c.pbkdf2Sync(pin,s,100000,32,"sha256");console.log("pbkdf2:100000:"+s.toString("hex")+":"+h.toString("hex"))' 'YOUR_PIN'
+```
+
+Generate a session secret:
+
+```bash
+node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))'
+```
+
+If any of the three secrets is missing, login returns 503 and does not sign anyone in. A signed-in visit unlocks Tutor, Progress, and the shared job-number shelf on Manuals. Missed drill questions for the signed-in person are stored in this browser at `neta_progress_v1:angelo` or `neta_progress_v1:cristian`.
 
 ## Home news
 
