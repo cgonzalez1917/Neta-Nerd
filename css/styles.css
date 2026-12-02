@@ -33,7 +33,17 @@
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
 html { color-scheme: dark; }
 html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
-body { min-height: 100vh; line-height: 1.5; }
+/* Short pages pin the footer to the viewport. Long pages still scroll it into view. */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+.site-header,
+.site-footer { flex: none; min-width: 0; }
+main#app { flex: 1 0 auto; min-width: 0; }
 img, svg { max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; border-radius: 0; }
 a { color: var(--cyan); text-underline-offset: 3px; }
