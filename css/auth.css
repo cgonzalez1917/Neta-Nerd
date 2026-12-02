@@ -139,6 +139,8 @@ body.is-signed-in .site-nav { flex-wrap: nowrap; }
   height: 1px;
   opacity: 0;
   pointer-events: none;
+  /* Hidden field. 16px keeps iOS Safari from zooming if it is focused. */
+  font-size: 16px;
 }
 
 .auth-error {
@@ -172,6 +174,17 @@ body.is-signed-in .site-nav { flex-wrap: nowrap; }
 }
 .auth-actions { display: flex; gap: 8px; margin-top: 12px; }
 .auth-actions .btn { flex: 1; }
+
+/* Rapid taps must not double-tap-zoom or select the label. */
+.who-card,
+.pin-pad,
+.pin-pad button,
+.auth-actions .btn {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
 
 body.auth-open,
 html:has(body.auth-open) { overflow: hidden; }

@@ -134,6 +134,53 @@ async function gotoHash(page, hash, needle) {
   }, needle, { timeout: 15000 });
 }
 
+async function assertModalTouch(page, label) {
+  const info = await page.evaluate(function () {
+    var sheet = document.querySelector(".auth-sheet");
+    if (!sheet) return { missing: true };
+    function read(list) {
+      return Array.prototype.map.call(list, function (el) {
+        var style = getComputedStyle(el);
+        return {
+          touch: style.touchAction,
+          select: style.userSelect,
+          name: (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim()
+        };
+      });
+    }
+    return {
+      pads: read(sheet.querySelectorAll(".pin-pad button")),
+      who: read(sheet.querySelectorAll(".who-card")),
+      actions: read(sheet.querySelectorAll(".auth-actions button")),
+      inputs: Array.prototype.map.call(sheet.querySelectorAll("input"), function (el) {
+        return parseFloat(getComputedStyle(el).fontSize);
+      })
+    };
+  });
+  if (info.missing) {
+    fail(label + " modal missing for touch check");
+    return;
+  }
+  if (info.pads.length !== 11) fail(label + " pin keys " + info.pads.length);
+  if (info.who.length !== 2) fail(label + " user cards " + info.who.length);
+  if (info.actions.length !== 2) fail(label + " action buttons " + info.actions.length);
+    [info.pads, info.who, info.actions].forEach(function (group) {
+      group.forEach(function (row) {
+        if (row.touch !== "manipulation") fail(label + " touch-action " + JSON.stringify(row.touch) + " on " + row.name);
+        if (row.select !== "none") fail(label + " user-select " + JSON.stringify(row.select) + " on " + row.name);
+      });
+    });
+  info.inputs.forEach(function (size) {
+    if (!(size >= 16)) fail(label + " modal input font-size " + size);
+  });
+  console.log(
+    label + " touch-action=manipulation keys=" + info.pads.length +
+    " cards=" + info.who.length +
+    " actions=" + info.actions.length +
+    " inputs=" + (info.inputs.length ? info.inputs.join(",") + "px" : "none")
+  );
+}
+
 async function assertNoPadlocks(page, label) {
   const count = await page.evaluate(function () {
     return document.querySelectorAll(".site-nav svg, #app .lock-lg, #app .lock-ico, #app .soon-lock, #app .lock-closed, #app .lock-open").length;
@@ -287,6 +334,7 @@ async function runViewport(browser, base, pins, spec) {
   }
   await layout(page, tag + " modal open");
   await assertNoHints(page, tag + " sign-in modal");
+  await assertModalTouch(page, tag + " sign-in modal");
   await shot(page, "modal-" + tag);
   if (spec.width === 1280) await shot(page, "signed-out-modal-1280x720");
   await page.keyboard.press("Escape");
