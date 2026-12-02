@@ -66,15 +66,20 @@
     measureHeader();
   }
 
+  function setHidden(node, hide) {
+    if (!node) return;
+    if (hide) node.setAttribute("hidden", "");
+    else node.removeAttribute("hidden");
+  }
+
   function paintNav() {
     var signed = !!current;
     document.body.classList.toggle("is-signed-in", signed);
     var extras = document.querySelectorAll(".nav-extra");
     for (var i = 0; i < extras.length; i++) extras[i].hidden = !signed;
-    var closed = document.querySelector(".lock-closed");
-    var openLock = document.querySelector(".lock-open");
-    if (closed) closed.hidden = signed;
-    if (openLock) openLock.hidden = !signed;
+    /* SVG has no HTML hidden property, so the attribute has to be set by hand. */
+    setHidden(document.querySelector(".lock-closed"), signed);
+    setHidden(document.querySelector(".lock-open"), !signed);
     measureHeader();
   }
 

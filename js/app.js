@@ -1302,8 +1302,7 @@
       h("h1", {}, "Manuals"),
       h("div", { class: "panel soon" },
         h("h2", {}, "Open library"),
-        h("div", { class: "soon-lock", html: LOCK_SVG }),
-        h("p", {}, "This will be a members-only area filed by job number.")
+        h("p", {}, "Public equipment manuals and guides — open to everyone, no sign-in needed. Coming soon.")
       ),
       user ? h("div", { class: "panel", style: "margin-top:14px" },
         h("h2", {}, "Job numbers"),

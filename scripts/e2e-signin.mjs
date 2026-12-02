@@ -134,6 +134,42 @@ async function gotoHash(page, hash, needle) {
   }, needle, { timeout: 15000 });
 }
 
+async function assertPadlock(page, signed, label) {
+  const info = await page.evaluate(function () {
+    function read(sel) {
+      var el = document.querySelector(sel);
+      if (!el) return null;
+      var style = getComputedStyle(el);
+      var rect = el.getBoundingClientRect();
+      return {
+        hidden: el.hasAttribute("hidden"),
+        display: style.display,
+        w: rect.width,
+        h: rect.height,
+        color: style.color
+      };
+    }
+    return { closed: read(".lock-closed"), open: read(".lock-open") };
+  });
+  function shown(node) {
+    return node && !node.hidden && node.display !== "none" && node.w > 1 && node.h > 1;
+  }
+  function gone(node) {
+    return node && node.hidden && node.display === "none" && node.w < 1 && node.h < 1;
+  }
+  if (!info.closed || !info.open) {
+    fail(label + " padlock missing");
+    return;
+  }
+  if (signed) {
+    if (!gone(info.closed)) fail(label + " closed padlock still visible " + JSON.stringify(info.closed));
+    if (!shown(info.open)) fail(label + " open padlock not visible " + JSON.stringify(info.open));
+    if (info.open.color !== "rgb(0, 229, 255)") fail(label + " open padlock color " + info.open.color);
+  } else if (!shown(info.closed) || !gone(info.open)) {
+    fail(label + " signed-out padlock " + JSON.stringify(info));
+  }
+}
+
 async function signIn(page, user, pin, keypad) {
   await page.locator('[data-auth="sign-in"]').click();
   await page.locator(".auth-sheet").waitFor();
@@ -218,6 +254,7 @@ async function runViewport(browser, base, pins, spec) {
   const signedOutNav = await page.locator(".site-nav a:visible").count();
   if (signedOutNav !== 5) fail(tag + " signed-out nav count " + signedOutNav);
   if (await page.locator("text=Angelo's desk").count()) fail(tag + " signed-out home shows the desk");
+  await assertPadlock(page, false, tag + " home signed out");
   await shot(page, "home-signed-out-" + tag);
 
   await page.locator('[data-auth="sign-in"]').click();
@@ -255,8 +292,7 @@ async function runViewport(browser, base, pins, spec) {
   if (badge !== "ANGELO") fail(tag + " badge " + badge);
   const badgeBg = await page.locator('[data-auth="badge"]').evaluate(function (el) { return getComputedStyle(el).backgroundColor; });
   if (badgeBg !== "rgb(254, 89, 54)") fail(tag + " angelo badge color " + badgeBg);
-  const lockColor = await page.locator(".lock-open").evaluate(function (el) { return getComputedStyle(el).color; });
-  if (lockColor !== "rgb(0, 229, 255)") fail(tag + " open lock color " + lockColor);
+  await assertPadlock(page, true, tag + " signed in");
   const nav = await page.evaluate(function () {
     const links = Array.from(document.querySelectorAll(".site-nav a")).filter(function (a) { return !a.hidden; });
     const tops = links.map(function (a) { return Math.round(a.getBoundingClientRect().top); });
@@ -284,11 +320,12 @@ async function runViewport(browser, base, pins, spec) {
   await layout(page, tag + " home signed in");
   await shot(page, "home-signed-in-" + tag);
 
-  await gotoHash(page, "#/manuals", "#24-1048");
+  await gotoHash(page, "#/manuals", "Public equipment manuals");
   if (!(await page.locator("text=Example Substation").count())) fail(tag + " missing example job");
-  if (!(await page.locator("text=Open library").count())) fail(tag + " open library hidden");
+  if (await page.locator("text=members-only area").count()) fail(tag + " old manuals copy still showing");
+  await assertPadlock(page, true, tag + " manuals signed in");
   await layout(page, tag + " manuals");
-  await shot(page, "manuals-" + tag);
+  await shot(page, "manuals-signed-in-" + tag);
 
   await gotoHash(page, "#/tutor", "Part 2");
   if (!(await page.locator("text=NEC 2023").count())) fail(tag + " tutor disclaimer missing");
@@ -344,8 +381,12 @@ async function runViewport(browser, base, pins, spec) {
   await gotoHash(page, "#/tutor", "Sign in to open the study tutor");
   await layout(page, tag + " tutor gate");
   await gotoHash(page, "#/progress", "Sign in to open your missed-question log");
-  await gotoHash(page, "#/manuals", "Sign in to open the job-number shelf");
+  await gotoHash(page, "#/manuals", "Public equipment manuals");
   if (await page.locator("text=#24-1048").count()) fail(tag + " job numbers visible signed out");
+  if (await page.locator("text=members-only area").count()) fail(tag + " old manuals copy after sign-out");
+  await assertPadlock(page, false, tag + " manuals signed out");
+  await layout(page, tag + " manuals signed out");
+  await shot(page, "manuals-signed-out-" + tag);
   const lockedNav = await page.locator(".site-nav a:visible").count();
   if (lockedNav !== 5) fail(tag + " nav after sign-out " + lockedNav);
 
