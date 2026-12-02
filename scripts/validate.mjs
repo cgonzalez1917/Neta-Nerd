@@ -13,7 +13,7 @@ const REMOVED_LEVELS = new Set(["ETT", "I"]);
 const DOMAINS = new Set(["safety", "theory", "component", "systems"]);
 const REQUIRED = ["id", "level", "topic", "domain", "question", "choices", "answer", "explanation", "reference", "verified", "kb"];
 const IMAGE_FIELDS = ["image", "image_width", "image_height", "image_alt", "image_credit"];
-const OPTIONAL = new Set(["link", ...IMAGE_FIELDS]);
+const OPTIONAL = new Set(["link", "formula", ...IMAGE_FIELDS]);
 
 // WebP stores its canvas size in VP8, VP8L or VP8X. No image-library dependency.
 function webpSize(data) {
@@ -109,6 +109,9 @@ for (const topic of index.topics) {
     if (typeof q.kb !== "string" || !/^[a-z0-9-]+\.md#[a-z0-9-]+$/.test(q.kb)) fail(`${where} kb must look like file.md#anchor`);
     if (q.link != null) {
       if (typeof q.link !== "string" || !q.link.startsWith("https://") || /\s/.test(q.link)) fail(`${where} link must be https`);
+    }
+    if (q.formula != null) {
+      if (typeof q.formula !== "string" || q.formula.length > 40 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(q.formula)) fail(`${where} formula must be a lowercase slug such as ohms-law`);
     }
     await validateQuestionImage(q, where);
     questions.push(q);

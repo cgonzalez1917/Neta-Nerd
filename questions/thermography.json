@@ -210,7 +210,8 @@
       "Corrected limit about 65 \u00b0C, so it needs monitoring only"
     ],
     "answer": 0,
-    "explanation": "Ttc = (Trt - Tra) x (Im/Ir)^n + Tma = (95 - 40) x (0.5)^2 + 25 = 13.75 + 25 = 38.75 \u00b0C. The measured 45 \u00b0C exceeds that. Using n = 1 instead gives the wrong 52.5 \u00b0C. Source: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.10.2.2; ANSI/NETA ATS-2025 Table 100.18 note 2.",
+    "explanation": "Formula: T_limit = (T_rated total − T_rated ambient) × (I_measured ÷ I_rated)^n + T_ambient, with n = 2.\n1. Rise at rated load: 95 °C − 40 °C = 55 °C.\n2. Load factor: (50 A ÷ 100 A)² = 0.5² = 0.25.\n3. Scaled rise: 55 °C × 0.25 = 13.75 °C.\n4. Add ambient: 13.75 °C + 25 °C = 38.75 °C.\n5. Measured 45 °C > 38.75 °C, so it is over spec.\nAnswer: Limit about 38.8 °C, so it is over spec.\nWatch out: Using n = 1 gives the wrong 52.5 °C.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.10.2.2; ANSI/NETA ATS-2025 Table 100.18 note 2.",
+    "formula": "i2r-heating-scaling",
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.10.2.2; ANSI/NETA ATS-2025 Table 100.18 note 2",
     "verified": true,
     "kb": "thermography.md#delta-t"
@@ -228,7 +229,8 @@
       "About 9 \u00b0C, repair as time permits"
     ],
     "answer": 2,
-    "explanation": "Twice the current means four times the heating: 6 x 4 = 24 \u00b0C. Between similar components, over 15 \u00b0C is a major discrepancy. That is why load conditions must be in the report. Source: ANSI/NETA ATS-2025 Table 100.18 and note 1.",
+    "explanation": "Formula: ΔT scales with I², so ΔT_full = ΔT_now × (I_full ÷ I_now)².\n1. Current ratio: 100% ÷ 50% = 2.\n2. Heating factor: 2² = 4.\n3. ΔT = 6 °C × 4 = 24 °C.\n4. Over 15 °C between similar components is a major discrepancy.\nAnswer: About 24 °C, a major discrepancy.\nWatch out: That is why load conditions must be in the report.\nSource: ANSI/NETA ATS-2025 Table 100.18 and note 1.",
+    "formula": "i2r-heating-scaling",
     "reference": "ANSI/NETA ATS-2025 Table 100.18 and note 1",
     "verified": true,
     "kb": "thermography.md#delta-t"
@@ -282,7 +284,8 @@
       "Eight times as much"
     ],
     "answer": 2,
-    "explanation": "Heat at a resistive connection goes with I²R. Twice the current gives 2² = 4 times the heat. The temperature the joint reaches is harder to predict than the heat, because cooling and surroundings vary. That's why surveys are run at as high a normal load as you can get. Source: Fluke, Introduction to Thermography Principles, ch. 6 (electrical applications).",
+    "explanation": "Formula: heat ∝ I² × R, with R unchanged.\n1. Current ratio: 80% ÷ 40% = 2.\n2. Heat ratio: 2² = 4, so four times as much.\nAnswer: Four times as much.\nWatch out: The temperature the joint reaches is harder to predict than the heat, because cooling and surroundings vary. Surveys are run at as high a normal load as you can get.\nSource: Fluke, Introduction to Thermography Principles, ch. 6 (electrical applications).",
+    "formula": "i2r-heating-scaling",
     "reference": "Fluke, Introduction to Thermography Principles, ch. 6 (electrical applications)",
     "verified": true,
     "kb": "thermography.md#phase-loading"

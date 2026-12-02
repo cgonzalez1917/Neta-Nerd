@@ -12,7 +12,8 @@
       "35"
     ],
     "answer": 1,
-    "explanation": "Multiplier = CT ratio x VT ratio = 120 x 35 = 4200. A wrong multiplier makes every reading wrong even when the meter itself is accurate. Source: ANSI/NETA ATS-2025 7.11.1.B.3; IEEE 141-1993, 11.7.1.",
+    "explanation": "Formula: multiplier = CT ratio × VT ratio.\n1. CT ratio: 600 ÷ 5 = 120.\n2. VT ratio: 4,200 ÷ 120 = 35.\n3. 120 × 35 = 4,200.\nAnswer: 4200.\nSource: ANSI/NETA ATS-2025 7.11.1.B.3; IEEE 141-1993, 11.7.1.",
+    "formula": "meter-multiplier",
     "reference": "ANSI/NETA ATS-2025 7.11.1.B.3; IEEE 141-1993, 11.7.1",
     "verified": true,
     "kb": "apparatus.md#metering"
@@ -102,7 +103,8 @@
       "1.5% registration, +101.5% error"
     ],
     "answer": 1,
-    "explanation": "Percent registration = registered / true x 100 = 101.5%. Percent error is the difference from 100%, so +1.5%. The meter reads high. Source: EEI Handbook for Electricity Metering, 11th ed., ch. 3 (Basic Computations Used in Metering).",
+    "explanation": "Formula: % registration = registered ÷ true × 100, and % error = % registration − 100.\n1. 101.5 kWh ÷ 100.0 kWh × 100 = 101.5% registration.\n2. 101.5% − 100% = +1.5% error. The meter reads high.\nAnswer: 101.5% registration, +1.5% error.\nSource: EEI Handbook for Electricity Metering, 11th ed., ch. 3 (Basic Computations Used in Metering).",
+    "formula": "percent-error",
     "reference": "EEI Handbook for Electricity Metering, 11th ed., ch. 3 (Basic Computations Used in Metering)",
     "verified": true,
     "kb": "apparatus.md#metering"
@@ -138,7 +140,8 @@
       "180 kW"
     ],
     "answer": 2,
-    "explanation": "kW = 3.6 x revolutions x Kh x multiplier / seconds = 3.6 x 10 x 1.8 x 80 / 36 = 144 kW. Leaving out the multiplier gives 1.8 kW at the meter. Source: IEEE 141-1993, 11.7.1.",
+    "explanation": "Formula: kW = 3.6 × revolutions × Kh × multiplier ÷ seconds.\n1. 3.6 × 10 × 1.8 = 64.8.\n2. 64.8 × 80 = 5,184.\n3. 5,184 ÷ 36 s = 144 kW.\nAnswer: 144 kW.\nWatch out: Leaving out the multiplier gives 1.8 kW at the meter.\nSource: IEEE 141-1993, 11.7.1.",
+    "formula": "meter-multiplier",
     "reference": "IEEE 141-1993, 11.7.1",
     "verified": true,
     "kb": "apparatus.md#metering"
@@ -264,7 +267,7 @@
       "1,000 ms"
     ],
     "answer": 2,
-    "explanation": "First send at 0, second 8 ms later (8), third 8 ms after that (16), fourth twice the minimum later (32 ms). After that the message repeats at the 1000 ms maximum until another change. Source: SEL-751 Instruction Manual (date code 20240329), Appendix G (GOOSE Processing).",
+    "explanation": "Formula: repeat pattern after a trigger is min, min, twice-min, then max.\n1. 1st send: 0 ms.\n2. 2nd send: 0 + 8 ms = 8 ms.\n3. 3rd send: 8 + 8 ms = 16 ms.\n4. 4th send: 16 + 2 × 8 ms = 32 ms.\nAnswer: 32 ms.\nWatch out: After that the message repeats at the 1,000 ms maximum until another change.\nSource: SEL-751 Instruction Manual (date code 20240329), Appendix G (GOOSE Processing).",
     "reference": "SEL-751 Instruction Manual (date code 20240329), Appendix G (GOOSE Processing)",
     "verified": true,
     "kb": "relays.md#iec61850"

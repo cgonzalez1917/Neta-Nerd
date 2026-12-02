@@ -12,7 +12,8 @@
       "None; all are under 100 \u00b5\u03a9"
     ],
     "answer": 2,
-    "explanation": "Threshold is 1.5 times the lowest value: 40 \u00d7 1.5 = 60 \u00b5\u03a9. 70 \u00b5\u03a9 is over that screen. 48 \u00b5\u03a9 is not. There is no universal 100 \u00b5\u03a9 ceiling in the ATS wording.",
+    "explanation": "Formula: investigation line = lowest × 1.5 (50% of the lowest above it).\n1. 40 µΩ × 1.5 = 60 µΩ.\n2. 70 µΩ is over 60 µΩ, so investigate it. 48 µΩ is under.\nAnswer: 70 µΩ.\nWatch out: There is no universal 100 µΩ ceiling in the ATS wording.",
+    "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025 7.6.1.2.D.2 and 7.4.D.1",
     "verified": true,
     "kb": "resistance.md#fifty-percent",
@@ -69,7 +70,8 @@
       "200 M\u03a9"
     ],
     "answer": 2,
-    "explanation": "Minimum megohms = 100 / length in feet = 100/200 = 0.5 M\u03a9. A shorter run has a higher minimum. Do not apply a withstand until the reading is above that floor.",
+    "explanation": "Formula: minimum MΩ = 100 ÷ length in feet.\n1. 100 ÷ 200 ft = 0.5 MΩ.\nAnswer: 0.5 MΩ.\nWatch out: A shorter run has a higher minimum. Do not apply a withstand until the reading is above that floor.",
+    "formula": "per-length-normalization",
     "reference": "ANSI/NETA ATS-2025 7.4.D.2.a (minimum megohms = 100 / length in feet)",
     "verified": true,
     "kb": "resistance.md#busway"
@@ -123,7 +125,8 @@
       "0.500 \u03a9"
     ],
     "answer": 1,
-    "explanation": "R at the new temperature = R measured \u00d7 (Ts + Tk) / (Tm + Tk), with Tk = 234.5 for copper (225 for aluminum). 0.500 \u00d7 (85 + 234.5) / (20 + 234.5) = 0.500 \u00d7 319.5 / 254.5 \u2248 0.628 \u03a9. Inverting the ratio gives 0.398 \u03a9.",
+    "explanation": "Formula: R2 = R1 × (T_s + T_k) ÷ (T_m + T_k), with T_k = 234.5 for copper.\n1. Numerator: 85 + 234.5 = 319.5.\n2. Denominator: 20 + 234.5 = 254.5.\n3. R85 = 0.500 Ω × 319.5 ÷ 254.5 = 0.500 Ω × 1.2554 = 0.628 Ω.\nAnswer: 0.628 Ω.\nWatch out: Inverting the ratio gives 0.398 Ω.",
+    "formula": "resistance-temperature",
     "reference": "IEEE C57.12.90-2021, 5.2, Equation (1)",
     "verified": true,
     "kb": "resistance.md#winding"
@@ -159,7 +162,8 @@
       "0.40 \u03a9"
     ],
     "answer": 2,
-    "explanation": "With the delta closed, the total is the sum of the three readings times 1.5: 0.60 \u00d7 1.5 = 0.90 \u03a9. (Each closed-delta reading is one phase in parallel with the other two, which is two-thirds of one phase.) For a wye measured terminal to terminal, the sum is divided by 2. Source: IEEE C57.12.90-2021, 5.4.1 and 5.4.2.",
+    "explanation": "Formula (closed delta): each reading = 2/3 of one phase, so R_phase = 1.5 × reading.\n1. Sum of the three readings: 0.20 + 0.20 + 0.20 = 0.60 Ω.\n2. 0.60 Ω × 1.5 = 0.90 Ω, which is the sum of the three phase resistances.\n3. Per phase: 1.5 × 0.20 Ω = 0.30 Ω, and 3 × 0.30 Ω = 0.90 Ω.\nAnswer: 0.90 Ω.\nWatch out: For a wye measured terminal to terminal, each reading is two phases in series, so the sum is divided by 2.\nSource: IEEE C57.12.90-2021, 5.4.1 and 5.4.2.",
+    "formula": "resistance-temperature",
     "reference": "IEEE C57.12.90-2021, 5.4.1 and 5.4.2",
     "verified": true,
     "kb": "resistance.md#winding"
@@ -213,7 +217,8 @@
       "Retest at 10 A before judging"
     ],
     "answer": 1,
-    "explanation": "R = V / I: 6.0 mV ÷ 100 A = 60 µΩ, 6.4 mV gives 64 µΩ, and 9.3 mV gives 93 µΩ. With no manufacturer range, ATS has you investigate values that deviate from adjacent poles or similar breakers by more than 50% of the lowest value. 60 × 1.5 = 90 µΩ, so the 93 µΩ pole is flagged. There's no universal 100 µΩ pass line. Source: ANSI/NETA ATS-2025 7.6.1.2.D.2; arithmetic.",
+    "explanation": "Formula: R = V ÷ I, then investigation line = lowest × 1.5.\n1. 6.0 mV ÷ 100 A = 60 µΩ. 6.4 mV ÷ 100 A = 64 µΩ. 9.3 mV ÷ 100 A = 93 µΩ.\n2. Line: 60 µΩ × 1.5 = 90 µΩ.\n3. 93 µΩ is over 90 µΩ, so investigate that pole.\nWatch out: There is no universal 100 µΩ pass line.\nSource: ANSI/NETA ATS-2025 7.6.1.2.D.2; arithmetic.",
+    "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025 7.6.1.2.D.2; arithmetic",
     "verified": true,
     "kb": "resistance.md#mv-drop-l3"
@@ -231,7 +236,8 @@
       "Average them and compare with 100 µΩ"
     ],
     "answer": 1,
-    "explanation": "ATS judges recloser microhm or millivolt-drop values against the top of the manufacturer's normal range first. The 50% comparison (here 90 × 1.5 = 135 µΩ) is only the fallback when there's no published data. All three are under 150 µΩ, so they pass. Note the spread and trend it next time. Source: ANSI/NETA ATS-2025 7.24.1.D.3.",
+    "explanation": "Formula: with a published range, judge against the top of the range. The 50% rule is the fallback only.\n1. Top of the manufacturer's range: 150 µΩ.\n2. Readings: 90, 95 and 140 µΩ are all under 150 µΩ, so all pass.\n3. For comparison, the fallback line would be 90 µΩ × 1.5 = 135 µΩ, which does not apply here.\nWatch out: Note the spread and trend it next time.\nSource: ANSI/NETA ATS-2025 7.24.1.D.3.",
+    "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025 7.24.1.D.3",
     "verified": true,
     "kb": "resistance.md#mv-drop-l3"

@@ -338,7 +338,8 @@
       "6 A"
     ],
     "answer": 1,
-    "explanation": "Ir = 1.0 \u00d7 800 = 800 A. Short-time at 6 \u00d7 Ir is 4800 A. Instantaneous multiples use In, which on this unit is the plug, 800 A, not the 1600 A frame. Read which symbol the dial says before you set the injection current.",
+    "explanation": "Formula: short-time pickup = multiple × Ir, and Ir = setting × plug.\n1. Ir = 1.0 × 800 A = 800 A.\n2. Short-time pickup = 6 × 800 A = 4,800 A.\nAnswer: 4800 A.\nWatch out: Instantaneous multiples use In (the plug, 800 A), not the 1,600 A frame. 9,600 A would multiply by the frame ratio.",
+    "formula": "i2t-trip-timing",
     "reference": "Eaton PXR 20/25 user manual, per manufacturer instructions",
     "verified": true,
     "kb": "field-methods.md#trip-window"
@@ -626,7 +627,8 @@
       "1.6 kV"
     ],
     "answer": 3,
-    "explanation": "ATS Table 100.2 limits the field withstand on LV switchgear to 75% of the factory value with the fraction dropped: 0.75 \u00d7 2.2 kV works out to 1.65 kV, and the table lists 1.6 kV for the 0.254, 0.508, and 0.635 kV ratings. Field tests are mainly for added sections or after major changes, and only on gear that has first been cleaned and put in good condition. Source: ANSI/NETA ATS-2025 7.1.1.B.3 and Table 100.2 note 1; ref. IEEE C37.20.1-2015, 6.5 and Table 1.",
+    "explanation": "Formula: field withstand ≤ 75% × factory withstand, then take the table's listed value.\n1. 0.75 × 2.2 kV = 1.65 kV.\n2. The table lists 1.6 kV for the 0.508 kV rating.\nAnswer: 1.6 kV.\nSource: ANSI/NETA ATS-2025 7.1.1.B.3 and Table 100.2 note 1; ref. IEEE C37.20.1-2015, 6.5 and Table 1.",
+    "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.1.1.B.3 and Table 100.2 note 1; ref. IEEE C37.20.1-2015, 6.5 and Table 1",
     "verified": true,
     "kb": "apparatus.md#switchgear"
@@ -698,7 +700,8 @@
       "112.5 V"
     ],
     "answer": 1,
-    "explanation": "The ATS limit for trip actuator minimum pickup is 75% of rated control voltage. 0.75 \u00d7 125 V = 93.75 V. The same 75% ceiling applies to the motor control relay pickup and the motor closing voltage. Source: ANSI/NETA ATS-2025 7.8.D.7 to D.9.",
+    "explanation": "Formula: limit = percent × rated control voltage.\n1. 75% = 0.75.\n2. 0.75 × 125 V = 93.75 V maximum pickup.\nAnswer: 93.75 V.\nSource: ANSI/NETA ATS-2025 7.8.D.7 to D.9.",
+    "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.8.D.9",
     "verified": true,
     "kb": "apparatus.md#network"
@@ -716,7 +719,8 @@
       "Replace all three"
     ],
     "answer": 1,
-    "explanation": "ATS has you measure each network protector power fuse and investigate values that differ from each other by more than 15%. (128 \u2212 110) / 110 is about 16%, so it gets investigated. The 50% rule is for bolted connections. Source: ANSI/NETA ATS-2025 7.8.B.6 and D.6.",
+    "explanation": "Formula: spread % = (highest − lowest) ÷ lowest × 100.\n1. 128 µΩ − 110 µΩ = 18 µΩ.\n2. 18 µΩ ÷ 110 µΩ = 0.164, about 16%.\n3. 16% is more than the 15% allowed between peer fuses, so investigate.\nWatch out: The 50% figure is for bolted connections, not fuses.\nSource: ANSI/NETA ATS-2025 7.8.B.6 and D.6.",
+    "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025 7.8.B.6 and 7.8.D.6",
     "verified": true,
     "kb": "apparatus.md#network"
@@ -788,7 +792,8 @@
       "Investigate, because pickup must be below 60 V"
     ],
     "answer": 2,
-    "explanation": "ATS requires the motor control relay to pick up at no more than 75% of rated control voltage: 0.75 x 120 = 90 V. The motor and trip actuator have the same 75% criterion. Source: ANSI/NETA ATS-2025 7.8.B.7 and D.7.",
+    "explanation": "Formula: limit = percent × rated control voltage.\n1. 0.75 × 120 V = 90 V maximum pickup.\n2. The relay picks up at 96 V, and 96 V > 90 V, so investigate.\nAnswer: Investigate; the limit is 90 V (75%).\nSource: ANSI/NETA ATS-2025 7.8.B.7 and D.7.",
+    "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.8.B.7 and D.7",
     "verified": true,
     "kb": "apparatus.md#network"
@@ -1160,7 +1165,8 @@
       "5 s"
     ],
     "answer": 0,
-    "explanation": "On an I\u00b2t band the product of current squared and time stays constant. At 4,800 A and 20 s, I\u00b2t is 4,800\u00b2 \u00d7 20. At 2,400 A, t = 20 \u00d7 (4,800 / 2,400)\u00b2 = 20 \u00d7 4 = 80 s. Half the current takes four times as long. 20 s ignores the change in current. 40 s scales the time linearly with current instead of with its square. 5 s puts the ratio upside down, which would make the breaker trip faster at a lower current.",
+    "explanation": "Formula: on an I²t band, I² × t is constant, so t2 = t1 × (I1 ÷ I2)².\n1. Current ratio: 4,800 A ÷ 2,400 A = 2.\n2. Square it: 2² = 4.\n3. t = 20 s × 4 = 80 s.\nAnswer: 80 s.\nWatch out: Half the current takes four times as long. 40 s scales linearly and 5 s inverts the ratio.",
+    "formula": "i2t-trip-timing",
     "reference": "Engineering fundamentals (generic I\u00b2t long-time band; real trip units follow the manufacturer's published curve)",
     "verified": true,
     "kb": "formulas-level-3.md#f3-lt-st"
@@ -1178,7 +1184,8 @@
       "0.08 s, scaled down by the current ratio"
     ],
     "answer": 1,
-    "explanation": "A definite-time band holds the same delay at every current above its pickup, so the delay is 0.20 s at 8,000 A. Only an I\u00b2t short-time setting would scale the time with current. Scaling by (3,200 / 8,000)\u00b2 = 0.16 would give 0.032 s, scaling by the current ratio 8,000 / 3,200 = 2.5 would give 0.50 s, and scaling by the inverse of it gives 0.08 s, and all three treat a definite-time band as if it were an inverse one. Check which characteristic, I\u00b2t on or off, the trip unit is set to.",
+    "explanation": "Formula: a definite-time band keeps one delay at every current above its pickup.\n1. 8,000 A is above the 3,200 A pickup and below the instantaneous pickup.\n2. Delay = 0.20 s, the same as at any current above pickup.\n3. Check on the wrong choices, which all treat the band as inverse: 0.20 s × (3,200 ÷ 8,000)² = 0.032 s, 0.20 s × (8,000 ÷ 3,200) = 0.50 s, and 0.20 s × (3,200 ÷ 8,000) = 0.08 s.",
+    "formula": "i2t-trip-timing",
     "reference": "Engineering fundamentals (generic I\u00b2t short-time band; real trip units follow the manufacturer's published curve)",
     "verified": true,
     "kb": "formulas-level-3.md#f3-lt-st"

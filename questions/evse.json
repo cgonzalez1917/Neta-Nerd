@@ -102,7 +102,8 @@
       "96 A"
     ],
     "answer": 2,
-    "explanation": "625.41 sets OCP at no less than 125% of the maximum load: 48 x 1.25 = 60 A. Source: NFPA 70-2023 625.41 and 625.42.",
+    "explanation": "Formula: minimum OCP = 125% × maximum load, because EV charging is continuous.\n1. 1.25 × 48 A = 60 A.\nAnswer: 60 A.\nSource: NFPA 70-2023 625.41 and 625.42.",
+    "formula": "percent-of-limit",
     "reference": "NFPA 70-2023 625.41 and 625.42",
     "verified": true,
     "kb": "apparatus.md#evse"
@@ -156,7 +157,8 @@
       "240 A"
     ],
     "answer": 1,
-    "explanation": "With an EMS, the maximum load is the EMS limit, 120 A. EV charging is continuous, so 120 x 1.25 = 150 A. Without the EMS it would be 4 x 48 x 1.25 = 240 A. Source: NFPA 70-2023 625.42(A) and 625.41.",
+    "explanation": "Formula: minimum OCP = 125% × maximum load.\n1. With the EMS, the maximum load is the EMS limit: 120 A.\n2. 1.25 × 120 A = 150 A.\n3. Without the EMS: 4 × 48 A × 1.25 = 240 A.\nAnswer: 150 A.\nSource: NFPA 70-2023 625.42(A) and 625.41.",
+    "formula": "percent-of-limit",
     "reference": "NFPA 70-2023 625.42(A) and 625.41",
     "verified": true,
     "kb": "apparatus.md#evse"
@@ -228,7 +230,8 @@
       "It's allowed only with a 60 A breaker"
     ],
     "answer": 1,
-    "explanation": "625.42(B) permits EVSE with restricted access to an ampere adjustment that complies with 750.30(C). The change follows the manufacturer's instructions, and the adjusted rating has to appear durably on the rating label. EV charging is a continuous load, so 625.41 sizes overcurrent protection at no less than 125% of the maximum load: 1.25 × 32 A = 40 A. A 32 A breaker skips the 125%, and 60 A sizes for the unadjusted 48 A. Source: NFPA 70-2023 (NEC) 625.41 and 625.42(B).",
+    "explanation": "Formula: minimum OCP = 125% × adjusted maximum load.\n1. Adjusted rating = 32 A.\n2. 1.25 × 32 A = 40 A.\n3. The adjusted rating goes on the rating label and the device must be at least 40 A.\nWatch out: A 32 A breaker skips the 125%. A 60 A breaker is sized for the unadjusted 48 A.\nSource: NFPA 70-2023 (NEC) 625.41 and 625.42(B).",
+    "formula": "percent-of-limit",
     "reference": "NFPA 70-2023 (NEC) 625.41 and 625.42(B)",
     "verified": true,
     "kb": "apparatus.md#evse-l3"

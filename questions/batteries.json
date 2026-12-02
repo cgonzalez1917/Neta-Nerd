@@ -246,7 +246,8 @@
       "Every cell"
     ],
     "answer": 2,
-    "explanation": "The quarterly sample is 10% of the cells, such as every tenth cell. 10% of 120 is 12. Use the same cells each time so the readings trend. Source: IEEE 450-2020, 5.2.3 item b).",
+    "explanation": "Formula: sample size = 10% × number of cells.\n1. 0.10 × 120 cells = 12 cells, such as every tenth cell.\nAnswer: 12 cells.\nWatch out: Use the same cells each time so the readings trend.\nSource: IEEE 450-2020, 5.2.3 item b).",
+    "formula": "percent-of-limit",
     "reference": "IEEE 450-2020, 5.2.3 item b)",
     "verified": true,
     "kb": "batteries.md#flooded"
@@ -354,7 +355,8 @@
       "90%"
     ],
     "answer": 3,
-    "explanation": "Time-adjusted capacity is actual time divided by rated time (times the temperature factor, which is 1 at 25 \u00b0C), \u00d7 100. 2.7 / 3.0 = 0.90, or 90%. Flipping the ratio gives 111%.",
+    "explanation": "Formula: capacity % = (actual time ÷ rated time) × temperature factor × 100.\n1. Temperature factor at 25 °C = 1.000.\n2. 2.7 h ÷ 3.0 h = 0.90.\n3. 0.90 × 1.000 × 100 = 90%.\nAnswer: 90%.\nWatch out: Flipping the ratio gives 111%, which would credit a battery that fell short.",
+    "formula": "battery-calcs",
     "reference": "ANSI/NETA ATS-2025 7.18.1.1.B.6; ref. IEEE 450-2020, 7.4.2.2 Equation (1) and Table 1",
     "verified": true,
     "kb": "batteries.md#flooded"
@@ -372,7 +374,8 @@
       "264 V"
     ],
     "answer": 0,
-    "explanation": "The test ends when terminal voltage reaches the minimum average volts per cell times the number of cells: 120 \u00d7 1.75 = 210 V. A 2.0 V nominal cell gives 240 V, which is not the end point.",
+    "explanation": "Formula: end voltage = minimum volts per cell × number of cells.\n1. 1.75 V/cell × 120 cells = 210 V.\nAnswer: 210 V.\nWatch out: Using the 2.0 V nominal cell gives 240 V, which is not the end point.",
+    "formula": "battery-calcs",
     "reference": "ANSI/NETA ATS-2025 7.18.1.1.B.6; ref. IEEE 450-2020, 7.5 item d)",
     "verified": true,
     "kb": "batteries.md#flooded"
@@ -444,7 +447,8 @@
       "Anything over 60 \u00b5\u03a9"
     ],
     "answer": 2,
-    "explanation": "IEEE 484 flags a connection whose resistance is the greater of 1.1 \u00d7 the type average or the type average + 5 \u00b5\u03a9. Here 1.1 \u00d7 40 = 44 \u00b5\u03a9 and 40 + 5 = 45 \u00b5\u03a9, so the threshold is 45 \u00b5\u03a9. Averages are kept separately for interunit, inter-tier, inter-rack, and terminal connections. Source: IEEE 484-2019, 6.3.2 l).",
+    "explanation": "Formula: flag threshold = the greater of (1.1 × type average) and (type average + 5 µΩ).\n1. 1.1 × 40 µΩ = 44 µΩ.\n2. 40 µΩ + 5 µΩ = 45 µΩ.\n3. The greater is 45 µΩ, so a connection reading over 45 µΩ is remade.\nAnswer: Anything over 45 µΩ.\nWatch out: Keep separate averages for interunit, inter-tier, inter-rack and terminal connections.\nSource: IEEE 484-2019, 6.3.2 l).",
+    "formula": "battery-calcs",
     "reference": "IEEE 484-2019, 6.3.2 item l)",
     "verified": true,
     "kb": "batteries.md#flooded"
@@ -570,7 +574,8 @@
       "62 cells, 1.69 V/cell"
     ],
     "answer": 1,
-    "explanation": "Cells = 140 V \u00f7 2.33 V = 60.09, so use 60. Minimum cell voltage = 105 V \u00f7 60 = 1.75 V/cell, which is then used in the sizing calculation. Source: IEEE 485-2020, 6.2.2.",
+    "explanation": "Formula: cells = maximum system voltage ÷ equalize volts per cell, then minimum cell voltage = minimum battery voltage ÷ cells.\n1. 140 V ÷ 2.33 V/cell = 60.09, so use 60 cells.\n2. 105 V ÷ 60 cells = 1.75 V/cell, which goes into the sizing calculation.\nAnswer: 60 cells, 1.75 V/cell.\nSource: IEEE 485-2020, 6.2.2.",
+    "formula": "battery-calcs",
     "reference": "IEEE 485-2020, 6.2.2",
     "verified": true,
     "kb": "math.md#power"
@@ -642,7 +647,8 @@
       "Only note it for trending"
     ],
     "answer": 1,
-    "explanation": "If connection resistance is more than 20% above the installation value, or above a manufacturer ceiling, retorque and retest. If it stays high, take it apart, clean, reassemble, and retest. 62 \u00f7 50 = 1.24, a 24% rise. Source: IEEE 1188-2005, 5.3.1 a).",
+    "explanation": "Formula: rise % = (now − installation) ÷ installation × 100.\n1. 62 µΩ − 50 µΩ = 12 µΩ.\n2. 12 µΩ ÷ 50 µΩ = 0.24, which is a 24% rise.\n3. 24% is above the 20% trigger, so retorque and retest.\nWatch out: Waiting until the reading doubles ignores the trigger.\nSource: IEEE 1188-2005, 5.3.1 a).",
+    "formula": "battery-calcs",
     "reference": "IEEE 1188-2005, 5.3.1 item a)",
     "verified": true,
     "kb": "batteries.md#flooded"
@@ -894,7 +900,8 @@
       "Accept, because a 30% band applies"
     ],
     "answer": 0,
-    "explanation": "Cell-to-cell ohmic values shouldn't vary by more than 25% between identical cells in a fully charged state. 0.66 / 0.50 = 1.32, so that cell stands out. Source: ANSI/NETA ATS-2025 7.18.1.1.D.6.",
+    "explanation": "Formula: ratio to lowest = highest ÷ lowest, then compare the excess with the allowed spread.\n1. Highest cell 0.66 mΩ, lowest 0.50 mΩ.\n2. 0.66 mΩ ÷ 0.50 mΩ = 1.32, so the cell is 32% above the lowest.\n3. 32% is more than the 25% spread allowed between identical cells, so investigate the 0.66 mΩ cell.\nAnswer: Investigate the 0.66 mΩ cell (about 32% high).\nSource: ANSI/NETA ATS-2025 7.18.1.1.D.6.",
+    "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.18.1.1.D.6",
     "verified": true,
     "kb": "batteries.md#flooded"
@@ -930,7 +937,8 @@
       "1.219"
     ],
     "answer": 2,
-    "explanation": "Add 0.001 for each 3 \u00b0F above 77 \u00b0F. 86 \u2212 77 = 9 \u00b0F, which is 3 steps, so 1.210 + 0.003 = 1.213. Warm electrolyte is less dense, so the raw reading is low. Source: IEEE 450-2020, Annex B.2.",
+    "explanation": "Formula: corrected SG = reading + 0.001 for each 3 °F above 77 °F.\n1. Temperature difference: 86 °F − 77 °F = 9 °F.\n2. Steps of 3 °F: 9 ÷ 3 = 3 steps.\n3. Correction: 3 × 0.001 = +0.003.\n4. 1.210 + 0.003 = 1.213.\nAnswer: 1.213.\nWatch out: Warm electrolyte is less dense, so the raw reading is low and the correction is added.\nSource: IEEE 450-2020, Annex B.2.",
+    "formula": "battery-calcs",
     "reference": "IEEE 450-2020, Annex B.2",
     "verified": true,
     "kb": "batteries.md#specific-gravity"
@@ -948,7 +956,8 @@
       "1.222"
     ],
     "answer": 1,
-    "explanation": "Subtract 0.001 for each 3 \u00b0F below 77 \u00b0F. 77 \u2212 71 = 6 \u00b0F, which is 2 steps, so 1.220 \u2212 0.002 = 1.218. Source: IEEE 450-2020, Annex B.2.",
+    "explanation": "Formula: corrected SG = reading − 0.001 for each 3 °F below 77 °F.\n1. Temperature difference: 77 °F − 71 °F = 6 °F.\n2. Steps of 3 °F: 6 ÷ 3 = 2 steps.\n3. Correction: 2 × 0.001 = −0.002.\n4. 1.220 − 0.002 = 1.218.\nAnswer: 1.218.\nSource: IEEE 450-2020, Annex B.2.",
+    "formula": "battery-calcs",
     "reference": "IEEE 450-2020, Annex B.2",
     "verified": true,
     "kb": "batteries.md#specific-gravity"
@@ -966,7 +975,8 @@
       "2.33 V"
     ],
     "answer": 1,
-    "explanation": "1.215 + 0.845 = 2.060 V. That falls inside the 2.05 to 2.15 V range IEEE 450 gives for a fully charged lead-acid cell at rest. Source: IEEE 450-2020, Annex A (OCV and specific gravity).",
+    "explanation": "Formula given: OCV = SG + 0.845.\n1. 1.215 + 0.845 = 2.060 V.\n2. 2.060 V sits inside the 2.05 to 2.15 V resting range quoted for a full lead-acid cell.\nAnswer: 2.06 V.\nSource: IEEE 450-2020, Annex A (OCV and specific gravity).",
+    "formula": "battery-calcs",
     "reference": "IEEE 450-2020, Annex A (OCV and specific gravity)",
     "verified": true,
     "kb": "batteries.md#specific-gravity"
@@ -1128,7 +1138,8 @@
       "Equalize it and retest next year"
     ],
     "answer": 0,
-    "explanation": "Twice a year, and at acceptance, measure the cabinet ambient on opening and each VRLA unit at its negative terminal. A unit running hotter than ambient by more than 18\u00b0F (10\u00b0C) is replaced. 95 \u2212 75 = 20\u00b0F, so it goes. Source: NFPA 72-2025, Table 14.4.3.2 item 9(1).",
+    "explanation": "Formula: rise above ambient = terminal temperature − cabinet ambient.\n1. 95 °F − 75 °F = 20 °F above ambient.\n2. Limit: 18 °F (10 °C) above ambient.\n3. 20 °F > 18 °F, so the unit is replaced.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(1).",
+    "formula": "percent-of-limit",
     "reference": "NFPA 72-2025, Table 14.4.3.2 item 9(1) (background: not on the ETT reference list)",
     "verified": true,
     "kb": "life-safety.md#fire-alarm-power"
@@ -1146,7 +1157,8 @@
       "About 13.59 V (2.265 V per cell \u00d7 6, \u00b10.015 V per cell)"
     ],
     "answer": 3,
-    "explanation": "With no manufacturer value, an adjustable charger is set to 2.265 V per cell, \u00b10.015 V, at 77\u00b0F (25\u00b0C). For six cells: 2.265 \u00d7 6 = 13.59 V. A charger out of range is adjusted or replaced. Source: NFPA 72-2025, Table 14.4.3.2 item 9(2).",
+    "explanation": "Formula: float setting = volts per cell × number of cells.\n1. A 12 V VRLA unit has 6 cells.\n2. 2.265 V/cell × 6 cells = 13.59 V.\n3. Tolerance ±0.015 V/cell × 6 = ±0.09 V on the whole unit.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(2).",
+    "formula": "battery-calcs",
     "reference": "NFPA 72-2025, Table 14.4.3.2 item 9(2) (background: not on the ETT reference list)",
     "verified": true,
     "kb": "life-safety.md#fire-alarm-power"
@@ -1164,7 +1176,8 @@
       "Keep it. Ohmic readings are never used"
     ],
     "answer": 1,
-    "explanation": "Resistance or impedance must rise 40% from baseline to require replacement. Conductance uses a 30% drop. 6.5 / 5.0 = 1.30, a 30% rise, so it is still in, though worth trending. Source: NFPA 72-2025, Table 14.4.3.2 item 9(4).",
+    "explanation": "Formula: rise % = (now − baseline) ÷ baseline × 100.\n1. 6.5 mΩ − 5.0 mΩ = 1.5 mΩ.\n2. 1.5 mΩ ÷ 5.0 mΩ = 0.30, which is a 30% rise.\n3. Replacement needs a 40% rise or more in resistance or impedance, so 30% is a keep, with trending.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(4).",
+    "formula": "percent-of-limit",
     "reference": "NFPA 72-2025, Table 14.4.3.2 item 9(4) (background: not on the ETT reference list)",
     "verified": true,
     "kb": "life-safety.md#fire-alarm-power"

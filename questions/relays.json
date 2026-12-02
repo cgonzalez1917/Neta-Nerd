@@ -1851,7 +1851,8 @@
       "264 V"
     ],
     "answer": 2,
-    "explanation": "1.2 x 132 = 158.4 V. Applying the voltage suddenly at that level gives a repeatable operating time to compare with the setting. Source: ANSI/NETA ATS-2025 7.9.1 (device 59).",
+    "explanation": "Formula: test voltage = percent of pickup × pickup.\n1. 120% = 1.2.\n2. 1.2 × 132 V = 158.4 V.\nAnswer: 158.4 V.\nSource: ANSI/NETA ATS-2025 7.9.1 (device 59).",
+    "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.9.1 (device 59)",
     "verified": true,
     "kb": "relays.md#testing"
@@ -2499,7 +2500,8 @@
       "About 400 A to 960 A secondary, forgetting the CT ratio"
     ],
     "answer": 2,
-    "explanation": "C37.230 notes that utilities commonly place phase time-overcurrent pickup between 1.25x and 3.00x of the heaviest steady load. 1.25 x 320 = 400 A and 3.00 x 320 = 960 A primary. Through a 120:1 CT that is about 3.33 A to 8.0 A secondary. Then confirm the pickup still sees the minimum end-of-line phase-to-phase fault. Source: IEEE C37.230-2020, 6.1.1; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
+    "explanation": "Formula: primary pickup = multiplier × maximum load, and I_secondary = I_primary ÷ CT ratio.\n1. Low end: 1.25 × 320 A = 400 A primary.\n2. High end: 3.00 × 320 A = 960 A primary.\n3. CT ratio = 600 ÷ 5 = 120.\n4. Secondary: 400 ÷ 120 = 3.33 A, and 960 ÷ 120 = 8.0 A.\nWatch out: Then confirm the pickup still sees the minimum end-of-line phase-to-phase fault.\nSource: IEEE C37.230-2020, 6.1.1; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
+    "formula": "multiple-of-pickup",
     "reference": "IEEE C37.230-2020, 6.1.1; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6",
     "verified": true,
     "kb": "relays.md#coordination"
@@ -2517,7 +2519,8 @@
       "About 187 A at 0.1 s and 250 A at 0.01 s, using the large three-phase factors"
     ],
     "answer": 0,
-    "explanation": "Full-load current is 150 / 7.2, about 20.8 A. C37.230 gives conservative rms-equivalent factors of 12x (0.1 s) and 25x (0.01 s) for small single-phase units of 200 kVA or less, so about 250 A and 521 A. The fast or instantaneous response has to stay clear of those points, higher in time or current. Source: IEEE C37.230-2020, 6.1.3; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
+    "explanation": "Formula: I_FLA = kVA ÷ kV (single phase), then inrush points = factor × I_FLA.\n1. I_FLA = 150 kVA ÷ 7.2 kV = 20.8 A.\n2. At 0.1 s: 12 × 20.8 A = 250 A.\n3. At 0.01 s: 25 × 20.8 A = 521 A.\nWatch out: The fast or instantaneous response has to stay clear of those points.\nSource: IEEE C37.230-2020, 6.1.3; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
+    "formula": "multiple-of-pickup",
     "reference": "IEEE C37.230-2020, 6.1.3; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6",
     "verified": true,
     "kb": "relays.md#coordination"
@@ -2535,7 +2538,8 @@
       "About 1912 A (the 9000 / 470.6 ratio is about 19.1, which is the turns ratio times the square root of 3)"
     ],
     "answer": 3,
-    "explanation": "When the wye-side fault involves ground, the delta side carries only the positive- and negative-sequence parts. C37.230 works the case: 9000 A on the 12.5 kV side becomes about 470.6 A in one 138 kV phase, a ratio of about 19.12. That equals 1.732 x 138 / 12.5. A 100 A high-side pickup therefore acts like 1912 A on the feeder base for this fault. Source: IEEE C37.230-2020, 6.2; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
+    "explanation": "Formula: shift factor = √3 × V_H ÷ V_L, for a ground fault on the wye side seen by a delta-side phase element.\n1. √3 × 138 kV ÷ 12.5 kV = 1.732 × 11.04 = 19.12.\n2. Cross-check: 9,000 A ÷ 470.6 A = 19.12.\n3. A 100 A high-side pickup acts like 100 A × 19.12 = 1,912 A on the feeder base.\nSource: IEEE C37.230-2020, 6.2; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
+    "formula": "coordination-time-dial",
     "reference": "IEEE C37.230-2020, 6.2; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6",
     "verified": true,
     "kb": "relays.md#coordination"
@@ -2553,7 +2557,8 @@
       "About 5.03, the turns ratio divided by the square root of 3, so about 1006 A"
     ],
     "answer": 1,
-    "explanation": "For a feeder phase-to-phase fault, two feeder phases see 87% of the three-phase current, while one high-side phase sees the full three-phase value. C37.230 accounts for that by shifting the high-side curve by 87% of the turns ratio. 115 / 13.2 = 8.71, and 0.87 x 8.71 is about 7.58, so 200 A becomes about 1516 A. If the phase relays coordinate here, they coordinate for all fault types. Source: IEEE C37.230-2020, 6.2; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
+    "explanation": "Formula: shift factor = 0.87 × (V_H ÷ V_L), for a feeder phase-to-phase fault.\n1. Turns ratio: 115 kV ÷ 13.2 kV = 8.71.\n2. 0.87 × 8.71 = 7.58.\n3. 200 A × 7.58 = 1,516 A on the 13.2 kV base.\nWatch out: If the phase relays coordinate for this case, they coordinate for all fault types.\nSource: IEEE C37.230-2020, 6.2; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
+    "formula": "coordination-time-dial",
     "reference": "IEEE C37.230-2020, 6.2; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6",
     "verified": true,
     "kb": "relays.md#coordination"
@@ -2571,7 +2576,8 @@
       "About 0.25 s, because the fuse curve already includes all margins"
     ],
     "answer": 1,
-    "explanation": "When a relay backs up a fuse, start from the fuse total clearing time; the breaker opening time is not part of that interval. IEEE 242 gives 0.22 s for a calibrated induction-disk relay (overtravel plus tolerance) and 0.12 s for a static relay. So 0.25 + 0.22 = 0.47 s and 0.25 + 0.12 = 0.37 s. Source: IEEE 242-2001, 15.5 and Table 15-2; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
+    "explanation": "Formula: t_relay,min = t_fuse,clear + coordination interval.\n1. Induction-disk relay: 0.25 s + 0.22 s = 0.47 s.\n2. Static relay: 0.25 s + 0.12 s = 0.37 s.\nWatch out: Start from the fuse total clearing time. The breaker opening time is not part of the interval.\nSource: IEEE 242-2001, 15.5 and Table 15-2; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
+    "formula": "coordination-time-dial",
     "reference": "IEEE 242-2001, 15.5 and Table 15-2; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6",
     "verified": true,
     "kb": "relays.md#coordination"
@@ -2589,7 +2595,8 @@
       "About 0.49 s"
     ],
     "answer": 0,
-    "explanation": "The trip equation is t = A / (M^p - 1) + B. For the very inverse curve A is 19.61, B is 0.4910, and p is 2. With M = 5, M squared minus 1 is 24, so A / 24 is about 0.817 s. Add B and the time is about 1.308 s. Leaving off B gives 0.82 s, using M instead of M squared gives about 5.39 s, and B alone is only the flat part of the curve at very high multiples. Source: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: t = TD × (A ÷ (M^p − 1) + B), very inverse A = 19.61, B = 0.491, p = 2, TD = 1.0.\n1. M² − 1 = 5² − 1 = 24.\n2. A ÷ 24 = 19.61 ÷ 24 = 0.817 s.\n3. t = 0.817 s + 0.491 s = 1.308 s.\nAnswer: About 1.31 s.\nWatch out: Leaving off B gives 0.82 s. Using M instead of M² gives about 5.39 s.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#curve-math"
@@ -2607,7 +2614,8 @@
       "About 0.65 s"
     ],
     "answer": 3,
-    "explanation": "First find the multiple of pickup: 20.0 / 4.0 = 5. For the extremely inverse curve A is 28.2, B is 0.1217, and p is 2, so the factor-1.0 time is 28.2 / 24 + 0.1217, about 1.297 s. C37.112 scales A and B in proportion to the time dial, so a factor of 0.5 halves the whole result to about 0.65 s. Forgetting the factor gives 1.30 s, scaling only A gives about 0.59 s, and scaling only B gives about 0.06 s plus the unscaled A term. Source: IEEE C37.112-2018, 3.2 Equation (2), 3.3, and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: t = TD × (A ÷ (M^p − 1) + B), extremely inverse A = 28.2, B = 0.1217, p = 2.\n1. M = 20.0 A ÷ 4.0 A = 5.\n2. M² − 1 = 25 − 1 = 24.\n3. A ÷ 24 = 28.2 ÷ 24 = 1.175 s.\n4. Bracket: 1.175 + 0.1217 = 1.297 s.\n5. t = 0.5 × 1.297 s = 0.65 s.\nAnswer: About 0.65 s.\nWatch out: 1.30 s forgets the dial factor. 0.59 s is only the scaled A term (0.5 × 1.175) with B dropped. 0.06 s is only the scaled B term.\nSource: IEEE C37.112-2018, 3.2 Equation (2), 3.3, and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2), 3.3, and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#curve-math"
@@ -2625,7 +2633,8 @@
       "About 1.09 s, leaving out B"
     ],
     "answer": 1,
-    "explanation": "Table 1 gives the moderately inverse curve A = 0.0515, B = 0.1140, and p = 0.0200. Ten raised to 0.02 is about 1.0471, so M^p - 1 is about 0.0471. A divided by that is about 1.093 s, and adding B gives about 1.207 s. Using p = 2 makes the denominator 99 and gives an answer near 0.11 s, which is far too fast. Source: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: t = TD × (A ÷ (M^p − 1) + B), moderately inverse A = 0.0515, B = 0.114, p = 0.02, TD = 1.0.\n1. M^p = 10^0.02 = 1.0471, so M^p − 1 = 0.0471.\n2. A ÷ 0.0471 = 0.0515 ÷ 0.0471 = 1.093 s.\n3. t = 1.093 s + 0.114 s = 1.207 s, about 1.21 s.\nWatch out: With p = 2 the denominator would be 99, giving about 0.11 s, which is far too fast.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#curve-math"
@@ -2643,7 +2652,8 @@
       "About 0.49 s, from using B only"
     ],
     "answer": 1,
-    "explanation": "Put both currents on the same side of the CT. The 600:5 ratio is 120, so 4800 A primary is 40 A secondary, and 40 / 5.0 = 8 times pickup. (Equivalently, the pickup is 5.0 x 120 = 600 A primary and 4800 / 600 = 8.) Then t = 19.61 / (64 - 1) + 0.4910, which is about 0.311 + 0.491 = 0.80 s. Source: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: M = I ÷ I_pickup on one side of the CT, then t = TD × (A ÷ (M² − 1) + B), very inverse A = 19.61, B = 0.491.\n1. CT ratio: 600 ÷ 5 = 120.\n2. I_secondary = 4,800 A ÷ 120 = 40 A.\n3. M = 40 A ÷ 5.0 A = 8. (Same on the primary: 4,800 ÷ (5.0 × 120) = 8.)\n4. M² − 1 = 63, and 19.61 ÷ 63 = 0.311.\n5. t = 1.0 × (0.311 + 0.491) = 0.80 s.\nAnswer: About 0.80 s at 8 times pickup.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#curve-math"
@@ -2661,7 +2671,8 @@
       "About 0.65"
     ],
     "answer": 3,
-    "explanation": "At factor 1.0 and M = 6, t = 28.2 / 35 + 0.1217, about 0.806 + 0.122 = 0.927 s. Because A and B both scale with the dial, the factor needed is 0.60 / 0.927, about 0.65. Dividing the other way gives about 1.55, using 0.60 directly ignores the curve, and 0.81 is the A term alone without B. Source: IEEE C37.112-2018, 3.2 Equation (2), 3.3, and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: t = TD × (A ÷ (M^p − 1) + B), so TD = t_target ÷ (A ÷ (M^p − 1) + B).\n1. At M = 6: M² − 1 = 35.\n2. A ÷ 35 = 28.2 ÷ 35 = 0.806 s.\n3. Bracket at factor 1.0: 0.806 + 0.1217 = 0.927 s.\n4. TD = 0.60 s ÷ 0.927 s = 0.65.\nAnswer: About 0.65.\nWatch out: 1.55 divides the other way. 0.60 ignores the curve. 0.81 is the A term alone without B.\nSource: IEEE C37.112-2018, 3.2 Equation (2), 3.3, and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2), 3.3, and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#curve-math"
@@ -2679,7 +2690,8 @@
       "About 0.52 s, which is the main relay time and is the margin by itself"
     ],
     "answer": 0,
-    "explanation": "Feeder: 0.5 x (19.61 / 224 + 0.4910) = 0.5 x 0.5785, about 0.289 s. Main: 0.4 x (19.61 / 24 + 0.4910) = 0.4 x 1.308, about 0.523 s. The margin is about 0.234 s. IEEE 242 Table 15-2 builds a 0.30 s interval for field-calibrated electromechanical relays and 0.20 s for static relays, because static relays have no disk overtravel. Using factor 1.0 on the main relay by mistake would give a margin near 1.02 s. Source: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; IEEE 242-2001, 15.5 and Tables 15-1 and 15-2; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: t = TD × (A ÷ (M² − 1) + B), very inverse. Margin = t_upstream − t_downstream.\n1. Feeder, M = 15: 15² − 1 = 224, A ÷ 224 = 0.0875, bracket = 0.0875 + 0.491 = 0.5785 s, t = 0.5 × 0.5785 = 0.289 s.\n2. Main, M = 5: 5² − 1 = 24, A ÷ 24 = 0.817, bracket = 0.817 + 0.491 = 1.308 s, t = 0.4 × 1.308 = 0.523 s.\n3. Margin = 0.523 s − 0.289 s = 0.234 s, about 0.23 s.\n4. 0.23 s is above the 0.20 s interval for field-calibrated static relays and below the 0.30 s interval for field-tested electromechanical relays.\nWatch out: Using factor 1.0 on the main relay by mistake would give a margin near 1.02 s.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; IEEE 242-2001, 15.5 and Tables 15-1 and 15-2; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "coordination-time-dial",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; IEEE 242-2001, 15.5 and Tables 15-1 and 15-2; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#coordination"
@@ -2697,7 +2709,8 @@
       "The band only applies below pickup, so 5 times pickup cannot be judged"
     ],
     "answer": 2,
-    "explanation": "The expected time is 19.61 / 24 + 0.4910, about 1.308 s. The C37.112 conformance band runs from 0.85 to 1.15 times the curve, about 1.11 s to 1.50 s, from 1.5 to 20 times pickup. The standard says plainly that these bands are templates for sorting curve shapes, not limits on how accurate or repeatable a relay must be. Use the relay maker's pickup and timing tolerances for the pass or fail call. Source: IEEE C37.112-2018, 3.4 and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: t = TD × (A ÷ (M² − 1) + B), very inverse, TD = 1.0.\n1. M = 5: M² − 1 = 24, and 19.61 ÷ 24 = 0.817 s.\n2. Expected time: 0.817 + 0.491 = 1.308 s.\n3. Template band: 0.85 × 1.308 = 1.11 s and 1.15 × 1.308 = 1.50 s.\n4. 1.40 s is inside the band, but the band only sorts curve shapes. Use the manufacturer's published tolerance for pass or fail.\nSource: IEEE C37.112-2018, 3.4 and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.4 and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#curve-math"
@@ -2715,7 +2728,8 @@
       "About 58.2 s"
     ],
     "answer": 2,
-    "explanation": "Below pickup the reset equation is t = tr / (M^2 - 1), and the negative result only shows the disk is running backward. With M = 0.5, M squared minus 1 is -0.75, so the magnitude is 29.1 / 0.75 = 38.8 s. 29.1 s is the reset time with zero current. Multiplying by 0.25 or dividing by 0.5 are the usual slips. Source: IEEE C37.112-2018, 3.2 Equation (1), Table 1, and A.2; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: reset time = t_r ÷ |M² − 1|, for M below 1.\n1. M² − 1 = 0.5² − 1 = −0.75. The sign only shows the disk running backward.\n2. Magnitude: 0.75.\n3. Reset time = 29.1 s ÷ 0.75 = 38.8 s.\nAnswer: About 38.8 s.\nWatch out: 29.1 s is the reset time at zero current. Multiplying by 0.25 or dividing by 0.5 are the usual slips.\nSource: IEEE C37.112-2018, 3.2 Equation (1), Table 1, and A.2; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (1), Table 1, and A.2; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#curve-math"
@@ -2733,7 +2747,8 @@
       "Reset only matters on fuses, not on relays"
     ],
     "answer": 0,
-    "explanation": "C37.112 scales tr with the time dial, so 0.5 x 21.6 = 10.8 s. If the device nearer the source resets slowly and the one nearer the fault resets instantly, IEEE C37.230 warns the reclose sequence can lock out the upstream device. Its fixes are to match the reset characteristic, add coordination time for the ratcheting, or lengthen the dead time. Source: IEEE C37.112-2018, 3.3 and Table 1; IEEE C37.230-2020, 6.2.1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: reset time = TD × t_r, at zero current.\n1. 0.5 × 21.6 s = 10.8 s.\n2. 10.8 s is longer than the 5 s first open interval, so the upstream relay does not fully reset between shots.\n3. The risk is that the upstream relay ratchets toward trip and locks out. Match reset styles, add coordination time, or lengthen the open interval.\nSource: IEEE C37.112-2018, 3.3 and Table 1; IEEE C37.230-2020, 6.2.1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.3 and Table 1; IEEE C37.230-2020, 6.2.1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#coordination"
@@ -2751,7 +2766,8 @@
       "About 0.93 s after fault start"
     ],
     "answer": 3,
-    "explanation": "C37.112 Equation (3) adds up the fraction of trip travel used at each current. At 5 times pickup the full time is about 1.308 s, so 0.5 s uses about 0.382 of the travel. At 10 times pickup the full time is 19.61 / 99 + 0.4910, about 0.689 s. The remaining 0.618 takes 0.618 x 0.689, about 0.426 s, for a total near 0.93 s. Using only the 10-times time gives 0.69 s, and ignoring the step gives 1.31 s. Source: IEEE C37.112-2018, 3.2 Equation (2) and Equation (3), Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: add the fraction of trip travel used at each current until the total reaches 1.\n1. At 5 times pickup the full time is 19.61 ÷ 24 + 0.491 = 1.308 s.\n2. Fraction used in 0.5 s: 0.5 ÷ 1.308 = 0.382.\n3. At 10 times pickup the full time is 19.61 ÷ 99 + 0.491 = 0.689 s.\n4. Remaining travel: 1 − 0.382 = 0.618, which takes 0.618 × 0.689 s = 0.426 s.\n5. Trip time = 0.5 s + 0.426 s = 0.93 s after fault start.\nAnswer: About 0.93 s after fault start.\nWatch out: Using only the 10-times time gives 0.69 s. Ignoring the step gives 1.31 s.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Equation (3), Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Equation (3), Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#curve-math"
@@ -2769,7 +2785,8 @@
       "About 0.12 s"
     ],
     "answer": 1,
-    "explanation": "IEC 60255-151 writes the dependent-time law as TMS times a bracket that depends only on the curve constants and the multiple of setting. With the multiple unchanged, the time scales directly with TMS: 1.20 x 0.10 / 0.30 = 0.40 s. Dividing the other way gives 3.60 s, and subtracting the TMS change from the time has no basis. Source: IEC 60255-151:2009, 3.10 and 4.4.1.3 Equation (1); ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: t = TMS × f(M), where f depends only on the curve and the multiple of setting.\n1. M is unchanged, so t scales directly with TMS.\n2. t_new = 1.20 s × 0.10 ÷ 0.30 = 0.40 s.\nAnswer: About 0.40 s.\nWatch out: Dividing the other way gives 3.60 s. Subtracting the TMS change from the time has no basis.\nSource: IEC 60255-151:2009, 3.10 and 4.4.1.3 Equation (1); ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "c37112-inverse-time",
     "reference": "IEC 60255-151:2009, 3.10 and 4.4.1.3 Equation (1); ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#curve-math"
@@ -2805,7 +2822,8 @@
       "The constant B, a definite-time term that models core saturation in induction relays. At 40 times pickup the time is about 0.50 s, almost all B. The IEC form has no B constant"
     ],
     "answer": 3,
-    "explanation": "C37.112 notes that its trip equation matches the IEC equation except for the added constant B, which provides the definite-time part caused by electromagnet saturation. At M = 40 the inverse term is 19.61 / 1599, about 0.012 s, so the total is about 0.503 s and B (0.4910) dominates. Source: IEEE C37.112-2018, 3.2 and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: t = TD × (A ÷ (M² − 1) + B), very inverse.\n1. At M = 40: M² − 1 = 1,599.\n2. A ÷ 1,599 = 19.61 ÷ 1,599 = 0.012 s.\n3. t = 0.012 + 0.491 = 0.503 s, almost all of it B.\n4. B is the definite-time term that models electromagnet saturation. The IEC form has no B.\nSource: IEEE C37.112-2018, 3.2 and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "relays.md#curve-math"
@@ -2841,7 +2859,8 @@
       "Diameter about 15.9 ohms (1.0 pu) and offset about 1.98 ohms (Xd'/2)"
     ],
     "answer": 3,
-    "explanation": "Base impedance is 13.8 squared / 120 = 1.587 primary ohms. Secondary ohms are primary ohms times CTR / VTR = 1200 / 120 = 10, so 1.0 pu is 15.87 secondary ohms. C37.102 sets Zone 1 of scheme 1 to a 1.0 pu diameter, so 15.87 ohms, with an offset of one-half the transient reactance: 0.125 pu x 15.87 = 1.98 ohms. It suggests a short delay of about 0.1 s. Source: IEEE C37.102-2023, 4.5.2.4.2 (scheme 1); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: Z_base = kV² ÷ MVA, secondary ohms = primary ohms × CTR ÷ VTR.\n1. Z_base = 13.8² ÷ 120 = 1.587 Ω primary.\n2. CTR = 6,000 ÷ 5 = 1,200. VTR = 14,400 ÷ 120 = 120. CTR ÷ VTR = 10.\n3. 1.0 pu = 1.587 Ω × 10 = 15.87 Ω secondary.\n4. Zone 1 diameter = 1.0 pu = 15.87 Ω.\n5. Offset = Xd' ÷ 2 = 0.125 pu × 15.87 Ω = 1.98 Ω.\nWatch out: It suggests a short delay of about 0.1 s.\nSource: IEEE C37.102-2023, 4.5.2.4.2 (scheme 1); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.5.2.4.2 (scheme 1); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -2859,7 +2878,8 @@
       "About 28.6 ohms, with a 1 min delay"
     ],
     "answer": 1,
-    "explanation": "Base impedance is 13.8 squared / 120 = 1.587 primary ohms. Secondary ohms are primary ohms times CTR / VTR = 1200 / 120 = 10, so 1.0 pu is 15.87 secondary ohms. Zone 2 uses a diameter equal to Xd: 1.80 x 15.87, about 28.6 ohms, with the same Xd'/2 offset as Zone 1, and C37.102 gives it a delay of 0.5-0.6 s. Xd' is the offset input, not the diameter. Source: IEEE C37.102-2023, 4.5.2.4.2 (scheme 1); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: secondary ohms = pu × Z_base × CTR ÷ VTR.\n1. Z_base = 13.8² ÷ 120 = 1.587 Ω primary, and CTR ÷ VTR = 1,200 ÷ 120 = 10.\n2. 1.0 pu = 15.87 Ω secondary.\n3. Zone 2 diameter = Xd = 1.80 pu × 15.87 Ω = 28.6 Ω.\n4. The delay is 0.5 to 0.6 s.\nWatch out: Xd' is the offset input, not the diameter.\nSource: IEEE C37.102-2023, 4.5.2.4.2 (scheme 1); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.5.2.4.2 (scheme 1); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -2877,7 +2897,8 @@
       "About 3.05 ohms, left in primary ohms"
     ],
     "answer": 1,
-    "explanation": "Base impedance is 13.8 squared / 120 = 1.587 primary ohms. Secondary ohms are primary ohms times CTR / VTR = 1200 / 120 = 10, so 1.0 pu is 15.87 secondary ohms. The legacy single relay uses a diameter equal to Xd and an offset of Xd'/2, with a 0.5-0.6 s delay. The circle starts 1.98 ohms below the origin and extends another 28.57 ohms, so the far edge sits near 30.55 ohms. Source: IEEE C37.102-2023, 4.5.2.4.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: secondary ohms = pu × Z_base × CTR ÷ VTR.\n1. 1.0 pu = 15.87 Ω secondary (1.587 Ω × 10).\n2. Offset = Xd' ÷ 2 = 0.125 pu × 15.87 Ω = 1.98 Ω below the origin.\n3. Diameter = Xd = 1.80 × 15.87 Ω = 28.57 Ω.\n4. Far edge = 1.98 Ω + 28.57 Ω = 30.55 Ω down the −X axis.\nSource: IEEE C37.102-2023, 4.5.2.4.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.5.2.4.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -2895,7 +2916,8 @@
       "Reach about 34.6 ohms (1.1 Xd + Xs) and offset about 3.17 ohms (Xs)"
     ],
     "answer": 3,
-    "explanation": "Base impedance is 13.8 squared / 120 = 1.587 primary ohms. Secondary ohms are primary ohms times CTR / VTR = 1200 / 120 = 10, so 1.0 pu is 15.87 secondary ohms. Xd is 28.57 ohms and Xs is 0.20 x 15.87 = 3.17 ohms. C37.102 sets the positive-offset mho with a 10% margin beyond the SSSL: reach = 1.1 Xd + Xs = 31.42 + 3.17, about 34.6 ohms, and offset = Xs. The 1.1 Xd with Xd'/2 offset is the separate Zone 1 of that scheme. Source: IEEE C37.102-2023, 4.5.2.4.2 (scheme 2) and Equations (3) and (4); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: reach = 1.1 × Xd + Xs, and offset = Xs, in secondary ohms.\n1. 1.0 pu = 15.87 Ω secondary (1.587 Ω × 10).\n2. Xd = 1.80 × 15.87 Ω = 28.57 Ω. Xs = 0.20 × 15.87 Ω = 3.17 Ω.\n3. Reach = 1.1 × 28.57 Ω + 3.17 Ω = 31.42 Ω + 3.17 Ω = 34.6 Ω.\n4. Offset = Xs = 3.17 Ω.\nWatch out: The 1.1 × Xd reach with an Xd' ÷ 2 offset is the separate Zone 1 of that scheme.\nSource: IEEE C37.102-2023, 4.5.2.4.2 (scheme 2) and Equations (3) and (4); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.5.2.4.2 (scheme 2) and Equations (3) and (4); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -2913,7 +2935,8 @@
       "About 0.69 W, dividing by the CT ratio twice"
     ],
     "answer": 0,
-    "explanation": "One percent of 100 MW is 1.0 MW primary. Secondary power is primary power divided by both ratios: 1,000,000 / (1200 x 120), about 6.94 W three-phase. The reverse-power pickup has to sit below that. C37.102 notes steam turbines under vacuum need about 0.5% to 3% of rated power to motor, which is why a sensitive 32 is used. Source: IEEE C37.102-2023, 4.5.6.3.4; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: P_secondary = P_primary ÷ (CTR × VTR).\n1. Motoring power: 1.0% × 100 MW = 1.0 MW = 1,000,000 W.\n2. CTR = 6,000 ÷ 5 = 1,200. VTR = 14,400 ÷ 120 = 120.\n3. P_secondary = 1,000,000 W ÷ (1,200 × 120) = 6.94 W three-phase.\n4. The reverse-power pickup has to sit below that.\nAnswer: About 6.9 W three-phase secondary.\nSource: IEEE C37.102-2023, 4.5.6.3.4; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.5.6.3.4; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -2931,7 +2954,8 @@
       "About 190 W with a 2 s to 3 s sequential-trip delay"
     ],
     "answer": 2,
-    "explanation": "C37.102 says reciprocating engines typically get a pickup of about 10% of rated power and a shorter delay of about 6 s to 10 s because of the fire and explosion risk. Ten percent of 2 MW is 200 kW. The ratios are 30 and 35, so 200,000 / (30 x 35) is about 190 W secondary. Steam units typically get about 30 s, and 2 s to 3 s is the sequential-tripping delay. Source: IEEE C37.102-2023, 4.5.6.3.4 and 4.5.6.3.5; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: P_secondary = P_primary ÷ (CTR × VTR).\n1. Pickup: 10% × 2 MW = 200 kW = 200,000 W.\n2. CTR = 150 ÷ 5 = 30. VTR = 4,200 ÷ 120 = 35.\n3. P_secondary = 200,000 W ÷ (30 × 35) = 200,000 ÷ 1,050 = 190 W.\n4. Typical delay for reciprocating engines: about 6 to 10 s.\nWatch out: Steam units typically get about 30 s, and 2 to 3 s is the sequential-tripping delay.\nSource: IEEE C37.102-2023, 4.5.6.3.4 and 4.5.6.3.5; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.5.6.3.4 and 4.5.6.3.5; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -2949,7 +2973,8 @@
       "About 1.11 pu, which only alarms because 24 never trips"
     ],
     "answer": 2,
-    "explanation": "V/Hz per unit is per-unit voltage divided by per-unit frequency: 1.00 / (54 / 60) = 1.11. C37.102 describes a single relay set at 110% that alarms at once and trips in 6 s. Rated voltage at low frequency still overfluxes the core, which is why a plain 59 does not protect this case. Source: IEEE C37.102-2023, 4.5.5.1 and 4.5.5.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: V/Hz (pu) = V_pu ÷ f_pu.\n1. V_pu = 1.00 (rated voltage).\n2. f_pu = 54 Hz ÷ 60 Hz = 0.90.\n3. V/Hz = 1.00 ÷ 0.90 = 1.11 pu.\n4. 1.11 pu is above the 110% setting, so it alarms and trips after about 6 s.\nWatch out: Rated voltage at low frequency still overfluxes the core, which is why a plain 59 does not protect this case.\nSource: IEEE C37.102-2023, 4.5.5.1 and 4.5.5.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "volts-per-hertz",
     "reference": "IEEE C37.102-2023, 4.5.5.1 and 4.5.5.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -2967,7 +2992,8 @@
       "About 1.086 pu, which exceeds the 118% to 120% definite-time level"
     ],
     "answer": 0,
-    "explanation": "Per-unit voltage is 14.49 / 13.8 = 1.05 and per-unit frequency is 58 / 60 = 0.967, so V/Hz is about 1.086 pu. C37.102 lists 1.05 pu for generators and, for transformers, 1.05 pu loaded and 1.1 pu unloaded. A 110% single-level relay would not yet pick up. Source: IEEE C37.102-2023, 4.5.5.1 and 4.5.5.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: V/Hz (pu) = V_pu ÷ f_pu.\n1. V_pu = 14.49 kV ÷ 13.8 kV = 1.05.\n2. f_pu = 58 Hz ÷ 60 Hz = 0.967.\n3. V/Hz = 1.05 ÷ 0.967 = 1.086 pu.\n4. Above the 1.05 pu generator limit, below the 1.10 pu unloaded transformer limit, and below a 110% alarm level.\nSource: IEEE C37.102-2023, 4.5.5.1 and 4.5.5.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "volts-per-hertz",
     "reference": "IEEE C37.102-2023, 4.5.5.1 and 4.5.5.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -2985,7 +3011,8 @@
       "About 1.15 pu, using the 115 V secondary that corresponds to 13.8 kV"
     ],
     "answer": 3,
-    "explanation": "The machine base on the VT secondary is 13,800 / 120 = 115 V, not 120 V. Per-unit voltage is 126 / 115 = 1.096 and per-unit frequency is 57 / 60 = 0.95, so V/Hz is about 1.15 pu. That is close to the 118% to 120% region where C37.102 prefers a definite-time trip of 2 s to 6 s. Using 120 V understates it at about 1.11 pu. Source: IEEE C37.102-2023, 4.5.5.1, 4.5.5.3, and 4.5.5.4; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: V/Hz (pu) = V_pu ÷ f_pu, with V_pu on the VT secondary base.\n1. Machine base on the secondary: 13,800 V ÷ 120 = 115 V (the VT ratio is 14,400:120).\n2. V_pu = 126 V ÷ 115 V = 1.096.\n3. f_pu = 57 Hz ÷ 60 Hz = 0.95.\n4. V/Hz = 1.096 ÷ 0.95 = 1.15 pu.\nWatch out: Using 120 V as the base understates it at about 1.11 pu. 1.15 pu is close to the region where a definite-time trip of 2 to 6 s is preferred.\nSource: IEEE C37.102-2023, 4.5.5.1, 4.5.5.3, and 4.5.5.4; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "volts-per-hertz",
     "reference": "IEEE C37.102-2023, 4.5.5.1, 4.5.5.3, and 4.5.5.4; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -3003,7 +3030,8 @@
       "About 0.42 A, sized for an auxiliary backfeed"
     ],
     "answer": 1,
-    "explanation": "Rated current is 120,000 kVA / (1.732 x 13.8 kV), about 5020 A. 1.2 pu is about 6025 A. C37.102 sets the stator overcurrent relays in this scheme to half of the lowest expected energizing current, about 3012 A primary. Divided by 1200, that is about 2.5 A secondary, with no intentional trip delay once armed. Source: IEEE C37.102-2023, 5.4.1 and 5.4.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: I_rated = kVA ÷ (√3 × kV), pickup = 0.5 × I_energizing, secondary = primary ÷ CTR.\n1. I_rated = 120,000 kVA ÷ (1.732 × 13.8 kV) = 5,020 A.\n2. Minimum energizing current: 1.2 × 5,020 A = 6,025 A.\n3. Pickup = half of that = 3,012 A primary.\n4. CTR = 6,000 ÷ 5 = 1,200, so 3,012 ÷ 1,200 = 2.5 A secondary.\nWatch out: There is no intentional trip delay once the scheme is armed.\nSource: IEEE C37.102-2023, 5.4.1 and 5.4.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 5.4.1 and 5.4.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -3021,7 +3049,8 @@
       "Any value, because the 27 element alone trips the unit"
     ],
     "answer": 1,
-    "explanation": "C37.102 says grid energization can drive 1 pu to 4 pu, but a backfeed from the auxiliary transformer may be only 0.1-0.2 pu. To cover both, the 50 has to sit below the minimum auxiliary current. At 0.1 pu, 0.1 x 5020 is about 502 A primary, or 0.42 A secondary through 6000:5 CTs. Source: IEEE C37.102-2023, 5.4.1 and 5.4.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: pickup below the minimum current to be detected, secondary = primary ÷ CTR.\n1. I_rated = 5,020 A (120,000 kVA ÷ (1.732 × 13.8 kV)).\n2. Auxiliary backfeed at 0.1 pu: 0.1 × 5,020 A = 502 A primary.\n3. CTR = 6,000 ÷ 5 = 1,200, so 502 ÷ 1,200 = 0.42 A secondary.\n4. The 50 must pick up below 0.42 A to catch both the grid and the auxiliary backfeed.\nSource: IEEE C37.102-2023, 5.4.1 and 5.4.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 5.4.1 and 5.4.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -3039,7 +3068,8 @@
       "About 40 s"
     ],
     "answer": 3,
-    "explanation": "C37.102 lists the short-time negative-sequence capability as I2 squared times t = K, with K = 10 for directly cooled cylindrical rotors from 0 MVA to 800 MVA. With I2 = 0.5 pu, I2 squared is 0.25, so t = 10 / 0.25 = 40 s. A digital 46 can be matched to this curve. Source: IEEE C37.102-2023, 4.5.3.1 and 4.5.3.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: I2² × t = K, so t = K ÷ I2².\n1. I2² = 0.5² = 0.25.\n2. t = 10 ÷ 0.25 = 40 s.\nAnswer: About 40 s.\nWatch out: A digital 46 can be matched to this curve.\nSource: IEEE C37.102-2023, 4.5.3.1 and 4.5.3.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.5.3.1 and 4.5.3.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -3057,7 +3087,8 @@
       "About 7.8%, and the electromechanical 46 covers it because it picks up at 0.03 pu"
     ],
     "answer": 0,
-    "explanation": "For directly cooled machines from 351 MVA to 1250 MVA, the continuous I2 is 8 - (MVA - 350) / 300 percent. For 400 MVA that is 8 - 0.167, about 7.83%. C37.102 notes the electromechanical negative-sequence relay generally picks up near 0.6 pu, so it may miss open conductors or severe load unbalance. Digital relays can trip down to the continuous capability. Source: IEEE C37.102-2023, 4.5.3.1 and 4.5.3.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: continuous I2 (%) = 8 − (MVA − 350) ÷ 300, for 351 to 1,250 MVA directly cooled.\n1. MVA − 350 = 400 − 350 = 50.\n2. 50 ÷ 300 = 0.167.\n3. 8 − 0.167 = 7.83%.\n4. A typical electromechanical 46 picks up near 0.6 pu, far above 7.8% (0.078 pu), so it cannot see that continuous level.\nSource: IEEE C37.102-2023, 4.5.3.1 and 4.5.3.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.5.3.1 and 4.5.3.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -3075,7 +3106,8 @@
       "About 1.5 A, and a plain 51 works just as well because fault current never decays"
     ],
     "answer": 2,
-    "explanation": "In the voltage-restrained relay the pickup drops with voltage. In the design C37.102 describes, it falls to 25% of nominal at zero volts, so 0.25 x 6.0 = 1.5 A. A plain time-overcurrent backup would need a pickup of 1.5 to 2 times full-load current, and the guide warns the generator's fault current can decay below full-load current after about 0.5 s. Source: IEEE C37.102-2023, 4.6.2.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: pickup at zero volts = fraction × set pickup.\n1. 25% = 0.25.\n2. 0.25 × 6.0 A = 1.5 A.\n3. A plain 51 would need 1.5 to 2 times full-load current, and fault current set by Xd can decay below that after about 0.5 s.\nSource: IEEE C37.102-2023, 4.6.2.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.6.2.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -3093,7 +3125,8 @@
       "About 33 V, dividing by 240 instead of using the 60:1 ratio, so coverage is about 85%"
     ],
     "answer": 2,
-    "explanation": "For a terminal fault the full line-to-neutral voltage, 13,800 / 1.732 = 7967 V, appears across the grounding impedance. Through a 60:1 transformer that is about 132.8 V. Voltage falls in proportion as the fault moves toward the neutral, so 5 V is reached at 5 / 132.8, about 3.8% from the neutral. That fits C37.102's statement that a 5 V setting typically sees ground faults up to the last 2-5% of winding near the neutral. Source: IEEE C37.102-2023, 4.3.3.2.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: V_secondary = V_LN ÷ transformer ratio, and coverage = 1 − V_pickup ÷ V_secondary.\n1. V_LN = 13,800 V ÷ 1.732 = 7,967 V.\n2. Ratio = 14,400 ÷ 240 = 60.\n3. 59G voltage at a terminal fault: 7,967 V ÷ 60 = 132.8 V.\n4. 5 V ÷ 132.8 V = 3.8% of the winding from the neutral is not covered.\n5. Coverage = 100% − 3.8% = about 96%.\nSource: IEEE C37.102-2023, 4.3.3.2.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "formula": "ground-fault-current",
     "reference": "IEEE C37.102-2023, 4.3.3.2.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
@@ -3111,7 +3144,8 @@
       "6.67"
     ],
     "answer": 3,
-    "explanation": "Put the fault on the same side of the CT as the pickup. The CT ratio is 600 / 5 = 120, so 3,600 A primary is 30 A secondary. The multiple of pickup is 30 / 4.5 = 6.67. Check on the primary side: 4.5 A \u00d7 120 = 540 A pickup, and 3,600 / 540 = 6.67, the same. 800 divides a primary current by a secondary setting, so the CT ratio never gets applied. 0.15 has the two currents upside down.",
+    "explanation": "Formula: M = I_fault ÷ I_pickup, both on the same side of the CT.\n1. CT ratio = 600 ÷ 5 = 120.\n2. I_secondary = 3,600 A ÷ 120 = 30 A.\n3. M = 30 A ÷ 4.5 A = 6.67.\n4. Check on the primary: 4.5 A × 120 = 540 A, and 3,600 A ÷ 540 A = 6.67.\nAnswer: 6.67.\nWatch out: 800 divides a primary current by a secondary setting. 0.15 has the two currents upside down.",
+    "formula": "multiple-of-pickup",
     "reference": "Engineering fundamentals (multiple of pickup, CT referral)",
     "verified": true,
     "kb": "formulas-level-2.md#f2-pickup"
@@ -3129,7 +3163,8 @@
       "2,000"
     ],
     "answer": 0,
-    "explanation": "The multiple of pickup is fault current over pickup current, with both on the same side of the CT: 2,400 / 400 = 6.0. 0.17 is the ratio upside down. 960 multiplies the two currents together and drops the units. 2,000 subtracts 400 from 2,400, which is a current margin, not a multiple.",
+    "explanation": "Formula: M = I_fault ÷ I_pickup, both on the same side of the CT.\n1. M = 2,400 A ÷ 400 A = 6.0.\nAnswer: 6.0.\nWatch out: 0.17 is upside down. 960 multiplies the currents and drops the units. 2,000 subtracts, which is a margin, not a multiple.",
+    "formula": "multiple-of-pickup",
     "reference": "Engineering fundamentals (multiple of pickup)",
     "verified": true,
     "kb": "formulas-level-2.md#f2-pickup"
@@ -3147,7 +3182,8 @@
       "About 0.59 s"
     ],
     "answer": 1,
-    "explanation": "M^p = 4^0.02 = 1.0281, so M^p \u2212 1 = 0.02811. A / 0.02811 = 1.832, and adding B gives 1.946. The time dial multiplies the whole bracket: 5.0 \u00d7 1.946 = 9.73 s. 1.95 s is the bracket with the time dial left out. 9.16 s drops B, the constant term. 0.59 s uses an exponent of 2, which belongs to the very inverse and extremely inverse curves, not to the moderately inverse one.",
+    "explanation": "Formula: t = TD × (A ÷ (M^p − 1) + B), moderately inverse A = 0.0515, B = 0.114, p = 0.02.\n1. M^p = 4^0.02 = 1.0281, so M^p − 1 = 0.02811.\n2. A ÷ 0.02811 = 0.0515 ÷ 0.02811 = 1.832.\n3. Bracket: 1.832 + 0.114 = 1.946 s.\n4. t = 5.0 × 1.946 s = 9.73 s.\nAnswer: About 9.73 s.\nWatch out: 1.95 s leaves out the dial. 9.16 s drops B. 0.59 s uses an exponent of 2, which belongs to the other two curves.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "formulas-level-3.md#f3-c37112"
@@ -3165,7 +3201,8 @@
       "About 16.2 s"
     ],
     "answer": 2,
-    "explanation": "The multiple of pickup is 12 / 3 = 4. M\u00b2 \u2212 1 = 15, so A / 15 = 1.3073, and adding B gives 1.7983. The time dial multiplies that: 3.0 \u00d7 1.7983 = 5.395 s. 1.80 s leaves out the time dial. 3.92 s drops B. 16.2 s divides A by M instead of by M\u00b2 \u2212 1. Compare the moderately inverse curve at the same multiple, which is much faster for the same dial; very inverse is a different curve with different constants.",
+    "explanation": "Formula: t = TD × (A ÷ (M² − 1) + B), very inverse A = 19.61, B = 0.491.\n1. M = 12 A ÷ 3.0 A = 4.\n2. M² − 1 = 15, and 19.61 ÷ 15 = 1.3073 s.\n3. Bracket: 1.3073 + 0.491 = 1.7983 s.\n4. t = 3.0 × 1.7983 s = 5.40 s.\nAnswer: About 5.40 s.\nWatch out: 1.80 s leaves out the dial. 3.92 s drops B. 16.2 s divides A by M instead of M² − 1.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "formulas-level-3.md#f3-c37112"
@@ -3183,7 +3220,8 @@
       "About 2.59 s"
     ],
     "answer": 3,
-    "explanation": "M\u00b2 \u2212 1 = 24, so A / 24 = 1.175. Adding B gives 1.2967, and the time dial of 2.0 doubles it: 2.0 \u00d7 1.2967 = 2.593 s. 1.30 s is the bracket without the time dial. 0.24 s is 2.0 \u00d7 B alone, the flat term. 14.3 s divides A by M \u2212 1 = 4 instead of M\u00b2 \u2212 1 = 24 and then applies the dial.",
+    "explanation": "Formula: t = TD × (A ÷ (M² − 1) + B), extremely inverse A = 28.2, B = 0.1217.\n1. M² − 1 = 5² − 1 = 24.\n2. A ÷ 24 = 28.2 ÷ 24 = 1.175 s.\n3. Bracket: 1.175 + 0.1217 = 1.2967 s.\n4. t = 2.0 × 1.2967 s = 2.59 s.\nAnswer: About 2.59 s.\nWatch out: 1.30 s leaves out the dial. 0.24 s is 2.0 × B alone. 14.3 s divides A by M − 1 instead of M² − 1.",
+    "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
     "kb": "formulas-level-3.md#f3-c37112"
@@ -3201,7 +3239,8 @@
       "About 1.32"
     ],
     "answer": 0,
-    "explanation": "The upstream relay must take at least 0.35 + 0.30 = 0.65 s at 4,000 A. The multiple of pickup is 4,000 / 800 = 5, so the bracket A / (M\u00b2 \u2212 1) + B = 19.61 / 24 + 0.491 = 1.308. The time dial is the required time over the bracket: 0.65 / 1.308 = 0.497, so a dial of 0.50 just meets the margin (0.50 \u00d7 1.308 = 0.654 s). 0.27 uses the downstream time without adding the 0.30 s margin. 0.65 is the required time, not a dial. 1.32 divides 0.65 by B alone. The 0.30 s margin here is the study's stated figure, so confirm the one the project calls for.",
+    "explanation": "Formula: TD ≥ t_required ÷ (A ÷ (M² − 1) + B).\n1. Required time: 0.35 s + 0.30 s = 0.65 s.\n2. M = 4,000 A ÷ 800 A = 5, so M² − 1 = 24.\n3. Bracket: 19.61 ÷ 24 + 0.491 = 0.817 + 0.491 = 1.308 s.\n4. TD = 0.65 s ÷ 1.308 s = 0.497, so a dial of 0.50 just meets it (0.50 × 1.308 = 0.654 s).\nAnswer: About 0.50.\nWatch out: 0.27 skips the margin. 0.65 is the required time, not a dial. 1.32 divides by B alone. The 0.30 s margin is this study's figure, so confirm the one the project calls for.",
+    "formula": "coordination-time-dial",
     "reference": "Engineering fundamentals (coordination time margin); IEEE C37.112-2018, 3.2 Equation (2) and Table 1",
     "verified": true,
     "kb": "formulas-level-4.md#f4-coord"
@@ -3219,7 +3258,8 @@
       "It restrains: I_op of 0.60 A is below the 0.30 A minimum"
     ],
     "answer": 1,
-    "explanation": "W2 is out of the zone, so it counts as \u22123.6 A into the zone. I_op = |4.2 + (\u22123.6)| = 0.60 A and I_rt = (4.2 + 3.6) / 2 = 3.90 A. The slope line sits at 0.25 \u00d7 3.90 = 0.975 A. Operating current has to clear both the minimum pickup and the slope line, and 0.60 A clears only the first, so the element restrains. The point is a 15.4% slope, below the 25% setting. Clearing the 0.30 A minimum alone is not enough. Adding 4.2 and 3.6 without reversing the sign of the outgoing current gives 7.8 A and a false trip. The restraint definition is the one used in this stem; relay manuals differ, so use the definition in the manual.",
+    "explanation": "Formula: I_op = |I_W1 + I_W2|, I_rt = (|I_W1| + |I_W2|) ÷ 2, trip if I_op > minimum and I_op > k × I_rt.\n1. W2 is out of the zone, so it counts as −3.6 A: I_op = |4.2 − 3.6| = 0.60 A.\n2. I_rt = (4.2 + 3.6) ÷ 2 = 3.90 A.\n3. Slope line: 0.25 × 3.90 A = 0.975 A.\n4. 0.60 A clears the 0.30 A minimum but not 0.975 A, so the element restrains. The operating point is a 15.4% slope.\nWatch out: Adding 4.2 and 3.6 without reversing the outgoing current gives 7.8 A and a false trip. Use the restraint definition in the relay manual.",
+    "formula": "differential-slope",
     "reference": "Engineering fundamentals (percent-slope differential, definitions as stated in the question; real relays follow the manufacturer's manual)",
     "verified": true,
     "kb": "formulas-level-3.md#f3-diff"
@@ -3237,7 +3277,8 @@
       "It restrains: a through-current point is never allowed to trip"
     ],
     "answer": 2,
-    "explanation": "The slope line is 0.10 \u00d7 5.00 = 0.50 A, and the minimum pickup is 0.30 A. Operating current of 0.80 A is above both, so the element trips. Comparing operating current against the restraint current directly is not how a percent-slope element works; it compares against the slope times the restraint. At a 16% slope the line would sit at 0.80 A and this point would just restrain; the 10% setting is too low for it, and no point is exempt from tripping once it is above the line.",
+    "explanation": "Formula: trip if I_op > minimum pickup and I_op > k × I_rt.\n1. Slope line: 0.10 × 5.00 A = 0.50 A.\n2. Minimum pickup: 0.30 A.\n3. I_op = 0.80 A is above both 0.30 A and 0.50 A, so the element trips.\nWatch out: Comparing I_op to I_rt directly is not how a percent-slope element works. At a 16% slope the line would sit at 0.80 A and this point would just restrain.",
+    "formula": "differential-slope",
     "reference": "Engineering fundamentals (percent-slope differential, definitions as stated in the question; real relays follow the manufacturer's manual)",
     "verified": true,
     "kb": "formulas-level-3.md#f3-diff"
@@ -3255,7 +3296,8 @@
       "4.0%"
     ],
     "answer": 0,
-    "explanation": "The point restrains once the slope line, k \u00d7 I_rt, reaches the operating current. k = I_op / I_rt = 0.80 / 5.0 = 0.16, or 16%. At 16% the slope line sits exactly at 0.80 A, so any slope at or above that restrains this point. 6.25% is I_rt over I_op upside down, 5.0 / 0.80 = 6.25 as a ratio. 0.16% slips the percent conversion. 4.0% is 0.80 / 20, which has no basis in these numbers. A slope that high also costs sensitivity to internal faults, so it is not free.",
+    "explanation": "Formula: the point just restrains when k × I_rt = I_op, so k = I_op ÷ I_rt.\n1. k = 0.80 A ÷ 5.0 A = 0.16.\n2. 0.16 × 100 = 16%.\n3. At 16% the slope line sits exactly at 0.80 A, so any slope at or above 16% restrains this point.\nAnswer: 16%.\nWatch out: 6.25% is I_rt ÷ I_op, upside down. 0.16% slips the percent conversion. A slope that high also costs sensitivity to internal faults.",
+    "formula": "differential-slope",
     "reference": "Engineering fundamentals (percent-slope differential, definitions as stated in the question; real relays follow the manufacturer's manual)",
     "verified": true,
     "kb": "formulas-level-3.md#f3-diff"

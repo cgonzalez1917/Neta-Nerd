@@ -31,7 +31,8 @@
       "1.5 kV"
     ],
     "answer": 1,
-    "explanation": "Uo is phase-to-ground. 15 / \u221a3 = 8.7 kV. 21 kV is the acceptance VLF withstand, not Uo. Tan-delta steps are 0.5, 1.0, and 1.5 times Uo.",
+    "explanation": "Formula: Uo = phase-to-phase voltage ÷ √3.\n1. 15 kV ÷ 1.732 = 8.66 kV, which rounds to 8.7 kV.\nAnswer: 8.7 kV.\nWatch out: 21 kV is the acceptance VLF withstand, not Uo. The tan-delta steps are 0.5, 1.0 and 1.5 times Uo.",
+    "formula": "unit-conversion",
     "reference": "ANSI/NETA ATS-2025 Table 100.6.6 note",
     "verified": true,
     "kb": "cables.md#tan-delta"
@@ -49,7 +50,8 @@
       "It does not change"
     ],
     "answer": 2,
-    "explanation": "I = 2\u03c0fCV, so the ratio of frequencies is 60 / 0.1 = 600. That is why a VLF set can energize a long cable a 60 Hz set cannot. The voltage and the hold time still have to be the table values.",
+    "explanation": "Formula: I = 2π × f × C × V, so at the same C and V the current scales with frequency.\n1. Frequency ratio: 60 Hz ÷ 0.1 Hz = 600.\n2. The charging current at 0.1 Hz is 1/600 of the current at 60 Hz, which is why a VLF set can energize a cable a 60 Hz set cannot.\nAnswer: 600 times.",
+    "formula": "cable-test-math",
     "reference": "Engineering fundamentals (I = 2\u03c0fCV); ANSI/NETA ATS-2025 Table 100.6.3",
     "verified": true,
     "kb": "cables.md#vlf"
@@ -463,7 +465,8 @@
       "No wait is needed if a discharge stick was used"
     ],
     "answer": 1,
-    "explanation": "A dc-tested cable stores charge that keeps coming back out of the insulation after the first discharge. The guidance is to leave it grounded for at least four times the length of the previous test before retesting, so 4 \u00d7 15 min = 60 min. Source: IEEE 400.1-2018, 4.3.",
+    "explanation": "Formula: grounded time ≥ 4 × previous test duration.\n1. 4 × 15 min = 60 min.\nSource: IEEE 400.1-2018, 4.3.",
+    "formula": "unit-conversion",
     "reference": "IEEE 400.1-2018, 4.3",
     "verified": true,
     "kb": "cables.md#ir"
@@ -481,7 +484,8 @@
       "280 k\u03a9"
     ],
     "answer": 3,
-    "explanation": "The recommended discharge resistor is at least 5000 \u03a9 per kV of test voltage. 5000 \u03a9/kV \u00d7 56 kV = 280,000 \u03a9, or 280 k\u03a9. It must also withstand the full test voltage and the stored energy (\u00bdCV\u00b2). Source: IEEE 400.1-2018, 3.2.3.",
+    "explanation": "Formula: minimum discharge resistor = 5,000 Ω per kV × test kV.\n1. 5,000 Ω/kV × 56 kV = 280,000 Ω.\n2. 280,000 Ω = 280 kΩ.\nAnswer: 280 kΩ.\nWatch out: The resistor must also withstand the full test voltage and the stored energy (½ C V²).\nSource: IEEE 400.1-2018, 3.2.3.",
+    "formula": "unit-conversion",
     "reference": "IEEE 400.1-2018, 3.2.3",
     "verified": true,
     "kb": "cables.md#ir"
@@ -517,7 +521,8 @@
       "Long cables always show this spread"
     ],
     "answer": 1,
-    "explanation": "Comparing the three conductors is useful. On cables longer than about 1000 m, a ratio above about 3:1 between phases suggests a problem in the low one. 9000 \u00f7 2500 = 3.6. Source: IEEE 400.1-2018, 5.2.",
+    "explanation": "Formula: phase ratio = best insulation resistance ÷ worst.\n1. 9,000 MΩ ÷ 2,500 MΩ = 3.6.\n2. 3.6 is above the 3:1 guide for cables longer than about 1,000 m, so the low phase is suspect.\nSource: IEEE 400.1-2018, 5.2.",
+    "formula": "percent-difference",
     "reference": "IEEE 400.1-2018, 5.2",
     "verified": true,
     "kb": "cables.md#ir"
@@ -787,7 +792,8 @@
       "+0.33: a small upright bump"
     ],
     "answer": 0,
-    "explanation": "rho = (Zd - Zo)/(Zd + Zo) = (10 - 30)/(10 + 30) = -0.5. A lower impedance gives a negative reflection, toward the -1 of a dead short. An open is +1. Source: IEEE 400-2023, 6.5.",
+    "explanation": "Formula: ρ = (Zd − Zo) ÷ (Zd + Zo).\n1. Zd − Zo = 10 Ω − 30 Ω = −20 Ω.\n2. Zd + Zo = 10 Ω + 30 Ω = 40 Ω.\n3. ρ = −20 ÷ 40 = −0.5.\nAnswer: -0.5: inverted, half amplitude.\nWatch out: A lower impedance reflects inverted. A dead short is −1 and an open is +1.\nSource: IEEE 400-2023, 6.5.",
+    "formula": "cable-test-math",
     "reference": "IEEE 400-2023, 6.5",
     "verified": true,
     "kb": "cables.md#tdr"
@@ -823,7 +829,8 @@
       "Investigated, because shields must read under 1 ohm"
     ],
     "answer": 2,
-    "explanation": "31 / 2.5 = 12.4 ohms per 1000 ft, which is above the 10 ohms per 1000 ft investigate level. Always normalize to length before judging. Source: ANSI/NETA ATS-2025 7.3.3.B.2 and D.2.",
+    "explanation": "Formula: resistance per 1,000 ft = measured ohms ÷ length in thousands of feet.\n1. 2,500 ft = 2.5 thousand feet.\n2. 31 Ω ÷ 2.5 = 12.4 Ω per 1,000 ft.\n3. 12.4 Ω per 1,000 ft is above the 10 Ω per 1,000 ft investigate level.\nAnswer: Investigated; about 12.4 ohms per 1000 ft.\nWatch out: Always normalize to length before judging.\nSource: ANSI/NETA ATS-2025 7.3.3.B.2 and D.2.",
+    "formula": "per-length-normalization",
     "reference": "ANSI/NETA ATS-2025 7.3.3.B.2 and D.2",
     "verified": true,
     "kb": "cables.md#tdr"
@@ -895,7 +902,8 @@
       "1%"
     ],
     "answer": 1,
-    "explanation": "Multiply the 10\u207b\u00b3 value by 100 to get percent: 0.1 \u00d7 10\u207b\u00b3 = 0.0001, and \u00d7 100 = 0.01%. Mixing up the units can make a good cable look 100 times worse. Source: IEEE 400.2-2024, 5.4.3.",
+    "explanation": "Formula: percent = decimal value × 100.\n1. 0.1 × 10⁻³ = 0.0001.\n2. 0.0001 × 100 = 0.01%.\nAnswer: 0.01%.\nWatch out: Mixing up the units can make a good cable look 100 times worse.\nSource: IEEE 400.2-2024, 5.4.3.",
+    "formula": "unit-conversion",
     "reference": "IEEE 400.2-2024, 5.4.3",
     "verified": true,
     "kb": "cables.md#vlf-modes"
