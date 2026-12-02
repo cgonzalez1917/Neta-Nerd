@@ -3097,5 +3097,167 @@
     "reference": "IEEE C37.102-2023, 4.3.3.2.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
     "kb": "relays.md#gen-math"
+  },
+  {
+    "id": "relay-173",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "theory",
+    "question": "A 51 element on a 600:5 CT is set to pick up at 4.5 A secondary. A 3,600 A primary fault flows. What multiple of pickup does the element see?",
+    "choices": [
+      "800",
+      "0.15",
+      "66.7",
+      "6.67"
+    ],
+    "answer": 3,
+    "explanation": "Put the fault on the same side of the CT as the pickup. The CT ratio is 600 / 5 = 120, so 3,600 A primary is 30 A secondary. The multiple of pickup is 30 / 4.5 = 6.67. Check on the primary side: 4.5 A \u00d7 120 = 540 A pickup, and 3,600 / 540 = 6.67, the same. 800 divides a primary current by a secondary setting, so the CT ratio never gets applied. 0.15 has the two currents upside down.",
+    "reference": "Engineering fundamentals (multiple of pickup, CT referral)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-pickup"
+  },
+  {
+    "id": "relay-174",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "theory",
+    "question": "A 51P element has a primary pickup of 400 A. A fault of 2,400 A primary flows. What is the multiple of pickup?",
+    "choices": [
+      "6.0",
+      "0.17",
+      "960",
+      "2,000"
+    ],
+    "answer": 0,
+    "explanation": "The multiple of pickup is fault current over pickup current, with both on the same side of the CT: 2,400 / 400 = 6.0. 0.17 is the ratio upside down. 960 multiplies the two currents together and drops the units. 2,000 subtracts 400 from 2,400, which is a current margin, not a multiple.",
+    "reference": "Engineering fundamentals (multiple of pickup)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-pickup"
+  },
+  {
+    "id": "relay-175",
+    "level": "III",
+    "topic": "protective-relays",
+    "domain": "theory",
+    "question": "A 51 element is set to the IEEE C37.112 moderately inverse curve, t = TD \u00d7 (A / (M^p \u2212 1) + B), with A = 0.0515, B = 0.114, p = 0.02 and a time dial TD of 5.0. The fault is 4 times pickup. What operate time should the test set record?",
+    "choices": [
+      "About 1.95 s",
+      "About 9.73 s",
+      "About 9.16 s",
+      "About 0.59 s"
+    ],
+    "answer": 1,
+    "explanation": "M^p = 4^0.02 = 1.0281, so M^p \u2212 1 = 0.02811. A / 0.02811 = 1.832, and adding B gives 1.946. The time dial multiplies the whole bracket: 5.0 \u00d7 1.946 = 9.73 s. 1.95 s is the bracket with the time dial left out. 9.16 s drops B, the constant term. 0.59 s uses an exponent of 2, which belongs to the very inverse and extremely inverse curves, not to the moderately inverse one.",
+    "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-c37112"
+  },
+  {
+    "id": "relay-176",
+    "level": "III",
+    "topic": "protective-relays",
+    "domain": "theory",
+    "question": "A 51 element on the IEEE C37.112 very inverse curve (A = 19.61, B = 0.491, p = 2.0) has a time dial of 3.0 and a pickup of 3.0 A secondary. You inject 12.0 A secondary. What operate time should the test set record?",
+    "choices": [
+      "About 1.80 s",
+      "About 3.92 s",
+      "About 5.40 s",
+      "About 16.2 s"
+    ],
+    "answer": 2,
+    "explanation": "The multiple of pickup is 12 / 3 = 4. M\u00b2 \u2212 1 = 15, so A / 15 = 1.3073, and adding B gives 1.7983. The time dial multiplies that: 3.0 \u00d7 1.7983 = 5.395 s. 1.80 s leaves out the time dial. 3.92 s drops B. 16.2 s divides A by M instead of by M\u00b2 \u2212 1. Compare the moderately inverse curve at the same multiple, which is much faster for the same dial; very inverse is a different curve with different constants.",
+    "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-c37112"
+  },
+  {
+    "id": "relay-177",
+    "level": "III",
+    "topic": "protective-relays",
+    "domain": "theory",
+    "question": "An IEEE C37.112 extremely inverse element (A = 28.2, B = 0.1217, p = 2.0) has a time dial of 2.0 and sees 5 times pickup. What is the operate time?",
+    "choices": [
+      "About 1.30 s",
+      "About 0.24 s",
+      "About 14.3 s",
+      "About 2.59 s"
+    ],
+    "answer": 3,
+    "explanation": "M\u00b2 \u2212 1 = 24, so A / 24 = 1.175. Adding B gives 1.2967, and the time dial of 2.0 doubles it: 2.0 \u00d7 1.2967 = 2.593 s. 1.30 s is the bracket without the time dial. 0.24 s is 2.0 \u00d7 B alone, the flat term. 14.3 s divides A by M \u2212 1 = 4 instead of M\u00b2 \u2212 1 = 24 and then applies the dial.",
+    "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-c37112"
+  },
+  {
+    "id": "relay-178",
+    "level": "IV",
+    "topic": "protective-relays",
+    "domain": "systems",
+    "question": "At a 4,000 A fault, a downstream relay trips in 0.35 s. The upstream 51 (pickup 800 A, IEEE C37.112 very inverse: A = 19.61, B = 0.491, p = 2.0) must be at least 0.30 s slower. About what is the smallest time dial that meets this?",
+    "choices": [
+      "About 0.50",
+      "About 0.27",
+      "About 0.65",
+      "About 1.32"
+    ],
+    "answer": 0,
+    "explanation": "The upstream relay must take at least 0.35 + 0.30 = 0.65 s at 4,000 A. The multiple of pickup is 4,000 / 800 = 5, so the bracket A / (M\u00b2 \u2212 1) + B = 19.61 / 24 + 0.491 = 1.308. The time dial is the required time over the bracket: 0.65 / 1.308 = 0.497, so a dial of 0.50 just meets the margin (0.50 \u00d7 1.308 = 0.654 s). 0.27 uses the downstream time without adding the 0.30 s margin. 0.65 is the required time, not a dial. 1.32 divides 0.65 by B alone. The 0.30 s margin here is the study's stated figure, so confirm the one the project calls for.",
+    "reference": "Engineering fundamentals (coordination time margin); IEEE C37.112-2018, 3.2 Equation (2) and Table 1",
+    "verified": true,
+    "kb": "formulas-level-4.md#f4-coord"
+  },
+  {
+    "id": "relay-179",
+    "level": "III",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A two-winding differential element trips when I_op is above both the 0.30 A minimum and the slope setting of 25% of I_rt. Here I_op = |I_W1 + I_W2| with both currents taken into the zone, and I_rt = (|I_W1| + |I_W2|) / 2. During an external fault, W1 carries 4.2 A into the zone and W2 carries 3.6 A out of it. What does the element do?",
+    "choices": [
+      "It trips: I_op is above the 0.30 A minimum",
+      "It restrains: I_op is 0.60 A, which is above the minimum but below 25% of the 3.90 A restraint (0.975 A)",
+      "It trips: the two currents add to 7.8 A, which is far above the minimum",
+      "It restrains: I_op of 0.60 A is below the 0.30 A minimum"
+    ],
+    "answer": 1,
+    "explanation": "W2 is out of the zone, so it counts as \u22123.6 A into the zone. I_op = |4.2 + (\u22123.6)| = 0.60 A and I_rt = (4.2 + 3.6) / 2 = 3.90 A. The slope line sits at 0.25 \u00d7 3.90 = 0.975 A. Operating current has to clear both the minimum pickup and the slope line, and 0.60 A clears only the first, so the element restrains. The point is a 15.4% slope, below the 25% setting. Clearing the 0.30 A minimum alone is not enough. Adding 4.2 and 3.6 without reversing the sign of the outgoing current gives 7.8 A and a false trip. The restraint definition is the one used in this stem; relay manuals differ, so use the definition in the manual.",
+    "reference": "Engineering fundamentals (percent-slope differential, definitions as stated in the question; real relays follow the manufacturer's manual)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-diff"
+  },
+  {
+    "id": "relay-180",
+    "level": "III",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A transformer differential element sees I_op = 0.80 A and I_rt = 5.00 A. The slope is 10% and the minimum pickup is 0.30 A. Does it trip or restrain?",
+    "choices": [
+      "It restrains: 0.80 A is below the restraint current of 5.00 A",
+      "It restrains: 0.80 A is below the slope line of 0.50 A",
+      "It trips: 0.80 A is above both the 0.30 A minimum and the slope line at 0.10 \u00d7 5.00 = 0.50 A",
+      "It restrains: a through-current point is never allowed to trip"
+    ],
+    "answer": 2,
+    "explanation": "The slope line is 0.10 \u00d7 5.00 = 0.50 A, and the minimum pickup is 0.30 A. Operating current of 0.80 A is above both, so the element trips. Comparing operating current against the restraint current directly is not how a percent-slope element works; it compares against the slope times the restraint. At a 16% slope the line would sit at 0.80 A and this point would just restrain; the 10% setting is too low for it, and no point is exempt from tripping once it is above the line.",
+    "reference": "Engineering fundamentals (percent-slope differential, definitions as stated in the question; real relays follow the manufacturer's manual)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-diff"
+  },
+  {
+    "id": "relay-181",
+    "level": "IV",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A through-current point on a differential relay has I_op = 0.80 A and I_rt = 5.0 A, and is already above the 0.30 A minimum pickup. What is the smallest slope setting that would just restrain this point?",
+    "choices": [
+      "16%",
+      "6.25%",
+      "0.16%",
+      "4.0%"
+    ],
+    "answer": 0,
+    "explanation": "The point restrains once the slope line, k \u00d7 I_rt, reaches the operating current. k = I_op / I_rt = 0.80 / 5.0 = 0.16, or 16%. At 16% the slope line sits exactly at 0.80 A, so any slope at or above that restrains this point. 6.25% is I_rt over I_op upside down, 5.0 / 0.80 = 6.25 as a ratio. 0.16% slips the percent conversion. 4.0% is 0.80 / 20, which has no basis in these numbers. A slope that high also costs sensitivity to internal faults, so it is not free.",
+    "reference": "Engineering fundamentals (percent-slope differential, definitions as stated in the question; real relays follow the manufacturer's manual)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-diff"
   }
 ]
