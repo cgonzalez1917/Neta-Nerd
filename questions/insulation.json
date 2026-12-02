@@ -773,5 +773,23 @@
     "reference": "IEEE 95-2002, 6.4",
     "verified": true,
     "kb": "insulation.md#step-voltage"
+  },
+  {
+    "id": "ir-046",
+    "level": "II",
+    "topic": "insulation-resistance",
+    "domain": "theory",
+    "question": "A winding reads 2.0 G\u03a9 at 30 \u00b0C. Using the practice rule that insulation resistance halves for every 10 \u00b0C rise, what is the reading referred to 40 \u00b0C?",
+    "choices": [
+      "4.0 G\u03a9",
+      "2.0 G\u03a9",
+      "1.0 G\u03a9",
+      "0.5 G\u03a9"
+    ],
+    "answer": 2,
+    "explanation": "Insulation resistance falls as the winding warms. Going from 30 \u00b0C up to 40 \u00b0C is one 10 \u00b0C step, so the reading is multiplied by 0.5: 2.0 \u00d7 0.5 = 1.0 G\u03a9. The correction factor is 0.5, not 2. 4.0 G\u03a9 doubles the reading, which is the correction for a winding that was hotter than the reference. 2.0 G\u03a9 applies no correction. 0.5 G\u03a9 halves twice, which would be a 20 \u00b0C step. This halving rule is the one IEEE 43 gives for thermoplastic insulation; thermosetting insulation uses a gentler factor, so use the equation for the insulation system in the machine at hand.",
+    "reference": "IEEE 43-2013, 6.3.3.1 (thermoplastic insulation correction) and Table 2",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-ir"
   }
 ]

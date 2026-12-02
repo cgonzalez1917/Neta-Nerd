@@ -2534,5 +2534,95 @@
     "reference": "IEEE C37.91-2021, 6.5.4 (overexcitation, V/Hz); arithmetic",
     "verified": true,
     "kb": "transformers.md#inrush"
+  },
+  {
+    "id": "xfmr-141",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A 13,800:480 V transformer has a nameplate ratio of 28.75. A turns-ratio test measures 13,790 V on the high side against 478 V on the low side. What is the percent error against the nameplate ratio?",
+    "choices": [
+      "+0.35%",
+      "\u22120.35%",
+      "+3.5%",
+      "+0.035%"
+    ],
+    "answer": 0,
+    "explanation": "The measured ratio is 13,790 / 478 = 28.849. Percent error uses the nameplate as the reference: (28.849 \u2212 28.75) / 28.75 \u00d7 100 = +0.346%, about +0.35%. The sign is positive because the measured ratio is higher than the nameplate. 3.5% and 0.035% are decimal-point slips. For two values this close, percent difference (which divides by the average, 28.80) comes out almost the same, 0.345%, but nameplate comparisons are percent error. ATS 7.2.2.D.3 limits the deviation to one-half percent, so this one is inside that limit.",
+    "reference": "Engineering fundamentals (percent error); ANSI/NETA ATS-2025 7.2.2.D.3",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-percent"
+  },
+  {
+    "id": "xfmr-142",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "A 1,500 kVA, 13,800 V to 480 V three-phase transformer is 5.75% impedance and sits on an infinite bus. What bolted three-phase fault current flows on its 13.8 kV winding?",
+    "choices": [
+      "31,378 A",
+      "1,091 A",
+      "361 A",
+      "1,890 A"
+    ],
+    "answer": 1,
+    "explanation": "Full-load current on the 13.8 kV side is 62.76 A. The infinite-bus fault current is full-load current divided by the per-unit impedance: 62.76 / 0.0575 = 1,091 A. The 480 V winding sees 1,804.2 / 0.0575 = 31,378 A, which is 28.75 times larger, the same as the voltage ratio. 31,378 A is therefore the low-side value. 361 A multiplies by 5.75 instead of dividing by 0.0575. 1,890 A starts from a full-load current that left out the \u221a3.",
+    "reference": "Engineering fundamentals (infinite-bus short-circuit estimate from percent impedance)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-xfmr"
+  },
+  {
+    "id": "xfmr-143",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "Two transformers have the same kVA and the same voltages. Unit A is 5.75% impedance and unit B is 8.0%. Which one allows the larger bolted fault current on an infinite bus, and why?",
+    "choices": [
+      "Unit B, because a higher impedance drives more current through a short circuit",
+      "Unit A, because fault current is full-load current divided by the per-unit impedance, so lower impedance means more fault current",
+      "Neither; the same kVA and voltage give the same fault current",
+      "Unit A, because fault current is full-load current multiplied by the per-unit impedance"
+    ],
+    "answer": 1,
+    "explanation": "With the same kVA and voltage, both units have the same full-load current. Bolted fault current on an infinite bus is I_FLA / (Z% / 100), so the smaller impedance is the one that lets more current through. Unit A allows I_FLA / 0.0575 = 17.4 times full-load current, against 12.5 times for unit B. Multiplying by the per-unit impedance, instead of dividing, would make a stiffer transformer look weaker.",
+    "reference": "Engineering fundamentals (infinite-bus short-circuit estimate from percent impedance)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-xfmr"
+  },
+  {
+    "id": "xfmr-144",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "A power-factor test applies 10 kV to a bushing, and the instrument records 2.0 mA of charging current and 0.08 W of loss. What is the insulation power factor?",
+    "choices": [
+      "40%",
+      "4.0%",
+      "0.40%",
+      "0.040%"
+    ],
+    "answer": 2,
+    "explanation": "Apparent power is V \u00d7 I = 10,000 \u00d7 0.002 = 20 VA. Insulation power factor is watts over volt-amperes: 0.08 / 20 = 0.0040, which is 0.40% when written as a percent. The percent sign matters: 0.40 on its own, or 40%, would be a hundred times worse than the result. 4.0% and 0.040% are decimal-point slips. Healthy insulation looks like a capacitor with a very small loss, so its power factor is a fraction of a percent, not the 0.8 to 0.9 you would read on a motor load.",
+    "reference": "Engineering fundamentals (insulation power factor = watts / volt-amperes); IEEE C57.152-2025, 7.2.14.1.1 (PF, DF, and tan delta)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-pf"
+  },
+  {
+    "id": "xfmr-145",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "An insulation power factor is 0.40%. Without a calculator, about what is the tan \u03b4, and why?",
+    "choices": [
+      "About 40%, because tan \u03b4 is always larger than the power factor by a factor of 100",
+      "About 0.0040%, because tan \u03b4 is the power factor divided by 100",
+      "About 90%, because tan \u03b4 is measured from the voltage axis",
+      "About 0.40% (0.0040), because for a small loss angle the sine, the tangent, and the angle in radians are nearly the same number"
+    ],
+    "answer": 3,
+    "explanation": "Insulation power factor is sin \u03b4 and dissipation factor is tan \u03b4, where \u03b4 is the small angle by which the current misses leading the voltage by a full 90\u00b0. For a small \u03b4, sin \u03b4 \u2248 tan \u03b4 \u2248 \u03b4 in radians, so the two numbers agree. The exact value for 0.40% is tan \u03b4 = 0.004 / \u221a(1 \u2212 0.004\u00b2) = 0.004000032, still 0.40% to every digit you would read off a meter. IEEE C57.152 says the two can be used interchangeably for transformer insulation below about 10% PF. 40%, 0.0040%, and 90% are all off by a power of ten or more.",
+    "reference": "IEEE C57.152-2025, 7.2.14.1.1 (PF, DF, and tan delta)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-pf"
   }
 ]

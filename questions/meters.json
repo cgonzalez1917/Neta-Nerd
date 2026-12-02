@@ -3006,5 +3006,293 @@
     "reference": "EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Balanced three-phase loads)",
     "verified": true,
     "kb": "math.md#three-phase"
+  },
+  {
+    "id": "math-190",
+    "level": "II",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A 480 V single-phase source feeds an 8 \u03a9 resistor and a 16 \u03a9 resistor in series. How much power does the 16 \u03a9 resistor dissipate?",
+    "choices": [
+      "6,400 W",
+      "3,200 W",
+      "9,600 W",
+      "14,400 W"
+    ],
+    "answer": 0,
+    "explanation": "In a series circuit the same current flows through both resistors. I = 480 / (8 + 16) = 20 A. The 16 \u03a9 resistor dissipates I\u00b2 \u00d7 R = 20\u00b2 \u00d7 16 = 6,400 W. Check: the 8 \u03a9 resistor dissipates 3,200 W, so the pair total 9,600 W, which also equals 480 V \u00d7 20 A. 3,200 W is the 8 \u03a9 resistor's share, 9,600 W is the whole circuit, and 14,400 W comes from putting the full 480 V across the 16 \u03a9 alone (480\u00b2 / 16), which ignores the voltage the 8 \u03a9 resistor takes.",
+    "reference": "Engineering fundamentals (series circuit, P = I\u00b2R); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (V = IR, P = IV)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-ohm"
+  },
+  {
+    "id": "math-191",
+    "level": "II",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A single-phase load draws 15 A at 240 V with a power factor of 0.80 lagging. What is its reactive power?",
+    "choices": [
+      "2,880 VAR",
+      "2,160 VAR",
+      "3,600 VAR",
+      "1,728 VAR"
+    ],
+    "answer": 1,
+    "explanation": "Apparent power is S = 240 \u00d7 15 = 3,600 VA. Real power is P = S \u00d7 PF = 2,880 W. The power triangle gives Q = \u221a(S\u00b2 \u2212 P\u00b2) = \u221a(3,600\u00b2 \u2212 2,880\u00b2) = 2,160 VAR, lagging. A power factor of 0.80 is a 3-4-5 triangle, so sin \u03b8 = 0.60 and Q = 3,600 \u00d7 0.60 = 2,160 VAR. 2,880 is the real power, 3,600 is the apparent power, and 1,728 comes from multiplying by the power factor again instead of by the sine of the angle.",
+    "reference": "Engineering fundamentals (power triangle); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (VA, kW = kVA \u00d7 power factor)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-power-triangle"
+  },
+  {
+    "id": "math-192",
+    "level": "II",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A 120 V, 60 Hz source feeds a series circuit of a 25 \u03a9 resistor and an 0.08 H inductor. What current flows?",
+    "choices": [
+      "4.80 A",
+      "3.98 A",
+      "3.06 A",
+      "2.18 A"
+    ],
+    "answer": 2,
+    "explanation": "Inductive reactance is X_L = 2\u03c0 \u00d7 60 \u00d7 0.08 = 30.16 \u03a9. Resistance and reactance combine at right angles, so Z = \u221a(25\u00b2 + 30.16\u00b2) = 39.17 \u03a9 and I = 120 / 39.17 = 3.06 A. 4.80 A is 120 / 25, which ignores the inductor. 3.98 A is 120 / 30.16, which ignores the resistor. 2.18 A comes from adding 25 + 30.16 as if resistance and reactance were the same kind of ohm.",
+    "reference": "Engineering fundamentals (series R\u2013L impedance); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (X_L = 2\u03c0fL, Z, V = IZ)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-ac"
+  },
+  {
+    "id": "math-193",
+    "level": "II",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A balanced three-phase load takes 75 kW from a 480 V line-to-line supply at 0.90 power factor lagging. What is the line current?",
+    "choices": [
+      "90.2 A",
+      "173.6 A",
+      "81.2 A",
+      "100.2 A"
+    ],
+    "answer": 3,
+    "explanation": "Real power is \u221a3 \u00d7 V_L \u00d7 I_L \u00d7 PF, so I_L = 75,000 / (\u221a3 \u00d7 480 \u00d7 0.90) = 100.2 A. Check: the apparent power is 75 / 0.90 = 83.3 kVA, and 83,333 / (\u221a3 \u00d7 480) gives the same 100.2 A. 90.2 A leaves out the power factor. 173.6 A leaves out the \u221a3. 81.2 A multiplies by the power factor instead of dividing by it.",
+    "reference": "Engineering fundamentals (balanced three-phase power); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (three-phase VA = \u221a3VI, kW = kVA \u00d7 power factor)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-three-phase"
+  },
+  {
+    "id": "math-194",
+    "level": "II",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "Two phases of a turns-ratio test read 4.012 and 3.990, and no single reference value is named. A question asks for the percent difference between the two readings. What goes under the fraction bar?",
+    "choices": [
+      "The larger reading",
+      "The smaller reading",
+      "The nameplate ratio",
+      "The average of the two readings"
+    ],
+    "answer": 3,
+    "explanation": "Percent difference compares two peer values, so neither one is the reference. The gap is divided by their average: |4.012 \u2212 3.990| / ((4.012 + 3.990) / 2) \u00d7 100 = 0.022 / 4.001 \u00d7 100 = 0.550%. Percent error is the other calculation: it divides by a known expected value, such as the nameplate. Using one reading as if it were the expected value gives 0.551%, which is close here but is not the quantity asked for, so read the wording of the question for which denominator it wants.",
+    "reference": "Engineering fundamentals (percent difference versus percent error)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-percent"
+  },
+  {
+    "id": "math-195",
+    "level": "II",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A turns-ratio test measures 10.04 on a unit whose nameplate ratio is 10.00. What is the percent error against the nameplate?",
+    "choices": [
+      "+0.40%",
+      "+4.0%",
+      "+0.040%",
+      "\u22120.40%"
+    ],
+    "answer": 0,
+    "explanation": "Percent error is (measured \u2212 expected) / expected \u00d7 100 = (10.04 \u2212 10.00) / 10.00 \u00d7 100 = +0.40%. The nameplate is the reference, so it goes in the denominator. If the same two numbers were compared as percent difference, the denominator would be the average, 10.02, and the answer would be 0.399%, a different number even if it looks the same. 4.0% and 0.040% are decimal-point slips, and the sign is positive because the measured ratio is higher.",
+    "reference": "Engineering fundamentals (percent error); ANSI/NETA ATS-2025 7.2.2.D.3",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-percent"
+  },
+  {
+    "id": "math-196",
+    "level": "II",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "You find three-phase line current with I = P / (V \u00d7 PF) and your answer is almost twice the answer key. What did you most likely leave out?",
+    "choices": [
+      "The power factor in the denominator",
+      "A factor of 2 for the second phase",
+      "The \u221a3 in the denominator, I = P / (\u221a3 \u00d7 V_L \u00d7 PF)",
+      "The line-to-neutral voltage conversion"
+    ],
+    "answer": 2,
+    "explanation": "For a balanced three-phase load, P = \u221a3 \u00d7 V_L \u00d7 I_L \u00d7 PF, so the \u221a3 belongs in the denominator when you solve for current. Leaving it out makes the answer 1.73 times too large, which is the 'almost twice' you see. Putting the power factor back in would change the answer by the power factor, not by 1.73. A load has three phases, not two, so no factor of 2 is involved.",
+    "reference": "Engineering fundamentals (balanced three-phase power); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (three-phase VA = \u221a3VI)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-three-phase"
+  },
+  {
+    "id": "math-197",
+    "level": "III",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "Phase currents are Ia = 100\u22200\u00b0 A, Ib = 80\u2220\u2212120\u00b0 A, and Ic = 80\u2220120\u00b0 A. What is the zero-sequence current I\u2080?",
+    "choices": [
+      "6.67 A",
+      "86.7 A",
+      "20.0 A",
+      "0 A"
+    ],
+    "answer": 0,
+    "explanation": "Zero-sequence current is one third of the phasor sum: I\u2080 = (Ia + Ib + Ic) / 3. The two 80 A phasors, 120\u00b0 either side of straight back, add to 80\u2220180\u00b0 = \u221280 A, so the sum is 100 \u2212 80 = 20 A and I\u2080 = 20 / 3 = 6.67 A. 86.7 A is the positive-sequence current, I\u2081 = (100 + 80 + 80) / 3, which is the large balanced part of this set. 20.0 A forgets to divide by 3. 0 A would be right only for a perfectly balanced set. Check: I\u2080 + I\u2081 + I\u2082 = 6.67 + 86.67 + 6.67 = 100 A, which gives back Ia.",
+    "reference": "Engineering fundamentals (symmetrical components, Fortescue transform); Blackburn and Domin, Protective Relaying, 4th ed., 4.6 (general equations)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-seq"
+  },
+  {
+    "id": "math-198",
+    "level": "IV",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A 4.16 kV bus has a source impedance of 0.15 pu on a 10 MVA base. Taking prefault voltage as 1.0 pu, what is the bolted three-phase fault current?",
+    "choices": [
+      "About 1,388 A",
+      "About 9,252 A",
+      "About 16,025 A",
+      "About 208 A"
+    ],
+    "answer": 1,
+    "explanation": "Base current is I_base = S_base / (\u221a3 \u00d7 V_base) = 10,000,000 / (\u221a3 \u00d7 4,160) = 1,387.9 A. The bolted three-phase fault is 1.0 / 0.15 = 6.667 pu, which is 6.667 \u00d7 1,387.9 = 9,252 A. Cross-check with MVA: short-circuit MVA is 10 / 0.15 = 66.67 MVA, and 66.67 MVA / (\u221a3 \u00d7 4.16 kV) is 9,252 A. 1,388 A is just the base current. 16,025 A multiplies by \u221a3 a second time. 208 A multiplies the base current by the impedance instead of dividing.",
+    "reference": "Blackburn and Domin, Protective Relaying, 4th ed., 2.6 (per-unit and percent impedance relations)",
+    "verified": true,
+    "kb": "formulas-level-4.md#f4-per-unit"
+  },
+  {
+    "id": "math-199",
+    "level": "IV",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "On a 10 MVA, 4.16 kV base (base current 1,387.9 A), a bolted three-phase fault sees Z\u2081 = 0.20 pu with 1.0 pu prefault voltage. What is the fault current in amperes?",
+    "choices": [
+      "About 9,252 A",
+      "About 1,388 A",
+      "About 6,939 A",
+      "About 277.6 A"
+    ],
+    "answer": 2,
+    "explanation": "In per-unit the fault is 1.0 / 0.20 = 5.00 pu. In amperes that is 5.00 \u00d7 1,387.9 = 6,939 A. A larger source impedance has to give a smaller current, so the answer must be below the 9,252 A you get at Z\u2081 = 0.15 pu; scaling that figure by 0.15 / 0.20 gives the same 6,939 A. 9,252 A is the 0.15 pu answer. 1,388 A is the base current. 277.6 A multiplies the base current by the impedance.",
+    "reference": "Blackburn and Domin, Protective Relaying, 4th ed., 2.6 (per-unit and percent impedance relations)",
+    "verified": true,
+    "kb": "formulas-level-4.md#f4-per-unit"
+  },
+  {
+    "id": "math-200",
+    "level": "III",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "Prefault voltage is 1.0 pu and Z\u2081 is 0.125 pu. What is the bolted three-phase fault current in per-unit?",
+    "choices": [
+      "0.125 pu",
+      "0.8 pu",
+      "1.125 pu",
+      "8.0 pu"
+    ],
+    "answer": 3,
+    "explanation": "A bolted three-phase fault in per-unit is V_f / Z\u2081 = 1.0 / 0.125 = 8.0 pu. Multiply by the base current to get amperes. 0.125 pu is the impedance itself. 0.8 pu slips the decimal. 1.125 pu adds the numbers instead of dividing.",
+    "reference": "Blackburn and Domin, Protective Relaying, 4th ed., 2.6 (per-unit and percent impedance relations)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-per-unit"
+  },
+  {
+    "id": "math-201",
+    "level": "IV",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "At a 4.16 kV bus on a 10 MVA base, a bolted single line-to-ground fault on phase A sees Z\u2081 = 0.2 pu, Z\u2082 = 0.2 pu, and Z\u2080 = 0.6 pu, with 1.0 pu prefault voltage. What is the phase A fault current in per-unit?",
+    "choices": [
+      "1.00 pu",
+      "5.00 pu",
+      "15.0 pu",
+      "3.00 pu"
+    ],
+    "answer": 3,
+    "explanation": "For a single line-to-ground fault the three sequence networks are in series, so I\u2081 = I\u2082 = I\u2080 = V_f / (Z\u2081 + Z\u2082 + Z\u2080) = 1.0 / (0.2 + 0.2 + 0.6) = 1.00 pu. The phase current is the sum of the three: Ia = 3 \u00d7 1.00 = 3.00 pu, or 3.00 \u00d7 1,387.9 A = 4,164 A. 1.00 pu is only one sequence current. 5.00 pu is the three-phase fault, 1.0 / 0.2, which only uses Z\u2081. 15.0 pu is 3 \u00d7 1.0 / 0.2, the right factor of 3 on the wrong impedance. This ground fault is smaller than the three-phase fault because Z\u2080 is three times Z\u2081.",
+    "reference": "IEEE 242-2001, 2.8.1 through 2.8.3 (sequence network interconnections); Blackburn and Domin, Protective Relaying, 4th ed., 4.10",
+    "verified": true,
+    "kb": "formulas-level-4.md#f4-faults"
+  },
+  {
+    "id": "math-202",
+    "level": "IV",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "On a system with Z\u2081 = Z\u2082 = 0.10 pu and Z\u2080 = 0.20 pu, with 1.0 pu prefault voltage and a bolted fault, which is larger, the single line-to-ground phase current or the three-phase fault current?",
+    "choices": [
+      "The three-phase fault: 10.0 pu against 7.5 pu for the line-to-ground fault",
+      "The line-to-ground fault: 7.5 pu against 5.0 pu for the three-phase fault",
+      "They are equal at 10.0 pu",
+      "The line-to-ground fault: 12.5 pu against 10.0 pu for the three-phase fault"
+    ],
+    "answer": 0,
+    "explanation": "The three-phase fault is V_f / Z\u2081 = 1.0 / 0.10 = 10.0 pu. The line-to-ground phase current is 3 \u00d7 V_f / (Z\u2081 + Z\u2082 + Z\u2080) = 3 / (0.10 + 0.10 + 0.20) = 7.5 pu. Because Z\u2080 is larger than Z\u2081, the ground fault comes out smaller. If Z\u2080 were smaller than Z\u2081 the ground fault would exceed the three-phase value, so you calculate both and never assume which one is the worst case.",
+    "reference": "IEEE 242-2001, 2.8.1 through 2.8.3 (sequence network interconnections); Blackburn and Domin, Protective Relaying, 4th ed., 4.10",
+    "verified": true,
+    "kb": "formulas-level-4.md#f4-faults"
+  },
+  {
+    "id": "math-203",
+    "level": "IV",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "Why is it wrong to say that a ground fault is always the worst-case fault current?",
+    "choices": [
+      "Ground faults are always smaller than three-phase faults because they involve only one phase",
+      "Single line-to-ground current is 3V_f / (Z\u2081 + Z\u2082 + Z\u2080), so it can be smaller or larger than the three-phase value V_f / Z\u2081 depending on Z\u2080 and Z\u2082",
+      "Ground faults are always larger because zero-sequence impedance is always small",
+      "A ground fault current cannot be calculated without the fault resistance"
+    ],
+    "answer": 1,
+    "explanation": "Compare 3V_f / (Z\u2081 + Z\u2082 + Z\u2080) with V_f / Z\u2081. The ground fault is larger only when Z\u2082 + Z\u2080 is less than 2 \u00d7 Z\u2081; on a solidly grounded transformer secondary Z\u2080 is often small and the ground fault is the bigger one, while with a high zero-sequence impedance the three-phase fault wins. Neither type is always the largest, so calculate both at the point you care about. Fault resistance, when present, adds to the ground-fault loop as 3Z_f but does not stop you from calculating a bolted value.",
+    "reference": "IEEE 242-2001, 2.8.1 through 2.8.3 (sequence network interconnections); Blackburn and Domin, Protective Relaying, 4th ed., 4.10",
+    "verified": true,
+    "kb": "formulas-level-4.md#f4-faults"
+  },
+  {
+    "id": "math-204",
+    "level": "IV",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A bolted line-to-line fault on a 10 MVA, 4.16 kV base has Z\u2081 = Z\u2082 = 0.25 pu and 1.0 pu prefault voltage. What is the current in each faulted line, in per-unit?",
+    "choices": [
+      "2.00 pu",
+      "4.00 pu",
+      "3.46 pu",
+      "1.73 pu"
+    ],
+    "answer": 2,
+    "explanation": "For a line-to-line fault the positive- and negative-sequence networks are in series: I\u2081 = V_f / (Z\u2081 + Z\u2082) = 1.0 / 0.50 = 2.00 pu, I\u2082 = \u22122.00 pu, and I\u2080 = 0. The line current in each faulted phase is \u221a3 \u00d7 I\u2081 = 3.46 pu, or about 4,808 A on a 1,387.9 A base. 2.00 pu is the sequence current, not the line current. 4.00 pu is the three-phase fault, 1.0 / 0.25. 1.73 pu is \u221a3 on its own, with the sequence current left out. When Z\u2081 = Z\u2082 the line-to-line fault is 0.866 times the three-phase fault.",
+    "reference": "IEEE 242-2001, 2.8.1 through 2.8.3 (sequence network interconnections); Blackburn and Domin, Protective Relaying, 4th ed., 4.10",
+    "verified": true,
+    "kb": "formulas-level-4.md#f4-faults"
+  },
+  {
+    "id": "math-205",
+    "level": "IV",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A fault has a symmetrical rms current of 20.0 kA and an X/R of 14. Using the half-cycle study model, I_peak \u2248 \u221a2 \u00d7 I_sym \u00d7 (1 + e^(\u2212\u03c0/(X/R))), what is the first peak?",
+    "choices": [
+      "About 28.3 kA",
+      "About 46.3 kA",
+      "About 30.2 kA",
+      "About 50.9 kA"
+    ],
+    "answer": 3,
+    "explanation": "The symmetrical peak is \u221a2 \u00d7 20.0 = 28.28 kA. At a half cycle the dc offset has decayed by e^(\u2212\u03c0/14) = 0.799, so what is left is 0.799 \u00d7 28.28 = 22.60 kA. The first peak is 28.28 + 22.60 = 50.9 kA. 28.3 kA is the symmetrical peak with no offset. 46.3 kA uses the exponent 2\u03c0 instead of \u03c0, which belongs to the rms formula, not the peak formula. 30.2 kA is the total rms current including dc at the same instant, which is an rms value and not a peak. Breaker ratings use the multiplying factors in IEEE C37.010, not this model alone.",
+    "reference": "Engineering fundamentals (half-cycle offset model); IEEE C37.010-2016 for breaker application multiplying factors",
+    "verified": true,
+    "kb": "formulas-level-4.md#f4-xr"
   }
 ]

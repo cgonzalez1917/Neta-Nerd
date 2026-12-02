@@ -1414,5 +1414,41 @@
     "reference": "IEEE C57.13-2016, 4.9.1 and 8.3",
     "verified": true,
     "kb": "instrument-transformers.md#ct-ratings"
+  },
+  {
+    "id": "ct-079",
+    "level": "III",
+    "topic": "instrument-transformers",
+    "domain": "theory",
+    "question": "A 600:5 CT drives a 0.5 \u03a9 burden. During a fault the secondary current is 8.0 A. What volt-amperes does the CT supply to that burden at that moment?",
+    "choices": [
+      "12.5 VA",
+      "4.0 VA",
+      "32 VA",
+      "64 VA"
+    ],
+    "answer": 2,
+    "explanation": "The secondary voltage is V = I \u00d7 Z = 8.0 \u00d7 0.5 = 4.0 V, and the burden VA is V \u00d7 I = 4.0 \u00d7 8.0 = 32 VA, or I\u00b2 \u00d7 Z = 64 \u00d7 0.5. At the rated 5 A the same 0.5 \u03a9 would be 12.5 VA, which is the nameplate-style number. Burden VA grows with the square of the secondary current, so at 8 A it is (8 / 5)\u00b2 times larger: 12.5 \u00d7 2.56 = 32 VA. 4.0 is the voltage, not VA. 64 forgets to multiply by the impedance.",
+    "reference": "Engineering fundamentals (CT burden, V = IZ and VA = I\u00b2Z); IEEE C57.13-2016, Table 13 (standard burdens)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-ct"
+  },
+  {
+    "id": "ct-080",
+    "level": "III",
+    "topic": "instrument-transformers",
+    "domain": "theory",
+    "question": "A 600:5 CT has a knee voltage of 200 V, a winding resistance of 0.3 \u03a9, a round-trip lead resistance of 0.4 \u03a9, and a relay burden of 0.2 \u03a9. Using a simple steady-state screen that ignores remanence and dc offset, about what primary current can it reproduce before the secondary voltage reaches the knee?",
+    "choices": [
+      "About 34.3 kA",
+      "About 40.0 kA",
+      "About 222 A",
+      "About 26.7 kA"
+    ],
+    "answer": 3,
+    "explanation": "The total secondary loop resistance is 0.3 + 0.4 + 0.2 = 0.9 \u03a9. The largest secondary current that keeps the voltage at the knee is 200 / 0.9 = 222.2 A. Multiplying by the CT ratio, 600 / 5 = 120, gives about 26,667 A primary. 34.3 kA uses only one-way lead resistance (0.2 \u03a9), which understates the burden. 40.0 kA leaves out the CT's own winding resistance. 222 A is the secondary current and has not been multiplied up to primary. This is only a screen: dc offset on a high X/R fault and remanence can saturate the CT earlier.",
+    "reference": "Engineering fundamentals (steady-state CT saturation screen, V = IZ); full method in IEEE C37.110-2023 (ignores dc offset here)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-ct"
   }
 ]

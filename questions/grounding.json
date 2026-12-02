@@ -1241,5 +1241,41 @@
     "reference": "ANSI/NETA ATS-2025, 7.14.B.2 and 7.14.D.2",
     "verified": true,
     "kb": "grounding.md#gfp"
+  },
+  {
+    "id": "gnd-070",
+    "level": "III",
+    "topic": "grounding",
+    "domain": "theory",
+    "question": "A solidly grounded 480 V wye system has a single line-to-ground fault through a 5.5 \u03a9 path. Neglecting the source impedance, about how much ground-fault current flows?",
+    "choices": [
+      "About 50.4 A",
+      "About 87.3 A",
+      "About 29.1 A",
+      "About 151 A"
+    ],
+    "answer": 0,
+    "explanation": "A line-to-ground fault is driven by the line-to-neutral voltage, 480 / \u221a3 = 277.1 V. I = 277.1 / 5.5 = 50.4 A. 87.3 A divides the 480 V line-to-line voltage by the resistance, which is high by a factor of \u221a3. 29.1 A divides by \u221a3 a second time. 151 A multiplies the right answer by 3, which mixes up the residual relationship 3 \u00d7 I\u2080 with the fault current itself. A residual relay on a 400:5 CT with a 0.5 A secondary pickup would operate at 40 A primary, so 50.4 A is above it.",
+    "reference": "Engineering fundamentals (line-to-ground fault, V_LN / R)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-ground"
+  },
+  {
+    "id": "gnd-071",
+    "level": "III",
+    "topic": "grounding",
+    "domain": "theory",
+    "question": "Why is it wrong to add the magnitudes of the three phase currents and call the total the residual ground current?",
+    "choices": [
+      "Residual is the average of the three magnitudes, not their sum",
+      "Residual is the phasor sum, so a balanced load cancels to nearly zero even though each phase current is large",
+      "Residual only counts the largest phase current",
+      "The sum of magnitudes is correct but must be divided by \u221a3"
+    ],
+    "answer": 1,
+    "explanation": "Residual current is the phasor sum of the three phase currents, Ia + Ib + Ic, which equals 3 \u00d7 I\u2080. On a balanced load the three phasors are 120\u00b0 apart and cancel, so a residual relay sees almost nothing even though each phase carries a lot. Adding magnitudes ignores the angles and would report a large 'ground current' on a healthy circuit. Taking the average, keeping only the largest, or dividing the sum by \u221a3 all ignore the angles in the same way.",
+    "reference": "Engineering fundamentals (residual current as the phasor sum, 3I\u2080); IEEE 242-2001, 2.7 Equations (2-4) and (2-5)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-ground"
   }
 ]

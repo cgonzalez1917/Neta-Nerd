@@ -1146,5 +1146,41 @@
     "reference": "ANSI/NETA ATS-2025 7.8.B.7 through B.9",
     "verified": true,
     "kb": "breakers.md#charging-motor"
+  },
+  {
+    "id": "brkr-064",
+    "level": "III",
+    "topic": "lv-breakers",
+    "domain": "theory",
+    "question": "A trip unit's long-time band is modeled as I\u00b2t. With a long-time pickup of 800 A, the delay at 6 times pickup (4,800 A) is 20 s. What is the long-time delay at 2,400 A?",
+    "choices": [
+      "80 s",
+      "20 s",
+      "40 s",
+      "5 s"
+    ],
+    "answer": 0,
+    "explanation": "On an I\u00b2t band the product of current squared and time stays constant. At 4,800 A and 20 s, I\u00b2t is 4,800\u00b2 \u00d7 20. At 2,400 A, t = 20 \u00d7 (4,800 / 2,400)\u00b2 = 20 \u00d7 4 = 80 s. Half the current takes four times as long. 20 s ignores the change in current. 40 s scales the time linearly with current instead of with its square. 5 s puts the ratio upside down, which would make the breaker trip faster at a lower current.",
+    "reference": "Engineering fundamentals (generic I\u00b2t long-time band; real trip units follow the manufacturer's published curve)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-lt-st"
+  },
+  {
+    "id": "brkr-065",
+    "level": "III",
+    "topic": "lv-breakers",
+    "domain": "theory",
+    "question": "A trip unit's short-time band is set to definite time: pickup 3,200 A, delay 0.20 s. A fault of 8,000 A (below the instantaneous pickup) flows. How long is the short-time delay?",
+    "choices": [
+      "0.032 s, scaled by the square of the current ratio",
+      "0.20 s, the same as at any current above the short-time pickup",
+      "0.50 s, scaled up by the current ratio",
+      "0.08 s, scaled down by the current ratio"
+    ],
+    "answer": 1,
+    "explanation": "A definite-time band holds the same delay at every current above its pickup, so the delay is 0.20 s at 8,000 A. Only an I\u00b2t short-time setting would scale the time with current. Scaling by (3,200 / 8,000)\u00b2 = 0.16 would give 0.032 s, scaling by the current ratio 8,000 / 3,200 = 2.5 would give 0.50 s, and scaling by the inverse of it gives 0.08 s, and all three treat a definite-time band as if it were an inverse one. Check which characteristic, I\u00b2t on or off, the trip unit is set to.",
+    "reference": "Engineering fundamentals (generic I\u00b2t short-time band; real trip units follow the manufacturer's published curve)",
+    "verified": true,
+    "kb": "formulas-level-3.md#f3-lt-st"
   }
 ]

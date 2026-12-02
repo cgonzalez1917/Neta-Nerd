@@ -3241,5 +3241,23 @@
     "reference": "NFPA 70E-2024 120.5(A)(1)",
     "verified": true,
     "kb": "safety.md#loto-complex"
+  },
+  {
+    "id": "safety-183",
+    "level": "IV",
+    "topic": "electrical-safety",
+    "domain": "safety",
+    "question": "A worked example scales an 8.0 cal/cm\u00b2 result at 0.50 s down to 1.6 cal/cm\u00b2 at 0.10 s by simple proportion, holding everything else fixed. How may that number be used?",
+    "choices": [
+      "For PPE selection, because incident energy is directly proportional to clearing time",
+      "As a learning sketch of the duration term only; PPE and labels need an IEEE 1584-2018 calculation that also uses arcing current, electrode configuration, working distance, and enclosure",
+      "For labels, as long as the working distance is 18 inches",
+      "For PPE selection, as long as the result is below 8 cal/cm\u00b2"
+    ],
+    "answer": 1,
+    "explanation": "Clearing time is one input to incident energy, and a faster trip does cut the energy, but the proportional shortcut skips the other inputs that IEEE 1584-2018 builds into its model. Clause 4 describes the model and its range, and Clause 6 walks the process: system data and bolted-fault current, gap and enclosure, electrode configuration (6.6), working distance (6.7), arcing current (6.8), arc duration (6.9), incident energy (6.10), and arc-flash boundary (6.11). Arcing current is not the same as bolted-fault current. Use the proportion to understand why speed matters, never to size PPE or mark equipment.",
+    "reference": "IEEE 1584-2018, Clause 4 (4.1, 4.2) and Clause 6 (6.6 through 6.11)",
+    "verified": true,
+    "kb": "formulas-level-4.md#f4-arc-flash"
   }
 ]

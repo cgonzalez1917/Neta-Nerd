@@ -52,6 +52,30 @@
       ]
     },
     {
+      "file": "formulas-level-2.md",
+      "title": "Level II formula study guide",
+      "level": "II",
+      "levels": [
+        "II"
+      ]
+    },
+    {
+      "file": "formulas-level-3.md",
+      "title": "Level III formula study guide",
+      "level": "III",
+      "levels": [
+        "III"
+      ]
+    },
+    {
+      "file": "formulas-level-4.md",
+      "title": "Level IV formula study guide",
+      "level": "IV",
+      "levels": [
+        "IV"
+      ]
+    },
+    {
       "file": "insulation.md",
       "title": "Insulation resistance, PI, and DAR",
       "level": "II",
