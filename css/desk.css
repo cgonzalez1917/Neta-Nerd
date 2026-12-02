@@ -57,9 +57,9 @@ body.is-study #phase-bg {
   height: 100%;
 }
 
-.q-top { top: 112px; }
+.q-top { top: var(--header-stack, 112px); }
 .math-sec,
-.study :is(h1, h2, h3) { scroll-margin-top: 120px; }
+.study :is(h1, h2, h3) { scroll-margin-top: calc(var(--header-stack, 112px) + 8px); }
 
 .title-row {
   display: flex;

@@ -67,6 +67,14 @@
     p.seen[id] = { correct: !!correct, choice: choice, at: Date.now() };
     saveProgress(p);
   }
+  function authUser() {
+    if (!window.NetaAuth || typeof window.NetaAuth.user !== "function") return "";
+    return window.NetaAuth.user() || "";
+  }
+  function logDrillMiss(q) {
+    if (!authUser() || !window.NetaAuth || typeof window.NetaAuth.logMiss !== "function") return;
+    window.NetaAuth.logMiss(q);
+  }
   function missedIds() {
     var seen = progress().seen;
     return Object.keys(seen).filter(function (id) { return seen[id] && !seen[id].correct; });
@@ -666,7 +674,10 @@
       var choice = pickedOriginal(item);
       var ok = choice === q.answer;
       var answered = choice != null;
-      if (!item.recorded) recordAnswer(q.id, ok && answered, choice);
+      if (!item.recorded) {
+        recordAnswer(q.id, ok && answered, choice);
+        if (answered && !ok) logDrillMiss(q);
+      }
       return { id: q.id, choice: choice, correct: ok && answered, answered: answered };
     });
     var correct = rows.filter(function (r) { return r.correct; }).length;
@@ -958,12 +969,11 @@
           h("span", {}, "Open the current study pages and practice drills.")
         ),
         h("span", { class: "btn primary" }, "Open Studying")
-      ),
-      h("div", { class: "desk" },
-        newsPanel(),
-        deck
       )
     );
+    var signedHome = signedInHome();
+    if (signedHome) app.append(signedHome);
+    app.append(h("div", { class: "desk" }, newsPanel(), deck));
   }
 
   function httpsUrl(url) {
@@ -1230,17 +1240,231 @@
     paintTools(toolsState.data);
   }
 
+  var JOB_EXAMPLES = [
+    { no: "24-1048", name: "Example Substation" },
+    { no: "24-1102", name: "Example Switchgear Shop" },
+    { no: "25-0031", name: "Example Campus Service" }
+  ];
+  var LOCK_SVG = '<svg class="lock-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  var TUTOR_PROMPTS = [
+    "Walk through the setup for an insulation-resistance test on a feeder, and name the book I should check the limit in.",
+    "What should I look at before a contact-resistance test on a breaker?",
+    "Quiz me on approach boundaries and tell me which of my own books to open for the number."
+  ];
+
+  function personName(user) {
+    return user === "cristian" ? "Cristian" : "Angelo";
+  }
+
+  function deskLink(title, copy, href, label) {
+    return h("article", { class: "desk-link" },
+      h("strong", {}, title),
+      h("p", {}, copy),
+      h("a", { class: "btn ghost small", href: href }, label)
+    );
+  }
+
+  function signedInHome() {
+    var user = authUser();
+    if (!user) return null;
+    var name = personName(user);
+    return h("section", { class: "panel signed-desk", "aria-label": name + " desk" },
+      h("header", { class: "panel-h" },
+        h("h2", {}, name + "'s desk")
+      ),
+      h("div", { class: "desk-links" },
+        deskLink("Manuals", "Shared job numbers for Angelo and Cristian.", "#/manuals", "Open Manuals"),
+        deskLink("Tutor", "Study prompts on this device. AI replies connect in Part 2.", "#/tutor", "Open Tutor"),
+        deskLink("Progress", "Missed questions saved on this device for " + name + " only.", "#/progress", "Open Progress")
+      )
+    );
+  }
+
+  function signInGate(copy) {
+    return h("div", { class: "panel gate" },
+      h("div", { class: "soon-lock", html: LOCK_SVG }),
+      h("p", {}, copy),
+      h("div", { class: "actions" },
+        h("button", {
+          type: "button",
+          class: "btn primary",
+          onclick: function () { if (window.NetaAuth) window.NetaAuth.open(); }
+        }, "Sign in")
+      )
+    );
+  }
+
   function renderManuals() {
     document.title = "Manuals · Neta Nerd";
+    var user = authUser();
     app.append(
       h("p", { class: "kicker" }, "Manuals"),
-      h("h1", {}, "Coming soon"),
+      h("h1", {}, "Manuals"),
       h("div", { class: "panel soon" },
-        h("div", {
-          class: "soon-lock",
-          html: '<svg class="lock-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
-        }),
+        h("h2", {}, "Open library"),
+        h("div", { class: "soon-lock", html: LOCK_SVG }),
         h("p", {}, "This will be a members-only area filed by job number.")
+      ),
+      user ? h("div", { class: "panel", style: "margin-top:14px" },
+        h("h2", {}, "Job numbers"),
+        h("p", {}, "Shared by Angelo and Cristian."),
+        h("p", { class: "meta" }, "Example entries only. Not a client record."),
+        h("ul", { class: "job-list" }, JOB_EXAMPLES.map(function (job) {
+          return h("li", {},
+            h("span", { class: "job-no" }, "#" + job.no),
+            h("span", {}, job.name)
+          );
+        }))
+      ) : h("div", { class: "panel", style: "margin-top:14px" },
+        h("h2", {}, "Job numbers"),
+        h("div", { class: "soon-lock", html: LOCK_SVG }),
+        h("p", {}, "Shared between Angelo and Cristian. Sign in to open the job-number shelf."),
+        h("div", { class: "actions" },
+          h("button", {
+            type: "button",
+            class: "btn primary",
+            onclick: function () { if (window.NetaAuth) window.NetaAuth.open(); }
+          }, "Sign in")
+        )
+      )
+    );
+  }
+
+  function renderTutor() {
+    document.title = "Tutor · Neta Nerd";
+    var user = authUser();
+    app.append(
+      h("p", { class: "kicker" }, "Tutor"),
+      h("h1", {}, "Study tutor")
+    );
+    if (!user) {
+      app.append(signInGate("Sign in to open the study tutor."));
+      return;
+    }
+    var box = h("textarea", {
+      "aria-label": "Study question",
+      placeholder: "Ask a study question",
+      maxlength: "2000"
+    });
+    if (state.tutorDraft) box.value = state.tutorDraft;
+    box.addEventListener("input", function () { state.tutorDraft = box.value; });
+    var status = h("p", { class: "tutor-status", "aria-live": "polite" });
+    app.append(
+      h("p", { class: "lede" }, "A study aid for " + personName(user) + ". Part 2 connects Amazon Ergo, with a separate OpenRouter key for each person."),
+      h("div", { class: "panel study-aid" },
+        h("h2", {}, "Check the book"),
+        h("p", {}, "Study aid only. Verify every value in your own NEC 2023, ANSI/NETA ATS, ANSI/NETA MTS, and NFPA 70E book before you use it in the field.")
+      ),
+      h("div", { class: "panel", style: "margin-top:14px" },
+        h("h2", {}, "Starter prompts"),
+        h("div", { class: "prompt-list" }, TUTOR_PROMPTS.map(function (prompt) {
+          return h("button", {
+            type: "button",
+            class: "prompt",
+            onclick: function () {
+              state.tutorDraft = prompt;
+              box.value = prompt;
+              box.focus();
+            }
+          }, prompt);
+        }))
+      ),
+      h("div", { class: "panel tutor-compose", style: "margin-top:14px" },
+        h("h2", {}, "Ask"),
+        h("p", { class: "meta" }, "AI replies connect in Part 2. Nothing is sent from this page."),
+        box,
+        h("div", { class: "actions" },
+          h("button", {
+            type: "button",
+            class: "btn primary",
+            onclick: function () {
+              var text = box.value.trim();
+              status.textContent = text
+                ? "Part 2 will send this to Amazon Ergo with your own OpenRouter key. Nothing was sent."
+                : "Write a question first. Nothing was sent.";
+            }
+          }, "Ask")
+        ),
+        status
+      )
+    );
+  }
+
+  function renderProgress() {
+    document.title = "Progress · Neta Nerd";
+    var user = authUser();
+    app.append(
+      h("p", { class: "kicker" }, "Progress"),
+      h("h1", {}, user ? personName(user) + "'s progress" : "Progress")
+    );
+    if (!user) {
+      app.append(signInGate("Sign in to open your missed-question log."));
+      return;
+    }
+    var rows = window.NetaAuth.listMisses();
+    var openRows = rows.filter(function (row) { return !row.resolved && state.bank.byId[row.id]; });
+    app.append(
+      h("p", { class: "lede" }, "Missed questions for " + personName(user) + " on this device. " + (user === "cristian" ? "Angelo" : "Cristian") + "'s log stays separate. Part 3 syncs this list across devices."),
+      h("div", { class: "actions" },
+        h("button", {
+          type: "button",
+          class: "btn primary",
+          disabled: openRows.length ? null : true,
+          onclick: function () {
+            var qs = openRows.map(function (row) { return state.bank.byId[row.id]; }).filter(Boolean);
+            if (qs.length) startDrill("missed", qs);
+          }
+        }, "Re-drill missed"),
+        rows.length ? h("button", {
+          type: "button",
+          class: "btn",
+          onclick: function () {
+            if (!state.progressConfirm) {
+              state.progressConfirm = true;
+              render();
+              return;
+            }
+            window.NetaAuth.clearMisses();
+            state.progressConfirm = false;
+            render();
+          }
+        }, state.progressConfirm ? "Confirm clear" : "Clear all") : null
+      ),
+      rows.length ? h("div", { class: "panel", style: "margin-top:14px" },
+        h("h2", {}, "Missed questions"),
+        h("ul", { class: "miss-list" }, rows.map(function (row) {
+          var q = state.bank.byId[row.id];
+          var times = row.misses === 1 ? "1 time" : String(row.misses || 0) + " times";
+          return h("li", { class: "progress-item" },
+            row.resolved ? h("span", { class: "tag ok" }, "Resolved") : h("span", { class: "tag bad" }, "Missed " + times),
+            q ? questionTags(q) : h("div", { class: "tags" },
+              row.level ? h("span", { class: "tag level" }, levelLabel(row.level)) : null,
+              row.domain ? h("span", { class: "tag domain" }, domainLabel(row.domain)) : null,
+              h("span", { class: "meta id" }, row.id)
+            ),
+            h("p", {}, q ? q.question : "Question " + row.id),
+            h("div", { class: "actions" },
+              row.resolved ? null : h("button", {
+                type: "button",
+                class: "btn small",
+                onclick: function () {
+                  window.NetaAuth.resolveMiss(row.id);
+                  render();
+                }
+              }, "Mark resolved"),
+              h("button", {
+                type: "button",
+                class: "btn ghost small",
+                onclick: function () {
+                  window.NetaAuth.removeMiss(row.id);
+                  render();
+                }
+              }, "Remove")
+            )
+          );
+        }))
+      ) : h("div", { class: "panel", style: "margin-top:14px" },
+        h("p", {}, "No missed questions yet. When you miss one in a drill, it is saved here for you.")
       )
     );
   }
@@ -2023,8 +2247,10 @@
       if (item.picked == null) return;
       item.revealed = true;
       if (!item.recorded) {
-        recordAnswer(q.id, isCorrect(item), pickedOriginal(item));
+        var correct = isCorrect(item);
+        recordAnswer(q.id, correct, pickedOriginal(item));
         item.recorded = true;
+        if (!correct) logDrillMiss(q);
       }
       persist();
     }
@@ -2273,6 +2499,8 @@
     else if (study) key = "study";
     else if (path === "/manuals") key = "manuals";
     else if (path === "/tools") key = "tools";
+    else if (path === "/tutor") key = "tutor";
+    else if (path === "/progress") key = "progress";
     var links = document.querySelectorAll(".site-nav a");
     for (var i = 0; i < links.length; i++) {
       var on = links[i].getAttribute("data-nav") === key;
@@ -2284,12 +2512,15 @@
     var nav = document.querySelector(".nav-bar");
     var shift = study && nav ? nav.offsetHeight : 0;
     document.documentElement.style.setProperty("--study-shift", shift + "px");
+    var header = document.querySelector(".site-header");
+    if (header) document.documentElement.style.setProperty("--header-stack", header.offsetHeight + "px");
   }
 
   function render() {
     if (state._timer) { clearInterval(state._timer); state._timer = null; }
     if (state._key) { document.removeEventListener("keydown", state._key); state._key = null; }
     var path = parseHash();
+    if (path !== "/progress") state.progressConfirm = false;
     document.body.classList.toggle("exam-driver", path === "/mock/run" && !state.error);
     if (path !== "/mock/run") state.examDialog = null;
     markNav(path);
@@ -2316,6 +2547,8 @@
     else if (path === "/drills") renderDrills();
     else if (path === "/tools") renderTools();
     else if (path === "/manuals") renderManuals();
+    else if (path === "/tutor") renderTutor();
+    else if (path === "/progress") renderProgress();
     else if (path === "/run") renderRun();
     else if (path === "/results") renderResults();
     else if (path === "/mock") renderMockSetup();
@@ -2327,6 +2560,10 @@
     else if (study) renderStudyDoc(study[1], study[2]);
     else renderFieldDesk();
     armBannerClocks();
+  }
+
+  if (window.NetaAuth && typeof window.NetaAuth.onChange === "function") {
+    window.NetaAuth.onChange(function () { render(); });
   }
 
   window.addEventListener("hashchange", render);
