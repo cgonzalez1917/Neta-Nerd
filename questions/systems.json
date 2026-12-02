@@ -426,7 +426,8 @@
       "60 months"
     ],
     "answer": 0,
-    "explanation": "The Appendix B matrix factor for high reliability and poor condition is 0.25. 24 x 0.25 = 6 months. Source: ANSI/NETA MTS-2023 Appendix B.",
+    "explanation": "Formula: adjusted interval = base interval × matrix factor.\n1. Factor for high reliability and poor condition: 0.25.\n2. 24 months × 0.25 = 6 months.\nAnswer: 6 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
+    "formula": "percent-of-limit",
     "reference": "ANSI/NETA MTS-2023 Appendix B",
     "verified": true,
     "kb": "apparatus.md#studies-apply"
@@ -444,7 +445,8 @@
       "90 months"
     ],
     "answer": 3,
-    "explanation": "Low reliability with good condition has a factor of 2.5. 36 x 2.5 = 90 months. Source: ANSI/NETA MTS-2023 Appendix B.",
+    "explanation": "Formula: adjusted interval = base interval × matrix factor.\n1. Factor for low reliability and good condition: 2.5.\n2. 36 months × 2.5 = 90 months.\nAnswer: 90 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
+    "formula": "percent-of-limit",
     "reference": "ANSI/NETA MTS-2023 Appendix B",
     "verified": true,
     "kb": "apparatus.md#studies-apply"
@@ -462,7 +464,8 @@
       "72 months"
     ],
     "answer": 1,
-    "explanation": "High reliability with average condition has a factor of 0.50. 36 x 0.5 = 18 months. Source: ANSI/NETA MTS-2023 Appendix B.",
+    "explanation": "Formula: adjusted interval = base interval × matrix factor.\n1. Factor for high reliability and average condition: 0.50.\n2. 36 months × 0.50 = 18 months.\nAnswer: 18 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
+    "formula": "percent-of-limit",
     "reference": "ANSI/NETA MTS-2023 Appendix B",
     "verified": true,
     "kb": "apparatus.md#studies-apply"
@@ -984,7 +987,8 @@
       "About 90 degrees, and bus 2 lags, because the reading is below 480 V"
     ],
     "answer": 0,
-    "explanation": "Across like phases, the voltage is 2 x VLG x sin(angle / 2). 392 / 277 is about 1.41, and 2 x sin 45 degrees is 1.414, so the angle is about 90 degrees. Lautenschlager's Table 1 puts 90 degrees at a bit over 1.4 x VLG and notes that leading and lagging cannot be found from voltage measurements. A phase-angle meter or scope can show it. Do not parallel. Source: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "explanation": "Formula: V_across like phases = 2 × V_LG × sin(angle ÷ 2).\n1. V_LG = 277 V, so 392 V ÷ 277 V = 1.415.\n2. 2 × sin(θ ÷ 2) = 1.415, so sin(θ ÷ 2) = 0.7075 and θ ÷ 2 = 45°.\n3. θ = 90°.\n4. Voltage readings alone cannot show which system leads. Use a phase-angle meter or scope. Do not parallel.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "formula": "paralleling-phasing",
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,
     "kb": "apparatus.md#paralleling-math"
@@ -1002,7 +1006,8 @@
       "The systems are 120 degrees apart with the same rotation. Roll the three leads on one side one position (A to the B position, and so on) and phase again; repeat once more if still 120 degrees"
     ],
     "answer": 3,
-    "explanation": "A reading equal to phase-to-phase voltage between like phases is the 120 degree row of Lautenschlager's Table 1 (2 x 7.2 x sin 60 degrees is about 12.47 kV). With the same rotation on all three pairs, this is Situation 2: shift the leads on one system one position and phase again. Opposite rotation shows a different pattern, with two pairs at phase-to-phase and one pair at zero. Source: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1 and Situation 2; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "explanation": "Formula: V_across like phases = 2 × V_LG × sin(angle ÷ 2).\n1. At 120°: 2 × 7.2 kV × sin 60° = 2 × 7.2 × 0.866 = 12.47 kV.\n2. A like-phase reading equal to phase-to-phase voltage means the systems are 120° apart.\n3. Same rotation on all three pairs: roll the three leads on one side one position and phase again.\nWatch out: Opposite rotation shows a different pattern, with two pairs at phase-to-phase voltage and one pair at zero.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1 and Situation 2; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "formula": "paralleling-phasing",
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1 and Situation 2; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,
     "kb": "apparatus.md#paralleling-math"
@@ -1020,7 +1025,8 @@
       "About 4800 V, twice phase-to-ground"
     ],
     "answer": 1,
-    "explanation": "2 x VLG x sin(60 / 2) = 2 x 2400 x 0.5 = 2400 V. Lautenschlager's Table 1 lists phase-to-ground voltage for a 60 degree displacement, phase-to-phase for 120 degrees, and twice phase-to-ground for 180 degrees. Source: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "explanation": "Formula: V_across like phases = 2 × V_LG × sin(angle ÷ 2).\n1. 2 × 2,400 V × sin 30° = 2 × 2,400 × 0.5 = 2,400 V.\n2. At 60° apart the reading equals the phase-to-ground voltage.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "formula": "paralleling-phasing",
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,
     "kb": "apparatus.md#paralleling-math"
@@ -1038,7 +1044,8 @@
       "Any impedance is fine if the taps match"
     ],
     "answer": 1,
-    "explanation": "Lautenschlager asks that one transformer's %Z be within 92.5% to 107.5% of the other's. 0.925 x 5.75 = 5.32% and 1.075 x 5.75 = 6.18%. A 6.25% unit is about 108.7% of 5.75, just outside. The lower-%Z unit holds up its voltage better under load and takes more of the load. Source: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "explanation": "Formula: acceptable %Z = 92.5% to 107.5% of the other unit's %Z.\n1. Low end: 0.925 × 5.75% = 5.32%.\n2. High end: 1.075 × 5.75% = 6.18%.\n3. 6.25% ÷ 5.75% = 1.087, or about 108.7%, which is above 107.5%, so 6.25% is outside.\nWatch out: The lower-%Z unit holds its voltage better under load and takes more of the load.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "formula": "percent-of-limit",
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,
     "kb": "apparatus.md#paralleling-math"
@@ -1056,7 +1063,8 @@
       "About 982 kVA on the 5.0% unit and 818 kVA on the 6.0% unit"
     ],
     "answer": 3,
-    "explanation": "Parallel paths share current in inverse proportion to their impedance. The 5.0% unit carries 1800 x 6.0 / (5.0 + 6.0), about 982 kVA, and the 6.0% unit carries 1800 x 5.0 / 11, about 818 kVA. That fits Lautenschlager's point that the lower-%Z transformer carries more of the load. Here the 5% unit is about 98% loaded while the other is about 82%. Source: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; Blackburn and Domin, Protective Relaying, 4th ed., 2.6 and 2.10; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "explanation": "Formula: share of unit 1 = total × Z2 ÷ (Z1 + Z2), because parallel units share inversely to impedance.\n1. 5.0% unit: 1,800 kVA × 6.0 ÷ (5.0 + 6.0) = 1,800 × 0.5455 = 982 kVA.\n2. 6.0% unit: 1,800 kVA × 5.0 ÷ 11 = 818 kVA.\n3. Check: 982 + 818 = 1,800 kVA. Loading is 982 ÷ 1,000 = 98% and 818 ÷ 1,000 = 82%.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; Blackburn and Domin, Protective Relaying, 4th ed., 2.6 and 2.10; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "formula": "transformer-load-and-losses",
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; Blackburn and Domin, Protective Relaying, 4th ed., 2.6 and 2.10; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,
     "kb": "apparatus.md#paralleling-math"

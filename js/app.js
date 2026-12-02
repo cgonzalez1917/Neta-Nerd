@@ -16,6 +16,72 @@
   var SESSION_KEY = "netanerd-session-v1";
   var LIVE_KEY = "netanerd-live-v1";
   var ACTIVE_KEY = "netanerd-live-active-v1";
+  var FORMULA_KEY = "netanerd-formulas-v1";
+  var FORMULA_DOC = {
+    ohms: "formulas-level-2.md/f2-ohm",
+    ac: "formulas-level-2.md/f2-ac",
+    triangle: "formulas-level-2.md/f2-power-triangle",
+    three: "formulas-level-2.md/f2-three-phase",
+    xfmr: "formulas-level-2.md/f2-xfmr",
+    ir: "formulas-level-2.md/f2-ir",
+    percent: "formulas-level-2.md/f2-percent",
+    pickup: "formulas-level-2.md/f2-pickup",
+    curve: "formulas-level-3.md/f3-c37112",
+    trip: "formulas-level-3.md/f3-lt-st",
+    ct: "formulas-level-3.md/f3-ct",
+    ground: "formulas-level-3.md/f3-ground",
+    pf: "formulas-level-3.md/f3-pf",
+    seq: "formulas-level-3.md/f3-seq",
+    pu: "formulas-level-3.md/f3-per-unit",
+    diff: "formulas-level-3.md/f3-diff",
+    coord: "formulas-level-4.md/f4-coord",
+    xr: "formulas-level-4.md/f4-xr"
+  };
+  // Labels for the formula slugs on questions. A slug with no entry shows its words. doc is the study section, when there is one.
+  var FORMULA_INFO = {
+    "ac-peak-rms": { label: "Peak and rms voltage", doc: "ac" },
+    "ac-reactance-impedance": { label: "Reactance, impedance and resonance", doc: "ac" },
+    "battery-calcs": { label: "Battery capacity, gravity and connections" },
+    "c37112-inverse-time": { label: "Inverse-time relay curves", doc: "curve" },
+    "cable-test-math": { label: "Cable test math" },
+    "capacitor-kvar": { label: "Capacitor kvar and capacitance" },
+    "coordination-time-dial": { label: "Coordination margins and time dial", doc: "coord" },
+    "ct-burden-saturation": { label: "CT burden and saturation", doc: "ct" },
+    "ct-ratio": { label: "CT ratio and referral", doc: "pickup" },
+    "differential-slope": { label: "Differential-relay slope", doc: "diff" },
+    "full-load-current": { label: "Full-load current", doc: "xfmr" },
+    "generator-protection-settings": { label: "Generator protection settings" },
+    "ground-fault-current": { label: "Ground-fault current", doc: "ground" },
+    "ground-testing": { label: "Ground testing math" },
+    "i2r-heating-scaling": { label: "I\u00b2R heating and thermography" },
+    "i2t-trip-timing": { label: "Trip-unit I\u00b2t timing", doc: "trip" },
+    "ir-temperature-correction": { label: "Insulation resistance temperature correction", doc: "ir" },
+    "meter-multiplier": { label: "Meter multipliers and Kh" },
+    "motor-speed": { label: "Motor speed, slip and torque" },
+    "multiple-of-pickup": { label: "Multiple of pickup and pickup settings", doc: "pickup" },
+    "ohms-law": { label: "Ohm's law and Kirchhoff", doc: "ohms" },
+    "paralleling-phasing": { label: "Phasing and paralleling" },
+    "per-length-normalization": { label: "Per-length normalization" },
+    "per-unit-system": { label: "Per-unit system and base change", doc: "pu" },
+    "percent-difference": { label: "Percent difference", doc: "percent" },
+    "percent-error": { label: "Percent error", doc: "percent" },
+    "percent-impedance-fault-current": { label: "Percent impedance and fault current", doc: "xfmr" },
+    "percent-of-limit": { label: "Percent of a rating, limit or factor" },
+    "pi-dar": { label: "PI and DAR", doc: "ir" },
+    "power-triangle": { label: "Power triangle and power factor", doc: "triangle" },
+    "resistance-temperature": { label: "Winding resistance and temperature" },
+    "series-parallel-circuits": { label: "Series and parallel circuits", doc: "ohms" },
+    "symmetrical-components": { label: "Symmetrical components and faults", doc: "seq" },
+    "tan-delta-power-factor": { label: "Insulation power factor and tan \u03b4", doc: "pf" },
+    "three-phase-power": { label: "Three-phase power and current", doc: "three" },
+    "transformer-load-and-losses": { label: "Transformer load sharing and losses" },
+    "unit-conversion": { label: "Unit and scale conversions" },
+    "voltage-drop": { label: "Voltage drop" },
+    "voltage-unbalance": { label: "Voltage and current unbalance" },
+    "volts-per-hertz": { label: "Volts per hertz" },
+    "xfmr-turns-ratio": { label: "Transformer ratio and polarity", doc: "xfmr" },
+    "xr-offset": { label: "X/R and dc offset", doc: "xr" }
+  };
   var app = document.getElementById("app");
   var state = {
     bank: null,
@@ -66,6 +132,116 @@
     var p = progress();
     p.seen[id] = { correct: !!correct, choice: choice, at: Date.now() };
     saveProgress(p);
+    if (choice != null) recordFormula(id, correct);
+  }
+
+  /* Weak formulas. Right and wrong counts per formula slug, kept on this device. */
+  function formulaStats() {
+    var raw = storageGet(FORMULA_KEY);
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  }
+  function recordFormula(id, correct) {
+    var q = state.bank && state.bank.byId[id];
+    if (!q || !q.formula) return;
+    var stats = formulaStats();
+    var row = stats[q.formula];
+    if (!row || typeof row !== "object") row = { right: 0, wrong: 0 };
+    if (correct) row.right = (Number(row.right) || 0) + 1;
+    else row.wrong = (Number(row.wrong) || 0) + 1;
+    row.at = Date.now();
+    stats[q.formula] = row;
+    storageSet(FORMULA_KEY, stats);
+  }
+  function formulaLabel(slug) {
+    var info = FORMULA_INFO[slug];
+    if (info && info.label) return info.label;
+    var words = String(slug).replace(/-/g, " ");
+    return words.charAt(0).toUpperCase() + words.slice(1);
+  }
+  function formulaHref(slug) {
+    var info = FORMULA_INFO[slug];
+    return info && info.doc && FORMULA_DOC[info.doc] ? "#/study/" + FORMULA_DOC[info.doc] : "";
+  }
+  function formulaRows() {
+    var stats = formulaStats();
+    return Object.keys(stats).map(function (slug) {
+      var right = Number(stats[slug].right) || 0;
+      var wrong = Number(stats[slug].wrong) || 0;
+      return { slug: slug, right: right, wrong: wrong, total: right + wrong, rate: right + wrong ? wrong / (right + wrong) : 0 };
+    }).filter(function (r) { return r.total > 0; }).sort(function (a, b) {
+      return b.rate - a.rate || b.wrong - a.wrong || b.total - a.total || (a.slug < b.slug ? -1 : 1);
+    });
+  }
+  function weakPool() {
+    var f = state.filters;
+    var all = state.bank.questions.filter(function (q) { return q.formula; });
+    var fit = all.filter(function (q) { return f.levels.indexOf(q.level) >= 0 && f.domains.indexOf(q.domain) >= 0; });
+    return fit.length ? fit : all;
+  }
+  function weakFormulaDrill() {
+    var tagged = weakPool();
+    if (!tagged.length) return;
+    var stats = formulaStats();
+    var seen = progress().seen;
+    var size = state.practiceCount === "all" ? 25 : (Number(state.practiceCount) || 10);
+    size = Math.min(size, tagged.length);
+    var keyed = tagged.map(function (q) {
+      var st = stats[q.formula] || { right: 0, wrong: 0 };
+      var total = (Number(st.right) || 0) + (Number(st.wrong) || 0);
+      var weight = 0.1 + 4 * ((Number(st.wrong) || 0) + 0.25) / (total + 1);
+      var last = seen[q.id];
+      if (last) weight *= last.correct ? 0.6 : 2;
+      return { q: q, key: Math.pow(Math.random(), 1 / weight) };
+    }).sort(function (a, b) { return b.key - a.key; });
+    var cap = Math.max(2, Math.ceil(size * 0.4));
+    var perFormula = {};
+    var picked = [];
+    var spill = [];
+    keyed.forEach(function (row) {
+      if (picked.length >= size) return;
+      var n = perFormula[row.q.formula] || 0;
+      if (n >= cap) { spill.push(row.q); return; }
+      perFormula[row.q.formula] = n + 1;
+      picked.push(row.q);
+    });
+    while (picked.length < size && spill.length) picked.push(spill.shift());
+    startDrill("practice", shuffle(picked), { ordered: true, focus: "formulas" });
+  }
+  function weakFormulasPanel(limit) {
+    var rows = formulaRows();
+    var taggedN = weakPool().length;
+    var shown = rows.slice(0, limit || 6);
+    return h("div", { class: "panel weak-formulas", style: "margin-top:14px" },
+      h("h2", {}, "Weak formulas"),
+      h("p", { class: "meta" }, rows.length
+        ? "Your most-missed formulas first, from practice, timed, and mock answers on this device. " + taggedN + " formula-tagged questions fit the current Level and Domain chips."
+        : "Answer calculation questions in practice, timed, or mock mode and the formulas you miss most are listed here. " + taggedN + " formula-tagged questions fit the current Level and Domain chips."),
+      shown.length ? h("ul", { class: "miss-list weak-list" }, shown.map(function (r) {
+        var href = formulaHref(r.slug);
+        var pct = Math.round(r.rate * 100);
+        return h("li", {},
+          h("div", { class: "row", style: "justify-content:space-between" },
+            href ? h("a", { href: href }, formulaLabel(r.slug)) : h("strong", {}, formulaLabel(r.slug)),
+            h("span", { class: "tag " + (r.rate >= 0.5 ? "bad" : r.rate > 0 ? "" : "ok") }, pct + "% missed")
+          ),
+          h("div", { class: "progress", "aria-hidden": "true" }, h("i", { style: "width:" + pct + "%" })),
+          h("p", { class: "meta" }, r.wrong + " missed, " + r.right + " right")
+        );
+      })) : null,
+      h("div", { class: "actions" },
+        h("button", { type: "button", class: "btn primary", disabled: taggedN ? null : true, onclick: weakFormulaDrill },
+          rows.length ? "Practice weak formulas" : "Start formula practice"),
+        rows.length ? h("button", { type: "button", class: "btn ghost small", onclick: function () {
+          if (!window.confirm("Clear the formula miss rates on this device?")) return;
+          storageSet(FORMULA_KEY, {});
+          render();
+        } }, "Reset formula stats") : null
+      ),
+      h("p", { class: "meta" }, "Practice sets lean toward the formulas you miss most. They follow the Level and Domain chips and the Length setting on the drills page (All means 25).")
+    );
+  }
+  function explanationEl(q) {
+    return h("p", { class: "expl" }, q.explanation);
   }
   function authUser() {
     if (!window.NetaAuth || typeof window.NetaAuth.user !== "function") return "";
@@ -620,14 +796,15 @@
     state._finishing = false;
   }
 
-  function startDrill(mode, questions) {
+  function startDrill(mode, questions, opts) {
     var list = questions.slice();
     var count = list.length;
+    var ordered = !!(opts && opts.ordered);
     if (mode === "timed") {
       var n = Math.min(25, list.length);
       list = shuffle(list).slice(0, n);
       count = list.length;
-    } else if (mode === "practice") {
+    } else if (mode === "practice" && !ordered) {
       list = shuffle(list);
       if (state.practiceCount !== "all") {
         list = list.slice(0, Math.min(Number(state.practiceCount) || list.length, list.length));
@@ -646,12 +823,13 @@
       index: 0,
       startedAt: Date.now(),
       endsAt: mode === "timed" ? Date.now() + seconds * 1000 : null,
+      focus: opts && opts.focus ? opts.focus : null,
       filters: JSON.parse(JSON.stringify(state.filters)),
       settings: {
         levels: state.filters.levels.slice(),
         domains: state.filters.domains.slice(),
         topics: state.filters.topics.slice(),
-        length: mode === "practice" ? state.practiceCount : (mode === "timed" ? String(count) : "missed")
+        length: mode === "practice" ? (ordered ? String(count) : state.practiceCount) : (mode === "timed" ? String(count) : "missed")
       }
     };
     saveSession(session);
@@ -1476,6 +1654,7 @@
           h("a", { class: "btn ghost", href: "#/mock" }, "Mock exam")
         )
       ),
+      weakFormulasPanel(6),
       h("div", { class: "stats", style: "margin-top:14px" },
         h("div", { class: "stat" }, h("b", {}, String(b.questions.length)), h("span", {}, "Questions in the bank")),
         h("div", { class: "stat" }, h("b", {}, seenN ? Math.round(100 * correctN / seenN) + "%" : "—"), h("span", {}, seenN + " answered on this device")),
@@ -2185,7 +2364,7 @@
             h("p", {}, q.question),
             h("p", {}, "Your answer: " + yours),
             h("p", {}, "Correct answer: " + q.choices[q.answer]),
-            h("p", {}, q.explanation),
+            explanationEl(q),
             h("p", { class: "ref" }, q.reference),
             q.kb ? h("p", {}, h("a", { href: studyHref(q.kb) }, "Study this section")) : null,
             link ? h("p", {}, h("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, "Learn more")) : null
@@ -2236,7 +2415,7 @@
     var bar = h("div", { class: "progress" }, h("i", { style: "width:" + Math.round((session.index + (revealed ? 1 : 0)) / total * 100) + "%" }));
     var head = h("div", { class: "q-top" },
       h("div", { class: "row", style: "justify-content:space-between" },
-        h("span", { class: "meta" }, (session.mode === "timed" ? "Timed" : session.mode === "missed" ? "Missed review" : "Practice") + " · " + (session.index + 1) + " / " + total),
+        h("span", { class: "meta" }, (session.mode === "timed" ? "Timed" : session.mode === "missed" ? "Missed review" : session.focus === "formulas" ? "Weak formulas" : "Practice") + " · " + (session.index + 1) + " / " + total),
         session.endsAt ? h("span", { class: "timer", id: "timer" }, "—") : null
       ),
       bar,
@@ -2270,10 +2449,11 @@
         h("div", { class: "tags" },
           h("span", { class: "tag level" }, levelLabel(q.level)),
           h("span", { class: "tag domain" }, domainLabel(q.domain)),
-          h("span", { class: "tag topic" }, topicTitle(q.topic))
+          h("span", { class: "tag topic" }, topicTitle(q.topic)),
+          q.formula ? h("span", { class: "tag topic" }, "Formula: " + formulaLabel(q.formula)) : null
         ),
         h("h3", {}, ok ? "Correct" : "Not quite"),
-        h("p", {}, q.explanation),
+        explanationEl(q),
         h("p", { class: "ref" }, "Reference: " + q.reference),
         q.kb ? h("p", {}, h("a", { href: studyHref(q.kb) }, "Study this section")) : null,
         link ? h("p", {}, h("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, "Learn more")) : null,
@@ -2377,7 +2557,7 @@
             h("p", {}, q.question),
             h("p", {}, "Your answer: " + yours),
             h("p", {}, "Answer: " + q.choices[q.answer]),
-            h("p", {}, q.explanation),
+            explanationEl(q),
             h("p", { class: "ref" }, q.reference),
             q.kb ? h("p", {}, h("a", { href: studyHref(q.kb) }, "Study")) : null
           );
@@ -2437,6 +2617,7 @@
       var article = h("article", { class: "study panel" });
       article.innerHTML = window.NetaMd.render(text);
       app.append(article);
+      if (/^formulas-level-/.test(file) && state.bank) app.append(weakFormulasPanel(5));
       if (anchor) {
         var node = document.getElementById(anchor);
         if (node) node.scrollIntoView();

@@ -265,7 +265,8 @@
       "100 ft from the rod, next to the current probe"
     ],
     "answer": 0,
-    "explanation": "The 62% rule puts the potential probe at roughly 0.618 of the rod-to-current-probe distance, measured from the electrode under test, when both probes are on the same side. 0.62 \u00d7 100 ft is about 62 ft. Measuring from the current probe end (38 ft) is the classic mix-up.",
+    "explanation": "Formula: potential probe distance = 0.62 × rod-to-current-probe distance, measured from the rod.\n1. 0.62 × 100 ft = 62 ft from the rod.\nAnswer: 62 ft from the rod.\nWatch out: Measuring 62 ft from the current probe (38 ft from the rod) is the classic mix-up.",
+    "formula": "ground-testing",
     "reference": "IEEE 81-2012, 8.2.2.4 and 8.2.2.4.1",
     "verified": true,
     "kb": "grounding.md#fop"
@@ -319,7 +320,8 @@
       "188 \u03a9\u00b7m"
     ],
     "answer": 0,
-    "explanation": "With shallow probes the Wenner formula reduces to \u03c1 = 2\u03c0aR. 2 \u00d7 3.1416 \u00d7 3 m \u00d7 5 \u03a9 \u2248 94 \u03a9\u00b7m. Leaving out the 2 gives 47, and leaving out \u03c0 gives roughly 30. The result is the average resistivity to a depth of about a.",
+    "explanation": "Formula: ρ = 2π × a × R (shallow probes).\n1. ρ = 2 × 3.1416 × 3 m × 5 Ω.\n2. ρ = 94.2 Ω·m.\nAnswer: 94 Ω·m.\nWatch out: Leaving out the 2 gives 47, and leaving out π gives about 30.",
+    "formula": "ground-testing",
     "reference": "IEEE 81-2012, 7.2.3, Equation (3)",
     "verified": true,
     "kb": "grounding.md#fop"
@@ -391,7 +393,8 @@
       "52 \u03a9"
     ],
     "answer": 2,
-    "explanation": "Each reading is the sum of two electrode resistances, so solving the three equations gives r1 = (r12 + r13 \u2212 r23) / 2 = (30 + 34 \u2212 40) / 2 = 12 \u03a9. If the electrodes are too close together, mutual resistance can produce nonsense such as zero or negative answers.",
+    "explanation": "Formula: r1 = (r12 + r13 − r23) ÷ 2.\n1. r12 + r13 − r23 = 30 Ω + 34 Ω − 40 Ω = 24 Ω.\n2. r1 = 24 Ω ÷ 2 = 12 Ω.\nAnswer: 12 Ω.\nWatch out: If the electrodes are too close, mutual resistance can give zero or negative answers.",
+    "formula": "ground-testing",
     "reference": "IEEE 81-2012, 8.2.2.2, Equation (8)",
     "verified": true,
     "kb": "grounding.md#fop"
@@ -463,7 +466,8 @@
       "0.6 \u03a9"
     ],
     "answer": 0,
-    "explanation": "Size the resistor from the line-to-neutral voltage: R = Vln / Ig. 4160 / \u221a3 \u2248 2402 V, and 2402 / 400 \u2248 6.0 \u03a9. Using the line-to-line voltage gives 10.4 \u03a9, which lets less current flow than intended.",
+    "explanation": "Formula: R = V_LN ÷ I_G.\n1. V_LN = 4,160 V ÷ 1.732 = 2,402 V.\n2. R = 2,402 V ÷ 400 A = 6.0 Ω.\nAnswer: 6.0 Ω.\nWatch out: Using the line-to-line voltage gives 10.4 Ω, which limits the current below the target.",
+    "formula": "ground-fault-current",
     "reference": "IEEE 142-2007, 1.4.3.2",
     "verified": true,
     "kb": "grounding.md#gfp"
@@ -589,7 +593,8 @@
       "5000 V"
     ],
     "answer": 0,
-    "explanation": "Ground potential rise is the maximum grid current times the grid resistance: 5000 A \u00d7 0.4 \u03a9 = 2000 V relative to remote earth. Source: IEEE 80-2013, 8.1 (definition of GPR).",
+    "explanation": "Formula: GPR = I_grid × R_grid.\n1. 5,000 A × 0.4 Ω = 2,000 V relative to remote earth.\nAnswer: 2000 V.\nSource: IEEE 80-2013, 8.1 (definition of GPR).",
+    "formula": "ohms-law",
     "reference": "IEEE 80-2013, 8.1",
     "verified": true,
     "kb": "grounding.md#limits"
@@ -625,7 +630,8 @@
       "About 271 V"
     ],
     "answer": 0,
-    "explanation": "Etouch50 = (1000 + 1.5\u00b7Cs\u00b7\u03c1s) \u00d7 0.116 / \u221ats. With no surface layer, Cs = 1 and \u03c1s = soil \u03c1. (1000 + 150) \u00d7 0.116 / 0.707 \u2248 189 V. Source: IEEE 80-2013, 8.4, Equation (32).",
+    "explanation": "Formula: E_touch50 = (1000 + 1.5 × Cs × ρs) × 0.116 ÷ √t.\n1. No surface layer, so Cs = 1 and ρs = 100 Ω·m.\n2. 1000 + 1.5 × 1 × 100 = 1,150 Ω.\n3. 1,150 × 0.116 = 133.4 V·√s.\n4. √0.5 s = 0.707.\n5. 133.4 ÷ 0.707 = 189 V.\nAnswer: About 189 V.\nSource: IEEE 80-2013, 8.4, Equation (32).",
+    "formula": "ground-testing",
     "reference": "IEEE 80-2013, 8.4, Equation (32)",
     "verified": true,
     "kb": "grounding.md#limits"
@@ -643,7 +649,8 @@
       "It is ignored"
     ],
     "answer": 0,
-    "explanation": "For metal-to-metal contact, foot resistance drops out (\u03c1s = 0), so the circuit is just the body's 1000 \u03a9. At 0.5 s and 50 kg, that's 1000 \u00d7 0.116 / 0.707 \u2248 164 V. Source: IEEE 80-2013, 7.1 and 8.4.",
+    "explanation": "Formula: E_touch50 = (1000 + 1.5 × Cs × ρs) × 0.116 ÷ √t, with ρs = 0 for metal-to-metal contact.\n1. Only the 1000 Ω body resistance remains.\n2. 1000 × 0.116 = 116 V·√s.\n3. √0.5 s = 0.707.\n4. 116 ÷ 0.707 = 164 V, the lowest of the touch limits.\nSource: IEEE 80-2013, 7.1 and 8.4.",
+    "formula": "ground-testing",
     "reference": "IEEE 80-2013, 7.1 and 8.4",
     "verified": true,
     "kb": "grounding.md#limits"
@@ -697,7 +704,8 @@
       "188 \u03a9\u00b7m"
     ],
     "answer": 2,
-    "explanation": "With probes no deeper than a tenth of the spacing, IEEE 81 simplifies the Wenner equation to \u03c1 = 2\u03c0aR = 2\u03c0 \u00d7 10 \u00d7 1.5 = 94 \u03a9\u00b7m. 188 \u03a9\u00b7m uses 4\u03c0aR, the deep-probe form, without its correction terms. Source: IEEE 81-2012, 7.2.3, Equation (3).",
+    "explanation": "Formula: ρ = 2π × a × R (probes no deeper than a tenth of the spacing).\n1. ρ = 2π × 10 m × 1.5 Ω.\n2. ρ = 94.2 Ω·m.\nAnswer: 94 Ω·m.\nWatch out: 188 Ω·m uses 4πaR, the deep-probe form, without its correction terms.\nSource: IEEE 81-2012, 7.2.3, Equation (3).",
+    "formula": "ground-testing",
     "reference": "IEEE 81-2012, 7.2.3, Equation (3)",
     "verified": true,
     "kb": "grounding.md#soil"
@@ -769,7 +777,8 @@
       "1.25"
     ],
     "answer": 3,
-    "explanation": "\u03bc = (R3 \u2212 R2) / (R2 \u2212 R1) = (2.9 \u2212 2.4) / (2.4 \u2212 2.0) = 0.5 / 0.4 = 1.25. You then look up the true potential-probe position for that \u03bc in the IEEE 81 table and take the reading there. Source: IEEE 81-2012, 8.2.2.4 (slope method).",
+    "explanation": "Formula: μ = (R3 − R2) ÷ (R2 − R1).\n1. R3 − R2 = 2.9 Ω − 2.4 Ω = 0.5 Ω.\n2. R2 − R1 = 2.4 Ω − 2.0 Ω = 0.4 Ω.\n3. μ = 0.5 ÷ 0.4 = 1.25.\n4. Then look up the potential-probe position for that μ in the method's table and read there.\nAnswer: 1.25.\nSource: IEEE 81-2012, 8.2.2.4 (slope method).",
+    "formula": "ground-testing",
     "reference": "IEEE 81-2012, 8.2.2.4 (slope method)",
     "verified": true,
     "kb": "grounding.md#fop-field"
@@ -967,7 +976,8 @@
       "240,000 ohms"
     ],
     "answer": 1,
-    "explanation": "Each energized line is grounded in turn through a resistor of 200 ohms per volt of measured line voltage: 200 \u00d7 120 = 24,000 ohms. Both the light and the audible alarm must work. Repeat this after repairs or renovation of the distribution system. Source: NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4.",
+    "explanation": "Formula: resistor = 200 Ω per volt × measured line voltage.\n1. 200 Ω/V × 120 V = 24,000 Ω.\nAnswer: 24,000 ohms (200 × the measured line voltage).\nSource: NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4.",
+    "formula": "unit-conversion",
     "reference": "NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4 (background: not on the ETT reference list)",
     "verified": true,
     "kb": "life-safety.md#isolated-power"
@@ -1057,7 +1067,8 @@
       "As close as possible"
     ],
     "answer": 0,
-    "explanation": "When it can be done, connected rods sit no closer than their driven depths added together: 10 + 10 = 20 ft. Closer rods share the same soil and add little. Source: NFPA 780-2026, 4.12.2.5.",
+    "explanation": "Formula: minimum spacing = sum of the driven depths.\n1. 10 ft + 10 ft = 20 ft.\nSource: NFPA 780-2026, 4.12.2.5.",
+    "formula": "unit-conversion",
     "reference": "NFPA 780-2026, 4.12.2.5 (background: not on the ETT reference list)",
     "verified": true,
     "kb": "life-safety.md#lightning"
@@ -1255,7 +1266,8 @@
       "About 151 A"
     ],
     "answer": 0,
-    "explanation": "A line-to-ground fault is driven by the line-to-neutral voltage, 480 / \u221a3 = 277.1 V. I = 277.1 / 5.5 = 50.4 A. 87.3 A divides the 480 V line-to-line voltage by the resistance, which is high by a factor of \u221a3. 29.1 A divides by \u221a3 a second time. 151 A multiplies the right answer by 3, which mixes up the residual relationship 3 \u00d7 I\u2080 with the fault current itself. A residual relay on a 400:5 CT with a 0.5 A secondary pickup would operate at 40 A primary, so 50.4 A is above it.",
+    "explanation": "Formula: I_G = V_LN ÷ R_G, with V_LN = V_LL ÷ √3.\n1. V_LN = 480 V ÷ 1.732 = 277.1 V.\n2. I_G = 277.1 V ÷ 5.5 Ω = 50.4 A.\nAnswer: About 50.4 A.\nWatch out: 87.3 A uses 480 V directly, high by √3. 29.1 A divides by √3 twice. 151 A multiplies by 3, which mixes up 3 × I₀ with the fault current itself. A residual relay on a 400:5 CT with a 0.5 A secondary pickup operates at 40 A primary, so 50.4 A is above it.",
+    "formula": "ground-fault-current",
     "reference": "Engineering fundamentals (line-to-ground fault, V_LN / R)",
     "verified": true,
     "kb": "formulas-level-3.md#f3-ground"

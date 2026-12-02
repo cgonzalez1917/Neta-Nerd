@@ -210,7 +210,8 @@
       "37.5 kV"
     ],
     "answer": 1,
-    "explanation": "Field power-frequency withstand on metal-clad gear is limited to 75% of the factory value: 0.75 \u00d7 36 = 27 kV. 37.5 kV is the separate dc field value for this class. Source: ANSI/NETA ATS-2025 7.1.1.B.3 and Table 100.2 note 1; ref. IEEE C37.20.2-2025, 6.4 and Table 1.",
+    "explanation": "Formula: field test voltage ≤ percent × factory test voltage.\n1. 75% = 0.75.\n2. 0.75 × 36 kV = 27 kV.\nAnswer: 27 kV.\nWatch out: 37.5 kV is the separate dc field value for this class.\nSource: ANSI/NETA ATS-2025 7.1.1.B.3 and Table 100.2 note 1; ref. IEEE C37.20.2-2025, 6.4 and Table 1.",
+    "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.1.1.B.3 and Table 100.2 note 1; ref. IEEE C37.20.2-2025, 6.4 and Table 1",
     "verified": true,
     "kb": "apparatus.md#switchgear"

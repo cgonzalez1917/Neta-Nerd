@@ -282,7 +282,8 @@
       "30 kA"
     ],
     "answer": 1,
-    "explanation": "Gill models the let-through as a triangle, whose rms is the peak divided by \u221a3, not by \u221a2. 30 \u00f7 1.732 \u2248 17.3 kA. Using 0.707 would overstate it at 21.2 kA. Source: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (triangular wave).",
+    "explanation": "Formula: for a triangular wave, rms = peak ÷ √3.\n1. 30 kA ÷ 1.732 = 17.3 kA.\nAnswer: 17.3 kA.\nWatch out: Dividing by √2 (using 0.707) would overstate it at 21.2 kA.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (triangular wave).",
+    "formula": "ac-peak-rms",
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (triangular wave)",
     "verified": true,
     "kb": "apparatus.md#fuse-ratings"
@@ -300,7 +301,8 @@
       "48 kA"
     ],
     "answer": 3,
-    "explanation": "1.4 \u00d7 1.7 \u2248 2.4 times the symmetrical rms. 20 \u00d7 2.4 = 48 kA. A current-limiting fuse clears before the current reaches that peak. Source: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (first half-cycle current).",
+    "explanation": "Formula: peak = 1.4 × 1.7 × I_sym.\n1. Multiplier: 1.4 × 1.7 = 2.38, about 2.4.\n2. 20 kA × 2.4 = 48 kA.\nAnswer: 48 kA.\nWatch out: A current-limiting fuse clears before the current reaches that peak.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (first half-cycle current).",
+    "formula": "xr-offset",
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (first half-cycle current)",
     "verified": true,
     "kb": "apparatus.md#fuse-ratings"
@@ -318,7 +320,8 @@
       "Acceptable: the limit is 50% of the lowest"
     ],
     "answer": 0,
-    "explanation": "ATS has you investigate fuse resistances that deviate from each other by more than 15%. 0.60 \u00f7 0.50 = 1.20. The 50% rule is for contact and bolted-connection resistance, not fuses. Source: ANSI/NETA ATS-2025, 7.5.1.1.B.4 and D.4.",
+    "explanation": "Formula: ratio = highest ÷ lowest, compared with the allowed spread.\n1. 0.60 mΩ ÷ 0.50 mΩ = 1.20, which is 20% above the lowest.\n2. The spread allowed between fuses is 15%, and 20% is over it, so investigate the 0.60 mΩ fuse.\nWatch out: The 50% rule is for contact and bolted-connection resistance, not fuses.\nSource: ANSI/NETA ATS-2025, 7.5.1.1.B.4 and D.4.",
+    "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025, 7.5.1.1.B.4 and D.4",
     "verified": true,
     "kb": "apparatus.md#switch-values"

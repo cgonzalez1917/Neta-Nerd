@@ -1653,7 +1653,8 @@
       "0.100 s"
     ],
     "answer": 2,
-    "explanation": "When only the average melt curve is available, add 10% of the time plus 0.004 s: 0.050 \u00d7 1.10 + 0.004 = 0.059 s. If a total-clearing curve exists, use that curve instead. Source: ANSI/NETA ATS-2025 6.3 item 6; ref. IEEE 1584-2018, 6.9.2.",
+    "explanation": "Formula: total clearing time ≈ 1.10 × average melt time + 0.004 s.\n1. 1.10 × 0.050 s = 0.055 s.\n2. 0.055 s + 0.004 s = 0.059 s.\nAnswer: 0.059 s.\nWatch out: If a total-clearing curve exists, use that curve instead.\nSource: ANSI/NETA ATS-2025 6.3 item 6; ref. IEEE 1584-2018, 6.9.2.",
+    "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 6.3 item 6; ref. IEEE 1584-2018, 6.9.2",
     "verified": true,
     "kb": "safety.md#arc-flash"
@@ -2607,7 +2608,8 @@
       "200 ft\u00b3 for either"
     ],
     "answer": 1,
-    "explanation": "Before energizing, at least 4 times the enclosure volume in protective gas flows through, or ten for rotating machines, while keeping 25 Pa. 4 \u00d7 20 = 80 ft\u00b3 and 10 \u00d7 20 = 200 ft\u00b3. Source: NFPA 496-2027, 5.4.1 to 5.4.2 and 5.5.1 to 5.5.1.1.",
+    "explanation": "Formula: purge gas volume = number of volume changes × enclosure volume.\n1. Control panel: 4 × 20 ft³ = 80 ft³.\n2. Motor (rotating machine): 10 × 20 ft³ = 200 ft³.\nWatch out: The enclosure also has to keep its positive pressure during the purge.\nSource: NFPA 496-2027, 5.4.1 to 5.4.2 and 5.5.1 to 5.5.1.1.",
+    "formula": "unit-conversion",
     "reference": "NFPA 496-2027, 5.4.1 to 5.4.2 and 5.5.1 to 5.5.1.1 (background: not on the ETT reference list)",
     "verified": true,
     "kb": "life-safety.md#purged-enclosures"

@@ -63,7 +63,7 @@ Do not add a build step, a framework, or a dependency. The site is static files.
 
 ## 3. Question schema
 
-Each topic file is a JSON array. One object is one question. Fields the validator does not list are rejected. `link` and the five photo fields (`image`, `image_width`, `image_height`, `image_alt`, `image_credit`) are the only optional fields.
+Each topic file is a JSON array. One object is one question. Fields the validator does not list are rejected. `link`, `formula`, and the five photo fields (`image`, `image_width`, `image_height`, `image_alt`, `image_credit`) are the only optional fields.
 
 ```json
 {
@@ -90,11 +90,12 @@ Each topic file is a JSON array. One object is one question. Fields the validato
 | `question` | yes | Plain text. No HTML. |
 | `choices` | yes | 2 to 6 unique non-empty strings. Four is normal. |
 | `answer` | yes | Integer index into `choices`, starting at 0. |
-| `explanation` | yes | Teach the idea. The site shuffles choices, so do not write “choice B”. |
+| `explanation` | yes | Teach the idea. The site shuffles choices, so do not write “choice B”. Line breaks (`\n`) show as line breaks. For a calculation question, write the formula, then numbered steps with units carried through (`1. 480 V ÷ 1.732 = 277 V.`), then `Answer:` and a `Watch out:` line for the usual slip. |
 | `reference` | yes | The citation. See the formats below. Non-empty string. |
 | `verified` | yes | Boolean. `true` only after you checked the deciding fact in a source you were allowed to read. Otherwise `false`. |
 | `kb` | yes | `file.md#anchor`. The file is under `knowledge/`, and that file contains `{#anchor}`. |
 | `link` | no | Optional `https` URL with no spaces, usually a public article. Omit the field. Do not set it to `""`. Shown as “Learn more”. |
+| `formula` | no | Calculation questions only. A short stable lowercase slug that names the formula being tested, such as `ohms-law`, `three-phase-power`, `ct-ratio`, or `percent-impedance-fault-current`. Letters, digits, and single hyphens, 40 characters at most. The site keeps right and wrong counts per slug on the device and lists the most-missed formulas on the drills page. Reuse an existing slug when one fits (search `"formula"` in `questions/`). To label a new slug, add it to `FORMULA_INFO` in `js/app.js`; an unlabeled slug still works and shows its words. Omit the field on questions with no calculation. |
 | `image` | no | Photo shown above the stem in practice, timed quiz, mock exam, and the review lists. Repo path `img/questions/<lowercase-name>.webp`. Set all five photo fields or none. |
 | `image_width`, `image_height` | with `image` | The file's real pixel size. The validator reads the WebP and fails on a mismatch. The page uses them to reserve space. |
 | `image_alt` | with `image` | Describe what is visible (shape, color, doors, terminals) without naming the answer. |

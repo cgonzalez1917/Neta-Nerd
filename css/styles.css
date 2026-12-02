@@ -250,3 +250,9 @@ h2 { font-size: 1.25rem; margin: 0 0 8px; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto; }
 }
+
+/* Step-by-step explanations keep their line breaks. */
+.expl { white-space: pre-line; }
+/* Weak formulas panel. */
+.weak-list .progress { margin: 6px 0 2px; }
+.weak-list a, .weak-list strong { overflow-wrap: anywhere; }

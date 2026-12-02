@@ -499,7 +499,8 @@
       "2.0, which meets the 2.0 minimum"
     ],
     "answer": 3,
-    "explanation": "PI = 10-minute reading / 1-minute reading = 1,900 / 950 = 2.0. ATS says not less than 2.0, so exactly 2.0 passes. Dividing the other way gives 0.5. Source: ANSI/NETA ATS-2025 7.15.1.B.2 and 7.15.1.D.2; IEEE 43-2013, 5.4.",
+    "explanation": "Formula: PI = IR at 10 min ÷ IR at 1 min.\n1. 1,900 MΩ ÷ 950 MΩ = 2.0.\n2. The minimum is 2.0, and 2.0 is not less than 2.0, so it meets it.\nAnswer: 2.0, which meets the 2.0 minimum.\nWatch out: Dividing the other way gives 0.5.\nSource: ANSI/NETA ATS-2025 7.15.1.B.2 and 7.15.1.D.2; IEEE 43-2013, 5.4.",
+    "formula": "pi-dar",
     "reference": "ANSI/NETA ATS-2025 7.15.1.B.2 and 7.15.1.D.2; IEEE 43-2013, 5.4",
     "verified": true,
     "kb": "insulation.md#pi-dar"
@@ -553,7 +554,8 @@
       "At least 40 minutes, four times the voltage-application time"
     ],
     "answer": 3,
-    "explanation": "IEEE 43 recommends a minimum discharge (grounding) time of four times the time voltage was applied. Ten minutes of test means at least forty minutes grounded, and the test isn't over until there's no measurable voltage. Source: IEEE 43-2013, 4 and 6.5.",
+    "explanation": "Formula: grounded time ≥ 4 × voltage-application time.\n1. 4 × 10 min = 40 min.\nWatch out: The test is not over until there is no measurable voltage.\nSource: IEEE 43-2013, 4 and 6.5.",
+    "formula": "unit-conversion",
     "reference": "IEEE 43-2013, 4 and 6.5",
     "verified": true,
     "kb": "insulation.md#discharge"
@@ -787,7 +789,8 @@
       "0.5 G\u03a9"
     ],
     "answer": 2,
-    "explanation": "Insulation resistance falls as the winding warms. Going from 30 \u00b0C up to 40 \u00b0C is one 10 \u00b0C step, so the reading is multiplied by 0.5: 2.0 \u00d7 0.5 = 1.0 G\u03a9. The correction factor is 0.5, not 2. 4.0 G\u03a9 doubles the reading, which is the correction for a winding that was hotter than the reference. 2.0 G\u03a9 applies no correction. 0.5 G\u03a9 halves twice, which would be a 20 \u00b0C step. This halving rule is the one IEEE 43 gives for thermoplastic insulation; thermosetting insulation uses a gentler factor, so use the equation for the insulation system in the machine at hand.",
+    "explanation": "Formula: halving rule, IR at reference = IR read × 0.5^(ΔT ÷ 10 °C), for reference above the test temperature.\n1. ΔT = 40 °C − 30 °C = 10 °C, which is one halving step.\n2. 2.0 GΩ × 0.5 = 1.0 GΩ.\nAnswer: 1.0 GΩ.\nWatch out: 4.0 GΩ is the correction for a winding that was hotter than the reference. 0.5 GΩ halves twice. This is the thermoplastic rule. Use the factor for the insulation system in the machine.",
+    "formula": "ir-temperature-correction",
     "reference": "IEEE 43-2013, 6.3.3.1 (thermoplastic insulation correction) and Table 2",
     "verified": true,
     "kb": "formulas-level-2.md#f2-ir"
