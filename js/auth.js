@@ -11,6 +11,7 @@
   };
   var PROGRESS_PREFIX = "neta_progress_v1:";
   var current = "";
+  var known = false;
   var epoch = 0;
   var listeners = [];
   var who = "";
@@ -66,20 +67,11 @@
     measureHeader();
   }
 
-  function setHidden(node, hide) {
-    if (!node) return;
-    if (hide) node.setAttribute("hidden", "");
-    else node.removeAttribute("hidden");
-  }
-
   function paintNav() {
     var signed = !!current;
     document.body.classList.toggle("is-signed-in", signed);
     var extras = document.querySelectorAll(".nav-extra");
     for (var i = 0; i < extras.length; i++) extras[i].hidden = !signed;
-    /* SVG has no HTML hidden property, so the attribute has to be set by hand. */
-    setHidden(document.querySelector(".lock-closed"), signed);
-    setHidden(document.querySelector(".lock-open"), !signed);
     measureHeader();
   }
 
@@ -90,9 +82,11 @@
 
   function applyUser(next) {
     var prev = current;
+    var first = !known;
+    known = true;
     current = next === "angelo" || next === "cristian" ? next : "";
     paint();
-    if (prev === current) return;
+    if (!first && prev === current) return;
     listeners.slice().forEach(function (fn) {
       try { fn(current); } catch (e) { /* a view error should not break sign-in */ }
     });
@@ -433,6 +427,7 @@
 
   window.NetaAuth = {
     user: function () { return current; },
+    ready: function () { return known; },
     open: open,
     onChange: function (fn) { if (typeof fn === "function") listeners.push(fn); },
     logMiss: logMiss,

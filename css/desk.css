@@ -44,8 +44,6 @@
   color: var(--cyan);
   border-bottom-color: var(--cyan);
 }
-.lock-ico { width: 13px; height: 13px; flex: none; }
-
 /* The study column is transparent, so the fixed phase drawing shows
    through the words. This menu makes the header 40px taller and that
    slid the drawing up across the study text. On study routes only,
@@ -352,13 +350,6 @@ a.jump:hover { border-color: var(--cyan); color: var(--cyan); }
 .tool-field li { margin: 0 0 6px; overflow-wrap: break-word; }
 
 .soon { max-width: 42rem; }
-.soon-lock svg {
-  width: 40px;
-  height: 40px;
-  display: block;
-  color: var(--cyan);
-  margin-bottom: 8px;
-}
 .soon p { margin: 0; color: var(--text-dim); max-width: 42ch; }
 
 @media (max-width: 640px) {
@@ -367,7 +358,6 @@ a.jump:hover { border-color: var(--cyan); color: var(--cyan); }
     letter-spacing: 0.06em;
     gap: 4px;
   }
-  .lock-ico { width: 12px; height: 12px; }
   .desk,
   .tool-grid { grid-template-columns: 1fr; }
   .title-row { align-items: flex-start; }

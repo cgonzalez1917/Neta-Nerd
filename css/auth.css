@@ -2,11 +2,7 @@
    Colors, square corners, and the phase canvas stay as they are. */
 
 .nav-extra[hidden],
-.lock-closed[hidden],
-.lock-open[hidden],
 .auth-layer[hidden] { display: none !important; }
-
-.lock-open { color: var(--cyan); }
 
 .header-in { flex-wrap: nowrap; }
 .header-side {

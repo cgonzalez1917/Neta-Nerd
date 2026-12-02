@@ -1245,7 +1245,6 @@
     { no: "24-1102", name: "Example Switchgear Shop" },
     { no: "25-0031", name: "Example Campus Service" }
   ];
-  var LOCK_SVG = '<svg class="lock-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   var TUTOR_PROMPTS = [
     "Walk through the setup for an insulation-resistance test on a feeder, and name the book I should check the limit in.",
     "What should I look at before a contact-resistance test on a breaker?",
@@ -1280,20 +1279,6 @@
     );
   }
 
-  function signInGate(copy) {
-    return h("div", { class: "panel gate" },
-      h("div", { class: "soon-lock", html: LOCK_SVG }),
-      h("p", {}, copy),
-      h("div", { class: "actions" },
-        h("button", {
-          type: "button",
-          class: "btn primary",
-          onclick: function () { if (window.NetaAuth) window.NetaAuth.open(); }
-        }, "Sign in")
-      )
-    );
-  }
-
   function renderManuals() {
     document.title = "Manuals · Neta Nerd";
     var user = authUser();
@@ -1302,44 +1287,31 @@
       h("h1", {}, "Manuals"),
       h("div", { class: "panel soon" },
         h("h2", {}, "Open library"),
-        h("p", {}, "Public equipment manuals and guides — open to everyone, no sign-in needed. Coming soon.")
-      ),
-      user ? h("div", { class: "panel", style: "margin-top:14px" },
-        h("h2", {}, "Job numbers"),
-        h("p", {}, "Shared by Angelo and Cristian."),
-        h("p", { class: "meta" }, "Example entries only. Not a client record."),
-        h("ul", { class: "job-list" }, JOB_EXAMPLES.map(function (job) {
-          return h("li", {},
-            h("span", { class: "job-no" }, "#" + job.no),
-            h("span", {}, job.name)
-          );
-        }))
-      ) : h("div", { class: "panel", style: "margin-top:14px" },
-        h("h2", {}, "Job numbers"),
-        h("div", { class: "soon-lock", html: LOCK_SVG }),
-        h("p", {}, "Shared between Angelo and Cristian. Sign in to open the job-number shelf."),
-        h("div", { class: "actions" },
-          h("button", {
-            type: "button",
-            class: "btn primary",
-            onclick: function () { if (window.NetaAuth) window.NetaAuth.open(); }
-          }, "Sign in")
-        )
+        h("p", {}, "Public equipment manuals and guides. Coming soon.")
       )
     );
+    if (!user) return;
+    app.append(h("div", { class: "panel", style: "margin-top:14px" },
+      h("h2", {}, "Job numbers"),
+      h("p", {}, "Shared by Angelo and Cristian."),
+      h("p", { class: "meta" }, "Example entries only. Not a client record."),
+      h("ul", { class: "job-list" }, JOB_EXAMPLES.map(function (job) {
+        return h("li", {},
+          h("span", { class: "job-no" }, "#" + job.no),
+          h("span", {}, job.name)
+        );
+      }))
+    ));
   }
 
   function renderTutor() {
-    document.title = "Tutor · Neta Nerd";
     var user = authUser();
+    if (!user) return;
+    document.title = "Tutor · Neta Nerd";
     app.append(
       h("p", { class: "kicker" }, "Tutor"),
       h("h1", {}, "Study tutor")
     );
-    if (!user) {
-      app.append(signInGate("Sign in to open the study tutor."));
-      return;
-    }
     var box = h("textarea", {
       "aria-label": "Study question",
       placeholder: "Ask a study question",
@@ -1390,16 +1362,13 @@
   }
 
   function renderProgress() {
-    document.title = "Progress · Neta Nerd";
     var user = authUser();
+    if (!user) return;
+    document.title = "Progress · Neta Nerd";
     app.append(
       h("p", { class: "kicker" }, "Progress"),
-      h("h1", {}, user ? personName(user) + "'s progress" : "Progress")
+      h("h1", {}, personName(user) + "'s progress")
     );
-    if (!user) {
-      app.append(signInGate("Sign in to open your missed-question log."));
-      return;
-    }
     var rows = window.NetaAuth.listMisses();
     var openRows = rows.filter(function (row) { return !row.resolved && state.bank.byId[row.id]; });
     app.append(
@@ -2515,10 +2484,22 @@
     if (header) document.documentElement.style.setProperty("--header-stack", header.offsetHeight + "px");
   }
 
+  function holdPrivate(path) {
+    if (path !== "/tutor" && path !== "/progress") return false;
+    var auth = window.NetaAuth;
+    if (auth && typeof auth.ready === "function" && !auth.ready()) return true;
+    if (!authUser()) {
+      location.hash = "#/";
+      return true;
+    }
+    return false;
+  }
+
   function render() {
     if (state._timer) { clearInterval(state._timer); state._timer = null; }
     if (state._key) { document.removeEventListener("keydown", state._key); state._key = null; }
     var path = parseHash();
+    if (holdPrivate(path)) return;
     if (path !== "/progress") state.progressConfirm = false;
     document.body.classList.toggle("exam-driver", path === "/mock/run" && !state.error);
     if (path !== "/mock/run") state.examDialog = null;
