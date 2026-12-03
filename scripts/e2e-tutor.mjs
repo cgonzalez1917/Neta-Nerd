@@ -1,0 +1,616 @@
+/* Headless checks for the signed-in tutor, the webhook round trip, and signed-out stealth.
+   Uses system Chrome through playwright-core. Pins and webhook keys exist only in this process. */
+
+import { randomBytes } from "node:crypto";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { onRequestPost as login } from "../functions/api/auth/login.js";
+import { onRequestGet as me } from "../functions/api/auth/me.js";
+import { onRequestPost as logout } from "../functions/api/auth/logout.js";
+import { pbkdf2HashPin } from "../functions/api/auth/_lib.js";
+import { onRequestPost as ask } from "../functions/api/tutor/ask.js";
+import { onRequestPost as callback } from "../functions/api/tutor/callback.js";
+import { onRequestGet as status } from "../functions/api/tutor/status.js";
+
+const require = createRequire("/tmp/pw/package.json");
+const { chromium } = require("playwright-core");
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const outDir = process.env.ARTIFACTS || "/opt/cursor/artifacts";
+fs.mkdirSync(outDir, { recursive: true });
+
+const CALLBACK_SECRET = "e2e-callback-secret";
+const ANGELO_KEY = "e2e-angelo-key";
+const CRISTIAN_KEY = "e2e-cristian-key";
+const QUESTION = "How should I set up an insulation-resistance test on a feeder?";
+const ANSWER = [
+  "## Check the feeder",
+  "",
+  "Discharge stored energy before the leads go on.",
+  "",
+  "- Open the visible disconnect",
+  "- Record the test voltage",
+  "",
+  "**Verify** the limit in *your* own book.",
+  "",
+  "`meter`",
+  "",
+  "See [the public guide](https://example.com/ir-guide) and [bad](javascript:alert(1)).",
+  "",
+  "<script>alert(1)</script>",
+  "<img src=x onerror=alert(1)>"
+].join("\n");
+
+const viewports = [
+  { name: "2560x1440", width: 2560, height: 1440 },
+  { name: "1280x720", width: 1280, height: 720 },
+  { name: "390x844", width: 390, height: 844 }
+];
+
+const failures = [];
+function fail(message) {
+  failures.push(message);
+  console.error("FAIL " + message);
+}
+
+function randomPin() {
+  return String(100000 + (randomBytes(3).readUIntBE(0, 3) % 900000));
+}
+
+const angeloPin = randomPin();
+const cristianPin = randomPin();
+const pins = { angelo: angeloPin, cristian: cristianPin };
+
+function memoryKv() {
+  const rows = new Map();
+  return {
+    async get(key, type) {
+      const row = rows.get(key);
+      if (!row) return null;
+      if (type === "json") return JSON.parse(JSON.stringify(row.value));
+      return JSON.stringify(row.value);
+    },
+    async put(key, value) {
+      rows.set(key, { value: JSON.parse(value) });
+    }
+  };
+}
+
+const kv = memoryKv();
+const library = {
+  async get(key) {
+    if (key !== "index/chunks.json") return null;
+    const body = {
+      v: 1,
+      chunks: [{
+        id: "field-notes-0001",
+        book: "Field notes",
+        edition: "study",
+        section: "Insulation resistance",
+        page: 4,
+        text: "Set up an insulation-resistance test on a feeder by isolating the cable, discharging stored energy, and reading the test voltage in the instrument manual."
+      }]
+    };
+    return { async json() { return body; }, async text() { return JSON.stringify(body); } };
+  }
+};
+
+let tutorOn = true;
+let lastWebhook = null;
+let port = 0;
+
+const baseEnv = {
+  PIN_HASH_ANGELO: await pbkdf2HashPin(angeloPin),
+  PIN_HASH_CRISTIAN: await pbkdf2HashPin(cristianPin),
+  SESSION_SECRET: randomBytes(32).toString("hex"),
+  TUTOR_JOBS: kv,
+  TUTOR_CALLBACK_SECRET: CALLBACK_SECRET,
+  NETA_LIBRARY: library
+};
+
+function tutorEnv() {
+  const env = Object.assign({}, baseEnv);
+  if (!tutorOn || !port) return env;
+  const hook = "http://127.0.0.1:" + port + "/__mock/webhook";
+  env.TUTOR_WEBHOOK_URL_ANGELO = hook;
+  env.TUTOR_WEBHOOK_KEY_ANGELO = ANGELO_KEY;
+  env.TUTOR_WEBHOOK_URL_CRISTIAN = hook;
+  env.TUTOR_WEBHOOK_KEY_CRISTIAN = CRISTIAN_KEY;
+  return env;
+}
+
+const handlers = {
+  "POST /api/auth/login": login,
+  "GET /api/auth/me": me,
+  "POST /api/auth/logout": logout,
+  "POST /api/tutor/ask": ask,
+  "POST /api/tutor/callback": callback,
+  "GET /api/tutor/status": status
+};
+
+const types = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".ico": "image/x-icon",
+  ".md": "text/markdown; charset=utf-8"
+};
+
+function readBody(req) {
+  return new Promise(function (resolve, reject) {
+    const chunks = [];
+    req.on("data", function (chunk) { chunks.push(chunk); });
+    req.on("end", function () { resolve(Buffer.concat(chunks)); });
+    req.on("error", reject);
+  });
+}
+
+function fileFor(urlPath) {
+  let decoded = "/";
+  try { decoded = decodeURIComponent(urlPath.split("?")[0]); }
+  catch (e) { return null; }
+  const rel = decoded.replace(/^\/+/, "");
+  const full = path.resolve(root, rel || "index.html");
+  if (full !== root && !full.startsWith(root + path.sep)) return null;
+  return full;
+}
+
+function sendFile(res, full) {
+  let stat;
+  try { stat = fs.statSync(full); }
+  catch (e) {
+    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+    res.end("Not found");
+    return;
+  }
+  if (stat.isDirectory()) return sendFile(res, path.join(full, "index.html"));
+  const ext = path.extname(full).toLowerCase();
+  res.writeHead(200, { "content-type": types[ext] || "application/octet-stream", "cache-control": "no-store" });
+  fs.createReadStream(full).pipe(res);
+}
+
+function postCallback(callbackUrl, jobId, excerpts) {
+  const citations = (Array.isArray(excerpts) ? excerpts : []).map(function (row) {
+    return { book: row.book, edition: row.edition, section: row.section, page: row.page };
+  });
+  fetch(callbackUrl, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "authorization": "Bearer " + CALLBACK_SECRET
+    },
+    body: JSON.stringify({ jobId: jobId, answer: ANSWER, citations: citations })
+  }).catch(function (err) { console.error("callback " + err.message); });
+}
+
+const server = http.createServer(async function (req, res) {
+  const url = new URL(req.url || "/", "http://127.0.0.1");
+  try {
+    if (url.pathname === "/__test/config" && req.method === "POST") {
+      const body = JSON.parse((await readBody(req)).toString() || "{}");
+      tutorOn = !!body.tutor;
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(JSON.stringify({ tutor: tutorOn }));
+      return;
+    }
+    if (url.pathname === "/__mock/last" && req.method === "GET") {
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(JSON.stringify(lastWebhook || {}));
+      return;
+    }
+    if (url.pathname === "/__mock/webhook" && req.method === "POST") {
+      const raw = await readBody(req);
+      const body = JSON.parse(raw.toString() || "{}");
+      lastWebhook = { headers: req.headers, body: body };
+      const expected = body.user === "cristian" ? CRISTIAN_KEY : ANGELO_KEY;
+      if (req.headers.authorization !== "Bearer " + expected || req.headers["x-automation-key"] !== expected) {
+        res.writeHead(401, { "content-type": "text/plain" });
+        res.end("bad key");
+        return;
+      }
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end('{"ok":true}');
+      postCallback(body.callbackUrl, body.jobId, body.excerpts);
+      return;
+    }
+    if (url.pathname === "/api/news" && req.method === "GET") {
+      const saved = fs.readFileSync(path.join(root, "data/news.json"));
+      res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+      res.end(saved);
+      return;
+    }
+    const handler = handlers[req.method + " " + url.pathname];
+    if (handler) {
+      const body = req.method === "GET" || req.method === "HEAD" ? undefined : await readBody(req);
+      const headers = new Headers();
+      Object.keys(req.headers).forEach(function (name) {
+        if (name === "host" || name === "content-length") return;
+        const value = req.headers[name];
+        if (Array.isArray(value)) value.forEach(function (item) { headers.append(name, item); });
+        else if (value != null) headers.set(name, value);
+      });
+      const host = req.headers.host || ("127.0.0.1:" + port);
+      const request = new Request("http://" + host + url.pathname + url.search, {
+        method: req.method,
+        headers: headers,
+        body: body && body.length ? body : undefined
+      });
+      const response = await handler({ request: request, env: tutorEnv() });
+      const bytes = Buffer.from(await response.arrayBuffer());
+      const out = {};
+      response.headers.forEach(function (value, name) {
+        if (name === "set-cookie") return;
+        out[name] = value;
+      });
+      const cookies = typeof response.headers.getSetCookie === "function" ? response.headers.getSetCookie() : [];
+      if (cookies.length) out["set-cookie"] = cookies.length === 1 ? cookies[0] : cookies;
+      res.writeHead(response.status, out);
+      res.end(bytes);
+      return;
+    }
+    const full = fileFor(url.pathname);
+    if (!full) {
+      res.writeHead(400);
+      res.end("Bad path");
+      return;
+    }
+    sendFile(res, full);
+  } catch (err) {
+    res.writeHead(500, { "content-type": "text/plain; charset=utf-8" });
+    res.end("Harness error");
+    console.error(err);
+  }
+});
+
+await new Promise(function (resolve) { server.listen(0, "127.0.0.1", resolve); });
+port = server.address().port;
+const base = "http://localhost:" + port + "/";
+console.log("tutor harness " + base);
+
+function cookiePair(res) {
+  const list = typeof res.headers.getSetCookie === "function" ? res.headers.getSetCookie() : [];
+  const raw = list[0] || res.headers.get("set-cookie") || "";
+  return raw.split(";")[0];
+}
+
+async function apiLogin(user) {
+  const res = await fetch(base + "api/auth/login", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ user: user, pin: pins[user] })
+  });
+  if (res.status !== 200) throw new Error("login " + user + " " + res.status);
+  return cookiePair(res);
+}
+
+async function preflight() {
+  const signedOutAsk = await fetch(base + "api/tutor/ask", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ question: QUESTION })
+  });
+  if (signedOutAsk.status !== 401) fail("preflight ask " + signedOutAsk.status);
+  const signedOutStatus = await fetch(base + "api/tutor/status?jobId=11111111-1111-4111-8111-111111111111");
+  if (signedOutStatus.status !== 401) fail("preflight status " + signedOutStatus.status);
+  const noBearer = await fetch(base + "api/tutor/callback", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jobId: "11111111-1111-4111-8111-111111111111", answer: "x" })
+  });
+  if (noBearer.status !== 401) fail("preflight callback missing bearer " + noBearer.status);
+  const badBearer = await fetch(base + "api/tutor/callback", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: "Bearer not-the-secret" },
+    body: JSON.stringify({ jobId: "11111111-1111-4111-8111-111111111111", answer: "x" })
+  });
+  if (badBearer.status !== 401) fail("preflight callback bad bearer " + badBearer.status);
+
+  await fetch(base + "__test/config", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ tutor: false })
+  });
+  const angelo = await apiLogin("angelo");
+  const unconfigured = await fetch(base + "api/tutor/ask", {
+    method: "POST",
+    headers: { "content-type": "application/json", cookie: angelo },
+    body: JSON.stringify({ question: QUESTION })
+  });
+  const unconfiguredBody = await unconfigured.json();
+  if (unconfigured.status !== 503 || unconfiguredBody.error !== "tutor_not_configured") {
+    fail("preflight 503 " + unconfigured.status + " " + JSON.stringify(unconfiguredBody));
+  }
+  await fetch(base + "__test/config", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ tutor: true })
+  });
+
+  const asked = await fetch(base + "api/tutor/ask", {
+    method: "POST",
+    headers: { "content-type": "application/json", cookie: angelo },
+    body: JSON.stringify({ question: QUESTION, history: [{ role: "user", content: "earlier" }] })
+  });
+  const askedBody = await asked.json();
+  if (asked.status !== 200 || !askedBody.jobId) fail("preflight ask happy " + asked.status + " " + JSON.stringify(askedBody));
+  let done = null;
+  for (let i = 0; i < 30; i++) {
+    const polled = await fetch(base + "api/tutor/status?jobId=" + askedBody.jobId, { headers: { cookie: angelo } });
+    done = await polled.json();
+    if (done.status === "done") break;
+    await new Promise(function (resolve) { setTimeout(resolve, 100); });
+  }
+  if (!done || done.status !== "done") fail("preflight job did not finish " + JSON.stringify(done));
+  if (!lastWebhook || lastWebhook.headers.authorization !== "Bearer " + ANGELO_KEY) fail("preflight webhook key");
+  if (!lastWebhook || lastWebhook.headers["x-automation-key"] !== ANGELO_KEY) fail("preflight automation key");
+  if (!lastWebhook.body.excerpts || lastWebhook.body.excerpts[0].book !== "Field notes") fail("preflight excerpts");
+  const cristian = await apiLogin("cristian");
+  const cross = await fetch(base + "api/tutor/status?jobId=" + askedBody.jobId, { headers: { cookie: cristian } });
+  const crossBody = await cross.json();
+  if (cross.status !== 403 || crossBody.error !== "forbidden" || JSON.stringify(crossBody).includes("Check the feeder")) {
+    fail("preflight cross-user " + cross.status + " " + JSON.stringify(crossBody));
+  }
+  console.log("preflight ok");
+}
+
+async function layout(page, label) {
+  const info = await page.evaluate(function () {
+    const doc = document.documentElement;
+    const footer = document.querySelector(".site-footer");
+    const header = document.querySelector(".site-header");
+    const overflowX = doc.scrollWidth - doc.clientWidth;
+    const fr = footer.getBoundingClientRect();
+    const footerDocBottom = fr.bottom + window.scrollY;
+    const short = doc.scrollHeight <= doc.clientHeight + 2;
+    const footerOk = short
+      ? Math.abs(fr.bottom - window.innerHeight) <= 2
+      : Math.abs(footerDocBottom - doc.scrollHeight) <= 2;
+    const scrollers = [];
+    document.querySelectorAll("body *").forEach(function (el) {
+      if (el.closest(".auth-layer")) return;
+      const style = getComputedStyle(el);
+      const y = style.overflowY === "auto" || style.overflowY === "scroll";
+      if (y && el.scrollHeight > el.clientHeight + 4) {
+        scrollers.push((el.className && String(el.className)) || el.tagName);
+      }
+    });
+    return {
+      overflowX: overflowX,
+      footerOk: footerOk,
+      headerSticky: header ? getComputedStyle(header).position === "sticky" : false,
+      scrollers: scrollers.filter(function (name) { return name.indexOf("td-") !== 0; })
+    };
+  });
+  if (info.overflowX > 1) fail(label + " horizontal overflow " + info.overflowX);
+  if (!info.footerOk) fail(label + " footer is not pinned on a short page or not at the document end");
+  if (!info.headerSticky) fail(label + " header is not sticky");
+  if (info.scrollers.length) fail(label + " inner scrollers: " + info.scrollers.join(", "));
+}
+
+async function shot(page, name) {
+  const file = path.join(outDir, name + ".png");
+  await page.screenshot({ path: file, fullPage: false });
+  console.log("shot " + file);
+}
+
+async function gotoHash(page, hash, needle) {
+  await page.evaluate(function (next) { location.hash = next; }, hash);
+  if (!needle) return;
+  await page.waitForFunction(function (text) {
+    return (document.body.textContent || "").indexOf(text) >= 0;
+  }, needle, { timeout: 15000 });
+}
+
+async function assertNoHints(page, label) {
+  const text = await page.evaluate(function () {
+    var parts = [];
+    [".site-header", "#app", ".site-footer", ".auth-sheet"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      var style = getComputedStyle(el);
+      if (el.hidden || style.display === "none" || style.visibility === "hidden") return;
+      parts.push(el.innerText || "");
+    });
+    return parts.join("\n").toLowerCase();
+  });
+  ["members-only", "job number", "tutor", "progress", "sign in to open", "field tech"].forEach(function (phrase) {
+    if (text.indexOf(phrase) >= 0) fail(label + " mentions " + phrase);
+  });
+}
+
+async function assertPrivateRedirect(page, hash) {
+  await page.evaluate(function (next) { location.hash = next; }, hash);
+  await page.waitForFunction(function () {
+    var now = location.hash || "#/";
+    return (now === "#/" || now === "#") && (document.body.textContent || "").indexOf("Field desk") >= 0;
+  });
+  const landed = await page.evaluate(function () { return location.hash || "#/"; });
+  if (landed !== "#/" && landed !== "#") fail(hash + " stayed on " + landed);
+}
+
+async function signIn(page, user, keypad) {
+  await page.locator('[data-auth="sign-in"]').click();
+  await page.locator(".auth-sheet").waitFor();
+  await page.locator('.who-card[data-user="' + user + '"]').click();
+  const pin = pins[user];
+  if (keypad) {
+    for (const digit of pin) await page.locator('.pin-pad button[data-pad="' + digit + '"]').click();
+    await page.locator('.auth-sheet button[type="submit"]').click();
+  } else {
+    for (const digit of pin) await page.keyboard.press(digit);
+    await page.locator(".pin-capture").focus();
+    await page.keyboard.press("Enter");
+  }
+  await page.locator('[data-auth="badge"]').waitFor({ timeout: 10000 });
+}
+
+async function signOut(page) {
+  await page.locator('[data-auth="sign-out"]').click();
+  await page.locator('[data-auth="sign-in"]').waitFor();
+}
+
+async function askAndRead(page, user) {
+  await gotoHash(page, "#/tutor", "Part 2");
+  if (!(await page.locator("text=NEC 2023").count())) fail(user + " tutor disclaimer missing");
+  const box = page.locator("textarea[aria-label='Study question']");
+  const fontSize = await box.evaluate(function (el) { return parseFloat(getComputedStyle(el).fontSize); });
+  if (!(fontSize >= 16)) fail(user + " composer font-size " + fontSize);
+  const touch = await page.locator('[data-tutor="ask"]').evaluate(function (el) { return getComputedStyle(el).touchAction; });
+  if (touch !== "manipulation") fail(user + " ask touch-action " + touch);
+  await box.fill(QUESTION);
+  await page.locator('[data-tutor="ask"]').click();
+  const pendingText = user === "angelo" ? "Asking Field Tech..." : "Thinking...";
+  await page.locator('[data-tutor="status"]').waitFor();
+  const sawPending = await page.waitForFunction(function (text) {
+    var el = document.querySelector('[data-tutor="status"]');
+    if (!el) return false;
+    return el.textContent.indexOf(text) >= 0 || el.textContent.indexOf("Answer ready") >= 0;
+  }, pendingText, { timeout: 8000 }).then(function () { return true; }).catch(function () { return false; });
+  if (!sawPending) fail(user + " status never showed " + pendingText);
+  const pendingNow = await page.locator('[data-tutor="status"]').innerText();
+  if (pendingNow.indexOf(pendingText) >= 0) {
+    const busy = await page.locator('[data-tutor="status"]').getAttribute("aria-busy");
+    if (busy !== "true") fail(user + " pending status was not busy");
+  }
+  await page.locator(".tutor-cite", { hasText: "Field notes · study · Insulation resistance · p. 4" }).waitFor({ timeout: 15000 });
+  const xss = await page.locator(".tutor-msg.is-bot .tutor-md").evaluate(function (el) {
+    return {
+      scripts: el.querySelectorAll("script").length,
+      imgs: el.querySelectorAll("img").length,
+      text: el.textContent || "",
+      links: Array.prototype.map.call(el.querySelectorAll("a"), function (a) { return a.getAttribute("href"); }),
+      strong: el.querySelectorAll("strong").length,
+      heading: el.querySelector("h2, h3, h4") ? el.querySelector("h2, h3, h4").textContent : ""
+    };
+  });
+  if (xss.scripts || xss.imgs) fail(user + " rendered active html " + JSON.stringify(xss));
+  if (xss.text.indexOf("<script>") < 0 || xss.text.indexOf("onerror") < 0) fail(user + " escaped payload not visible");
+  if (xss.strong < 1 || xss.heading.indexOf("Check the feeder") < 0) fail(user + " markdown missing " + JSON.stringify(xss));
+  if (xss.links.join(" ") !== "https://example.com/ir-guide") fail(user + " links " + xss.links.join(" "));
+  const stored = await page.evaluate(function (name) {
+    return localStorage.getItem("neta_tutor_chat_v1:" + name);
+  }, user);
+  if (!stored || stored.indexOf("Check the feeder") < 0 || stored.indexOf(QUESTION) < 0) fail(user + " chat was not stored");
+}
+
+async function runViewport(browser, spec) {
+  const context = await browser.newContext({ viewport: { width: spec.width, height: spec.height }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", function (err) { errors.push(String(err)); });
+  page.on("console", function (msg) {
+    if (msg.type() !== "error") return;
+    const text = msg.text();
+    if (text.indexOf("Failed to load resource") === 0 && (text.indexOf("401") >= 0 || text.indexOf("503") >= 0)) return;
+    errors.push(text);
+  });
+  const tag = spec.name;
+  await page.goto(base + "#/", { waitUntil: "domcontentloaded" });
+  await page.locator("h1", { hasText: "Field desk" }).waitFor();
+  await assertNoHints(page, tag + " signed out");
+  const nav = await page.locator(".site-nav a:visible").count();
+  if (nav !== 5) fail(tag + " signed-out nav " + nav);
+  await assertPrivateRedirect(page, "#/tutor");
+  await layout(page, tag + " signed out");
+  const api401 = await page.evaluate(async function () {
+    const askRes = await fetch("/api/tutor/ask", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ question: "insulation resistance" })
+    });
+    const statusRes = await fetch("/api/tutor/status?jobId=11111111-1111-4111-8111-111111111111");
+    return { ask: askRes.status, status: statusRes.status };
+  });
+  if (api401.ask !== 401 || api401.status !== 401) fail(tag + " signed-out api " + JSON.stringify(api401));
+
+  await signIn(page, "angelo", spec.width <= 640);
+  await askAndRead(page, "angelo");
+  await page.locator(".tutor-msg.is-bot").scrollIntoViewIfNeeded();
+  await layout(page, tag + " tutor");
+  await shot(page, "tutor-chat-" + tag);
+  await page.locator('[data-tutor="new"]').click();
+  await page.locator(".tutor-empty").waitFor();
+  const cleared = await page.evaluate(function () { return localStorage.getItem("neta_tutor_chat_v1:angelo"); });
+  if (cleared) fail(tag + " new chat left storage");
+  await signOut(page);
+  await assertNoHints(page, tag + " after sign-out");
+  await assertPrivateRedirect(page, "#/tutor");
+
+  if (spec.width === 1280) {
+    await signIn(page, "cristian", false);
+    await gotoHash(page, "#/tutor", "Part 2");
+    if (await page.locator("text=" + QUESTION).count()) fail("cristian saw angelo question");
+    await askAndRead(page, "cristian");
+    const separate = await page.evaluate(function () {
+      return {
+        angelo: localStorage.getItem("neta_tutor_chat_v1:angelo"),
+        cristian: localStorage.getItem("neta_tutor_chat_v1:cristian")
+      };
+    });
+    if (separate.angelo) fail("angelo chat came back");
+    if (!separate.cristian || separate.cristian.indexOf(QUESTION) < 0) fail("cristian chat missing");
+    await signOut(page);
+    await fetch(base + "__test/config", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ tutor: false })
+    });
+    await signIn(page, "angelo", false);
+    await gotoHash(page, "#/tutor", "Part 2");
+    await page.locator("textarea[aria-label='Study question']").fill("Is tutor connected?");
+    await page.locator('[data-tutor="ask"]').click();
+    await page.locator('[data-tutor="status"]', { hasText: "Tutor isn't connected for this account yet." }).waitFor({ timeout: 10000 });
+    const unconfigured = await page.locator('[data-tutor="status"]').evaluate(function (el) {
+      return {
+        pending: el.classList.contains("is-pending"),
+        busy: el.getAttribute("aria-busy"),
+        before: getComputedStyle(el, "::before").content
+      };
+    });
+    if (unconfigured.pending || unconfigured.busy === "true") fail("unconfigured spinner " + JSON.stringify(unconfigured));
+    if (unconfigured.before !== "none") fail("unconfigured marker " + unconfigured.before);
+    if (await page.locator('[data-tutor="retry"]:visible').count()) fail("unconfigured showed retry");
+    await page.locator('[data-tutor="status"]').scrollIntoViewIfNeeded();
+    await layout(page, tag + " unconfigured");
+    await shot(page, "tutor-unconfigured-1280x720");
+    await fetch(base + "__test/config", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ tutor: true })
+    });
+  }
+
+  if (errors.length) fail(tag + " console/page errors: " + errors.join(" | "));
+  await context.close();
+}
+
+await preflight();
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME || "/usr/local/bin/google-chrome",
+  headless: true,
+  args: ["--no-sandbox", "--disable-dev-shm-usage"]
+});
+
+try {
+  for (const spec of viewports) {
+    console.log("viewport " + spec.name);
+    await runViewport(browser, spec);
+  }
+} finally {
+  await browser.close();
+  await new Promise(function (resolve) { server.close(resolve); });
+}
+
+if (failures.length) {
+  console.error(failures.length + " failure(s)");
+  process.exit(1);
+}
+console.log("e2e tutor ok");

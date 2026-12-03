@@ -1,0 +1,495 @@
+/* Live tutor for Cloudflare Pages Functions.
+   Bindings (dashboard, not secrets):
+     TUTOR_JOBS      KV namespace. Job records expire after 86400 seconds.
+     NETA_LIBRARY    R2 bucket. Private study chunks. Optional.
+   Secrets (encrypt them; never commit the values):
+     TUTOR_WEBHOOK_URL_ANGELO
+     TUTOR_WEBHOOK_KEY_ANGELO
+     TUTOR_WEBHOOK_URL_CRISTIAN
+     TUTOR_WEBHOOK_KEY_CRISTIAN
+     TUTOR_CALLBACK_SECRET
+   Ask and status require a valid neta_session cookie.
+   Callback is server-to-server and checks Authorization: Bearer <TUTOR_CALLBACK_SECRET>. */
+
+import { readCookie, readSession, timingSafeEqualBytes } from "../auth/_lib.js";
+
+export const JOB_TTL = 86400;
+export const WEBHOOK_TIMEOUT_MS = 8000;
+
+const QUESTION_MAX = 2000;
+const HISTORY_MAX = 10;
+const TURN_MAX = 2000;
+const ANSWER_MAX = 20000;
+const ERROR_MAX = 300;
+const BODY_MAX = 30000;
+const CALLBACK_BODY_MAX = 100000;
+const EXCERPT_MAX = 600;
+const TOP_EXCERPTS = 5;
+const MAX_CHUNKS = 2500;
+const MAX_BOOKS = 30;
+const INDEX_KEY = "index/chunks.json";
+const MANIFEST_KEY = "index/manifest.json";
+const COOKIE = "neta_session";
+const JOB_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const enc = new TextEncoder();
+const STOP = new Set([
+  "a", "an", "the", "of", "to", "and", "or", "for", "in", "on", "is", "it", "at", "by",
+  "be", "as", "with", "from", "that", "this", "what", "how", "should", "i", "my", "me",
+  "do", "we", "you", "your", "before", "after", "about", "into", "over", "can", "if"
+]);
+
+export function json(status, body) {
+  return new Response(JSON.stringify(body), {
+    status: status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff"
+    }
+  });
+}
+
+function present(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function clip(value, max) {
+  return String(value == null ? "" : value).trim().slice(0, max);
+}
+
+function pageValue(value) {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  return clip(value, 40);
+}
+
+export function parseJobId(value) {
+  if (typeof value !== "string") return "";
+  const id = value.trim().toLowerCase();
+  return JOB_RE.test(id) ? id : "";
+}
+
+export async function requireUser(context) {
+  const env = (context && context.env) || {};
+  const request = context && context.request;
+  const token = request ? readCookie(request, COOKIE) : "";
+  if (!present(env.SESSION_SECRET) || !token) return { error: json(401, { error: "unauthorized" }) };
+  try {
+    const session = await readSession(token, env.SESSION_SECRET, Math.floor(Date.now() / 1000));
+    if (!session.authenticated) return { error: json(401, { error: "unauthorized" }) };
+    return { user: session.user };
+  } catch (e) {
+    return { error: json(401, { error: "unauthorized" }) };
+  }
+}
+
+export function webhookFor(env, user) {
+  if (!env || (user !== "angelo" && user !== "cristian")) return null;
+  const url = user === "cristian" ? env.TUTOR_WEBHOOK_URL_CRISTIAN : env.TUTOR_WEBHOOK_URL_ANGELO;
+  const key = user === "cristian" ? env.TUTOR_WEBHOOK_KEY_CRISTIAN : env.TUTOR_WEBHOOK_KEY_ANGELO;
+  if (!present(url) || !present(key)) return null;
+  let parsed;
+  try { parsed = new URL(String(url).trim()); }
+  catch (e) { return null; }
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+  return { url: parsed.href, key: String(key).trim() };
+}
+
+export function jobsConfigured(env) {
+  const jobs = env && env.TUTOR_JOBS;
+  return !!jobs && typeof jobs.get === "function" && typeof jobs.put === "function";
+}
+
+export function callbackConfigured(env) {
+  return jobsConfigured(env) && present(env && env.TUTOR_CALLBACK_SECRET);
+}
+
+export function askConfigured(env, user) {
+  return callbackConfigured(env) && !!webhookFor(env, user);
+}
+
+export function bearerMatches(request, secret) {
+  const expected = typeof secret === "string" ? secret.trim() : "";
+  if (!expected) return false;
+  const header = (request && request.headers && request.headers.get("authorization")) || "";
+  const match = /^Bearer\s+(\S+)\s*$/i.exec(header);
+  const provided = match ? match[1] : "";
+  return timingSafeEqualBytes(enc.encode(provided), enc.encode(expected));
+}
+
+export function sanitizeQuestion(raw) {
+  if (typeof raw !== "string") return "";
+  const question = raw.trim();
+  if (!question || question.length > QUESTION_MAX) return "";
+  return question;
+}
+
+export function sanitizeHistory(raw) {
+  if (!Array.isArray(raw)) return [];
+  const turns = [];
+  for (let i = 0; i < raw.length; i++) {
+    const item = raw[i];
+    if (!item || typeof item !== "object") continue;
+    const role = item.role === "assistant" || item.role === "user" ? item.role : "";
+    const content = typeof item.content === "string" ? item.content.trim().slice(0, TURN_MAX) : "";
+    if (!role || !content) continue;
+    turns.push({ role: role, content: content });
+  }
+  return turns.slice(-HISTORY_MAX);
+}
+
+export function normalizeCitations(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (let i = 0; i < raw.length && out.length < 12; i++) {
+    const item = raw[i];
+    if (!item || typeof item !== "object") continue;
+    const book = clip(item.book, 160);
+    const edition = clip(item.edition, 80);
+    const section = clip(item.section, 160);
+    const page = pageValue(item.page);
+    const excerpt = clip(item.excerpt, 500);
+    if (!book && !section && page === "" && !excerpt) continue;
+    const row = { book: book, edition: edition, section: section, page: page };
+    if (excerpt) row.excerpt = excerpt;
+    out.push(row);
+  }
+  return out;
+}
+
+function safeKey(key) {
+  if (typeof key !== "string") return "";
+  const text = key.trim();
+  if (!text || text.includes("..") || text.startsWith("/") || text.includes("\\") || text.includes("\0")) return "";
+  return text;
+}
+
+async function readJson(bucket, key) {
+  let obj = null;
+  try { obj = await bucket.get(key); }
+  catch (e) { return null; }
+  if (!obj) return null;
+  try {
+    if (typeof obj.json === "function") return await obj.json();
+  } catch (e) { /* fall through to text */ }
+  try {
+    const text = typeof obj.text === "function" ? await obj.text() : "";
+    if (!text) return null;
+    return JSON.parse(text);
+  } catch (e) {
+    return null;
+  }
+}
+
+function asChunk(raw, fallback) {
+  if (!raw || typeof raw !== "object") return null;
+  const text = typeof raw.text === "string" ? raw.text.trim() : "";
+  if (!text) return null;
+  return {
+    id: clip(raw.id, 80),
+    book: clip(raw.book || fallback.book || "", 160),
+    edition: clip(raw.edition || fallback.edition || "", 80),
+    section: clip(raw.section || fallback.section || "", 160),
+    page: pageValue(raw.page == null || raw.page === "" ? fallback.page : raw.page),
+    text: text.slice(0, 4000)
+  };
+}
+
+function chunksFrom(data, fallback) {
+  const rows = Array.isArray(data) ? data : (data && Array.isArray(data.chunks) ? data.chunks : []);
+  const inherit = {
+    book: data && !Array.isArray(data) ? data.book : "",
+    edition: data && !Array.isArray(data) ? data.edition : "",
+    section: data && !Array.isArray(data) ? data.section : ""
+  };
+  const base = fallback || {};
+  const out = [];
+  for (let i = 0; i < rows.length; i++) {
+    const chunk = asChunk(rows[i], {
+      book: base.book || inherit.book || "",
+      edition: base.edition || inherit.edition || "",
+      section: base.section || inherit.section || "",
+      page: base.page
+    });
+    if (chunk) out.push(chunk);
+  }
+  return out;
+}
+
+export async function loadChunks(bucket) {
+  if (!bucket || typeof bucket.get !== "function") return [];
+  try {
+    const direct = await readJson(bucket, INDEX_KEY);
+    const fromDirect = chunksFrom(direct, {});
+    if (fromDirect.length) return fromDirect.slice(0, MAX_CHUNKS);
+    const manifest = await readJson(bucket, MANIFEST_KEY);
+    const books = manifest && Array.isArray(manifest.books) ? manifest.books.slice(0, MAX_BOOKS) : [];
+    const all = [];
+    for (let i = 0; i < books.length && all.length < MAX_CHUNKS; i++) {
+      const book = books[i] || {};
+      const key = safeKey(book.file);
+      if (!key) continue;
+      const data = await readJson(bucket, key);
+      const rows = chunksFrom(data, { book: book.book || "", edition: book.edition || "" });
+      for (let j = 0; j < rows.length && all.length < MAX_CHUNKS; j++) all.push(rows[j]);
+    }
+    return all;
+  } catch (e) {
+    return [];
+  }
+}
+
+function tokens(text) {
+  return String(text || "").toLowerCase().match(/[a-z0-9]+/g) || [];
+}
+
+function wordIndex(lower, term) {
+  let from = 0;
+  while (from < lower.length) {
+    const at = lower.indexOf(term, from);
+    if (at < 0) return -1;
+    const beforeOk = at === 0 || !/[a-z0-9]/.test(lower.charAt(at - 1));
+    const afterAt = at + term.length;
+    const afterOk = afterAt >= lower.length || !/[a-z0-9]/.test(lower.charAt(afterAt));
+    if (beforeOk && afterOk) return at;
+    from = at + 1;
+  }
+  return -1;
+}
+
+function toExcerpt(chunk, terms) {
+  const text = String(chunk.text || "");
+  const lower = text.toLowerCase();
+  let at = -1;
+  for (let i = 0; i < terms.length; i++) {
+    const found = wordIndex(lower, terms[i]);
+    if (found >= 0 && (at < 0 || found < at)) at = found;
+  }
+  let excerpt;
+  if (at < 0) excerpt = text.trim().slice(0, EXCERPT_MAX);
+  else {
+    const start = Math.max(0, at - 80);
+    const end = Math.min(text.length, start + EXCERPT_MAX);
+    excerpt = text.slice(start, end).trim();
+    if (start > 0) excerpt = "…" + excerpt;
+    if (end < text.length) excerpt = excerpt + "…";
+  }
+  return {
+    book: clip(chunk.book, 160),
+    edition: clip(chunk.edition, 80),
+    section: clip(chunk.section, 160),
+    page: pageValue(chunk.page),
+    excerpt: excerpt
+  };
+}
+
+export function scoreChunks(chunks, question, limit) {
+  const qTokens = tokens(question).filter(function (term) { return term.length > 1 && !STOP.has(term); });
+  if (!qTokens.length || !Array.isArray(chunks)) return [];
+  const docs = [];
+  const df = {};
+  for (let i = 0; i < chunks.length; i++) {
+    const chunk = chunks[i];
+    if (!chunk || typeof chunk.text !== "string" || !chunk.text.trim()) continue;
+    const hay = tokens([chunk.book, chunk.section, chunk.text].filter(Boolean).join(" "));
+    if (!hay.length) continue;
+    const tf = {};
+    const seen = new Set();
+    for (let t = 0; t < hay.length; t++) {
+      tf[hay[t]] = (tf[hay[t]] || 0) + 1;
+      seen.add(hay[t]);
+    }
+    docs.push({ chunk: chunk, tf: tf });
+    seen.forEach(function (term) { df[term] = (df[term] || 0) + 1; });
+  }
+  const n = docs.length || 1;
+  const ranked = [];
+  for (let i = 0; i < docs.length; i++) {
+    const doc = docs[i];
+    let score = 0;
+    let hits = 0;
+    for (let q = 0; q < qTokens.length; q++) {
+      const count = doc.tf[qTokens[q]] || 0;
+      if (!count) continue;
+      hits += 1;
+      const idf = Math.log(1 + n / (df[qTokens[q]] || 1));
+      score += (1 + Math.log(1 + count)) * idf;
+    }
+    if (!hits) continue;
+    score *= 1 + hits / qTokens.length;
+    ranked.push({ chunk: doc.chunk, score: score });
+  }
+  ranked.sort(function (a, b) {
+    return b.score - a.score || String(a.chunk.id || "").localeCompare(String(b.chunk.id || ""));
+  });
+  return ranked.slice(0, limit || TOP_EXCERPTS).map(function (row) { return toExcerpt(row.chunk, qTokens); });
+}
+
+export async function searchLibrary(bucket, question) {
+  try {
+    const chunks = await loadChunks(bucket);
+    return scoreChunks(chunks, question, TOP_EXCERPTS);
+  } catch (e) {
+    return [];
+  }
+}
+
+export async function writeJob(kv, jobId, record) {
+  await kv.put(jobId, JSON.stringify(record), { expirationTtl: JOB_TTL });
+}
+
+export async function readJob(kv, jobId) {
+  const value = await kv.get(jobId, "json");
+  if (value == null) return null;
+  if (typeof value === "string") {
+    try {
+      const parsed = JSON.parse(value);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  return typeof value === "object" ? value : null;
+}
+
+async function readBody(request, limit) {
+  const text = await request.text();
+  if (!text || text.length > limit) throw new Error("body");
+  return JSON.parse(text);
+}
+
+export async function handleAsk(context) {
+  const env = (context && context.env) || {};
+  const request = context && context.request;
+  const auth = await requireUser(context);
+  if (auth.error) return auth.error;
+  const user = auth.user;
+  if (!askConfigured(env, user)) return json(503, { error: "tutor_not_configured" });
+  let data;
+  try { data = await readBody(request, BODY_MAX); }
+  catch (e) { return json(400, { error: "invalid_request" }); }
+  const question = sanitizeQuestion(data && data.question);
+  if (!question) return json(400, { error: "invalid_request" });
+  const history = sanitizeHistory(data && data.history);
+  const hook = webhookFor(env, user);
+  let excerpts = [];
+  try { excerpts = await searchLibrary(env.NETA_LIBRARY, question); }
+  catch (e) { excerpts = []; }
+  const jobId = crypto.randomUUID();
+  const createdAt = new Date().toISOString();
+  const pending = { status: "pending", user: user, question: question, createdAt: createdAt };
+  try { await writeJob(env.TUTOR_JOBS, jobId, pending); }
+  catch (e) { return json(503, { error: "tutor_not_configured" }); }
+  const callbackUrl = new URL("/api/tutor/callback", request.url).toString();
+  const payload = {
+    type: "neta_tutor_question",
+    jobId: jobId,
+    user: user,
+    question: question,
+    history: history,
+    excerpts: excerpts,
+    callbackUrl: callbackUrl
+  };
+  let posted = false;
+  try {
+    const res = await fetch(hook.url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + hook.key,
+        "X-Automation-Key": hook.key
+      },
+      body: JSON.stringify(payload),
+      redirect: "manual",
+      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS)
+    });
+    posted = !!res.ok;
+    if (res.body && typeof res.body.cancel === "function") {
+      try { await res.body.cancel(); }
+      catch (e) { /* the status is what matters */ }
+    }
+  } catch (e) {
+    posted = false;
+  }
+  if (!posted) {
+    try {
+      const current = await readJob(env.TUTOR_JOBS, jobId);
+      if (!current || current.status === "pending") {
+        await writeJob(env.TUTOR_JOBS, jobId, {
+          status: "error",
+          user: user,
+          question: question,
+          createdAt: createdAt,
+          error: "webhook_failed"
+        });
+      }
+    } catch (e) { /* the 502 still reports the failure */ }
+    return json(502, { error: "webhook_failed" });
+  }
+  return json(200, { jobId: jobId, status: "pending" });
+}
+
+export async function handleCallback(context) {
+  const env = (context && context.env) || {};
+  const request = context && context.request;
+  if (!callbackConfigured(env)) return json(503, { error: "tutor_not_configured" });
+  if (!bearerMatches(request, env.TUTOR_CALLBACK_SECRET)) return json(401, { error: "unauthorized" });
+  let data;
+  try { data = await readBody(request, CALLBACK_BODY_MAX); }
+  catch (e) { return json(400, { error: "invalid_request" }); }
+  const jobId = parseJobId(data && data.jobId);
+  if (!jobId) return json(400, { error: "invalid_request" });
+  let existing;
+  try { existing = await readJob(env.TUTOR_JOBS, jobId); }
+  catch (e) { return json(503, { error: "tutor_not_configured" }); }
+  if (!existing) return json(404, { error: "not_found" });
+  const errorText = data && typeof data.error === "string" ? data.error.trim().slice(0, ERROR_MAX) : "";
+  let next;
+  if (errorText) {
+    next = {
+      status: "error",
+      user: existing.user,
+      question: existing.question,
+      createdAt: existing.createdAt,
+      error: errorText
+    };
+  } else if (data && typeof data.answer === "string") {
+    next = {
+      status: "done",
+      user: existing.user,
+      question: existing.question,
+      createdAt: existing.createdAt,
+      answer: data.answer.slice(0, ANSWER_MAX),
+      citations: normalizeCitations(data.citations)
+    };
+  } else {
+    return json(400, { error: "invalid_request" });
+  }
+  try { await writeJob(env.TUTOR_JOBS, jobId, next); }
+  catch (e) { return json(503, { error: "tutor_not_configured" }); }
+  return json(200, { ok: true });
+}
+
+export async function handleStatus(context) {
+  const env = (context && context.env) || {};
+  const request = context && context.request;
+  const auth = await requireUser(context);
+  if (auth.error) return auth.error;
+  if (!jobsConfigured(env)) return json(503, { error: "tutor_not_configured" });
+  let jobId = "";
+  try { jobId = parseJobId(new URL(request.url).searchParams.get("jobId")); }
+  catch (e) { jobId = ""; }
+  if (!jobId) return json(400, { error: "invalid_request" });
+  let job;
+  try { job = await readJob(env.TUTOR_JOBS, jobId); }
+  catch (e) { return json(503, { error: "tutor_not_configured" }); }
+  if (!job) return json(404, { error: "not_found" });
+  if (job.user !== auth.user) return json(403, { error: "forbidden" });
+  const body = { status: job.status || "pending" };
+  if (job.status === "done") {
+    body.answer = typeof job.answer === "string" ? job.answer : "";
+    body.citations = Array.isArray(job.citations) ? job.citations : [];
+  } else if (job.status === "error") {
+    body.error = typeof job.error === "string" && job.error ? job.error : "error";
+  }
+  return json(200, body);
+}

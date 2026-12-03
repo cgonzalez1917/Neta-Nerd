@@ -2,7 +2,8 @@
    Colors, square corners, and the phase canvas stay as they are. */
 
 .nav-extra[hidden],
-.auth-layer[hidden] { display: none !important; }
+.auth-layer[hidden],
+[data-tutor="retry"][hidden] { display: none !important; }
 
 .header-in { flex-wrap: nowrap; }
 .header-side {
@@ -234,6 +235,75 @@ html:has(body.auth-open) { overflow: hidden; }
   font-size: 0.92rem;
 }
 .prompt:hover { border-color: var(--cyan); }
+.tutor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.tutor-head > div { min-width: 0; }
+.tutor-head h1 { margin: 0; }
+.tutor-shell { min-width: 0; }
+.tutor-log { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.tutor-empty { margin: 0; }
+.tutor-msg {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 12px;
+  min-width: 0;
+}
+.tutor-shell.is-angelo .tutor-msg.is-user { box-shadow: inset 3px 0 0 var(--person-angelo); }
+.tutor-shell.is-cristian .tutor-msg.is-user { box-shadow: inset 3px 0 0 var(--person-cristian); }
+.tutor-msg.is-bot { box-shadow: inset 3px 0 0 var(--cyan); }
+.tutor-who {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.tutor-shell.is-angelo .tutor-msg.is-user .tutor-who { color: var(--person-angelo); }
+.tutor-shell.is-cristian .tutor-msg.is-user .tutor-who { color: var(--person-cristian); }
+.tutor-msg.is-bot .tutor-who { color: var(--cyan); }
+.tutor-body,
+.tutor-md { overflow-wrap: anywhere; }
+.tutor-md > :first-child { margin-top: 0; }
+.tutor-md > :last-child { margin-bottom: 0; }
+.tutor-md p { margin: 0.35em 0; }
+.tutor-md h2,
+.tutor-md h3,
+.tutor-md h4 { margin: 0.7em 0 0.3em; }
+.tutor-md ul,
+.tutor-md ol { margin: 0.35em 0; padding-left: 1.2em; }
+.tutor-md code { font-family: var(--mono); color: var(--amber-2); }
+.tutor-md pre {
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  padding: 10px;
+  margin: 0.4em 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tutor-cites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.tutor-cite {
+  display: inline-block;
+  max-width: 100%;
+  border: 1px solid var(--line-strong);
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--amber);
+  overflow-wrap: anywhere;
+}
 .tutor-compose textarea {
   width: 100%;
   min-height: 96px;
@@ -241,8 +311,28 @@ html:has(body.auth-open) { overflow: hidden; }
   background: var(--bg-deep);
   border: 1px solid var(--line-strong);
   resize: vertical;
+  font-size: 16px;
+  line-height: 1.4;
 }
-.tutor-status { margin: 8px 0 0; color: var(--cyan); }
+.tutor-compose input { font-size: 16px; }
+.tutor-shell button,
+.prompt { touch-action: manipulation; }
+.tutor-status { margin: 8px 0 0; color: var(--cyan); min-height: 1.3em; }
+.tutor-status.is-warn { color: var(--amber); }
+.tutor-status.is-pending::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--cyan);
+  vertical-align: 0.05em;
+  animation: tutor-pulse 1s steps(2, end) infinite;
+}
+@keyframes tutor-pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) {
+  .tutor-status.is-pending::before { animation: none; }
+}
 
 .progress-item .actions { margin-top: 8px; }
 .progress-item p { margin: 6px 0; }

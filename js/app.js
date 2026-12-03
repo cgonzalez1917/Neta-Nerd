@@ -1451,7 +1451,7 @@
       ),
       h("div", { class: "desk-links" },
         deskLink("Manuals", "Shared job numbers for Angelo and Cristian.", "#/manuals", "Open Manuals"),
-        deskLink("Tutor", "Study prompts on this device. AI replies connect in Part 2.", "#/tutor", "Open Tutor"),
+        deskLink("Tutor", "Ask a study question. The reply stays in this browser for " + name + ".", "#/tutor", "Open Tutor"),
         deskLink("Progress", "Missed questions saved on this device for " + name + " only.", "#/progress", "Open Progress")
       )
     );
@@ -1482,59 +1482,298 @@
     ));
   }
 
+  var TUTOR_CHAT_PREFIX = "neta_tutor_chat_v1:";
+  var TUTOR_POLL_MS = 1800;
+  var TUTOR_GIVE_UP_MS = 90000;
+
+  function tutorChatKey(user) {
+    return TUTOR_CHAT_PREFIX + user;
+  }
+
+  function loadTutorChat(user) {
+    if (user !== "angelo" && user !== "cristian") return [];
+    var raw = storageGet(tutorChatKey(user));
+    if (!raw || raw.v !== 1 || !Array.isArray(raw.messages)) return [];
+    return raw.messages.filter(function (row) {
+      return row && (row.role === "user" || row.role === "assistant") && typeof row.content === "string" && row.content;
+    }).slice(-40);
+  }
+
+  function saveTutorChat(user, messages) {
+    storageSet(tutorChatKey(user), { v: 1, messages: messages.slice(-40) });
+  }
+
+  function clearTutorChat(user) {
+    try { localStorage.removeItem(tutorChatKey(user)); }
+    catch (e) { /* private mode */ }
+  }
+
+  function stopTutorPoll() {
+    state.tutorGen = (state.tutorGen || 0) + 1;
+    if (state.tutorPoll) {
+      clearTimeout(state.tutorPoll);
+      state.tutorPoll = null;
+    }
+  }
+
+  function tutorWaitingCopy(user) {
+    return user === "angelo" ? "Asking Field Tech..." : "Thinking...";
+  }
+
+  function citeChipText(cite) {
+    if (!cite || typeof cite !== "object") return "";
+    var parts = [];
+    if (cite.book) parts.push(String(cite.book));
+    if (cite.edition) parts.push(String(cite.edition));
+    if (cite.section) parts.push(String(cite.section));
+    if (cite.page !== "" && cite.page != null) parts.push("p. " + cite.page);
+    return parts.join(" · ");
+  }
+
+  function citeForStore(cite) {
+    var label = citeChipText(cite);
+    if (!label) return null;
+    return {
+      book: cite.book || "",
+      edition: cite.edition || "",
+      section: cite.section || "",
+      page: cite.page == null ? "" : cite.page
+    };
+  }
+
+  function tutorHistory(messages) {
+    return messages.slice(-10).map(function (row) {
+      return { role: row.role, content: String(row.content).slice(0, 2000) };
+    });
+  }
+
+  function fillTutorMarkdown(node, text) {
+    var html = "";
+    try {
+      if (window.NetaTutorMd && typeof window.NetaTutorMd.render === "function") html = window.NetaTutorMd.render(text);
+    } catch (e) { html = ""; }
+    if (!html) {
+      node.textContent = String(text || "");
+      return;
+    }
+    node.innerHTML = html;
+    if (typeof window.NetaTutorMd.scrub === "function") window.NetaTutorMd.scrub(node);
+  }
+
   function renderTutor() {
     var user = authUser();
     if (!user) return;
     document.title = "Tutor · Neta Nerd";
-    app.append(
-      h("p", { class: "kicker" }, "Tutor"),
-      h("h1", {}, "Study tutor")
-    );
+    var messages = loadTutorChat(user);
+    var busy = false;
     var box = h("textarea", {
       "aria-label": "Study question",
       placeholder: "Ask a study question",
-      maxlength: "2000"
+      maxlength: "2000",
+      rows: "3"
     });
     if (state.tutorDraft) box.value = state.tutorDraft;
     box.addEventListener("input", function () { state.tutorDraft = box.value; });
-    var status = h("p", { class: "tutor-status", "aria-live": "polite" });
+    var status = h("p", { class: "tutor-status", "data-tutor": "status", "aria-live": "polite" });
+    var retry = h("button", { type: "button", class: "btn", "data-tutor": "retry" }, "Retry");
+    retry.hidden = true;
+    var askBtn = h("button", { type: "button", class: "btn primary", "data-tutor": "ask" }, "Ask");
+    var log = h("div", { class: "tutor-log", "data-tutor": "log", "aria-label": "Tutor chat" });
+
+    function setStatus(text, mode) {
+      status.textContent = text || "";
+      status.classList.toggle("is-pending", mode === "pending");
+      status.classList.toggle("is-warn", mode === "warn");
+      status.setAttribute("aria-busy", mode === "pending" ? "true" : "false");
+      retry.hidden = mode !== "retry";
+    }
+
+    function messageEl(row) {
+      var mine = row.role === "user";
+      var who = mine ? personName(user) : (user === "angelo" ? "Field tech" : "Tutor");
+      var body = h("div", { class: mine ? "tutor-body" : "tutor-md" });
+      if (mine) body.textContent = row.content;
+      else fillTutorMarkdown(body, row.content);
+      var cites = !mine && Array.isArray(row.citations) ? row.citations.map(citeChipText).filter(Boolean) : [];
+      return h("article", { class: "tutor-msg is-" + (mine ? "user" : "bot") },
+        h("p", { class: "tutor-who" }, who),
+        body,
+        cites.length ? h("ul", { class: "tutor-cites" }, cites.map(function (text) {
+          return h("li", { class: "tutor-cite" }, text);
+        })) : null
+      );
+    }
+
+    function paintLog() {
+      log.replaceChildren();
+      if (!messages.length) {
+        log.append(h("p", { class: "meta tutor-empty" }, "No questions in this chat yet."));
+        return;
+      }
+      messages.forEach(function (row) { log.append(messageEl(row)); });
+    }
+
+    function readJsonResponse(res) {
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        return { status: res.status, body: body && typeof body === "object" ? body : {} };
+      });
+    }
+
+    function finishAnswer(gen, answer, citations) {
+      if (gen !== state.tutorGen) return;
+      var stored = (citations || []).map(citeForStore).filter(Boolean);
+      messages.push({ role: "assistant", content: String(answer || ""), citations: stored, at: Date.now() });
+      saveTutorChat(user, messages);
+      busy = false;
+      askBtn.disabled = false;
+      setStatus("Answer ready.", "plain");
+      paintLog();
+    }
+
+    function watchJob(gen, jobId, started) {
+      if (gen !== state.tutorGen) return;
+      fetch("/api/tutor/status?jobId=" + encodeURIComponent(jobId), {
+        credentials: "same-origin",
+        cache: "no-store"
+      }).then(readJsonResponse).then(function (result) {
+        if (gen !== state.tutorGen) return;
+        if (result.status === 200 && result.body.status === "done") {
+          finishAnswer(gen, result.body.answer || "", result.body.citations || []);
+          return;
+        }
+        if (result.status === 200 && result.body.status === "error") {
+          busy = false;
+          askBtn.disabled = false;
+          setStatus("The tutor could not answer that. Try again.", "retry");
+          return;
+        }
+        if (result.status === 401 || result.status === 403 || result.status === 404) {
+          busy = false;
+          askBtn.disabled = false;
+          setStatus(result.status === 403
+            ? "That question belongs to the other account."
+            : "That question expired. Ask it again.", "retry");
+          return;
+        }
+        if (Date.now() - started >= TUTOR_GIVE_UP_MS) {
+          busy = false;
+          askBtn.disabled = false;
+          setStatus("This is taking longer than usual.", "retry");
+          return;
+        }
+        state.tutorPoll = setTimeout(function () { watchJob(gen, jobId, started); }, TUTOR_POLL_MS);
+      }).catch(function () {
+        if (gen !== state.tutorGen) return;
+        if (Date.now() - started >= TUTOR_GIVE_UP_MS) {
+          busy = false;
+          askBtn.disabled = false;
+          setStatus("This is taking longer than usual.", "retry");
+          return;
+        }
+        state.tutorPoll = setTimeout(function () { watchJob(gen, jobId, started); }, TUTOR_POLL_MS);
+      });
+    }
+
+    function sendQuestion(text) {
+      if (busy) return;
+      var question = String(text || "").trim();
+      if (!question) {
+        setStatus("Write a question first.", "plain");
+        return;
+      }
+      if (question.length > 2000) question = question.slice(0, 2000);
+      var gen = state.tutorGen || 0;
+      state.tutorRetry = question;
+      busy = true;
+      askBtn.disabled = true;
+      setStatus(tutorWaitingCopy(user), "pending");
+      fetch("/api/tutor/ask", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ question: question, history: tutorHistory(messages) })
+      }).then(readJsonResponse).then(function (result) {
+        if (gen !== state.tutorGen) return;
+        if (result.status === 503 && result.body.error === "tutor_not_configured") {
+          busy = false;
+          askBtn.disabled = false;
+          setStatus("Tutor isn't connected for this account yet.", "warn");
+          return;
+        }
+        if (result.status !== 200 || !result.body.jobId) {
+          busy = false;
+          askBtn.disabled = false;
+          setStatus("The question did not go through. Try again.", "retry");
+          return;
+        }
+        messages.push({ role: "user", content: question, at: Date.now() });
+        saveTutorChat(user, messages);
+        state.tutorDraft = "";
+        box.value = "";
+        paintLog();
+        watchJob(gen, result.body.jobId, Date.now());
+      }).catch(function () {
+        if (gen !== state.tutorGen) return;
+        busy = false;
+        askBtn.disabled = false;
+        setStatus("The question did not go through. Try again.", "retry");
+      });
+    }
+
+    function newChat() {
+      stopTutorPoll();
+      messages = [];
+      clearTutorChat(user);
+      state.tutorDraft = "";
+      state.tutorRetry = "";
+      box.value = "";
+      busy = false;
+      askBtn.disabled = false;
+      setStatus("", "plain");
+      paintLog();
+    }
+
+    askBtn.addEventListener("click", function () { sendQuestion(box.value); });
+    retry.addEventListener("click", function () { sendQuestion(state.tutorRetry || box.value); });
+    paintLog();
+    setStatus("", "plain");
+
     app.append(
-      h("p", { class: "lede" }, "A study aid for " + personName(user) + ". Part 2 connects Amazon Ergo, with a separate OpenRouter key for each person."),
-      h("div", { class: "panel study-aid" },
-        h("h2", {}, "Check the book"),
-        h("p", {}, "Study aid only. Verify every value in your own NEC 2023, ANSI/NETA ATS, ANSI/NETA MTS, and NFPA 70E book before you use it in the field.")
-      ),
-      h("div", { class: "panel", style: "margin-top:14px" },
-        h("h2", {}, "Starter prompts"),
-        h("div", { class: "prompt-list" }, TUTOR_PROMPTS.map(function (prompt) {
-          return h("button", {
-            type: "button",
-            class: "prompt",
-            onclick: function () {
-              state.tutorDraft = prompt;
-              box.value = prompt;
-              box.focus();
-            }
-          }, prompt);
-        }))
-      ),
-      h("div", { class: "panel tutor-compose", style: "margin-top:14px" },
-        h("h2", {}, "Ask"),
-        h("p", { class: "meta" }, "AI replies connect in Part 2. Nothing is sent from this page."),
-        box,
-        h("div", { class: "actions" },
-          h("button", {
-            type: "button",
-            class: "btn primary",
-            onclick: function () {
-              var text = box.value.trim();
-              status.textContent = text
-                ? "Part 2 will send this to Amazon Ergo with your own OpenRouter key. Nothing was sent."
-                : "Write a question first. Nothing was sent.";
-            }
-          }, "Ask")
+      h("div", { class: "tutor-shell is-" + user },
+        h("div", { class: "tutor-head" },
+          h("div", {},
+            h("p", { class: "kicker" }, "Tutor"),
+            h("h1", {}, "Study tutor")
+          ),
+          h("button", { type: "button", class: "btn ghost small", "data-tutor": "new", onclick: newChat }, "New chat")
         ),
-        status
+        h("p", { class: "lede" }, "Part 2 of the study desk for " + personName(user) + ". Ask a question. The reply is a study aid."),
+        h("div", { class: "panel study-aid" },
+          h("h2", {}, "Check the book"),
+          h("p", {}, "Study aid only. Verify every value in your own NEC 2023, ANSI/NETA ATS, ANSI/NETA MTS, and NFPA 70E book before you use it in the field.")
+        ),
+        status,
+        log,
+        h("div", { class: "panel", style: "margin-top:14px" },
+          h("h2", {}, "Starter prompts"),
+          h("div", { class: "prompt-list" }, TUTOR_PROMPTS.map(function (prompt) {
+            return h("button", {
+              type: "button",
+              class: "prompt",
+              onclick: function () {
+                state.tutorDraft = prompt;
+                box.value = prompt;
+                box.focus();
+              }
+            }, prompt);
+          }))
+        ),
+        h("div", { class: "panel tutor-compose", style: "margin-top:14px" },
+          h("h2", {}, "Ask"),
+          box,
+          h("div", { class: "actions" }, askBtn, retry)
+        )
       )
     );
   }
@@ -2679,6 +2918,7 @@
   function render() {
     if (state._timer) { clearInterval(state._timer); state._timer = null; }
     if (state._key) { document.removeEventListener("keydown", state._key); state._key = null; }
+    stopTutorPoll();
     var path = parseHash();
     if (holdPrivate(path)) return;
     if (path !== "/progress") state.progressConfirm = false;
