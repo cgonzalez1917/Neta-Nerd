@@ -15,6 +15,8 @@ In the Pages project → Settings → Functions, add these bindings. The names h
 
 `TUTOR_JOBS` holds one record per question for 86400 seconds (24 hours). `NETA_LIBRARY` is optional. When it is missing or empty, Tutor still asks the bot and sends `excerpts: []`.
 
+Progress sync uses the same `TUTOR_JOBS` namespace. Bind `PROGRESS_KV` only if you want that data in its own namespace. When `PROGRESS_KV` is missing, progress is stored in `TUTOR_JOBS` under `progress:<user>`. Those keys do not expire.
+
 ## Cloudflare Pages secrets
 
 Settings → Environment variables → Encrypt. Do not commit the values. Do not put a webhook URL, key, or the callback secret in git.
@@ -53,11 +55,45 @@ Body:
   "question": "the question",
   "history": [{ "role": "user", "content": "earlier turn" }],
   "excerpts": [{ "book": "NETA Study Guide", "edition": "public", "section": "Insulation", "page": 4, "excerpt": "short quote from the private index" }],
+  "progress": {
+    "recentMisses": [{
+      "questionId": "ir-001",
+      "question": "short stem",
+      "userAnswer": "their choice",
+      "correctAnswer": "the right choice",
+      "topic": "Insulation Resistance",
+      "table": "ANSI/NETA ATS-2025 7.15.1",
+      "timestamp": 1710000000000,
+      "mode": "practice"
+    }],
+    "recentQuizzes": [{ "date": "2026-01-02T03:04:05.000Z", "score": 7, "total": 10, "mode": "practice" }],
+    "weakTopics": [{ "topic": "Insulation Resistance", "correct": 1, "total": 4, "accuracy": 0.25 }]
+  },
   "callbackUrl": "https://<pages-host>/api/tutor/callback"
 }
 ```
 
 `history` is the last 10 turns. `excerpts` is empty when the library is not loaded.
+
+`progress` is that person's study record, compacted for the bot. `recentMisses` is the newest 20 missed questions. `recentQuizzes` is the last 5 quiz summaries. `weakTopics` is the lowest-accuracy topics (`accuracy` is `correct / total`, from 0 to 1). All three arrays are empty when nothing is saved yet. The route reads `progress:<user>` from KV and merges a sanitized `progress` object when the signed-in page sends one.
+
+## Progress sync
+
+`GET /api/progress` and `POST /api/progress` require the `neta_session` cookie. A missing or bad cookie is `401` with `{ "error": "unauthorized" }`. Signed-out pages do not call either route.
+
+The record key is `progress:<session.user>`. The user id comes from the session only, so one person cannot read or overwrite the other's record. The value lives in `env.PROGRESS_KV` when that binding exists, otherwise in `env.TUTOR_JOBS`. It is not given an expiration. If neither binding has `get` and `put`, the route returns `503` with `{ "error": "progress_not_configured" }`.
+
+`GET` returns `{ "updatedAt", "quizzes", "missed", "topicStats" }`. A person with no record yet gets `updatedAt: null`, empty arrays, and `"topicStats": {}`.
+
+`POST` validates the JSON body, merges it into that person's record, and returns the saved object:
+
+- `quizzes` keeps the newest 50 summaries: `{ "id", "date", "score", "total", "mode", "topics"? }`.
+- `missed` keeps the newest 200 questions, one row per `questionId`: `{ "questionId", "question", "topic", "table", "userAnswer", "correctAnswer", "timestamp", "mode" }`. A newer timestamp replaces the older row. String fields are clipped.
+- `topicStats` is `{ "<topic>": { "correct", "total" } }`. A merge keeps the higher counts.
+
+The browser keeps the same record in `localStorage` at `neta_progress_v1:<user>`, including the original missed-question `items` map. On sign-in, and on boot while already signed in, it loads `/api/progress` and merges that with the local record so neither copy is dropped. A finished quiz, a missed question, and a clear, resolve, or delete on `#/progress` posts the merged record. Signed out, the log stays on that device and `/api/progress` is not called.
+
+The signed-in Tutor page has **Review my misses**. The signed-in quiz results screen has **Review with Tutor**. That button opens `#/tutor` and asks about the quiz that just finished. Both are absent when signed out.
 
 When the bot has an answer, it POSTs to `callbackUrl` (the JSON field, not a URL from this repo):
 

@@ -12,6 +12,7 @@
    Callback is server-to-server and checks Authorization: Bearer <TUTOR_CALLBACK_SECRET>. */
 
 import { readCookie, readSession, timingSafeEqualBytes } from "../auth/_lib.js";
+import { progressForAsk } from "../progress/_lib.js";
 
 export const JOB_TTL = 86400;
 export const WEBHOOK_TIMEOUT_MS = 8000;
@@ -21,7 +22,7 @@ const HISTORY_MAX = 10;
 const TURN_MAX = 2000;
 const ANSWER_MAX = 20000;
 const ERROR_MAX = 300;
-const BODY_MAX = 30000;
+const BODY_MAX = 120000;
 const CALLBACK_BODY_MAX = 100000;
 const EXCERPT_MAX = 600;
 const TOP_EXCERPTS = 5;
@@ -374,6 +375,12 @@ export async function handleAsk(context) {
   let excerpts = [];
   try { excerpts = await searchLibrary(env.NETA_LIBRARY, question); }
   catch (e) { excerpts = []; }
+  const supplied = data && data.progress && typeof data.progress === "object" && !Array.isArray(data.progress)
+    ? data.progress
+    : null;
+  let progress = { recentMisses: [], recentQuizzes: [], weakTopics: [] };
+  try { progress = await progressForAsk(env, user, supplied); }
+  catch (e) { progress = { recentMisses: [], recentQuizzes: [], weakTopics: [] }; }
   const jobId = crypto.randomUUID();
   const createdAt = new Date().toISOString();
   const pending = { status: "pending", user: user, question: question, createdAt: createdAt };
@@ -387,6 +394,7 @@ export async function handleAsk(context) {
     question: question,
     history: history,
     excerpts: excerpts,
+    progress: progress,
     callbackUrl: callbackUrl
   };
   let posted = false;

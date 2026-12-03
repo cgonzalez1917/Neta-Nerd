@@ -247,9 +247,99 @@
     if (!window.NetaAuth || typeof window.NetaAuth.user !== "function") return "";
     return window.NetaAuth.user() || "";
   }
-  function logDrillMiss(q) {
-    if (!authUser() || !window.NetaAuth || typeof window.NetaAuth.logMiss !== "function") return;
-    window.NetaAuth.logMiss(q);
+  function answerText(q, choice) {
+    if (!q || choice == null || !q.choices) return "No answer";
+    return q.choices[choice] || "No answer";
+  }
+  function trackOutcome(q, correct, choice, mode) {
+    if (!q || !authUser() || !window.NetaAuth) return;
+    if (typeof window.NetaAuth.noteAnswer === "function") {
+      window.NetaAuth.noteAnswer(topicTitle(q.topic), !!correct);
+    }
+    if (correct || choice == null || typeof window.NetaAuth.logMiss !== "function") return;
+    window.NetaAuth.logMiss(q, {
+      question: q.question || "",
+      topic: topicTitle(q.topic),
+      table: q.reference || "",
+      userAnswer: answerText(q, choice),
+      correctAnswer: (q.choices && q.choices[q.answer]) || "",
+      mode: mode || "practice"
+    });
+  }
+  function publishQuiz(result, rows) {
+    if (!result || !authUser() || !window.NetaAuth || typeof window.NetaAuth.recordQuiz !== "function") return;
+    var seen = {};
+    var topics = [];
+    (rows || []).forEach(function (row) {
+      var q = state.bank && state.bank.byId[row.id];
+      if (!q) return;
+      var title = topicTitle(q.topic);
+      if (!title || seen[title]) return;
+      seen[title] = true;
+      topics.push(title);
+    });
+    window.NetaAuth.recordQuiz({
+      id: String(result.mode || "quiz") + "-" + String(result.at),
+      date: new Date(result.at).toISOString(),
+      score: result.correct,
+      total: result.total,
+      mode: result.mode || "practice",
+      topics: topics.slice(0, 12)
+    });
+  }
+  function quizReviewPrompt(result) {
+    var misses = ((result && result.rows) || []).filter(function (row) {
+      return row && !row.correct && row.choice != null;
+    });
+    var lines = [];
+    misses.slice(0, 6).forEach(function (row) {
+      var q = state.bank && state.bank.byId[row.id];
+      if (!q) return;
+      lines.push(lines.length + 1 + ". " + q.question + " I answered \"" + answerText(q, row.choice) + "\" and the correct answer was \"" + (q.choices[q.answer] || "") + "\" (" + topicTitle(q.topic) + ").");
+    });
+    var mode = (result && result.mode) || "quiz";
+    var text = lines.length
+      ? "Review the questions I missed on this " + mode + " and spot patterns. What should I study next?\n\n" + lines.join("\n")
+      : "I just finished a " + mode + " and did not miss a question. Look at my recent quizzes and weak topics and tell me what to study next.";
+    return text.length > 2000 ? text.slice(0, 2000) : text;
+  }
+  function missesReviewPrompt() {
+    var rows = [];
+    if (window.NetaAuth && typeof window.NetaAuth.cloudProgress === "function") {
+      var cloud = window.NetaAuth.cloudProgress() || {};
+      rows = (cloud.missed || []).filter(function (row) { return row && row.questionId && !row.resolved; });
+      rows.sort(function (a, b) { return (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0); });
+    }
+    if (!rows.length) {
+      return "I don't have any missed questions logged yet. Look at my recent quizzes and weak topics and tell me what to study next.";
+    }
+    var lines = rows.slice(0, 6).map(function (row, i) {
+      var stem = row.question || row.questionId;
+      return (i + 1) + ". " + stem + " I answered \"" + (row.userAnswer || "No answer") + "\" and the correct answer was \"" + (row.correctAnswer || "") + "\" (" + (row.topic || "general") + ").";
+    });
+    var text = "Review my newest missed questions and spot patterns. What should I study next?\n\n" + lines.join("\n");
+    return text.length > 2000 ? text.slice(0, 2000) : text;
+  }
+  function openTutorForQuiz(result) {
+    if (!authUser()) return;
+    state.tutorAutoAsk = quizReviewPrompt(result);
+    var go = function () {
+      if (parseHash() === "/tutor") render();
+      else location.hash = "#/tutor";
+    };
+    var pending = window.NetaAuth && typeof window.NetaAuth.pushProgress === "function"
+      ? window.NetaAuth.pushProgress()
+      : Promise.resolve();
+    Promise.resolve(pending).then(go, go);
+  }
+  function reviewTutorButton(result) {
+    if (!authUser()) return null;
+    return h("button", {
+      type: "button",
+      class: "btn",
+      "data-tutor": "review-quiz",
+      onclick: function () { openTutorForQuiz(result); }
+    }, "Review with Tutor");
   }
   function missedIds() {
     var seen = progress().seen;
@@ -770,7 +860,11 @@
       return { id: q.id, choice: choice, correct: !!ok && choice != null };
     });
     var correct = rows.filter(function (r) { return r.correct; }).length;
-    rows.forEach(function (row) { recordAnswer(row.id, row.correct, row.choice); });
+    rows.forEach(function (row) {
+      recordAnswer(row.id, row.correct, row.choice);
+      var q = state.bank.byId[row.id];
+      if (q) trackOutcome(q, row.correct, row.choice, "mock");
+    });
     var allotted = session.minutes * 60;
     var elapsed = session.startedAt ? Math.max(0, Math.round((Date.now() - session.startedAt) / 1000)) : 0;
     var result = {
@@ -790,6 +884,7 @@
     var history = [result].concat(mockHistory()).slice(0, 8);
     saveMockHistory(history);
     try { sessionStorage.setItem(MOCK_RESULT, JSON.stringify(result)); } catch (e) {}
+    publishQuiz(result, rows);
     state.examDialog = null;
     clearMockSession();
     location.hash = "#/mock/results";
@@ -854,7 +949,7 @@
       var answered = choice != null;
       if (!item.recorded) {
         recordAnswer(q.id, ok && answered, choice);
-        if (answered && !ok) logDrillMiss(q);
+        trackOutcome(q, ok && answered, choice, session.mode);
       }
       return { id: q.id, choice: choice, correct: ok && answered, answered: answered };
     });
@@ -877,6 +972,7 @@
     p.sessions = [{ mode: result.mode, correct: correct, total: result.total, at: result.at, seconds: result.seconds }].concat(p.sessions || []).slice(0, 8);
     saveProgress(p);
     try { sessionStorage.setItem("netanerd-result-v1", JSON.stringify(result)); } catch (e) {}
+    publishQuiz(result, rows);
     clearSession(session);
     location.hash = "#/results";
     state._finishing = false;
@@ -1452,7 +1548,7 @@
       h("div", { class: "desk-links" },
         deskLink("Manuals", "Shared job numbers for Angelo and Cristian.", "#/manuals", "Open Manuals"),
         deskLink("Tutor", "Ask a study question. The reply stays in this browser for " + name + ".", "#/tutor", "Open Tutor"),
-        deskLink("Progress", "Missed questions saved on this device for " + name + " only.", "#/progress", "Open Progress")
+        deskLink("Progress", "Missed questions for " + name + ", synced across devices.", "#/progress", "Open Progress")
       )
     );
   }
@@ -1562,7 +1658,10 @@
 
   function renderTutor() {
     var user = authUser();
-    if (!user) return;
+    if (!user) {
+      state.tutorAutoAsk = "";
+      return;
+    }
     document.title = "Tutor · Neta Nerd";
     var messages = loadTutorChat(user);
     var busy = false;
@@ -1578,6 +1677,7 @@
     var retry = h("button", { type: "button", class: "btn", "data-tutor": "retry" }, "Retry");
     retry.hidden = true;
     var askBtn = h("button", { type: "button", class: "btn primary", "data-tutor": "ask" }, "Ask");
+    var reviewMisses = h("button", { type: "button", class: "btn", "data-tutor": "review-misses" }, "Review my misses");
     var log = h("div", { class: "tutor-log", "data-tutor": "log", "aria-label": "Tutor chat" });
 
     function setStatus(text, mode) {
@@ -1625,7 +1725,7 @@
       messages.push({ role: "assistant", content: String(answer || ""), citations: stored, at: Date.now() });
       saveTutorChat(user, messages);
       busy = false;
-      askBtn.disabled = false;
+      askBtn.disabled = false; reviewMisses.disabled = false;
       setStatus("Answer ready.", "plain");
       paintLog();
     }
@@ -1643,13 +1743,13 @@
         }
         if (result.status === 200 && result.body.status === "error") {
           busy = false;
-          askBtn.disabled = false;
+          askBtn.disabled = false; reviewMisses.disabled = false;
           setStatus("The tutor could not answer that. Try again.", "retry");
           return;
         }
         if (result.status === 401 || result.status === 403 || result.status === 404) {
           busy = false;
-          askBtn.disabled = false;
+          askBtn.disabled = false; reviewMisses.disabled = false;
           setStatus(result.status === 403
             ? "That question belongs to the other account."
             : "That question expired. Ask it again.", "retry");
@@ -1657,7 +1757,7 @@
         }
         if (Date.now() - started >= TUTOR_GIVE_UP_MS) {
           busy = false;
-          askBtn.disabled = false;
+          askBtn.disabled = false; reviewMisses.disabled = false;
           setStatus("This is taking longer than usual.", "retry");
           return;
         }
@@ -1666,7 +1766,7 @@
         if (gen !== state.tutorGen) return;
         if (Date.now() - started >= TUTOR_GIVE_UP_MS) {
           busy = false;
-          askBtn.disabled = false;
+          askBtn.disabled = false; reviewMisses.disabled = false;
           setStatus("This is taking longer than usual.", "retry");
           return;
         }
@@ -1685,25 +1785,30 @@
       var gen = state.tutorGen || 0;
       state.tutorRetry = question;
       busy = true;
-      askBtn.disabled = true;
+      askBtn.disabled = true; reviewMisses.disabled = true;
       setStatus(tutorWaitingCopy(user), "pending");
+      var payload = { question: question, history: tutorHistory(messages) };
+      if (window.NetaAuth && typeof window.NetaAuth.progressSummary === "function") {
+        var summary = window.NetaAuth.progressSummary();
+        if (summary) payload.progress = summary;
+      }
       fetch("/api/tutor/ask", {
         method: "POST",
         credentials: "same-origin",
         cache: "no-store",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ question: question, history: tutorHistory(messages) })
+        body: JSON.stringify(payload)
       }).then(readJsonResponse).then(function (result) {
         if (gen !== state.tutorGen) return;
         if (result.status === 503 && result.body.error === "tutor_not_configured") {
           busy = false;
-          askBtn.disabled = false;
+          askBtn.disabled = false; reviewMisses.disabled = false;
           setStatus("Tutor isn't connected for this account yet.", "warn");
           return;
         }
         if (result.status !== 200 || !result.body.jobId) {
           busy = false;
-          askBtn.disabled = false;
+          askBtn.disabled = false; reviewMisses.disabled = false;
           setStatus("The question did not go through. Try again.", "retry");
           return;
         }
@@ -1716,7 +1821,7 @@
       }).catch(function () {
         if (gen !== state.tutorGen) return;
         busy = false;
-        askBtn.disabled = false;
+        askBtn.disabled = false; reviewMisses.disabled = false;
         setStatus("The question did not go through. Try again.", "retry");
       });
     }
@@ -1729,15 +1834,19 @@
       state.tutorRetry = "";
       box.value = "";
       busy = false;
-      askBtn.disabled = false;
+      askBtn.disabled = false; reviewMisses.disabled = false;
       setStatus("", "plain");
       paintLog();
     }
 
     askBtn.addEventListener("click", function () { sendQuestion(box.value); });
+    reviewMisses.addEventListener("click", function () { sendQuestion(missesReviewPrompt()); });
     retry.addEventListener("click", function () { sendQuestion(state.tutorRetry || box.value); });
     paintLog();
     setStatus("", "plain");
+    var autoAsk = state.tutorAutoAsk || "";
+    state.tutorAutoAsk = "";
+    if (autoAsk) sendQuestion(autoAsk);
 
     app.append(
       h("div", { class: "tutor-shell is-" + user },
@@ -1749,12 +1858,13 @@
           h("button", { type: "button", class: "btn ghost small", "data-tutor": "new", onclick: newChat }, "New chat")
         ),
         h("p", { class: "lede" }, "Part 2 of the study desk for " + personName(user) + ". Ask a question. The reply is a study aid."),
+        h("div", { class: "actions tutor-quick" }, reviewMisses),
+        status,
+        log,
         h("div", { class: "panel study-aid" },
           h("h2", {}, "Check the book"),
           h("p", {}, "Study aid only. Verify every value in your own NEC 2023, ANSI/NETA ATS, ANSI/NETA MTS, and NFPA 70E book before you use it in the field.")
         ),
-        status,
-        log,
         h("div", { class: "panel", style: "margin-top:14px" },
           h("h2", {}, "Starter prompts"),
           h("div", { class: "prompt-list" }, TUTOR_PROMPTS.map(function (prompt) {
@@ -1789,7 +1899,7 @@
     var rows = window.NetaAuth.listMisses();
     var openRows = rows.filter(function (row) { return !row.resolved && state.bank.byId[row.id]; });
     app.append(
-      h("p", { class: "lede" }, "Missed questions for " + personName(user) + " on this device. " + (user === "cristian" ? "Angelo" : "Cristian") + "'s log stays separate. Part 3 syncs this list across devices."),
+      h("p", { class: "lede" }, "Missed questions for " + personName(user) + ". This list syncs across devices. " + (user === "cristian" ? "Angelo" : "Cristian") + "'s log stays separate."),
       h("div", { class: "actions" },
         h("button", {
           type: "button",
@@ -1850,6 +1960,33 @@
         }))
       ) : h("div", { class: "panel", style: "margin-top:14px" },
         h("p", {}, "No missed questions yet. When you miss one in a drill, it is saved here for you.")
+      )
+    );
+    var cloud = window.NetaAuth && typeof window.NetaAuth.cloudProgress === "function"
+      ? window.NetaAuth.cloudProgress()
+      : { quizzes: [], topicStats: {} };
+    var quizzes = (cloud && cloud.quizzes) || [];
+    var topicNames = Object.keys((cloud && cloud.topicStats) || {});
+    app.append(
+      h("div", { class: "panel quiz-sync", "data-progress": "quizzes", style: "margin-top:14px" },
+        h("h2", {}, "Recent quizzes"),
+        quizzes.length ? h("ul", { class: "miss-list" }, quizzes.slice(0, 10).map(function (quiz) {
+          var when = "";
+          var parsed = Date.parse(quiz.date || "");
+          if (Number.isFinite(parsed)) {
+            try { when = new Date(parsed).toLocaleString(); }
+            catch (e) { when = ""; }
+          }
+          return h("li", {},
+            h("b", {}, (quiz.score || 0) + " / " + (quiz.total || 0)),
+            " · " + (quiz.mode || "quiz"),
+            when ? h("p", { class: "meta" }, when) : null
+          );
+        })) : h("p", {}, "No quizzes saved yet."),
+        topicNames.length ? h("p", { class: "meta" }, topicNames.slice(0, 6).map(function (topic) {
+          var cell = cloud.topicStats[topic] || {};
+          return topic + " " + (cell.correct || 0) + "/" + (cell.total || 0);
+        }).join(" · ")) : null
       )
     );
   }
@@ -2552,7 +2689,8 @@
       h("div", { class: "actions" },
         h("a", { class: "btn primary", href: "#/mock" }, "New mock exam"),
         h("a", { class: "btn", href: "#/" }, "Home"),
-        h("a", { class: "btn", href: "#/drills" }, "Drills")
+        h("a", { class: "btn", href: "#/drills" }, "Drills"),
+        reviewTutorButton(result)
       ),
       h("div", { class: "panel", style: "margin-top:14px" },
         h("h2", {}, "Your percent correct by domain"),
@@ -2636,7 +2774,7 @@
         var correct = isCorrect(item);
         recordAnswer(q.id, correct, pickedOriginal(item));
         item.recorded = true;
-        if (!correct) logDrillMiss(q);
+        trackOutcome(q, correct, pickedOriginal(item), session.mode);
       }
       persist();
     }
@@ -2774,11 +2912,12 @@
       h("p", {}, pct + "% · " + Math.floor(result.seconds / 60) + "m " + (result.seconds % 60) + "s" + (result.reason === "time" ? " · time expired" : "")),
       h("div", { class: "actions" },
         h("a", { class: "btn primary", href: "#/drills" }, "Drills"),
-        h("button", { class: "btn ghost", onclick: function () {
+        h("button", { type: "button", class: "btn ghost", onclick: function () {
           var ids = result.rows.filter(function (r) { return !r.correct; }).map(function (r) { return r.id; });
           var qs = ids.map(function (id) { return state.bank.byId[id]; }).filter(Boolean);
           if (qs.length) startDrill("missed", qs);
-        } }, "Review missed")
+        } }, "Review missed"),
+        reviewTutorButton(result)
       ),
       h("div", { class: "panel", style: "margin-top:14px" },
         h("h2", {}, "Question review"),
@@ -2965,6 +3104,11 @@
 
   if (window.NetaAuth && typeof window.NetaAuth.onChange === "function") {
     window.NetaAuth.onChange(function () { render(); });
+  }
+  if (window.NetaAuth && typeof window.NetaAuth.onProgress === "function") {
+    window.NetaAuth.onProgress(function () {
+      if (parseHash() === "/progress") render();
+    });
   }
 
   window.addEventListener("hashchange", render);

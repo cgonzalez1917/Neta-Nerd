@@ -278,6 +278,7 @@ test("ask posts one webhook with excerpts and a pending job", async () => {
   assert.equal(hit.body.excerpts[0].page, 4);
   assert.match(hit.body.excerpts[0].excerpt, /feeder/);
   assert.equal(hit.body.excerpts.some(function (row) { return row.section === "Batteries"; }), false);
+  assert.deepEqual(hit.body.progress, { recentMisses: [], recentQuizzes: [], weakTopics: [] });
   const stored = kv.rows.get(body.jobId);
   assert.equal(stored.ttl, 86400);
   assert.equal(stored.value.status, "pending");

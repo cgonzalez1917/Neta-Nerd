@@ -11,6 +11,7 @@ import { onRequestPost as login } from "../functions/api/auth/login.js";
 import { onRequestGet as me } from "../functions/api/auth/me.js";
 import { onRequestPost as logout } from "../functions/api/auth/logout.js";
 import { pbkdf2HashPin } from "../functions/api/auth/_lib.js";
+import { onRequestGet as progressGet, onRequestPost as progressPost } from "../functions/api/progress/index.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.env.PORT) || 8787;
@@ -21,16 +22,34 @@ function randomPin() {
 
 const angelo = randomPin();
 const cristian = randomPin();
+function memoryKv() {
+  const rows = new Map();
+  return {
+    async get(key, type) {
+      const row = rows.get(key);
+      if (!row) return null;
+      if (type === "json") return JSON.parse(JSON.stringify(row));
+      return JSON.stringify(row);
+    },
+    async put(key, value) {
+      rows.set(key, JSON.parse(value));
+    }
+  };
+}
+
 const env = {
   PIN_HASH_ANGELO: await pbkdf2HashPin(angelo),
   PIN_HASH_CRISTIAN: await pbkdf2HashPin(cristian),
-  SESSION_SECRET: randomBytes(32).toString("hex")
+  SESSION_SECRET: randomBytes(32).toString("hex"),
+  TUTOR_JOBS: memoryKv()
 };
 
 const handlers = {
   "POST /api/auth/login": login,
   "GET /api/auth/me": me,
-  "POST /api/auth/logout": logout
+  "POST /api/auth/logout": logout,
+  "GET /api/progress": progressGet,
+  "POST /api/progress": progressPost
 };
 
 const types = {
