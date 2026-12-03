@@ -14,6 +14,7 @@ import { pbkdf2HashPin } from "../functions/api/auth/_lib.js";
 import { onRequestPost as ask } from "../functions/api/tutor/ask.js";
 import { onRequestPost as callback } from "../functions/api/tutor/callback.js";
 import { onRequestGet as status } from "../functions/api/tutor/status.js";
+import { onRequestGet as progressGet, onRequestPost as progressPost } from "../functions/api/progress/index.js";
 
 const require = createRequire("/tmp/pw/package.json");
 const { chromium } = require("playwright-core");
@@ -128,7 +129,9 @@ const handlers = {
   "POST /api/auth/logout": logout,
   "POST /api/tutor/ask": ask,
   "POST /api/tutor/callback": callback,
-  "GET /api/tutor/status": status
+  "GET /api/tutor/status": status,
+  "GET /api/progress": progressGet,
+  "POST /api/progress": progressPost
 };
 
 const types = {

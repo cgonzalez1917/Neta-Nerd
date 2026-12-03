@@ -316,7 +316,17 @@ html:has(body.auth-open) { overflow: hidden; }
 }
 .tutor-compose input { font-size: 16px; }
 .tutor-shell button,
-.prompt { touch-action: manipulation; }
+.prompt,
+[data-tutor="review-quiz"],
+[data-tutor="review-misses"] {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tutor-quick { margin: 8px 0 0; }
+.quiz-sync li,
+.quiz-sync p { overflow-wrap: anywhere; min-width: 0; }
 .tutor-status { margin: 8px 0 0; color: var(--cyan); min-height: 1.3em; }
 .tutor-status.is-warn { color: var(--amber); }
 .tutor-status.is-pending::before {
