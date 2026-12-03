@@ -1030,6 +1030,40 @@
         "Watch the WearGuard contrast color in the lead insulation; replace the lead if that color shows.",
         "10 A max. The probe tips are 2 mm. Compatible with meters that take standard 4 mm shrouded banana plugs."
       ]
+    },
+    {
+      "id": "efdelta3-us-ncbox",
+      "buyers": [
+        {
+          "name": "Angelo",
+          "qty": 1,
+          "unit_price_paid": 499,
+          "date": "2026-10-27"
+        }
+      ],
+      "maker": "EcoFlow",
+      "model": "EFDELTA3-US-NCBox",
+      "name": "EcoFlow DELTA 3 Portable Power Station (1024 Wh, Expandable 1–5 kWh LFP)",
+      "category": "General tools",
+      "subcategory": "Portable power",
+      "use": "Portable 120 V AC for a laptop, a charger, or a test instrument when a switchgear room or substation has no convenient wall receptacle. It covers the small AC loads around a test set. It is not a stand-in for a facility receptacle when the set itself draws high current.",
+      "unit": "EA",
+      "currency": "USD",
+      "rating": "1024 Wh LFP (expandable 1–5 kWh), 6 outlets, 1800 W total (surge 3600 W), X-Boost 2200 W, 1500 W AC charging (EcoFlow US product page). US/CA output is 120 V AC, pure sine wave (EcoFlow DELTA 3 user manual). Home Depot listing: 1024 Wh, 1800 W running, 3600 W starting.",
+      "official_url": "https://us.ecoflow.com/products/delta-3-portable-power-station",
+      "distributor_name": "Home Depot",
+      "distributor_url": "https://www.homedepot.com/p/EcoFlow-Delta-3-1800-3600W-1kWh-Portable-Power-Station-1-5kWh-Expandable-LFP-Battery-Generator-For-Home-Backup-Camping-RVs-EFDELTA3-US-NCBox/341752916",
+      "notes": "Home Depot model EFDELTA3-US-NCBox. EcoFlow's US page sells the same station as SKU EFDELTA3-US. This is the expandable DELTA 3, not the non-expandable DELTA 3 Classic.",
+      "image": "img/tools/efdelta3-us-ncbox.webp",
+      "image_width": 600,
+      "image_height": 600,
+      "image_source_url": "https://us.ecoflow.com/cdn/shop/files/ecoflow-us-ecoflow-delta-3-portable-power-station-standalone-delta-3-1270809984.png",
+      "image_credit": "Photo: EcoFlow",
+      "field_notes": [
+        "Continuous AC output is 1800 W. That covers a laptop, a TTR, a DLRO, an insulation-resistance set, VLF accessories, or a relay-test accessory. It does not cover a high-current primary injection set.",
+        "Before you power a sensitive test instrument or anything on a ground-fault monitor, check whether that gear needs a bonded neutral and an equipment ground. A portable station is not wired like a wall receptacle.",
+        "3600 W is the surge, and X-Boost on the EcoFlow page is 2200 W. Neither number replaces the 1800 W continuous cap. If the station trips, the load is over that cap."
+      ]
     }
   ]
 }
