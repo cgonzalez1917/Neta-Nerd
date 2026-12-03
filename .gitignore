@@ -2,6 +2,7 @@
 # That includes IEEE, NETA, NFPA, OSHA extracts, and manufacturer manuals.
 *.pdf
 uploads/
+library-out/
 IEEE_*
 ANSI_NETA*
 **/NFPA_70E*

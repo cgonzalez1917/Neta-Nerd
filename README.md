@@ -59,6 +59,34 @@ node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))'
 
 If any of the three secrets is missing, login returns 503 and does not sign anyone in. A signed-in visit unlocks Tutor, Progress, and the shared job-number shelf on Manuals. Missed drill questions for the signed-in person are stored in this browser at `neta_progress_v1:angelo` or `neta_progress_v1:cristian`.
 
+## Tutor
+
+Signed-in Tutor (`#/tutor`) sends a study question to that person's Grok bot and polls for the answer. Signed-out pages do not mention it. Setup, the webhook contract, and the private library steps are in [`docs/TUTOR_SETUP.md`](docs/TUTOR_SETUP.md).
+
+Pages bindings:
+
+| Name | Type |
+| --- | --- |
+| `TUTOR_JOBS` | KV namespace (24 hour job records) |
+| `NETA_LIBRARY` | R2 bucket (optional private chunk index) |
+
+Pages secrets (encrypt them; never commit a URL, key, or secret):
+
+| Name |
+| --- |
+| `TUTOR_WEBHOOK_URL_ANGELO` |
+| `TUTOR_WEBHOOK_KEY_ANGELO` |
+| `TUTOR_WEBHOOK_URL_CRISTIAN` |
+| `TUTOR_WEBHOOK_KEY_CRISTIAN` |
+| `TUTOR_CALLBACK_SECRET` |
+
+The library is built on your machine with `node scripts/build-library-index.mjs`, then uploaded with the `wrangler r2 object put` commands the script prints. Do not commit the output.
+
+1. First, free public guides: NETA Study Guide, Formulae Sheet, Exam Content Outlines, USBR FIST manuals, and Megger test guides.
+2. Later, paid books you own, kept only in R2: ANSI/NETA ATS-2025, ANSI/NETA MTS-2023, NFPA 70E-2024 and the 2027 deltas, NEC 2023 and the 2026 deltas.
+
+This repo does not contain those PDFs or verbatim passages from them. Chat on this browser is stored at `neta_tutor_chat_v1:angelo` or `neta_tutor_chat_v1:cristian`.
+
 ## Home news
 
 The Home page list is headlines only: title, source name, date, and a link. Article text is not stored.
