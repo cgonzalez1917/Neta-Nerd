@@ -37,6 +37,22 @@ node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))'
 
 Sign-in still uses `PIN_HASH_ANGELO`, `PIN_HASH_CRISTIAN`, and `SESSION_SECRET`. If `TUTOR_JOBS`, `TUTOR_CALLBACK_SECRET`, or that person's webhook URL and key are missing, `POST /api/tutor/ask` returns `503` with `{ "error": "tutor_not_configured" }`. The page says Tutor is not connected for the account and does not spin.
 
+## Instant answer (optional)
+
+When it is turned on, every Tutor question gets a short streamed answer within a second or two, from `POST /api/tutor/instant`. The bot webhook still fires in parallel, unchanged. Its answer shows up under the instant one as a **Deeper answer** block when the callback lands. Until then a small "deeper answer from field ref coming…" line polls `/api/tutor/status` (first poll right away, then every 1 s). If the bot errors or the page gives up after 90 s, that line goes away quietly and the instant answer stays.
+
+The endpoint checks the same session as `/ask` and uses the same R2 excerpts and progress. It picks the first provider that is set up:
+
+1. **Workers AI (recommended).** In the Pages project, go to Settings → Bindings → Add → Workers AI, and set the variable name to `AI`. Add it to Production (and to Preview if you want it there), then redeploy. The model is `@cf/google/gemma-4-26b-a4b-it`, set by `INSTANT_MODEL` in `functions/api/tutor/_instant.js`. Usage bills to the Cloudflare account that owns the Pages project.
+2. **OpenAI-compatible API.** Add the encrypted secret `LLM_API_KEY` and the variables `LLM_BASE_URL` (for example `https://api.example.com/v1`) and `LLM_MODEL`. This path is used only when there is no `AI` binding.
+3. **Neither.** The endpoint replies `200 { "connected": false, "error": "instant_not_configured" }`. The page skips the instant call for the rest of that visit and shows only the bot answer, as before.
+
+Do not add a `wrangler.toml` or `wrangler.jsonc` just for this binding. A Wrangler file in the repo becomes the source of truth for the whole Pages project, so the KV, R2 and secret settings would have to move into it. Use the dashboard.
+
+Cost guard: each account gets 20 instant answers per 10 minutes (`INSTANT_RATE_LIMIT`, `INSTANT_RATE_WINDOW_S`). The count lives in `TUTOR_JOBS` under `instant-rate:<user>:<window>` with a TTL of 11 minutes. Over the limit, the endpoint returns `429` and the page quietly waits for the bot answer instead. Each answer is capped at 700 output tokens.
+
+The system prompt lives in `functions/api/tutor/_instant-prompt.js` so content changes can be reviewed on their own. The endpoint does not log questions, answers or keys. The bot contract in [`tutor-bot-setup.md`](tutor-bot-setup.md) does not change.
+
 ## What the bot receives
 
 `POST /api/tutor/ask` checks the `neta_session` cookie, writes a pending job, and POSTs once to that person's webhook. The request times out after 8 seconds. Headers:

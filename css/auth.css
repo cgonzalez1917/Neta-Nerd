@@ -493,6 +493,36 @@ body.is-tutor main#app {
 .tutor-next h3,
 .tutor-drill h3 { margin: 14px 0 6px; }
 .tutor-drafting { color: var(--text-dim); margin: 8px 0; }
+.tutor-label {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.tutor-msg.is-deeper {
+  border-left: 3px solid var(--cyan);
+  padding: 2px 0 2px 12px;
+}
+.tutor-msg.is-deeper .tutor-label { color: var(--cyan); }
+.tutor-deeper-wait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+.tutor-deeper-wait i {
+  width: 7px;
+  height: 7px;
+  background: var(--cyan);
+  animation: tutor-deeper-pulse 1.2s ease-in-out infinite;
+}
+@keyframes tutor-deeper-pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .tutor-deeper-wait i { animation: none; } }
 .tutor-thinking {
   display: flex;
   gap: 5px;

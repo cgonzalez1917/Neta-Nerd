@@ -61,9 +61,9 @@ If any of the three secrets is missing, login returns 503 and does not sign anyo
 
 ## Tutor
 
-Signed-in Tutor (`#/tutor`) sends a study question to that person's Grok bot and polls for the answer. Signed-out pages do not mention it. Setup, the webhook contract, and the private library steps are in [`docs/TUTOR_SETUP.md`](docs/TUTOR_SETUP.md).
+Signed-in Tutor (`#/tutor`) sends a study question to that person's Grok bot and polls for the answer. When the optional Workers AI binding `AI` is set, a short instant answer streams in first and the bot's answer follows below it as a deeper answer. See [Instant answer](docs/TUTOR_SETUP.md#instant-answer-optional). Signed-out pages do not mention it. Setup, the webhook contract, and the private library steps are in [`docs/TUTOR_SETUP.md`](docs/TUTOR_SETUP.md).
 
-[Tutor bot setup rulebook for a Grok Bot owner's Tutor webhook (v1.0.2)](docs/tutor-bot-setup.md).
+[Tutor bot setup rulebook for a Grok Bot owner's Tutor webhook (v1.1.0)](docs/tutor-bot-setup.md).
 
 Pages bindings:
 
@@ -71,6 +71,7 @@ Pages bindings:
 | --- | --- |
 | `TUTOR_JOBS` | KV namespace (24 hour job records) |
 | `NETA_LIBRARY` | R2 bucket (optional private chunk index) |
+| `AI` | Workers AI (optional, instant answer) |
 
 Pages secrets (encrypt them; never commit a URL, key, or secret):
 

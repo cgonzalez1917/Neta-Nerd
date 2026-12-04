@@ -1648,7 +1648,7 @@
   }
 
   var TUTOR_CHAT_PREFIX = "neta_tutor_chat_v1:";
-  var TUTOR_POLL_MS = 1800;
+  var TUTOR_POLL_MS = 1000;
   var TUTOR_GIVE_UP_MS = 90000;
 
   function tutorChatKey(user) {
@@ -1669,7 +1669,13 @@
     if (user !== "angelo" && user !== "cristian") return [];
     var raw = storageGet(tutorChatKey(user));
     if (!raw || raw.v !== 1 || !Array.isArray(raw.messages)) return [];
-    return raw.messages.filter(tutorRowKept).slice(-40);
+    return raw.messages.filter(tutorRowKept).slice(-40).map(function (row) {
+      if (row.streaming || row.deeperPending) {
+        row.streaming = false;
+        row.deeperPending = false;
+      }
+      return row;
+    });
   }
 
   function saveTutorChat(user, messages) {
@@ -1716,7 +1722,7 @@
 
   function tutorHistory(messages) {
     return messages.slice(-10).map(function (row) {
-      return { role: row.role, content: String(row.content).slice(0, 2000) };
+      return { role: row.role, content: plainText(String(row.content)).slice(0, 2000) };
     });
   }
 
@@ -2237,14 +2243,22 @@
         fillTutorMarkdown(body, row.content);
       }
       var cites = !structured && Array.isArray(row.citations) ? row.citations.map(citeChipText).filter(Boolean) : [];
-      return h("article", { class: cls },
+      if (row.instant) cls += " is-instant";
+      if (row.deeper) cls += " is-deeper";
+      if (row.streaming && body) body.classList.add("no-math");
+      var label = row.instant ? h("p", { class: "tutor-label" }, "Quick answer")
+        : row.deeper ? h("p", { class: "tutor-label" }, "Deeper answer · " + deeperName()) : null;
+      return h("article", row.turnId ? { class: cls, "data-turn": row.turnId } : { class: cls },
+        label,
         body,
         cites.length ? h("ul", { class: "tutor-cites" }, cites.map(function (text) {
           return h("li", { class: "tutor-cite" }, text);
         })) : null,
         !structured && drafting.length ? drafting.map(function (qid) {
           return h("p", { class: "tutor-drafting" }, qid + " — drafting…");
-        }) : null
+        }) : null,
+        row.instant && row.deeperPending ? h("p", { class: "tutor-deeper-wait", role: "status" },
+          h("i", { "aria-hidden": "true" }), "deeper answer from " + deeperName() + " coming…") : null
       );
     }
 
@@ -2468,9 +2482,14 @@
       if (reviewAsk) settleReview();
     }
 
-    function watchJob(gen, jobId, started, reviewAsk) {
+    function watchJob(gen, jobId, started, reviewAsk, turn) {
       var current = gen === state.tutorGen && live();
       if (!current && !reviewAsk) return;
+      function again() { watchJob(gen, jobId, started, reviewAsk, turn); }
+      function later() {
+        if (current) state.tutorPoll = setTimeout(again, TUTOR_POLL_MS);
+        else setTimeout(again, TUTOR_POLL_MS);
+      }
       fetch("/api/tutor/status?jobId=" + encodeURIComponent(jobId), {
         credentials: "same-origin",
         cache: "no-store"
@@ -2478,45 +2497,269 @@
         current = gen === state.tutorGen && live();
         if (!current && !reviewAsk) return;
         if (!current && reviewAsk && !state.reviewFlight) return;
+        var shown = turn && turn.row;
         if (result.status === 200 && result.body.status === "done") {
-          finishAnswer(gen, result.body, reviewAsk);
-          return;
-        }
-        if (result.status === 200 && result.body.status === "error") {
-          if (current) setStatus("The tutor could not answer that. Try again.", "retry");
-          releaseAsk(reviewAsk);
-          return;
-        }
-        if (result.status === 401 || result.status === 403 || result.status === 404) {
-          if (current) {
-            setStatus(result.status === 403
-              ? "That question belongs to the other account."
-              : "That question expired. Ask it again.", "retry");
+          if (turn) turn.ask = "done";
+          if (shown) finishDeeper(turn, result.body);
+          else {
+            if (turn) stopInstant(turn);
+            finishAnswer(gen, result.body, reviewAsk);
           }
+          return;
+        }
+        var failed = "";
+        if (result.status === 200 && result.body.status === "error") failed = "The tutor could not answer that. Try again.";
+        else if (result.status === 403) failed = "That question belongs to the other account.";
+        else if (result.status === 401 || result.status === 404) failed = "That question expired. Ask it again.";
+        else if (Date.now() - started >= TUTOR_GIVE_UP_MS) failed = "This is taking longer than usual.";
+        if (failed) {
+          if (turn) turn.ask = "failed";
+          if (shown) { dropDeeper(turn); return; }
+          if (turn && turn.instant === "pending") { turn.askError = failed; return; }
+          if (current) setStatus(failed, "retry");
           releaseAsk(reviewAsk);
           return;
         }
-        if (Date.now() - started >= TUTOR_GIVE_UP_MS) {
-          if (current) setStatus("This is taking longer than usual.", "retry");
-          releaseAsk(reviewAsk);
-          return;
-        }
-        var again = function () { watchJob(gen, jobId, started, reviewAsk); };
-        if (current) state.tutorPoll = setTimeout(again, TUTOR_POLL_MS);
-        else setTimeout(again, TUTOR_POLL_MS);
+        later();
       }).catch(function () {
         current = gen === state.tutorGen && live();
         if (!current && !reviewAsk) return;
         if (!current && reviewAsk && !state.reviewFlight) return;
         if (Date.now() - started >= TUTOR_GIVE_UP_MS) {
+          if (turn) turn.ask = "failed";
+          if (turn && turn.row) { dropDeeper(turn); return; }
+          if (turn && turn.instant === "pending") { turn.askError = "This is taking longer than usual."; return; }
           if (current) setStatus("This is taking longer than usual.", "retry");
           releaseAsk(reviewAsk);
           return;
         }
-        var again = function () { watchJob(gen, jobId, started, reviewAsk); };
-        if (current) state.tutorPoll = setTimeout(again, TUTOR_POLL_MS);
-        else setTimeout(again, TUTOR_POLL_MS);
+        later();
       });
+    }
+
+    /* Instant answer: /api/tutor/instant streams a short first answer while /api/tutor/ask
+       wakes the bot. The bot's answer lands under it as a "Deeper answer" block. */
+    function deeperName() {
+      return user === "angelo" ? "Field Tech" : "field ref";
+    }
+
+    function turnLive(turn) {
+      return turn.gen === state.tutorGen && live();
+    }
+
+    function ensureAsked(turn) {
+      if (turn.asked) return;
+      turn.asked = true;
+      var current = turnLive(turn);
+      var stored = current ? messages : loadTutorChat(user);
+      var mine = { role: "user", content: turn.question, at: Date.now() };
+      if (turn.stamp) mine.reviewKey = turn.stamp;
+      stored.push(mine);
+      saveTutorChat(user, stored);
+      if (current) {
+        state.tutorDraft = "";
+        box.value = "";
+        growBox();
+        paintLog(turn.reviewAsk ? "follow" : "force");
+      }
+    }
+
+    function streamingNode(turn) {
+      return log.querySelector('.is-instant[data-turn="' + turn.id + '"] .tutor-md');
+    }
+
+    function paintStream(turn) {
+      turn.paintTimer = null;
+      if (!turnLive(turn) || !turn.row) return;
+      var node = streamingNode(turn);
+      if (!node) return;
+      var follow = threadGap() <= NEAR_BOTTOM && !userGesture;
+      fillTutorMarkdown(node, turn.row.content);
+      if (follow) log.scrollTop = log.scrollHeight;
+      syncThreadChrome();
+    }
+
+    function queueStreamPaint(turn) {
+      if (turn.paintTimer) return;
+      turn.paintTimer = setTimeout(function () { paintStream(turn); }, 120);
+    }
+
+    function stopInstant(turn) {
+      if (turn.instant === "done" || turn.instant === "off") return;
+      turn.instant = "off";
+      if (turn.reader) {
+        try { turn.reader.cancel(); } catch (e) { /* already closed */ }
+      }
+    }
+
+    function releaseTurn(turn) {
+      if (turn.released) return;
+      turn.released = true;
+      if (turnLive(turn)) setStatus("", "plain");
+      releaseAsk(turn.reviewAsk);
+    }
+
+    function instantDelta(turn, text) {
+      if (!text || turn.instant === "off") return;
+      if (!turn.row) {
+        ensureAsked(turn);
+        turn.instant = "streaming";
+        turn.row = {
+          role: "assistant",
+          content: "",
+          instant: true,
+          streaming: true,
+          deeperPending: turn.ask === "pending" || turn.ask === "watching",
+          turnId: turn.id,
+          at: Date.now()
+        };
+        messages.push(turn.row);
+        setStatus("", "plain");
+        turn.row.content = text;
+        paintLog("follow");
+        return;
+      }
+      turn.row.content += text;
+      queueStreamPaint(turn);
+    }
+
+    function instantEnded(turn) {
+      if (turn.paintTimer) { clearTimeout(turn.paintTimer); turn.paintTimer = null; }
+      if (!turnLive(turn)) {
+        turn.instant = "off";
+        if (turn.ask === "failed") releaseTurn(turn);
+        return;
+      }
+      if (turn.row && turn.row.content.trim()) {
+        turn.instant = "done";
+        turn.row.streaming = false;
+        turn.row.deeperPending = turn.ask === "pending" || turn.ask === "watching";
+        saveTutorChat(user, messages);
+        paintLog("follow");
+        if (!turn.reviewAsk || turn.ask === "failed" || turn.ask === "done") releaseTurn(turn);
+        return;
+      }
+      turn.instant = "off";
+      if (turn.row) {
+        var at = messages.indexOf(turn.row);
+        if (at !== -1) messages.splice(at, 1);
+        turn.row = null;
+        paintLog("hold");
+      }
+      if (turn.ask === "failed") {
+        setStatus(turn.askError || "The question did not go through. Try again.", turn.askMode || "retry");
+        releaseAsk(turn.reviewAsk);
+      }
+    }
+
+    function readInstant(turn, reader) {
+      turn.reader = reader;
+      var decoder = new TextDecoder();
+      var buffer = "";
+      function handle(raw) {
+        var line = raw.replace(/\r$/, "");
+        if (line.indexOf("data:") !== 0) return false;
+        var event;
+        try { event = JSON.parse(line.slice(5)); }
+        catch (e) { return false; }
+        if (!event || typeof event !== "object") return false;
+        if (typeof event.delta === "string") instantDelta(turn, event.delta);
+        return !!(event.done || event.error);
+      }
+      function pump() {
+        return reader.read().then(function (step) {
+          if (turn.instant === "off") return;
+          if (!turnLive(turn)) {
+            try { reader.cancel(); } catch (e) { /* closed */ }
+            instantEnded(turn);
+            return;
+          }
+          if (step.done) {
+            if (buffer) handle(buffer);
+            instantEnded(turn);
+            return;
+          }
+          buffer += decoder.decode(step.value, { stream: true });
+          var at;
+          while ((at = buffer.indexOf("\n")) !== -1) {
+            var raw = buffer.slice(0, at);
+            buffer = buffer.slice(at + 1);
+            if (handle(raw)) {
+              try { reader.cancel(); } catch (e) { /* closed */ }
+              instantEnded(turn);
+              return;
+            }
+          }
+          return pump();
+        });
+      }
+      return pump();
+    }
+
+    function startInstant(turn) {
+      if (state.instantOff || typeof window.ReadableStream === "undefined" || typeof window.TextDecoder === "undefined") {
+        turn.instant = "off";
+        return;
+      }
+      fetch("/api/tutor/instant", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(turn.payload)
+      }).then(function (res) {
+        var type = (res.headers && res.headers.get("content-type")) || "";
+        if (res.status !== 200 || type.indexOf("text/event-stream") === -1 || !res.body || turn.instant === "off") {
+          if (res.status === 200 && type.indexOf("application/json") !== -1) {
+            /* Not connected on this deployment: skip the instant call for the rest of this page load. */
+            return res.json().catch(function () { return {}; }).then(function (body) {
+              if (body && body.connected === false) state.instantOff = true;
+              instantEnded(turn);
+            });
+          }
+          try { if (res.body) res.body.cancel(); } catch (e) { /* nothing to cancel */ }
+          instantEnded(turn);
+          return;
+        }
+        return readInstant(turn, res.body.getReader());
+      }).catch(function () {
+        if (turn.instant !== "off") instantEnded(turn);
+      });
+    }
+
+    function finishDeeper(turn, body) {
+      var row = answerRow(body);
+      delete row.reviewKey;
+      if (turn.stamp) row.reviewKey = turn.stamp;
+      row.deeper = true;
+      row.turnId = turn.id;
+      var current = turnLive(turn);
+      var list = current ? messages : loadTutorChat(user);
+      var at = -1;
+      for (var i = list.length - 1; i >= 0; i--) {
+        if (list[i] && list[i].instant && list[i].turnId === turn.id) { at = i; break; }
+      }
+      if (at !== -1) list[at].deeperPending = false;
+      if (at === -1) list.push(row);
+      else list.splice(at + 1, 0, row);
+      saveTutorChat(user, list);
+      if (current) paintLog("hold");
+      if (turn.reviewAsk) {
+        if (turn.stamp && state.reviewStamp === turn.stamp) state.reviewStamp = "";
+        releaseTurn(turn);
+        if (!current && typeof state.tutorReveal === "function") state.tutorReveal();
+      }
+    }
+
+    function dropDeeper(turn) {
+      if (turn.row) {
+        turn.row.deeperPending = false;
+        if (turnLive(turn)) {
+          saveTutorChat(user, messages);
+          paintLog("hold");
+        }
+      }
+      if (turn.reviewAsk && turn.instant !== "streaming") releaseTurn(turn);
     }
 
     function sendQuestion(text, fromReview, key) {
@@ -2548,6 +2791,18 @@
         var summary = window.NetaAuth.progressSummary();
         if (summary) payload.progress = summary;
       }
+      var turn = {
+        id: "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+        gen: gen,
+        question: question,
+        reviewAsk: reviewAsk,
+        stamp: state.reviewStamp,
+        payload: payload,
+        ask: "pending",
+        instant: live() ? "pending" : "off",
+        row: null
+      };
+      if (turn.instant === "pending") startInstant(turn);
       fetch("/api/tutor/ask", {
         method: "POST",
         credentials: "same-origin",
@@ -2558,33 +2813,37 @@
         var current = gen === state.tutorGen && live();
         if (!current && !reviewAsk) return;
         if (!current && reviewAsk && !state.reviewFlight) return;
-        if (result.status === 503 && result.body.error === "tutor_not_configured") {
-          if (current) setStatus("Tutor isn't connected for this account yet.", "warn");
-          releaseAsk(reviewAsk);
-          return;
-        }
         if (result.status !== 200 || !result.body.jobId) {
-          if (current) setStatus("The question did not go through. Try again.", "retry");
+          turn.ask = "failed";
+          var notConnected = result.status === 503 && result.body.error === "tutor_not_configured";
+          turn.askError = notConnected ? "Tutor isn't connected for this account yet." : "The question did not go through. Try again.";
+          turn.askMode = notConnected ? "warn" : "retry";
+          if (turn.row) { dropDeeper(turn); return; }
+          if (turn.instant === "pending" || turn.instant === "streaming") return;
+          if (current) setStatus(turn.askError, turn.askMode);
           releaseAsk(reviewAsk);
           return;
         }
-        var stored = current ? messages : loadTutorChat(user);
-        var mine = { role: "user", content: question, at: Date.now() };
-        if (state.reviewStamp) mine.reviewKey = state.reviewStamp;
-        stored.push(mine);
-        saveTutorChat(user, stored);
-        if (current) {
-          state.tutorDraft = "";
-          box.value = "";
-          growBox();
-          paintLog(reviewAsk ? "follow" : "force");
+        turn.ask = "watching";
+        ensureAsked(turn);
+        if (turn.row && !turn.row.deeperPending) {
+          turn.row.deeperPending = true;
+          if (current && turn.instant === "done") {
+            saveTutorChat(user, messages);
+            paintLog("hold");
+          }
         }
-        watchJob(gen, result.body.jobId, Date.now(), reviewAsk);
+        watchJob(gen, result.body.jobId, Date.now(), reviewAsk, turn);
       }).catch(function () {
         var current = gen === state.tutorGen && live();
         if (!current && !reviewAsk) return;
         if (!current && reviewAsk && !state.reviewFlight) return;
-        if (current) setStatus("The question did not go through. Try again.", "retry");
+        turn.ask = "failed";
+        turn.askError = "The question did not go through. Try again.";
+        turn.askMode = "retry";
+        if (turn.row) { dropDeeper(turn); return; }
+        if (turn.instant === "pending" || turn.instant === "streaming") return;
+        if (current) setStatus(turn.askError, "retry");
         releaseAsk(reviewAsk);
       });
     }

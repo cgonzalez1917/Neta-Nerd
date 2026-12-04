@@ -15,6 +15,7 @@ import { onRequestPost as ask } from "../functions/api/tutor/ask.js";
 import { onRequestPost as callback } from "../functions/api/tutor/callback.js";
 import { onRequestGet as status } from "../functions/api/tutor/status.js";
 import { onRequestGet as drafts } from "../functions/api/tutor/drafts.js";
+import { onRequestPost as instant } from "../functions/api/tutor/instant.js";
 import { onRequestGet as progressGet, onRequestPost as progressPost } from "../functions/api/progress/index.js";
 
 const require = createRequire("/tmp/pw/package.json");
@@ -161,6 +162,7 @@ const handlers = {
   "POST /api/tutor/callback": callback,
   "GET /api/tutor/status": status,
   "GET /api/tutor/drafts": drafts,
+  "POST /api/tutor/instant": instant,
   "GET /api/progress": progressGet,
   "POST /api/progress": progressPost
 };
