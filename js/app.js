@@ -2067,6 +2067,16 @@
       "aria-label": "Review my misses"
     }, h("span", { class: "tutor-btn-full" }, "Review my misses"), h("span", { class: "tutor-btn-short" }, "Misses"));
     var log = h("div", { class: "tutor-thread", "data-tutor": "log", role: "log", "aria-label": "Tutor chat" });
+    var jump = h("button", {
+      type: "button",
+      class: "tutor-jump",
+      "data-tutor": "jump",
+      hidden: true
+    }, "Jump to latest ↓");
+    var NEAR_BOTTOM = 80;
+    var userGesture = false;
+    var gestureTimer = null;
+    var jumpLock = false;
 
     function setStatus(text, mode) {
       status.textContent = text || "";
@@ -2082,9 +2092,11 @@
       var older = index < total - 3;
       var cls = "tutor-msg is-" + (mine ? "user" : "bot") + (older ? " is-older" : "");
       if (mine) return h("article", { class: cls }, h("div", { class: "tutor-body" }, row.content));
+      var drafting = Array.isArray(row.drafting) ? row.drafting.filter(Boolean) : [];
       var structured = Array.isArray(row.breakdown) && row.breakdown.length;
-      var body = h("div", { class: structured ? "tutor-answer" : "tutor-md" });
+      var body = null;
       if (structured) {
+        body = h("div", { class: "tutor-answer" });
         fillReviewNode(body, {
           who: user === "angelo" ? "Field tech" : "Tutor",
           summary: row.summary || "",
@@ -2095,25 +2107,76 @@
           content: row.content || "",
           drafting: row.drafting || []
         });
-      } else fillTutorMarkdown(body, row.content);
+      } else if (!(drafting.length && row.content === "drafting…")) {
+        body = h("div", { class: "tutor-md" });
+        fillTutorMarkdown(body, row.content);
+      }
       var cites = !structured && Array.isArray(row.citations) ? row.citations.map(citeChipText).filter(Boolean) : [];
       return h("article", { class: cls },
         body,
         cites.length ? h("ul", { class: "tutor-cites" }, cites.map(function (text) {
           return h("li", { class: "tutor-cite" }, text);
         })) : null,
-        !structured && row.drafting && row.drafting.length ? h("p", { class: "tutor-drafting" }, "drafting…") : null
+        !structured && drafting.length ? drafting.map(function (qid) {
+          return h("p", { class: "tutor-drafting" }, qid + " — drafting…");
+        }) : null
       );
     }
 
-    function pinThread() {
-      var overflows = log.scrollHeight > log.clientHeight + 4;
-      log.classList.toggle("is-overflow", overflows);
-      log.scrollTop = log.scrollHeight;
-      log.classList.toggle("is-pinned", !overflows || log.scrollHeight - log.scrollTop - log.clientHeight < 48);
+    function threadGap() {
+      return log.scrollHeight - log.scrollTop - log.clientHeight;
     }
 
-    function paintLog() {
+    function syncThreadChrome() {
+      var overflows = log.scrollHeight > log.clientHeight + 4;
+      var distance = threadGap();
+      log.classList.toggle("is-overflow", overflows);
+      var pinned = !overflows || distance <= NEAR_BOTTOM;
+      log.classList.toggle("is-pinned", pinned);
+      if (distance <= 2) jumpLock = false;
+      jump.hidden = pinned;
+    }
+
+    function armGesture() {
+      userGesture = true;
+      clearTimeout(gestureTimer);
+      gestureTimer = setTimeout(function () { userGesture = false; }, 700);
+    }
+
+    function capturePlace() {
+      var nodes = log.querySelectorAll(".tutor-msg");
+      var threadTop = log.getBoundingClientRect().top;
+      var anchor = null;
+      for (var i = 0; i < nodes.length; i++) {
+        var rel = nodes[i].getBoundingClientRect().top - threadTop;
+        if (rel + nodes[i].offsetHeight > 8) {
+          anchor = { index: i, rel: rel };
+          break;
+        }
+      }
+      return { near: threadGap() <= NEAR_BOTTOM, top: log.scrollTop, anchor: anchor };
+    }
+
+    function restorePlace(place) {
+      var nodes = log.querySelectorAll(".tutor-msg");
+      var node = place && place.anchor ? nodes[place.anchor.index] : null;
+      if (node) {
+        var relNow = node.getBoundingClientRect().top - log.getBoundingClientRect().top;
+        log.scrollTop += relNow - place.anchor.rel;
+      } else if (place) {
+        log.scrollTop = place.top;
+      }
+    }
+
+    function stickBottom() {
+      log.scrollTop = log.scrollHeight;
+      syncThreadChrome();
+    }
+
+    function paintLog(mode) {
+      var place = capturePlace();
+      var force = mode === "force" || jumpLock;
+      var follow = force || (mode !== "hold" && place.near && !userGesture);
       log.replaceChildren();
       if (!messages.length) {
         log.append(h("p", { class: "meta tutor-empty" }, "No questions in this chat yet."));
@@ -2132,7 +2195,9 @@
       } else {
         messages.forEach(function (row, index) { log.append(messageEl(row, index, messages.length)); });
       }
-      pinThread();
+      if (follow) log.scrollTop = log.scrollHeight;
+      else restorePlace(place);
+      syncThreadChrome();
     }
 
     var mountGen = state.tutorGen || 0;
@@ -2177,7 +2242,7 @@
           messages[index].citations = next.citations;
           messages[index].drafting = next.drafting;
           saveTutorChat(user, messages);
-          paintLog();
+          paintLog("hold");
           if (next.drafting.length) state.draftPoll = setTimeout(tick, TUTOR_POLL_MS);
         }).catch(function () {
           if (token !== state.draftWatch || !live()) return;
@@ -2196,7 +2261,7 @@
       var last = messages[messages.length - 1];
       var drafting = last && Array.isArray(last.drafting) && last.drafting.length;
       if (messages.length && !drafting) setStatus("Answer ready.", "plain");
-      paintLog();
+      paintLog("follow");
       var watch = state.reviewDraftWatch;
       if (!watch || !watch.session || !drafting) return;
       state.reviewDraftWatch = null;
@@ -2221,7 +2286,7 @@
       busy = false;
       askBtn.disabled = false; reviewMisses.disabled = false;
       setStatus("Answer ready.", "plain");
-      paintLog();
+      paintLog("follow");
       if (reviewAsk) settleReview();
     }
 
@@ -2336,7 +2401,7 @@
           state.tutorDraft = "";
           box.value = "";
           growBox();
-          paintLog();
+          paintLog(reviewAsk ? "follow" : "force");
         }
         watchJob(gen, result.body.jobId, Date.now(), reviewAsk);
       }).catch(function () {
@@ -2363,7 +2428,7 @@
       busy = false;
       askBtn.disabled = false; reviewMisses.disabled = false;
       setStatus("", "plain");
-      paintLog();
+      paintLog("follow");
     }
 
     function promptLines(list) {
@@ -2489,11 +2554,22 @@
       sendQuestion(missesReviewPrompt(), true);
     }
 
-    log.addEventListener("scroll", function () {
-      var overflows = log.scrollHeight > log.clientHeight + 4;
-      var gap = log.scrollHeight - log.scrollTop - log.clientHeight;
-      log.classList.toggle("is-overflow", overflows);
-      log.classList.toggle("is-pinned", !overflows || gap < 48);
+    log.addEventListener("wheel", armGesture, { passive: true });
+    log.addEventListener("touchstart", armGesture, { passive: true });
+    log.addEventListener("touchmove", armGesture, { passive: true });
+    log.addEventListener("pointerdown", armGesture, { passive: true });
+    log.addEventListener("scroll", function () { syncThreadChrome(); }, { passive: true });
+    log.addEventListener("scrollend", function () {
+      userGesture = false;
+      clearTimeout(gestureTimer);
+      syncThreadChrome();
+    }, { passive: true });
+    jump.addEventListener("click", function () {
+      userGesture = false;
+      clearTimeout(gestureTimer);
+      jumpLock = true;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      log.scrollTo({ top: log.scrollHeight, behavior: reduce ? "auto" : "smooth" });
     });
     box.addEventListener("keydown", function (ev) {
       if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) {
@@ -2512,7 +2588,7 @@
       askBtn.disabled = true;
       reviewMisses.disabled = true;
     }
-    paintLog();
+    paintLog("force");
     growBox();
     setStatus("", "plain");
     var review = state.tutorReview || null;
@@ -2538,14 +2614,14 @@
             }, h("span", { class: "tutor-btn-full" }, "New chat"), h("span", { class: "tutor-btn-short" }, "New"))
           )
         ),
-        log,
+        h("div", { class: "tutor-thread-wrap" }, log, jump),
         thinking,
         status,
         h("div", { class: "tutor-compose" }, box, askBtn),
         retry
       )
     );
-    pinThread();
+    stickBottom();
     growBox();
   }
 
