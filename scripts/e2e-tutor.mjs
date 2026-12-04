@@ -21,6 +21,18 @@ const require = createRequire("/tmp/pw/package.json");
 const { chromium } = require("playwright-core");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function loadBank() {
+  const index = JSON.parse(fs.readFileSync(path.join(root, "questions/index.json"), "utf8"));
+  const questions = [];
+  index.topics.forEach(function (topic) {
+    const rows = JSON.parse(fs.readFileSync(path.join(root, "questions", topic.file), "utf8"));
+    rows.forEach(function (row) { questions.push(row); });
+  });
+  return questions;
+}
+
+const bank = loadBank();
 const outDir = process.env.ARTIFACTS || "/opt/cursor/artifacts";
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -102,6 +114,7 @@ const library = {
 
 let tutorOn = true;
 let lastWebhook = null;
+const webhookLog = [];
 let port = 0;
 
 const baseEnv = {
@@ -237,6 +250,10 @@ const server = http.createServer(async function (req, res) {
       const raw = await readBody(req);
       const body = JSON.parse(raw.toString() || "{}");
       lastWebhook = { headers: req.headers, body: body };
+      webhookLog.push({
+        type: typeof body.type === "string" ? body.type : "",
+        jobId: typeof body.jobId === "string" ? body.jobId : ""
+      });
       const expected = body.user === "cristian" ? CRISTIAN_KEY : ANGELO_KEY;
       if (req.headers.authorization !== "Bearer " + expected || req.headers["x-automation-key"] !== expected) {
         res.writeHead(401, { "content-type": "text/plain" });
@@ -655,6 +672,140 @@ async function shotTutorLayouts(page, tag) {
   await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
 }
 
+async function finishThreeMissQuiz(page) {
+  await page.evaluate(async function () {
+    localStorage.removeItem("neta_tutor_chat_v1:angelo");
+    sessionStorage.removeItem("neta_tutor_drafts_v1");
+    async function wipe() {
+      var now = Date.now();
+      if (window.NetaAuth && typeof window.NetaAuth.clearMisses === "function") window.NetaAuth.clearMisses();
+      await fetch("/api/progress", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ quizzes: [], missed: [], topicStats: {}, removed: {}, clearedAt: now })
+      });
+    }
+    await wipe();
+    await new Promise(function (resolve) { setTimeout(resolve, 400); });
+    await wipe();
+  });
+  await gotoHash(page, "#/drills", "Start practice");
+  await page.getByRole("button", { name: "10", exact: true }).click();
+  await page.getByRole("button", { name: "Start practice" }).click();
+  for (let n = 0; n < 10; n++) {
+    await page.locator(".stem").waitFor();
+    const stem = (await page.locator(".stem").innerText()).trim();
+    const question = bank.find(function (row) { return String(row.question || "").trim() === stem; });
+    if (!question) throw new Error("stem not in bank");
+    const choiceTexts = await page.locator(".choice").evaluateAll(function (nodes) {
+      return nodes.map(function (node) {
+        const span = node.querySelector("span:last-child");
+        return span ? span.textContent.trim() : "";
+      });
+    });
+    const answer = String(question.choices[question.answer]).trim();
+    const wrong = choiceTexts.findIndex(function (text) { return text !== answer; });
+    const right = choiceTexts.findIndex(function (text) { return text === answer; });
+    if (wrong < 0 || right < 0) throw new Error("choices for " + question.id);
+    await page.locator(".choice").nth(n < 3 ? wrong : right).click();
+    await page.getByRole("button", { name: "Check answer" }).click();
+    await page.locator(".feedback").waitFor();
+    if (n === 9) await page.getByRole("button", { name: "See results" }).click();
+    else await page.getByRole("button", { name: "Next", exact: true }).click();
+  }
+  await page.locator("h1", { hasText: "Score" }).waitFor();
+}
+
+function attachJobCounter(page) {
+  const counts = { asks: 0, drafts: 0, watching: false };
+  page.on("request", function (req) {
+    if (!counts.watching) return;
+    const url = req.url();
+    if (req.method() === "POST" && url.indexOf("/api/tutor/ask") >= 0) counts.asks += 1;
+    if (req.method() === "GET" && url.indexOf("/api/tutor/drafts?") >= 0) counts.drafts += 1;
+  });
+  return counts;
+}
+
+async function assertStoredReview(page, label, expectedMessages) {
+  const empty = await page.locator(".tutor-empty").count();
+  if (empty) fail(label + " showed the empty chat");
+  const text = await page.locator(".tutor-thread").innerText();
+  if (text.indexOf("No questions in this chat yet") >= 0) fail(label + " empty copy still visible");
+  const toggles = await page.locator(".tutor-miss-toggle").count();
+  if (toggles < 1) fail(label + " review breakdown missing");
+  const stored = await page.evaluate(function () {
+    const raw = localStorage.getItem("neta_tutor_chat_v1:angelo");
+    if (!raw) return null;
+    try { return JSON.parse(raw); }
+    catch (e) { return null; }
+  });
+  const count = stored && Array.isArray(stored.messages) ? stored.messages.length : 0;
+  if (count !== expectedMessages) fail(label + " stored messages " + count + " expected " + expectedMessages);
+}
+
+async function assertDblclickReview(page, tag) {
+  const jobs = attachJobCounter(page);
+  await finishThreeMissQuiz(page);
+  await page.locator("[data-tutor=drafts] .tutor-miss-toggle").nth(2).waitFor({ timeout: 20000 });
+  const review = page.locator('[data-tutor="review-quiz"]');
+  if ((await review.count()) !== 1) fail(tag + " review button missing");
+  if (await review.isDisabled()) fail(tag + " review button disabled before the click");
+  await review.scrollIntoViewIfNeeded();
+  await page.evaluate(function () {
+    var btn = document.querySelector('[data-tutor="review-quiz"]');
+    var header = document.querySelector(".site-header");
+    var top = header ? header.getBoundingClientRect().height : 0;
+    var y = btn.getBoundingClientRect().top + window.scrollY - top - 16;
+    window.scrollTo(0, Math.max(0, y));
+  });
+  await layout(page, tag + " dblclick results");
+  await shot(page, "dblclick-results-" + tag);
+
+  const jobsBefore = webhookLog.length;
+  jobs.asks = 0;
+  jobs.drafts = 0;
+  jobs.watching = true;
+  await review.dblclick({ delay: 0, force: true });
+  await page.waitForFunction(function () {
+    return location.hash.indexOf("#/tutor") === 0
+      && !document.querySelector(".tutor-empty")
+      && document.querySelector(".tutor-miss-toggle");
+  }, { timeout: 15000 });
+  await assertStoredReview(page, tag + " review with tutor", 2);
+  if (jobs.asks !== 0) fail(tag + " review with tutor sent " + jobs.asks + " asks");
+  if (jobs.drafts !== 1) fail(tag + " review with tutor draft fetches " + jobs.drafts);
+  if (webhookLog.length !== jobsBefore) fail(tag + " review with tutor created " + (webhookLog.length - jobsBefore) + " jobs");
+  await page.locator(".tutor-thread").evaluate(function (el) {
+    var summary = el.querySelector(".tutor-summary");
+    el.scrollTop = summary ? Math.max(0, summary.offsetTop - 4) : 0;
+  });
+  await page.evaluate(function () { window.scrollTo(0, 0); });
+  await layout(page, tag + " dblclick review");
+  await shot(page, "dblclick-review-" + tag);
+
+  const misses = page.locator('[data-tutor="review-misses"]');
+  await page.waitForFunction(function () {
+    var btn = document.querySelector('[data-tutor="review-misses"]');
+    return btn && !btn.disabled;
+  });
+  jobs.asks = 0;
+  jobs.drafts = 0;
+  const missesBefore = webhookLog.length;
+  await misses.dblclick({ delay: 0, force: true });
+  await page.waitForFunction(function () {
+    var msgs = document.querySelectorAll(".tutor-msg");
+    return msgs.length >= 4 && !document.querySelector(".tutor-empty");
+  }, { timeout: 15000 });
+  await assertStoredReview(page, tag + " review my misses", 4);
+  if (jobs.asks !== 0) fail(tag + " review my misses sent " + jobs.asks + " asks");
+  if (jobs.drafts !== 1) fail(tag + " review my misses draft fetches " + jobs.drafts);
+  if (webhookLog.length !== missesBefore) fail(tag + " review my misses created " + (webhookLog.length - missesBefore) + " jobs");
+  jobs.watching = false;
+  await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
+}
+
 async function runViewport(browser, spec) {
   const context = await browser.newContext({ viewport: { width: spec.width, height: spec.height }, deviceScaleFactor: 1 });
   const page = await context.newPage();
@@ -696,6 +847,7 @@ async function runViewport(browser, spec) {
   const cleared = await page.evaluate(function () { return localStorage.getItem("neta_tutor_chat_v1:angelo"); });
   if (cleared) fail(tag + " new chat left storage");
   await shotTutorLayouts(page, tag);
+  await assertDblclickReview(page, tag);
   await signOut(page);
   await assertNoHints(page, tag + " after sign-out");
   await assertPrivateRedirect(page, "#/tutor");

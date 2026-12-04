@@ -334,15 +334,36 @@
       };
     });
   }
-  function openTutorForQuiz(result) {
+  function claimReview(button) {
+    if (state.reviewFlight) return false;
+    var resolve;
+    var flight = new Promise(function (done) { resolve = done; });
+    state.reviewFlight = flight;
+    state.reviewDone = function () {
+      if (state.reviewFlight !== flight) return;
+      state.reviewFlight = null;
+      state.reviewDone = null;
+      resolve();
+    };
+    if (button) button.disabled = true;
+    return true;
+  }
+  function settleReview() {
+    if (typeof state.reviewDone === "function") state.reviewDone();
+  }
+  function openTutorForQuiz(result, button) {
     if (!authUser()) return;
+    if (!claimReview(button)) return;
     state.tutorAutoAsk = "";
     state.tutorReview = {
       session: (result && result.tutorSession) || "",
       misses: missesFromResult(result),
       mode: (result && result.mode) || "quiz"
     };
+    var opened = false;
     var go = function () {
+      if (opened) return;
+      opened = true;
       if (parseHash() === "/tutor") render();
       else location.hash = "#/tutor";
     };
@@ -357,7 +378,7 @@
       type: "button",
       class: "btn",
       "data-tutor": "review-quiz",
-      onclick: function () { openTutorForQuiz(result); }
+      onclick: function (ev) { openTutorForQuiz(result, ev.currentTarget); }
     }, "Review with Tutor");
   }
   function missedIds() {
@@ -1611,13 +1632,21 @@
     return TUTOR_CHAT_PREFIX + user;
   }
 
+  function tutorRowKept(row) {
+    if (!row || (row.role !== "user" && row.role !== "assistant")) return false;
+    if (typeof row.content !== "string") return false;
+    if (row.content) return true;
+    if (row.role !== "assistant") return false;
+    if (Array.isArray(row.breakdown) && row.breakdown.length) return true;
+    if (row.summary || row.studyNext || row.quickDrill) return true;
+    return false;
+  }
+
   function loadTutorChat(user) {
     if (user !== "angelo" && user !== "cristian") return [];
     var raw = storageGet(tutorChatKey(user));
     if (!raw || raw.v !== 1 || !Array.isArray(raw.messages)) return [];
-    return raw.messages.filter(function (row) {
-      return row && (row.role === "user" || row.role === "assistant") && typeof row.content === "string" && row.content;
-    }).slice(-40);
+    return raw.messages.filter(tutorRowKept).slice(-40);
   }
 
   function saveTutorChat(user, messages) {
@@ -2106,90 +2135,176 @@
       pinThread();
     }
 
+    var mountGen = state.tutorGen || 0;
+    function live() { return mountGen === state.tutorGen; }
+
     function readJsonResponse(res) {
       return res.json().catch(function () { return {}; }).then(function (body) {
         return { status: res.status, body: body && typeof body === "object" ? body : {} };
       });
     }
 
-    function finishAnswer(gen, body) {
-      if (gen !== state.tutorGen) return;
-      var stored = ((body && body.citations) || []).map(citeForStore).filter(Boolean);
-      messages.push({
+    function answerRow(body) {
+      return {
         role: "assistant",
         content: String((body && body.answer) || ""),
-        citations: stored,
+        citations: ((body && body.citations) || []).map(citeForStore).filter(Boolean),
         summary: (body && body.summary) || "",
         breakdown: body && Array.isArray(body.breakdown) ? body.breakdown : [],
         studyNext: (body && body.studyNext) || "",
         quickDrill: (body && body.quickDrill) || "",
         at: Date.now()
-      });
+      };
+    }
+
+    function watchDrafted(session, misses, index) {
+      var token = state.draftWatch || 0;
+      function tick() {
+        if (token !== state.draftWatch || !live()) return;
+        fetch("/api/tutor/drafts?session=" + encodeURIComponent(session), {
+          credentials: "same-origin",
+          cache: "no-store"
+        }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (body) {
+          if (token !== state.draftWatch || !live() || !messages[index]) return;
+          var rows = body && Array.isArray(body.drafts) ? body.drafts : [];
+          rows.forEach(function (row) { if (row && row.qid) rememberDraft(session, row.qid, row); });
+          var next = mergeShown(window.NetaTutorReview.planReview(misses, mergeDraftLists(rows, localDraftRows(session, misses))).show);
+          messages[index].content = next.content || (next.drafting.length ? "drafting…" : "");
+          messages[index].summary = next.summary;
+          messages[index].breakdown = next.breakdown;
+          messages[index].studyNext = next.studyNext;
+          messages[index].quickDrill = next.quickDrill;
+          messages[index].citations = next.citations;
+          messages[index].drafting = next.drafting;
+          saveTutorChat(user, messages);
+          paintLog();
+          if (next.drafting.length) state.draftPoll = setTimeout(tick, TUTOR_POLL_MS);
+        }).catch(function () {
+          if (token !== state.draftWatch || !live()) return;
+          state.draftPoll = setTimeout(tick, TUTOR_POLL_MS);
+        });
+      }
+      tick();
+    }
+
+    function revealStored() {
+      if (!live()) return;
+      messages = loadTutorChat(user);
+      busy = false;
+      askBtn.disabled = false;
+      reviewMisses.disabled = false;
+      var last = messages[messages.length - 1];
+      var drafting = last && Array.isArray(last.drafting) && last.drafting.length;
+      if (messages.length && !drafting) setStatus("Answer ready.", "plain");
+      paintLog();
+      var watch = state.reviewDraftWatch;
+      if (!watch || !watch.session || !drafting) return;
+      state.reviewDraftWatch = null;
+      watchDrafted(watch.session, watch.misses, messages.length - 1);
+    }
+    state.tutorReveal = revealStored;
+
+    function finishAnswer(gen, body, reviewAsk) {
+      var row = answerRow(body);
+      if (gen !== state.tutorGen || !live()) {
+        if (reviewAsk) {
+          var stored = loadTutorChat(user);
+          stored.push(row);
+          saveTutorChat(user, stored);
+          settleReview();
+          if (typeof state.tutorReveal === "function") state.tutorReveal();
+        }
+        return;
+      }
+      messages.push(row);
       saveTutorChat(user, messages);
       busy = false;
       askBtn.disabled = false; reviewMisses.disabled = false;
       setStatus("Answer ready.", "plain");
       paintLog();
+      if (reviewAsk) settleReview();
     }
 
-    function watchJob(gen, jobId, started) {
-      if (gen !== state.tutorGen) return;
+    function releaseAsk(reviewAsk) {
+      busy = false;
+      if (live()) {
+        askBtn.disabled = false;
+        reviewMisses.disabled = false;
+      }
+      if (reviewAsk) settleReview();
+    }
+
+    function watchJob(gen, jobId, started, reviewAsk) {
+      var current = gen === state.tutorGen && live();
+      if (!current && !reviewAsk) return;
       fetch("/api/tutor/status?jobId=" + encodeURIComponent(jobId), {
         credentials: "same-origin",
         cache: "no-store"
       }).then(readJsonResponse).then(function (result) {
-        if (gen !== state.tutorGen) return;
+        current = gen === state.tutorGen && live();
+        if (!current && !reviewAsk) return;
+        if (!current && reviewAsk && !state.reviewFlight) return;
         if (result.status === 200 && result.body.status === "done") {
-          finishAnswer(gen, result.body);
+          finishAnswer(gen, result.body, reviewAsk);
           return;
         }
         if (result.status === 200 && result.body.status === "error") {
-          busy = false;
-          askBtn.disabled = false; reviewMisses.disabled = false;
-          setStatus("The tutor could not answer that. Try again.", "retry");
+          if (current) setStatus("The tutor could not answer that. Try again.", "retry");
+          releaseAsk(reviewAsk);
           return;
         }
         if (result.status === 401 || result.status === 403 || result.status === 404) {
-          busy = false;
-          askBtn.disabled = false; reviewMisses.disabled = false;
-          setStatus(result.status === 403
-            ? "That question belongs to the other account."
-            : "That question expired. Ask it again.", "retry");
+          if (current) {
+            setStatus(result.status === 403
+              ? "That question belongs to the other account."
+              : "That question expired. Ask it again.", "retry");
+          }
+          releaseAsk(reviewAsk);
           return;
         }
         if (Date.now() - started >= TUTOR_GIVE_UP_MS) {
-          busy = false;
-          askBtn.disabled = false; reviewMisses.disabled = false;
-          setStatus("This is taking longer than usual.", "retry");
+          if (current) setStatus("This is taking longer than usual.", "retry");
+          releaseAsk(reviewAsk);
           return;
         }
-        state.tutorPoll = setTimeout(function () { watchJob(gen, jobId, started); }, TUTOR_POLL_MS);
+        var again = function () { watchJob(gen, jobId, started, reviewAsk); };
+        if (current) state.tutorPoll = setTimeout(again, TUTOR_POLL_MS);
+        else setTimeout(again, TUTOR_POLL_MS);
       }).catch(function () {
-        if (gen !== state.tutorGen) return;
+        current = gen === state.tutorGen && live();
+        if (!current && !reviewAsk) return;
+        if (!current && reviewAsk && !state.reviewFlight) return;
         if (Date.now() - started >= TUTOR_GIVE_UP_MS) {
-          busy = false;
-          askBtn.disabled = false; reviewMisses.disabled = false;
-          setStatus("This is taking longer than usual.", "retry");
+          if (current) setStatus("This is taking longer than usual.", "retry");
+          releaseAsk(reviewAsk);
           return;
         }
-        state.tutorPoll = setTimeout(function () { watchJob(gen, jobId, started); }, TUTOR_POLL_MS);
+        var again = function () { watchJob(gen, jobId, started, reviewAsk); };
+        if (current) state.tutorPoll = setTimeout(again, TUTOR_POLL_MS);
+        else setTimeout(again, TUTOR_POLL_MS);
       });
     }
 
-    function sendQuestion(text) {
-      if (busy) return;
+    function sendQuestion(text, fromReview) {
+      if (state.reviewFlight && !fromReview) return;
+      if (!live() && !fromReview) return;
+      if (busy && live()) return;
       var question = String(text || "").trim();
       if (!question) {
-        setStatus("Write a question first.", "plain");
+        if (live()) setStatus("Write a question first.", "plain");
+        if (fromReview) settleReview();
         return;
       }
       if (question.length > 2000) question = question.slice(0, 2000);
-      var gen = state.tutorGen || 0;
+      var gen = mountGen;
+      var reviewAsk = !!fromReview;
       state.tutorRetry = question;
-      busy = true;
-      askBtn.disabled = true; reviewMisses.disabled = true;
-      setStatus(tutorWaitingCopy(user), "pending");
-      var payload = { question: question, history: tutorHistory(messages) };
+      if (live()) {
+        busy = true;
+        askBtn.disabled = true; reviewMisses.disabled = true;
+        setStatus(tutorWaitingCopy(user), "pending");
+      }
+      var payload = { question: question, history: tutorHistory(live() ? messages : loadTutorChat(user)) };
       if (window.NetaAuth && typeof window.NetaAuth.progressSummary === "function") {
         var summary = window.NetaAuth.progressSummary();
         if (summary) payload.progress = summary;
@@ -2201,36 +2316,43 @@
         headers: { "content-type": "application/json" },
         body: JSON.stringify(payload)
       }).then(readJsonResponse).then(function (result) {
-        if (gen !== state.tutorGen) return;
+        var current = gen === state.tutorGen && live();
+        if (!current && !reviewAsk) return;
+        if (!current && reviewAsk && !state.reviewFlight) return;
         if (result.status === 503 && result.body.error === "tutor_not_configured") {
-          busy = false;
-          askBtn.disabled = false; reviewMisses.disabled = false;
-          setStatus("Tutor isn't connected for this account yet.", "warn");
+          if (current) setStatus("Tutor isn't connected for this account yet.", "warn");
+          releaseAsk(reviewAsk);
           return;
         }
         if (result.status !== 200 || !result.body.jobId) {
-          busy = false;
-          askBtn.disabled = false; reviewMisses.disabled = false;
-          setStatus("The question did not go through. Try again.", "retry");
+          if (current) setStatus("The question did not go through. Try again.", "retry");
+          releaseAsk(reviewAsk);
           return;
         }
-        messages.push({ role: "user", content: question, at: Date.now() });
-        saveTutorChat(user, messages);
-        state.tutorDraft = "";
-        box.value = "";
-        growBox();
-        paintLog();
-        watchJob(gen, result.body.jobId, Date.now());
+        var stored = current ? messages : loadTutorChat(user);
+        stored.push({ role: "user", content: question, at: Date.now() });
+        saveTutorChat(user, stored);
+        if (current) {
+          state.tutorDraft = "";
+          box.value = "";
+          growBox();
+          paintLog();
+        }
+        watchJob(gen, result.body.jobId, Date.now(), reviewAsk);
       }).catch(function () {
-        if (gen !== state.tutorGen) return;
-        busy = false;
-        askBtn.disabled = false; reviewMisses.disabled = false;
-        setStatus("The question did not go through. Try again.", "retry");
+        var current = gen === state.tutorGen && live();
+        if (!current && !reviewAsk) return;
+        if (!current && reviewAsk && !state.reviewFlight) return;
+        if (current) setStatus("The question did not go through. Try again.", "retry");
+        releaseAsk(reviewAsk);
       });
     }
 
     function newChat() {
       stopTutorPoll();
+      state.reviewEpoch = (state.reviewEpoch || 0) + 1;
+      state.reviewDraftWatch = null;
+      settleReview();
       messages = [];
       clearTutorChat(user);
       state.tutorDraft = "";
@@ -2251,10 +2373,11 @@
     }
 
     function showReuse(userText, misses, session, drafts) {
-      messages.push({ role: "user", content: userText, at: Date.now() });
       var plan = window.NetaTutorReview.planReview(misses, drafts);
       var merged = mergeShown(plan.show);
-      messages.push({
+      var stored = loadTutorChat(user);
+      stored.push({ role: "user", content: userText, at: Date.now() });
+      stored.push({
         role: "assistant",
         content: merged.content || (merged.drafting.length ? "drafting…" : ""),
         summary: merged.summary,
@@ -2265,42 +2388,20 @@
         drafting: merged.drafting,
         at: Date.now()
       });
-      saveTutorChat(user, messages);
-      paintLog();
-      if (!merged.drafting.length || !session) return;
-      var token = state.draftWatch || 0;
-      var index = messages.length - 1;
-      function tick() {
-        if (token !== state.draftWatch) return;
-        fetch("/api/tutor/drafts?session=" + encodeURIComponent(session), {
-          credentials: "same-origin",
-          cache: "no-store"
-        }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (body) {
-          if (token !== state.draftWatch || !messages[index]) return;
-          var rows = body && Array.isArray(body.drafts) ? body.drafts : [];
-          rows.forEach(function (row) { if (row && row.qid) rememberDraft(session, row.qid, row); });
-          var next = mergeShown(window.NetaTutorReview.planReview(misses, mergeDraftLists(rows, localDraftRows(session, misses))).show);
-          messages[index].content = next.content || (next.drafting.length ? "drafting…" : "");
-          messages[index].summary = next.summary;
-          messages[index].breakdown = next.breakdown;
-          messages[index].studyNext = next.studyNext;
-          messages[index].quickDrill = next.quickDrill;
-          messages[index].citations = next.citations;
-          messages[index].drafting = next.drafting;
-          saveTutorChat(user, messages);
-          paintLog();
-          if (next.drafting.length) state.draftPoll = setTimeout(tick, TUTOR_POLL_MS);
-        }).catch(function () {
-          if (token !== state.draftWatch) return;
-          state.draftPoll = setTimeout(tick, TUTOR_POLL_MS);
-        });
-      }
-      tick();
+      saveTutorChat(user, stored);
+      state.reviewDraftWatch = merged.drafting.length && session ? { session: session, misses: misses } : null;
+      settleReview();
+      if (typeof state.tutorReveal === "function") state.tutorReveal();
     }
 
     function beginReview(review) {
       var misses = review.misses || [];
+      var epoch = state.reviewEpoch || 0;
       function go(serverDrafts) {
+        if ((state.reviewEpoch || 0) !== epoch) {
+          settleReview();
+          return;
+        }
         var drafts = mergeDraftLists(serverDrafts, localDraftRows(review.session, misses));
         var plan = window.NetaTutorReview.planReview(misses, drafts);
         if (plan.show.length && !plan.ask.length) {
@@ -2308,21 +2409,31 @@
           return;
         }
         if (!plan.ask.length) {
-          sendQuestion("I just finished a " + (review.mode || "quiz") + " and did not miss a question. Look at my recent quizzes and weak topics and tell me what to study next.");
+          sendQuestion("I just finished a " + (review.mode || "quiz") + " and did not miss a question. Look at my recent quizzes and weak topics and tell me what to study next.", true);
           return;
         }
         var text = "Review the questions I missed on this " + (review.mode || "quiz") + " that are not already drafted and spot patterns. What should I study next?\n\n" + promptLines(plan.ask);
-        sendQuestion(text.length > 2000 ? text.slice(0, 2000) : text);
+        sendQuestion(text.length > 2000 ? text.slice(0, 2000) : text, true);
       }
       if (!review.session) { go([]); return; }
       fetch("/api/tutor/drafts?session=" + encodeURIComponent(review.session), {
         credentials: "same-origin",
         cache: "no-store"
       }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (body) {
+        if ((state.reviewEpoch || 0) !== epoch) {
+          settleReview();
+          return;
+        }
         var rows = body && Array.isArray(body.drafts) ? body.drafts : [];
         rows.forEach(function (row) { if (row && row.qid) rememberDraft(review.session, row.qid, row); });
         go(rows);
-      }).catch(function () { go([]); });
+      }).catch(function () {
+        if ((state.reviewEpoch || 0) !== epoch) {
+          settleReview();
+          return;
+        }
+        go([]);
+      });
     }
 
     function reviewMissesNow() {
@@ -2334,7 +2445,7 @@
       }
       rows = rows.slice(0, 6);
       if (!rows.length) {
-        sendQuestion(missesReviewPrompt());
+        sendQuestion(missesReviewPrompt(), true);
         return;
       }
       var index = readDraftIndex();
@@ -2359,7 +2470,7 @@
           if (known && known.session) session = known.session;
         });
         if (!session) {
-          sendQuestion(missesReviewPrompt());
+          sendQuestion(missesReviewPrompt(), true);
           return;
         }
         beginReview({
@@ -2372,10 +2483,10 @@
       }
       if (fresh.length) {
         var text = "Review my newest missed questions and spot patterns. What should I study next?\n\n" + promptLines(fresh);
-        sendQuestion(text.length > 2000 ? text.slice(0, 2000) : text);
+        sendQuestion(text.length > 2000 ? text.slice(0, 2000) : text, true);
         return;
       }
-      sendQuestion(missesReviewPrompt());
+      sendQuestion(missesReviewPrompt(), true);
     }
 
     log.addEventListener("scroll", function () {
@@ -2391,8 +2502,16 @@
       }
     });
     askBtn.addEventListener("click", function () { sendQuestion(box.value); });
-    reviewMisses.addEventListener("click", reviewMissesNow);
+    reviewMisses.addEventListener("click", function () {
+      if (busy || state.reviewFlight) return;
+      if (!claimReview(reviewMisses)) return;
+      reviewMissesNow();
+    });
     retry.addEventListener("click", function () { sendQuestion(state.tutorRetry || box.value); });
+    if (state.reviewFlight) {
+      askBtn.disabled = true;
+      reviewMisses.disabled = true;
+    }
     paintLog();
     growBox();
     setStatus("", "plain");
