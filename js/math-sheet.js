@@ -452,7 +452,7 @@
             ["\\(V_{\\mathrm{line}}\\) and \\(V_{\\mathrm{phase}}\\)", "line-to-line voltage and the voltage across one winding, in volts"],
             ["1.732", "the sheet\u2019s decimal for \\(\\sqrt{3}\\) on these two lines"]
           ],
-          field: "Printed for a balanced delta and a balanced wye. In delta the line current is the larger one and the line voltage is the phase voltage. In wye the line current is the phase current and the line voltage is 1.732 times the phase voltage. That wye voltage line is the same relationship as \\(V_{\\text{L-L}} = \\sqrt{3} \\times V_{\\text{L-N}}\\).",
+          field: "Printed for a balanced delta and a balanced wye. In delta the line current is the larger one and the line voltage is the phase voltage. In wye the line current is the phase current and the line voltage is 1.732 times the phase voltage. That wye voltage line is the same relationship as \\(V_{\\mathrm{LL}} = \\sqrt{3} \\times V_{\\mathrm{LN}}\\).",
           example: "A balanced delta winding carries 10 A per phase. A balanced wye measures 277 V from line to neutral.",
           steps: [
             "\\(\\text{Delta line current} = 1.732 \\times 10\\ \\mathrm{A} = 17.32\\ \\mathrm{A}\\). Delta line voltage equals the phase voltage.",
@@ -462,17 +462,21 @@
         {
           title: "Resistance per 1000 ft",
           badge: "sheet",
-          formulas: ["\\(R_{\\text{per 1000 ft}} = \\text{measured resistance} \\times \\left(\\frac{\\text{length of the run in feet}}{1000}\\right)\\)"],
-          variables: [
-            ["measured resistance", "the ohms you read on that run"],
-            ["length of the run", "the length of the conductor you measured, in feet"],
-            ["1000", "the sheet scales the reading with the run length over 1000"]
+          formulas: [
+            "\\(R_{\\text{per}\\,1000\\,\\text{ft}} = R_{\\text{measured}} \\times \\frac{1000}{L}\\)",
+            "\\(R_{\\text{run}} = R_{\\text{per}\\,1000\\,\\text{ft}} \\times \\frac{L}{1000}\\)"
           ],
-          field: "The official sheet prints this length correction for ohms per 1000 ft. Multiply the measured ohms by the run length in feet, then divide by 1000. It is not the copper temperature correction. 234.5 is still one you memorize.",
-          example: "A 500 ft run measures 0.20 \u03a9.",
+          variables: [
+            ["\\(R_{\\text{measured}}\\)", "the ohms you read on the run"],
+            ["\\(L\\)", "the length of the conductor run, in feet"],
+            ["\\(R_{\\text{per}\\,1000\\,\\text{ft}}\\)", "the resistance scaled to 1000 ft, the way conductor tables list it"],
+            ["\\(R_{\\text{run}}\\)", "the resistance you expect for a run of length \\(L\\)"]
+          ],
+          field: "This length correction converts between ohms per 1000 ft and the ohms of an actual run. To compare a reading with a table, multiply the measured ohms by 1000 and divide by the run length in feet. To predict a run from a table value, multiply by the run length and divide by 1000. It is not the copper temperature correction. 234.5 is still one you memorize.",
+          example: "A 500 ft run measures 0.20 \u03a9. Separately, predict a 250 ft run of the same conductor.",
           steps: [
-            "\\(\\frac{500}{1000} = 0.50\\).",
-            "\\(0.20\\ \\Omega \\times 0.50 = 0.10\\ \\Omega\\) per 1000 ft on the printed line."
+            "\\(R_{\\text{per}\\,1000\\,\\text{ft}} = 0.20\\ \\Omega \\times \\frac{1000}{500} = 0.40\\ \\Omega\\) per 1000 ft.",
+            "\\(R_{\\text{run}} = 0.40\\ \\Omega \\times \\frac{250}{1000} = 0.10\\ \\Omega\\) for the 250 ft run."
           ]
         },
         {
@@ -632,7 +636,7 @@
           steps: [
             "\\(\\text{Volt-amperes} = 10{,}000\\ \\mathrm{V} \\times 0.00300\\ \\mathrm{A} = 30.0\\ \\mathrm{VA}\\).",
             "\\(\\mathrm{PF} = \\frac{6.00\\ \\mathrm{W}}{30.0\\ \\mathrm{VA}} = 0.200\\).",
-            "%\\(\\mathrm{PF} = 0.200 \\times 100 = 20.0\\%\\).",
+            "\\(\\%\\mathrm{PF} = 0.200 \\times 100 = 20.0\\%\\).",
             "\\(\\mathrm{PF}^{2} = 0.040\\), so \\(1 - \\mathrm{PF}^{2} = 0.960\\), and \\(\\sqrt{0.960} = 0.9798\\).",
             "\\(\\mathrm{DF} = \\frac{0.200}{0.9798} = 0.2041\\), which is 20.4%.",
             "At a field-sized decimal the gap closes. \\(\\mathrm{PF} = 0.005\\) gives \\(\\mathrm{DF} = \\frac{0.005}{\\sqrt{1 - 0.000025}} = 0.005000\\), so both are 0.500%."
