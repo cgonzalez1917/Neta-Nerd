@@ -367,6 +367,12 @@
     return { v: 1, items: {}, quizzes: [], missed: [], topicStats: {}, removed: {}, clearedAt: 0, updatedAt: null };
   }
 
+  /* Miss logs store plain text. Bank strings carry \( \) math, and a clip must never cut inside a span. */
+  function plainMath(value) {
+    var api = typeof window !== "undefined" ? window.NetaMath : null;
+    return api && typeof api.toPlain === "function" ? api.toPlain(value) : String(value == null ? "" : value);
+  }
+
   function clipText(value, max) {
     return String(value == null ? "" : value).replace(/\s+/g, " ").trim().slice(0, max);
   }
@@ -686,11 +692,11 @@
     };
     upsertMiss(log, {
       questionId: q.id,
-      question: clipText(detail.question || q.question || "", 500),
+      question: clipText(plainMath(detail.question || q.question || ""), 500),
       topic: clipText(detail.topic || q.topic || "", 80),
-      table: clipText(detail.table || "", 160),
-      userAnswer: clipText(detail.userAnswer || "", 300),
-      correctAnswer: clipText(detail.correctAnswer || "", 300),
+      table: clipText(plainMath(detail.table || ""), 160),
+      userAnswer: clipText(plainMath(detail.userAnswer || ""), 300),
+      correctAnswer: clipText(plainMath(detail.correctAnswer || ""), 300),
       timestamp: now,
       mode: clipText(detail.mode || "practice", 40) || "practice",
       misses: misses,

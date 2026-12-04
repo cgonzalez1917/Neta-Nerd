@@ -21,7 +21,7 @@ Background: not on the ETT-2026 reference list.
 - **Duration.** Emergency lighting has to last at least 1.5 hours after normal lighting fails (7.9.2.1). A new generator feeding it is rated Type 10, Class 1.5, Level 1 or better (7.9.2.2).
 - **Light levels at the start (7.9.2.1.1).** On the egress path floor, the average must be at least 1 foot-candle and no single spot may be under 0.1 foot-candle. Check both. A good average does not excuse a dark spot.
 - **Light levels at the end (7.9.2.1.2).** The light may fade over the run. At 1.5 hours the floor may be down to an average of 0.6 and a spot minimum of 0.06 foot-candle.
-- **Uniformity (7.9.2.1.3).** Divide the highest reading by the lowest. The answer may not exceed 40. Example: 5.0 / 0.1 = 50, which fails.
+- **Uniformity (7.9.2.1.3).** Divide the highest reading by the lowest. The answer may not exceed 40. Example: \(\frac{5.0}{0.1} = 50\), which fails.
 - **Testing options (7.9.3.1).** The owner picks one of four paths:
   - Manual (7.9.3.1.1): a 30-second functional test every month, spaced 3 to 5 weeks apart, plus a 1.5-hour test every year on battery units.
   - Self-testing units (7.9.3.1.2): the unit runs its own 30-second check every 30 days and flags a failure. People still look at it at least every 30 days and run the yearly 1.5-hour test.
@@ -78,7 +78,7 @@ From NFPA 99-2027, section 6.3.3.
   - Non-hospital-grade receptacles in the named patient locations are tested at least every 12 months.
 - **Grounding performance (6.3.3.1).**
   - In new construction, measure voltage and impedance from a reference point, at 10% of the receptacle grounding contacts in each patient care vicinity.
-  - The meter must be accurate to ±5%.
+  - The meter must be accurate to \(\pm 5\%\).
   - Impedance may be up to 0.2 ohm where isolated-ground receptacles are used, and up to 0.1 ohm otherwise.
 - **Ground-fault protection (6.3.3.4).** Each level is performance tested when first installed.
 
@@ -90,7 +90,7 @@ Background: NFPA 99 is not on the ETT-2026 reference list.
 
 - **Installation (6.3.2.9.2).** Each isolated conductor, receptacles included, must show more than 200,000 ohms to ground. Afterward, restore the LIM ground and record its unloaded reading for future comparison.
 - **What the LIM does (6.3.2.9.3).** Green means isolation is good. Red plus an audible alarm come on at 5.0 mA of total hazard current. It must stay quiet below 3.7 mA of fault hazard current.
-- **Before service (6.3.3.3.2).** Ground each line in turn through a resistor of 200 ohms per volt of measured line voltage. Both the light and the horn must work. On 120 V that is 200 × 120 = 24,000 ohms. Repeat after distribution repairs or renovation (6.3.3.3.4).
+- **Before service (6.3.3.3.2).** Ground each line in turn through a resistor of 200 ohms per volt of measured line voltage. Both the light and the horn must work. On 120 V that is \(200 \times 120 = 24{,}000\ \mathrm{ohms}\). Repeat after distribution repairs or renovation (6.3.3.3.4).
 - **Routine (6.3.3.3.3).** Press the test switch at least monthly, or up to every 12 months for a LIM with automatic self-test and self-calibration.
 
 ## Fire alarm power and batteries (NFPA 72-2025) {#fire-alarm-power}
@@ -111,7 +111,7 @@ Background: not on the ETT-2026 reference list.
   - Run the general alarm at least 5 minutes, or voice at least 15, then restore primary.
 - **VRLA checks (Table 14.4.3.2 item 9).** Do these at acceptance and every six months, and protect volatile panel software before battery work.
   - **Temperature.** Measure the cabinet ambient on opening, then each unit at its negative terminal. Replace a unit running hotter than ambient by more than 18°F (10°C).
-  - **Charger.** Set it to the manufacturer's value. If it is adjustable and no value is given, use 2.265 V per cell, ±0.015 V, at 77°F.
+  - **Charger.** Set it to the manufacturer's value. If it is adjustable and no value is given, use 2.265 V per cell, \(\pm 0.015\ \mathrm{V}\), at 77°F.
   - **Ohmic.** Compare with the baseline. Replace at a 30% conductance drop or a 40% resistance or impedance rise.
   - **Capacity.** Every 3 years, replace the battery or load test it at a 3-hour-or-longer rate. Replace at 80% or less, and replace at the next scheduled test when it is below 85%.
 - **Inspection (Table 14.3.1).** Replace a unit with corrosion, distortion or leakage, or one past its replacement date.

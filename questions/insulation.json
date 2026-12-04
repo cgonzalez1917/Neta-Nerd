@@ -79,13 +79,13 @@
     "domain": "component",
     "question": "Table 100.11, one minute at 40 \u00b0C: the recommended minimum for AC form-wound windings built after 1970 is:",
     "choices": [
-      "kV + 1 M\u03a9",
+      "\\(\\mathrm{kV} + 1\\ \\mathrm{M}\\Omega\\)",
       "5 M\u03a9",
       "100 M\u03a9",
       "1000 M\u03a9"
     ],
     "answer": 2,
-    "explanation": "The after-1970 form-wound column is 100 M\u03a9 across the voltage rows in that table. Random-wound stators and form-wound coils below 1 kV are 5 M\u03a9. kV + 1 is the column for older windings, fields, and others not listed in the modern columns.",
+    "explanation": "The after-1970 form-wound column is 100 M\u03a9 across the voltage rows in that table. Random-wound stators and form-wound coils below 1 kV are 5 M\u03a9. \\(\\mathrm{kV} + 1\\) is the column for older windings, fields, and others not listed in the modern columns.",
     "reference": "ANSI/NETA ATS-2025 Table 100.11",
     "verified": true,
     "kb": "insulation.md#spot"
@@ -313,13 +313,13 @@
     "domain": "theory",
     "question": "For rotating-machine windings built before 1970, ATS Table 100.11\u2019s recommended minimum insulation resistance is:",
     "choices": [
-      "kV + 1 megohms, not the flat 100 megohm column used for later form-wound windings",
+      "\\(\\mathrm{kV} + 1\\) megohms, not the flat 100 megohm column used for later form-wound windings",
       "Always 100 megohms",
       "Always 5 ohms",
       "The control-wiring floor of 2 megohms"
     ],
     "answer": 0,
-    "explanation": "The older-winding column, and field windings, use kV + 1. A 4 kV machine in that column is about 5 megohms, not 100. Form-wound windings built after 1970 use the 100 megohm column. The whole table is a one-minute value at 40 \u00b0C.",
+    "explanation": "The older-winding column, and field windings, use \\(\\mathrm{kV} + 1\\). A 4 kV machine in that column is about 5 megohms, not 100. Form-wound windings built after 1970 use the 100 megohm column. The whole table is a one-minute value at 40 \u00b0C.",
     "reference": "ANSI/NETA ATS-2025 Table 100.11",
     "verified": true,
     "kb": "insulation.md#spot"
@@ -351,7 +351,7 @@
     "choices": [
       "5 megohms",
       "100 megohms",
-      "kV + 1, with no other column",
+      "\\(\\mathrm{kV} + 1\\), with no other column",
       "2 megohms, the control-wire floor"
     ],
     "answer": 0,
@@ -499,7 +499,7 @@
       "2.0, which meets the 2.0 minimum"
     ],
     "answer": 3,
-    "explanation": "Formula: PI = IR at 10 min ÷ IR at 1 min.\n1. 1,900 MΩ ÷ 950 MΩ = 2.0.\n2. The minimum is 2.0, and 2.0 is not less than 2.0, so it meets it.\nAnswer: 2.0, which meets the 2.0 minimum.\nWatch out: Dividing the other way gives 0.5.\nSource: ANSI/NETA ATS-2025 7.15.1.B.2 and 7.15.1.D.2; IEEE 43-2013, 5.4.",
+    "explanation": "Formula: \\(\\mathrm{PI} = \\frac{\\text{IR at 10 min}}{\\text{IR at 1 min}}\\).\n1. \\(\\frac{1{,}900\\ \\mathrm{M}\\Omega}{950\\ \\mathrm{M}\\Omega} = 2.0\\).\n2. The minimum is 2.0, and 2.0 is not less than 2.0, so it meets it.\nAnswer: 2.0, which meets the 2.0 minimum.\nWatch out: Dividing the other way gives 0.5.\nSource: ANSI/NETA ATS-2025 7.15.1.B.2 and 7.15.1.D.2; IEEE 43-2013, 5.4.",
     "formula": "pi-dar",
     "reference": "ANSI/NETA ATS-2025 7.15.1.B.2 and 7.15.1.D.2; IEEE 43-2013, 5.4",
     "verified": true,
@@ -554,7 +554,7 @@
       "At least 40 minutes, four times the voltage-application time"
     ],
     "answer": 3,
-    "explanation": "Formula: grounded time ≥ 4 × voltage-application time.\n1. 4 × 10 min = 40 min.\nWatch out: The test is not over until there is no measurable voltage.\nSource: IEEE 43-2013, 4 and 6.5.",
+    "explanation": "Formula: \\(\\text{grounded time} \\ge 4 \\times \\text{voltage-application time}\\).\n1. \\(4 \\times 10\\ \\mathrm{min} = 40\\ \\mathrm{min}\\).\nWatch out: The test is not over until there is no measurable voltage.\nSource: IEEE 43-2013, 4 and 6.5.",
     "formula": "unit-conversion",
     "reference": "IEEE 43-2013, 4 and 6.5",
     "verified": true,
@@ -789,7 +789,7 @@
       "0.5 G\u03a9"
     ],
     "answer": 2,
-    "explanation": "Formula: halving rule, IR at reference = IR read × 0.5^(ΔT ÷ 10 °C), for reference above the test temperature.\n1. ΔT = 40 °C − 30 °C = 10 °C, which is one halving step.\n2. 2.0 GΩ × 0.5 = 1.0 GΩ.\nAnswer: 1.0 GΩ.\nWatch out: 4.0 GΩ is the correction for a winding that was hotter than the reference. 0.5 GΩ halves twice. This is the thermoplastic rule. Use the factor for the insulation system in the machine.",
+    "explanation": "Formula: halving rule, \\(\\text{IR at reference} = \\text{IR read} \\times 0.5^{\\frac{\\Delta T}{10\\,{}^{\\circ}\\mathrm{C}}}\\), for reference above the test temperature.\n1. \\(\\Delta T = 40\\,{}^{\\circ}\\mathrm{C} - 30\\,{}^{\\circ}\\mathrm{C} = 10\\,{}^{\\circ}\\mathrm{C}\\), which is one halving step.\n2. \\(2.0\\ \\mathrm{G}\\Omega \\times 0.5 = 1.0\\ \\mathrm{G}\\Omega\\).\nAnswer: 1.0 GΩ.\nWatch out: 4.0 GΩ is the correction for a winding that was hotter than the reference. 0.5 GΩ halves twice. This is the thermoplastic rule. Use the factor for the insulation system in the machine.",
     "formula": "ir-temperature-correction",
     "reference": "IEEE 43-2013, 6.3.3.1 (thermoplastic insulation correction) and Table 2",
     "verified": true,

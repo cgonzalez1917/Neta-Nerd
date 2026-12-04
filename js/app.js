@@ -247,6 +247,11 @@
     if (!window.NetaAuth || typeof window.NetaAuth.user !== "function") return "";
     return window.NetaAuth.user() || "";
   }
+  /* Bank strings carry \( \) math. Anything that leaves the page (logs, prompts, payloads, issue text) goes out as plain text. */
+  function plainText(text) {
+    if (window.NetaMath && typeof window.NetaMath.toPlain === "function") return window.NetaMath.toPlain(text);
+    return String(text == null ? "" : text);
+  }
   function answerText(q, choice) {
     if (!q || choice == null || !q.choices) return "No answer";
     return q.choices[choice] || "No answer";
@@ -258,11 +263,11 @@
     }
     if (correct || choice == null || typeof window.NetaAuth.logMiss !== "function") return;
     window.NetaAuth.logMiss(q, {
-      question: q.question || "",
+      question: plainText(q.question || ""),
       topic: topicTitle(q.topic),
-      table: q.reference || "",
-      userAnswer: answerText(q, choice),
-      correctAnswer: (q.choices && q.choices[q.answer]) || "",
+      table: plainText(q.reference || ""),
+      userAnswer: plainText(answerText(q, choice)),
+      correctAnswer: plainText((q.choices && q.choices[q.answer]) || ""),
       mode: mode || "practice"
     });
   }
@@ -295,7 +300,7 @@
     misses.slice(0, 6).forEach(function (row) {
       var q = state.bank && state.bank.byId[row.id];
       if (!q) return;
-      lines.push(lines.length + 1 + ". " + q.question + " I answered \"" + answerText(q, row.choice) + "\" and the correct answer was \"" + (q.choices[q.answer] || "") + "\" (" + topicTitle(q.topic) + ").");
+      lines.push(lines.length + 1 + ". " + plainText(q.question) + " I answered \"" + plainText(answerText(q, row.choice)) + "\" and the correct answer was \"" + plainText(q.choices[q.answer] || "") + "\" (" + topicTitle(q.topic) + ").");
     });
     var mode = (result && result.mode) || "quiz";
     var text = lines.length
@@ -314,8 +319,8 @@
       return "I don't have any missed questions logged yet. Look at my recent quizzes and weak topics and tell me what to study next.";
     }
     var lines = rows.slice(0, 6).map(function (row, i) {
-      var stem = row.question || row.questionId;
-      return (i + 1) + ". " + stem + " I answered \"" + (row.userAnswer || "No answer") + "\" and the correct answer was \"" + (row.correctAnswer || "") + "\" (" + (row.topic || "general") + ").";
+      var stem = plainText(row.question || row.questionId);
+      return (i + 1) + ". " + stem + " I answered \"" + plainText(row.userAnswer || "No answer") + "\" and the correct answer was \"" + plainText(row.correctAnswer || "") + "\" (" + (row.topic || "general") + ").";
     });
     var text = "Review my newest missed questions and spot patterns. What should I study next?\n\n" + lines.join("\n");
     return text.length > 2000 ? text.slice(0, 2000) : text;
@@ -327,9 +332,9 @@
       var q = state.bank && state.bank.byId[row.id];
       return {
         qid: row.id,
-        stem: q ? q.question : row.id,
-        picked: q ? answerText(q, row.choice) : "",
-        correct: q ? ((q.choices && q.choices[q.answer]) || "") : "",
+        stem: q ? plainText(q.question) : row.id,
+        picked: q ? plainText(answerText(q, row.choice)) : "",
+        correct: q ? plainText((q.choices && q.choices[q.answer]) || "") : "",
         topic: q ? topicTitle(q.topic) : ""
       };
     });
@@ -460,10 +465,10 @@
       "Topic: " + q.topic,
       "",
       "Question:",
-      q.question,
+      plainText(q.question),
       "",
       "Choices:",
-      q.choices.map(function (c, i) { return i + ". " + c; }).join("\n"),
+      q.choices.map(function (c, i) { return i + ". " + plainText(c); }).join("\n"),
       "",
       "What looks wrong:",
       ""
@@ -1791,9 +1796,9 @@
   function missPayload(q, choice) {
     return {
       qid: q.id,
-      stem: String(q.question || "").slice(0, 500),
-      picked: String(answerText(q, choice)).slice(0, 200),
-      correct: String((q.choices && q.choices[q.answer]) || "").slice(0, 200),
+      stem: plainText(q.question || "").slice(0, 500),
+      picked: plainText(answerText(q, choice)).slice(0, 200),
+      correct: plainText((q.choices && q.choices[q.answer]) || "").slice(0, 200),
       topic: String(topicTitle(q.topic) || "").slice(0, 80)
     };
   }
@@ -1982,14 +1987,16 @@
       });
     });
   }
+  /* Saved rows may hold a choice from before or after the math conversion ("XC = 1/(2πfC)" or its \( \) form).
+     Compare the plain-text skeleton so both match. */
   function normChoice(text) {
-    return String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+    return plainText(text).replace(/[\s_{}()]/g, "").replace(/[\u00d7\u00b7*]/g, "x").replace(/\u2212/g, "-");
   }
   function choiceFromRow(q, row) {
     if (Number.isInteger(row.choice) && row.choice >= 0 && row.choice < q.choices.length) return row.choice;
     var raw = row.picked != null && row.picked !== "" ? row.picked : row.userAnswer;
     var want = normChoice(raw);
-    if (!want || want === "No answer") return null;
+    if (!want || want === normChoice("No answer")) return null;
     for (var i = 0; i < q.choices.length; i++) {
       if (normChoice(q.choices[i]) === want) return i;
     }
@@ -2603,7 +2610,7 @@
 
     function promptLines(list) {
       return list.map(function (miss, i) {
-        return (i + 1) + ". " + miss.stem + " I answered \"" + (miss.picked || "No answer") + "\" and the correct answer was \"" + (miss.correct || "") + "\" (" + (miss.topic || "general") + ").";
+        return (i + 1) + ". " + plainText(miss.stem) + " I answered \"" + plainText(miss.picked || "No answer") + "\" and the correct answer was \"" + plainText(miss.correct || "") + "\" (" + (miss.topic || "general") + ").";
       }).join("\n");
     }
 

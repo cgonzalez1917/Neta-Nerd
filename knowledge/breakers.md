@@ -33,7 +33,7 @@ Checked cell: 51–100 A range, 251–600 V frame column, maximum trip time 160 
 Instantaneous field tolerances, Table 100.8:
 
 - ATS-2025: electronic trip units +30% / −30% of the setting; adjustable +40% / −40%; nonadjustable, +25% above the high side of the published band and −25% below the low side.
-- MTS-2023 Table 100.8: electronic still +30% / −30%; adjustable is +40% / −30%, not ±40%. Nonadjustable matches the ±25% band rule.
+- MTS-2023 Table 100.8: electronic still +30% / −30%; adjustable is +40% / −30%, not \(\pm 40\%\). Nonadjustable matches the \(\pm 25\%\) band rule.
 
 Using the acceptance adjustable band on a maintenance test, or hanging the adjustable band on an electronic unit, is a wrong table. Both tables cite NEMA AB 4.
 

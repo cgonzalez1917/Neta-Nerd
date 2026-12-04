@@ -28,13 +28,14 @@
 
   function inline(raw) {
     var src = String(raw);
-    var re = /`([^`\n]+)`|\*\*([^*\n]+)\*\*|(^|[\s(])\*([^*\n]+)\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+    var re = /`([^`\n]+)`|\*\*([^*\n]+)\*\*|(^|[\s(])\*([^*\n]+)\*|\[([^\]]+)\]\(([^)\s]+)\)|(\\\([^\n]*?\\\)|\$\$[^\n]+?\$\$)/g;
     var out = "";
     var last = 0;
     var match;
     while ((match = re.exec(src))) {
       out += esc(src.slice(last, match.index));
-      if (match[1] != null) out += "<code>" + esc(match[1]) + "</code>";
+      if (match[7] != null) out += esc(match[7]);
+      else if (match[1] != null) out += "<code>" + esc(match[1]) + "</code>";
       else if (match[2] != null) out += "<strong>" + esc(match[2]) + "</strong>";
       else if (match[4] != null) out += esc(match[3]) + "<em>" + esc(match[4]) + "</em>";
       else {

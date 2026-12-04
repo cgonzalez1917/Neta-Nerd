@@ -372,7 +372,7 @@
       "2760 V"
     ],
     "answer": 2,
-    "explanation": "Formula: test voltage = 1000 V + 2 × rated voltage, not less than 1500 V.\n1. 2 × 460 V = 920 V.\n2. 1000 V + 920 V = 1,920 V.\n3. 1,920 V is more than 1,500 V, so it stands.\nAnswer: 1920 V.\nWatch out: Repeated hipot applications are not recommended because they overstress the insulation.\nSource: NEMA MG 1-2016 (Rev 2018) Part 12, 12.3.",
+    "explanation": "Formula: \\(\\text{test voltage} = 1000\\ \\mathrm{V} + 2 \\times \\text{rated voltage}\\), not less than 1500 V.\n1. \\(2 \\times 460\\ \\mathrm{V} = 920\\ \\mathrm{V}\\).\n2. \\(1000\\ \\mathrm{V} + 920\\ \\mathrm{V} = 1{,}920\\ \\mathrm{V}\\).\n3. 1,920 V is more than 1,500 V, so it stands.\nAnswer: 1920 V.\nWatch out: Repeated hipot applications are not recommended because they overstress the insulation.\nSource: NEMA MG 1-2016 (Rev 2018) Part 12, 12.3.",
     "formula": "percent-of-limit",
     "reference": "NEMA MG 1-2016 (Rev 2018) Part 12, 12.3 (table and note 3)",
     "verified": true,
@@ -385,13 +385,13 @@
     "domain": "systems",
     "question": "A general-purpose 460 V motor is fed from a VFD. Per NEMA MG 1-2016 (Rev 2018) Part 30, what terminal voltage stress can it see without significant life reduction?",
     "choices": [
-      "Vpeak \u2264 1 kV with rise time \u2265 2 \u00b5s",
-      "Vpeak \u2264 3.1 \u00d7 rated with rise time \u2265 0.1 \u00b5s",
-      "Vpeak \u2264 2.04 \u00d7 rated with rise time \u2265 1 \u00b5s",
+      "\\(V_{\\mathrm{peak}} \\le 1\\ \\mathrm{kV}\\) with rise time \u2265 2 \u00b5s",
+      "\\(V_{\\mathrm{peak}} \\le 3.1 \\times \\text{rated}\\) with rise time \u2265 0.1 \u00b5s",
+      "\\(V_{\\mathrm{peak}} \\le 2.04 \\times \\text{rated}\\) with rise time \u2265 1 \u00b5s",
       "Any peak, as long as rms is 460 V"
     ],
     "answer": 0,
-    "explanation": "For general-purpose motors rated 600 V or less, Part 30 assumes no significant service-life loss if Vpeak at the motor terminals stays at or below 1 kV with rise time at least 2 \u00b5s. Above 600 V the limit is 2.04 \u00d7 rated with rise time at least 1 \u00b5s. The 3.1 \u00d7 rated value belongs to Part 31 definite-purpose inverter-fed motors. Source: NEMA MG 1-2016 (Rev 2018) Part 30, 30.2.2.8.",
+    "explanation": "For general-purpose motors rated 600 V or less, Part 30 assumes no significant service-life loss if \\(V_{\\mathrm{peak}}\\) at the motor terminals stays at or below 1 kV with rise time at least 2 \u00b5s. Above 600 V the limit is 2.04 \u00d7 rated with rise time at least 1 \u00b5s. The 3.1 \u00d7 rated value belongs to Part 31 definite-purpose inverter-fed motors. Source: NEMA MG 1-2016 (Rev 2018) Part 30, 30.2.2.8.",
     "reference": "NEMA MG 1-2016 (Rev 2018) Part 30, 30.2.2.8",
     "verified": true,
     "kb": "apparatus.md#motors"
@@ -409,7 +409,7 @@
       "2000 V"
     ],
     "answer": 2,
-    "explanation": "Formula: V_peak ≤ 1.1 × 2 × √2 × V_rated, taken as about 3.1 × V_rated.\n1. Multiplier: 1.1 × 2 × 1.414 = 3.11, rounded to 3.1.\n2. 3.1 × 460 V = 1,426 V.\n3. Unrounded, 3.11 × 460 V = 1,431 V, which is still \"about\" the same.\nAnswer: 1426 V.\nWatch out: If the drive input voltage exceeds the motor rating, work out the peak more carefully.\nSource: NEMA MG 1-2016 (Rev 2018) Part 31, 31.4.4.2.",
+    "explanation": "Formula: \\(V_{\\mathrm{peak}} \\le 1.1 \\times 2 \\times \\sqrt{2} \\times V_{\\mathrm{rated}}\\), taken as \\(\\text{about 3.1} \\times V_{\\mathrm{rated}}\\).\n1. Multiplier: \\(1.1 \\times 2 \\times 1.414 = 3.11\\), rounded to 3.1.\n2. \\(3.1 \\times 460\\ \\mathrm{V} = 1{,}426\\ \\mathrm{V}\\).\n3. Unrounded, \\(3.11 \\times 460\\ \\mathrm{V} = 1{,}431\\ \\mathrm{V}\\), which is still \"about\" the same.\nAnswer: 1426 V.\nWatch out: If the drive input voltage exceeds the motor rating, work out the peak more carefully.\nSource: NEMA MG 1-2016 (Rev 2018) Part 31, 31.4.4.2.",
     "formula": "percent-of-limit",
     "reference": "NEMA MG 1-2016 (Rev 2018) Part 31, 31.4.4.2",
     "verified": true,
@@ -446,7 +446,7 @@
       "6%"
     ],
     "answer": 1,
-    "explanation": "Formula: unbalance % = max deviation from average ÷ average × 100.\n1. Average: (474 + 480 + 486) ÷ 3 = 480 V.\n2. Largest deviation: 486 V − 480 V = 6 V.\n3. 6 V ÷ 480 V × 100 = 1.25%.\nAnswer: 1.25%.\nWatch out: That is above the 1% level at which MG 1 says a motor runs successfully at rated load.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 12.6.3.9; NEMA MG 1-2016 (Rev 2018), 12.45.",
+    "explanation": "Formula: \\(\\text{unbalance \\%} = \\frac{\\text{max deviation from average}}{\\text{average}} \\times 100\\).\n1. Average: \\(\\frac{474 + 480 + 486}{3} = 480\\ \\mathrm{V}\\).\n2. Largest deviation: \\(486\\ \\mathrm{V} - 480\\ \\mathrm{V} = 6\\ \\mathrm{V}\\).\n3. \\(\\frac{6\\ \\mathrm{V}}{480\\ \\mathrm{V}} \\times 100 = 1.25\\%\\).\nAnswer: 1.25%.\nWatch out: That is above the 1% level at which MG 1 says a motor runs successfully at rated load.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 12.6.3.9; NEMA MG 1-2016 (Rev 2018), 12.45.",
     "formula": "voltage-unbalance",
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 12.6.3.9; NEMA MG 1-2016 (Rev 2018), 12.45",
     "verified": true,
@@ -519,7 +519,7 @@
       "3.70%"
     ],
     "answer": 2,
-    "explanation": "Formula: unbalance % = max deviation from average ÷ average × 100.\n1. Average: (460 + 467 + 450) ÷ 3 = 459 V.\n2. Deviations: 467 − 459 = 8 V and 459 − 450 = 9 V. The largest is 9 V.\n3. 9 V ÷ 459 V × 100 = 1.96%.\nAnswer: 1.96%.\nWatch out: That is already at the top of the 1 to 2% range Gill recommends.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 12.6.3.9.",
+    "explanation": "Formula: \\(\\text{unbalance \\%} = \\frac{\\text{max deviation from average}}{\\text{average}} \\times 100\\).\n1. Average: \\(\\frac{460 + 467 + 450}{3} = 459\\ \\mathrm{V}\\).\n2. Deviations: \\(467 - 459 = 8\\ \\mathrm{V}\\) and \\(459 - 450 = 9\\ \\mathrm{V}\\). The largest is 9 V.\n3. \\(\\frac{9\\ \\mathrm{V}}{459\\ \\mathrm{V}} \\times 100 = 1.96\\%\\).\nAnswer: 1.96%.\nWatch out: That is already at the top of the 1 to 2% range Gill recommends.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 12.6.3.9.",
     "formula": "voltage-unbalance",
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 12.6.3.9",
     "verified": true,
@@ -538,7 +538,7 @@
       "14.0%"
     ],
     "answer": 1,
-    "explanation": "Formula: unbalance % = max deviation from average ÷ average × 100.\n1. Average: (100 + 108 + 94) ÷ 3 = 100.67 A.\n2. Largest deviation: 108 A − 100.67 A = 7.33 A.\n3. 7.33 A ÷ 100.67 A × 100 = 7.3%.\nAnswer: 7.3%.\nWatch out: Current unbalance generally should not exceed 10%, but can be tolerated if the high leg stays within FLA × SF.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 12.6.3.9.",
+    "explanation": "Formula: \\(\\text{unbalance \\%} = \\frac{\\text{max deviation from average}}{\\text{average}} \\times 100\\).\n1. Average: \\(\\frac{100 + 108 + 94}{3} = 100.67\\ \\mathrm{A}\\).\n2. Largest deviation: \\(108\\ \\mathrm{A} - 100.67\\ \\mathrm{A} = 7.33\\ \\mathrm{A}\\).\n3. \\(\\frac{7.33\\ \\mathrm{A}}{100.67\\ \\mathrm{A}} \\times 100 = 7.3\\%\\).\nAnswer: 7.3%.\nWatch out: Current unbalance generally should not exceed 10%, but can be tolerated if the high leg stays within FLA × SF.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 12.6.3.9.",
     "formula": "voltage-unbalance",
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 12.6.3.9",
     "verified": true,
@@ -629,9 +629,9 @@
       "50%"
     ],
     "answer": 1,
-    "explanation": "Formula: n_s = 120 × f ÷ P, and slip % = (n_s − n) ÷ n_s × 100.\n1. n_s = 120 × 60 Hz ÷ 4 poles = 1,800 rpm.\n2. n_s − n = 1,800 rpm − 1,750 rpm = 50 rpm.\n3. Slip = 50 ÷ 1,800 × 100 = 2.8%.\nAnswer: 2.8%.\nWatch out: 50 is the rpm difference, not a percentage.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (f = P × ns / 120); Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., ch. 10 (horsepower, torque, and speed).",
+    "explanation": "Formula: \\(n_{s} = \\frac{120 \\times f}{P}\\), and \\(\\text{slip \\%} = \\frac{n_{s} - n}{n_{s}} \\times 100\\).\n1. \\(n_{s} = \\frac{120 \\times 60\\ \\mathrm{Hz}}{4}\\) poles = 1,800 rpm.\n2. \\(n_{s} - n = 1{,}800\\ \\mathrm{rpm} - 1{,}750\\ \\mathrm{rpm} = 50\\ \\mathrm{rpm}\\).\n3. \\(\\text{Slip} = \\frac{50}{1{,}800} \\times 100 = 2.8\\%\\).\nAnswer: 2.8%.\nWatch out: 50 is the rpm difference, not a percentage.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(f = \\frac{P \\times n_{s}}{120}\\)); Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., ch. 10 (horsepower, torque, and speed).",
     "formula": "motor-speed",
-    "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (f = P × ns / 120); Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., ch. 10 (horsepower, torque, and speed)",
+    "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(f = \\frac{P \\times n_{s}}{120}\\)); Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., ch. 10 (horsepower, torque, and speed)",
     "verified": true,
     "kb": "apparatus.md#motor-speed"
   },
@@ -648,9 +648,9 @@
       "175 lb-ft"
     ],
     "answer": 1,
-    "explanation": "Formula: torque (lb-ft) = 5,252 × hp ÷ rpm.\n1. 5,252 × 10 hp = 52,520.\n2. 52,520 ÷ 1,750 rpm = 30.0 lb-ft.\n3. Check with the sheet form: 33,000 × 10 ÷ (6.28 × 1,750) = 330,000 ÷ 10,990 = 30.0 lb-ft.\nAnswer: 30 lb-ft.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (torque); Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., ch. 10 (horsepower, torque, and speed).",
+    "explanation": "Formula: \\(\\text{torque (lb-ft)} = \\frac{5{,}252 \\times \\mathrm{hp}}{\\mathrm{rpm}}\\).\n1. \\(5{,}252 \\times 10\\ \\mathrm{hp} = 52{,}520\\).\n2. \\(\\frac{52{,}520}{1{,}750\\ \\mathrm{rpm}} = 30.0\\ \\text{lb-ft}\\).\n3. Check with the sheet form: \\(\\frac{33{,}000 \\times 10}{6.28 \\times 1{,}750} = \\frac{330{,}000}{10{,}990} = 30.0\\ \\text{lb-ft}\\).\nAnswer: 30 lb-ft.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (torque); Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., ch. 10 (horsepower, torque, and speed).",
     "formula": "motor-speed",
-    "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (torque = 33,000 × hp / (6.28 × rpm)); Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., ch. 10 (horsepower, torque, and speed)",
+    "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(\\text{torque} = \\frac{33{,}000 \\times \\mathrm{hp}}{6.28 \\times \\mathrm{rpm}}\\)); Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., ch. 10 (horsepower, torque, and speed)",
     "verified": true,
     "kb": "apparatus.md#motor-speed"
   }

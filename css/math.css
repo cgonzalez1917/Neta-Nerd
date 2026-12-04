@@ -112,3 +112,26 @@
   .formula-head h3 { flex-basis: 100%; }
   .math-jump .btn { flex: 1 1 calc(50% - 6px); }
 }
+
+/* KaTeX math in questions, explanations, and study pages (vendor/katex). */
+.katex {
+  font-size: 1.08em;
+  color: inherit;
+  line-height: 1.2;
+  white-space: normal;
+}
+.katex-display {
+  margin: 10px 0;
+  padding: 4px 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display > .katex { white-space: nowrap; }
+.katex .mathnormal, .katex .mathit { color: inherit; }
+button .katex, .choice .katex { pointer-events: none; }
+/* Cheat sheet (#/math): formula lines and variable names render as math too. */
+.eq .katex { font-size: 1.18em; }
+.eq { overflow-wrap: normal; }
+.vars b .katex { font-weight: normal; }

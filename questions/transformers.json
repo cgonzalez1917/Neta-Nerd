@@ -1146,7 +1146,7 @@
     "choices": [
       "Skip ratio. It cannot be done without the neutral",
       "Short out one phase of the delta winding to create a virtual neutral, and measure phase by phase",
-      "Test line-to-line on both sides and divide by \u221a3 on both",
+      "Test line-to-line on both sides and divide by \\(\\sqrt{3}\\) on both",
       "Ground one LV terminal and read to the tank"
     ],
     "answer": 1,
@@ -1240,7 +1240,7 @@
       "45.0"
     ],
     "answer": 3,
-    "explanation": "Formula: expected ratio = V_H ÷ V_L,phase, with the wye phase voltage = line-to-line ÷ √3.\n1. Wye phase voltage: 480 V ÷ 1.732 = 277 V.\n2. Ratio = 12,470 V ÷ 277 V = 45.0.\nAnswer: 45.0.\nWatch out: Dividing by 480 (26.0) is the common error for delta-wye units.",
+    "explanation": "Formula: \\(\\text{expected ratio} = \\frac{V_{H}}{V_{L,\\mathrm{phase}}}\\), with the \\(\\text{wye phase voltage} = \\frac{\\text{line-to-line}}{\\sqrt{3}}\\).\n1. Wye phase voltage: \\(\\frac{480\\ \\mathrm{V}}{1.732} = 277\\ \\mathrm{V}\\).\n2. \\(\\text{Ratio} = \\frac{12{,}470\\ \\mathrm{V}}{277\\ \\mathrm{V}} = 45.0\\).\nAnswer: 45.0.\nWatch out: Dividing by 480 (26.0) is the common error for delta-wye units.",
     "formula": "xfmr-turns-ratio",
     "reference": "IEEE C57.152-2025, 7.2.10.4",
     "verified": true,
@@ -1259,7 +1259,7 @@
       "About 8.4% off, a shorted turn for certain"
     ],
     "answer": 0,
-    "explanation": "Formula: percent error = (measured − calculated) ÷ calculated × 100.\n1. 45.40 − 45.02 = 0.38.\n2. 0.38 ÷ 45.02 = 0.00844.\n3. × 100 = 0.84%.\n4. The tolerance is 0.5% of nameplate, and 0.84% is over it, so investigate.",
+    "explanation": "Formula: \\(\\text{percent error} = \\frac{\\text{measured} - \\text{calculated}}{\\text{calculated}} \\times 100\\).\n1. \\(45.40 - 45.02 = 0.38\\).\n2. \\(\\frac{0.38}{45.02} = 0.00844\\).\n3. \\(\\times 100 = 0.84\\%\\).\n4. The tolerance is 0.5% of nameplate, and 0.84% is over it, so investigate.",
     "formula": "percent-error",
     "reference": "ANSI/NETA ATS-2025 7.2.2.D.3; ref. IEEE C57.152-2025, 7.2.10.4",
     "verified": true,
@@ -1314,7 +1314,7 @@
       "About 3.6% above the three-phase average, outside the 3% band, so investigate"
     ],
     "answer": 3,
-    "explanation": "Formula: deviation % = (reading − average) ÷ average × 100.\n1. Average: (10.0 + 10.1 + 10.6) ÷ 3 = 10.23%.\n2. 10.6 ÷ 10.23 = 1.036, which is 3.6% above the average.\n3. 3.6% is outside the 3% band, so investigate. This size can point to winding movement.\nSource: ANSI/NETA ATS-2025 7.2.2.D.10; ref. IEEE C57.152-2025, 7.2.12.1.5.",
+    "explanation": "Formula: \\(\\text{deviation \\%} = \\frac{\\text{reading} - \\text{average}}{\\text{average}} \\times 100\\).\n1. Average: \\(\\frac{10.0 + 10.1 + 10.6}{3} = 10.23\\%\\).\n2. \\(\\frac{10.6}{10.23} = 1.036\\), which is 3.6% above the average.\n3. 3.6% is outside the 3% band, so investigate. This size can point to winding movement.\nSource: ANSI/NETA ATS-2025 7.2.2.D.10; ref. IEEE C57.152-2025, 7.2.12.1.5.",
     "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025 7.2.2.D.10; ref. IEEE C57.152-2025, 7.2.12.1.5",
     "verified": true,
@@ -1567,7 +1567,7 @@
       "Skip correction for bushings"
     ],
     "answer": 1,
-    "explanation": "Formula: bushing temperature ≈ (ambient + top oil) ÷ 2.\n1. (6 °C + 30 °C) ÷ 2 = 18 °C.\n2. Correct the result from 18 °C to the 20 °C base.\nWatch out: Do not test bushings below freezing, since ice can hide a bad bushing.\nSource: IEEE C57.19.100-2025, 10.4.1.",
+    "explanation": "Formula: \\(\\text{bushing temperature} \\approx \\frac{\\text{ambient} + \\text{top oil}}{2}\\).\n1. \\(\\frac{6\\,{}^{\\circ}\\mathrm{C} + 30\\,{}^{\\circ}\\mathrm{C}}{2} = 18\\,{}^{\\circ}\\mathrm{C}\\).\n2. Correct the result from 18 °C to the 20 °C base.\nWatch out: Do not test bushings below freezing, since ice can hide a bad bushing.\nSource: IEEE C57.19.100-2025, 10.4.1.",
     "formula": "unit-conversion",
     "reference": "IEEE C57.19.100-2025, 10.4.1",
     "verified": true,
@@ -1640,7 +1640,7 @@
       "10%"
     ],
     "answer": 1,
-    "explanation": "Formula: load reduction = 1.5% of rating × (°C above 30 °C average ambient), for ONAN.\n1. 35 °C − 30 °C = 5 °C.\n2. 5 °C × 1.5% per °C = 7.5%.\nAnswer: 7.5%.\nWatch out: The table is a quick approximation, not for actual planning limits.\nSource: IEEE C57.91-2025, 6.4 and Table 2.",
+    "explanation": "Formula: \\(\\text{load reduction} = 1.5\\%\\ \\text{of rating} \\times ({}^{\\circ}\\mathrm{C}\\ \\text{above}\\ 30\\,{}^{\\circ}\\mathrm{C}\\ \\text{average ambient})\\), for ONAN.\n1. \\(35\\,{}^{\\circ}\\mathrm{C} - 30\\,{}^{\\circ}\\mathrm{C} = 5\\,{}^{\\circ}\\mathrm{C}\\).\n2. \\(5\\,^{\\circ}\\mathrm{C} \\times 1.5\\%\\) per °C = 7.5%.\nAnswer: 7.5%.\nWatch out: The table is a quick approximation, not for actual planning limits.\nSource: IEEE C57.91-2025, 6.4 and Table 2.",
     "formula": "percent-of-limit",
     "reference": "IEEE C57.91-2025, 6.4 and Table 2",
     "verified": true,
@@ -1821,7 +1821,7 @@
       "14,400 V"
     ],
     "answer": 2,
-    "explanation": "Formula: E1 = √3 × E.\n1. 1.732 × 7,200 V = 12,470 V.\nAnswer: 12,470 V.\nWatch out: That is why 7200/12470Y and 12470GrdY/7200 pair up.\nSource: IEEE C57.12.00-2021, 5.12.3, Table 7 Notes 1 and 2.",
+    "explanation": "Formula: \\(E_{1} = \\sqrt{3} \\times E\\).\n1. \\(1.732 \\times 7{,}200\\ \\mathrm{V} = 12{,}470\\ \\mathrm{V}\\).\nAnswer: 12,470 V.\nWatch out: That is why 7200/12470Y and 12470GrdY/7200 pair up.\nSource: IEEE C57.12.00-2021, 5.12.3, Table 7 Notes 1 and 2.",
     "formula": "xfmr-turns-ratio",
     "reference": "IEEE C57.12.00-2021, 5.12.3, Table 7 Notes 1 and 2",
     "verified": true,
@@ -1876,7 +1876,7 @@
       "Only units with a BIL of 150 kV or more"
     ],
     "answer": 1,
-    "explanation": "Note e says %Z is given between each pair of windings, and for units of 501 kVA and larger it is the measured value. The voltage connection follows each %Z, and the kVA base is stated if there is more than one rating. Source: IEEE C57.12.00-2021, 5.12.2, Table 6 note e.",
+    "explanation": "Note e says \\(\\%Z\\) is given between each pair of windings, and for units of 501 kVA and larger it is the measured value. The voltage connection follows each \\(\\%Z\\), and the kVA base is stated if there is more than one rating. Source: IEEE C57.12.00-2021, 5.12.2, Table 6 note e.",
     "reference": "IEEE C57.12.00-2021, 5.12.2, Table 6 note e",
     "verified": true,
     "kb": "transformers.md#nameplate"
@@ -2428,9 +2428,9 @@
       "34.7 A primary and 2,708 A secondary"
     ],
     "answer": 0,
-    "explanation": "Formula: I = VA ÷ (√3 × V_line-to-line).\n1. Primary: 750,000 VA ÷ (1.732 × 12,470 V) = 750,000 ÷ 21,599 = 34.7 A.\n2. Secondary: 750,000 VA ÷ (1.732 × 480 V) = 750,000 ÷ 831.4 = 902 A.\n3. Check: 34.7 A × (12,470 ÷ 480 = 26) = 902 A.\nAnswer: 34.7 A primary and 902 A secondary.\nWatch out: Leaving out √3 gives 60.1 A and 1,563 A. 2,708 A divides by the 277 V line-to-neutral voltage with no √3.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (three-phase VA = √3VI).",
+    "explanation": "Formula: \\(I = \\frac{\\mathrm{VA}}{\\sqrt{3} \\times V_{\\mathrm{line-to-line}}}\\).\n1. Primary: \\(\\frac{750{,}000\\ \\mathrm{VA}}{1.732 \\times 12{,}470\\ \\mathrm{V}} = \\frac{750{,}000}{21{,}599} = 34.7\\ \\mathrm{A}\\).\n2. Secondary: \\(\\frac{750{,}000\\ \\mathrm{VA}}{1.732 \\times 480\\ \\mathrm{V}} = \\frac{750{,}000}{831.4} = 902\\ \\mathrm{A}\\).\n3. Check: \\(34.7\\ \\mathrm{A} \\times \\left(\\frac{12{,}470}{480} = 26\\right) = 902\\ \\mathrm{A}\\).\nAnswer: 34.7 A primary and 902 A secondary.\nWatch out: Leaving out \\(\\sqrt{3}\\) gives 60.1 A and 1,563 A. 2,708 A divides by the 277 V line-to-neutral voltage with no \\(\\sqrt{3}\\).\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (three-phase \\(\\mathrm{VA} = \\sqrt{3} V I\\)).",
     "formula": "full-load-current",
-    "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (three-phase VA = √3VI)",
+    "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (three-phase \\(\\mathrm{VA} = \\sqrt{3} V I\\))",
     "verified": true,
     "kb": "transformers.md#xfmr-theory"
   },
@@ -2447,7 +2447,7 @@
       "Undetermined; the reading should equal 240 V"
     ],
     "answer": 1,
-    "explanation": "Formula: with an adjacent pair jumpered, the other pair reads V_H − V_L (subtractive) or V_H + V_L (additive).\n1. Ratio: 2,400 ÷ 240 = 10, so 240 V on the high side gives 240 ÷ 10 = 24 V on the low side.\n2. Subtractive: 240 V − 24 V = 216 V. Additive: 240 V + 24 V = 264 V.\n3. The reading is 216 V, so the polarity is subtractive.\nAnswer: Subtractive.\nWatch out: A reading below the applied voltage means subtractive.\nSource: IEEE C57.12.90-2021, 6.2.3.",
+    "explanation": "Formula: with an adjacent pair jumpered, the other pair reads \\(V_{H} - V_{L}\\) (subtractive) or \\(V_{H} + V_{L}\\) (additive).\n1. Ratio: \\(\\frac{2{,}400}{240} = 10\\), so 240 V on the high side gives \\(\\frac{240}{10} = 24\\ \\mathrm{V}\\) on the low side.\n2. Subtractive: \\(240\\ \\mathrm{V} - 24\\ \\mathrm{V} = 216\\ \\mathrm{V}\\). Additive: \\(240\\ \\mathrm{V} + 24\\ \\mathrm{V} = 264\\ \\mathrm{V}\\).\n3. The reading is 216 V, so the polarity is subtractive.\nAnswer: Subtractive.\nWatch out: A reading below the applied voltage means subtractive.\nSource: IEEE C57.12.90-2021, 6.2.3.",
     "formula": "xfmr-turns-ratio",
     "reference": "IEEE C57.12.90-2021, 6.2.3 (polarity by alternating-voltage test)",
     "verified": true,
@@ -2466,7 +2466,7 @@
       "7.2 kW"
     ],
     "answer": 1,
-    "explanation": "Formula: total loss = no-load loss + load loss × (load fraction)².\n1. No-load loss does not follow load: 1.2 kW.\n2. Load loss at 50%: 6.0 kW × 0.5² = 6.0 × 0.25 = 1.5 kW.\n3. Total = 1.2 kW + 1.5 kW = 2.7 kW.\nAnswer: 2.7 kW.\nWatch out: Halving everything (3.6 kW) treats load loss as linear and core loss as load-dependent.\nSource: IEEE C57.12.90-2021, 8.1 and 9.1.",
+    "explanation": "Formula: \\(\\text{total loss} = \\text{no-load loss} + \\text{load loss} \\times (\\text{load fraction})^{2}\\).\n1. No-load loss does not follow load: 1.2 kW.\n2. Load loss at 50%: \\(6.0\\ \\mathrm{kW} \\times 0.5^{2} = 6.0 \\times 0.25 = 1.5\\ \\mathrm{kW}\\).\n3. \\(\\text{Total} = 1.2\\ \\mathrm{kW} + 1.5\\ \\mathrm{kW} = 2.7\\ \\mathrm{kW}\\).\nAnswer: 2.7 kW.\nWatch out: Halving everything (3.6 kW) treats load loss as linear and core loss as load-dependent.\nSource: IEEE C57.12.90-2021, 8.1 and 9.1.",
     "formula": "transformer-load-and-losses",
     "reference": "IEEE C57.12.90-2021, 8.1 and 9.1",
     "verified": true,
@@ -2539,7 +2539,7 @@
       "144%"
     ],
     "answer": 2,
-    "explanation": "Formula: V/Hz ratio = (V ÷ f_actual) ÷ (V ÷ f_rated).\n1. Same V at 50 Hz instead of 60 Hz: 60 Hz ÷ 50 Hz = 1.20.\n2. 1.20 = 120% of rated V/Hz.\nAnswer: 120%.\nWatch out: Too many volts per hertz overexcites the core. 83% is the ratio flipped.\nSource: IEEE C37.91-2021, 6.5.4; arithmetic.",
+    "explanation": "Formula: \\(V/\\mathrm{Hz}\\ \\text{ratio} = \\frac{V / f_{\\mathrm{actual}}}{V / f_{\\mathrm{rated}}}\\).\n1. Same V at 50 Hz instead of 60 Hz: \\(\\frac{60\\ \\mathrm{Hz}}{50\\ \\mathrm{Hz}} = 1.20\\).\n2. \\(1.20 = 120\\%\\) of rated V/Hz.\nAnswer: 120%.\nWatch out: Too many volts per hertz overexcites the core. 83% is the ratio flipped.\nSource: IEEE C37.91-2021, 6.5.4; arithmetic.",
     "formula": "volts-per-hertz",
     "reference": "IEEE C37.91-2021, 6.5.4 (overexcitation, V/Hz); arithmetic",
     "verified": true,
@@ -2558,7 +2558,7 @@
       "+0.035%"
     ],
     "answer": 0,
-    "explanation": "Formula: measured ratio = V_H ÷ V_L, then percent error = (measured − nameplate) ÷ nameplate × 100.\n1. Measured ratio: 13,790 V ÷ 478 V = 28.849.\n2. 28.849 − 28.75 = 0.099.\n3. 0.099 ÷ 28.75 = 0.00346.\n4. × 100 = +0.35%. Positive because measured is above nameplate.\n5. The ATS limit is one-half percent, so 0.35% is inside it.\nAnswer: +0.35%.\nWatch out: 3.5% and 0.035% are decimal-point slips. Percent difference (divide by the average, 28.80) gives 0.345%, but nameplate comparisons are percent error.",
+    "explanation": "Formula: \\(\\text{measured ratio} = \\frac{V_{H}}{V_{L}}\\), then \\(\\text{percent error} = \\frac{\\text{measured} - \\text{nameplate}}{\\text{nameplate}} \\times 100\\).\n1. Measured ratio: \\(\\frac{13{,}790\\ \\mathrm{V}}{478\\ \\mathrm{V}} = 28.849\\).\n2. \\(28.849 - 28.75 = 0.099\\).\n3. \\(\\frac{0.099}{28.75} = 0.00346\\).\n4. \\(\\times 100 = +0.35\\%\\). Positive because measured is above nameplate.\n5. The ATS limit is one-half percent, so 0.35% is inside it.\nAnswer: +0.35%.\nWatch out: 3.5% and 0.035% are decimal-point slips. Percent difference (divide by the average, 28.80) gives 0.345%, but nameplate comparisons are percent error.",
     "formula": "percent-error",
     "reference": "Engineering fundamentals (percent error); ANSI/NETA ATS-2025 7.2.2.D.3",
     "verified": true,
@@ -2577,7 +2577,7 @@
       "1,890 A"
     ],
     "answer": 1,
-    "explanation": "Formula: I_FLA,H = kVA × 1000 ÷ (√3 × V_H), then I_SC = I_FLA ÷ (Z% ÷ 100).\n1. I_FLA,H = 1,500,000 VA ÷ (1.732 × 13,800 V) = 62.76 A.\n2. Per-unit impedance: 5.75 ÷ 100 = 0.0575.\n3. I_SC,H = 62.76 A ÷ 0.0575 = 1,091 A.\n4. Low side for comparison: 1,804.2 A ÷ 0.0575 = 31,378 A, which is 28.75 times larger, the same as the voltage ratio.\nAnswer: 1,091 A.\nWatch out: 361 A multiplies by 5.75 instead of dividing by 0.0575. 1,890 A starts from a full-load current that left out √3.",
+    "explanation": "Formula: \\(I_{\\mathrm{FLA},H} = \\frac{\\mathrm{kVA} \\times 1000}{\\sqrt{3} \\times V_{H}}\\), then \\(I_{\\mathrm{SC}} = \\frac{I_{\\mathrm{FLA}}}{\\frac{Z\\%}{100}}\\).\n1. \\(I_{\\mathrm{FLA},H} = \\frac{1{,}500{,}000\\ \\mathrm{VA}}{1.732 \\times 13{,}800\\ \\mathrm{V}} = 62.76\\ \\mathrm{A}\\).\n2. Per-unit impedance: \\(\\frac{5.75}{100} = 0.0575\\).\n3. \\(I_{\\mathrm{SC},H} = \\frac{62.76\\ \\mathrm{A}}{0.0575} = 1{,}091\\ \\mathrm{A}\\).\n4. Low side for comparison: \\(\\frac{1{,}804.2\\ \\mathrm{A}}{0.0575} = 31{,}378\\ \\mathrm{A}\\), which is 28.75 times larger, the same as the voltage ratio.\nAnswer: 1,091 A.\nWatch out: 361 A multiplies by 5.75 instead of dividing by 0.0575. 1,890 A starts from a full-load current that left out \\(\\sqrt{3}\\).",
     "formula": "percent-impedance-fault-current",
     "reference": "Engineering fundamentals (infinite-bus short-circuit estimate from percent impedance)",
     "verified": true,
@@ -2596,7 +2596,7 @@
       "Unit A, because fault current is full-load current multiplied by the per-unit impedance"
     ],
     "answer": 1,
-    "explanation": "With the same kVA and voltage, both units have the same full-load current. Bolted fault current on an infinite bus is I_FLA / (Z% / 100), so the smaller impedance is the one that lets more current through. Unit A allows I_FLA / 0.0575 = 17.4 times full-load current, against 12.5 times for unit B. Multiplying by the per-unit impedance, instead of dividing, would make a stiffer transformer look weaker.",
+    "explanation": "With the same kVA and voltage, both units have the same full-load current. Bolted fault current on an infinite bus is \\(\\frac{I_{\\mathrm{FLA}}}{\\frac{Z\\%}{100}}\\), so the smaller impedance is the one that lets more current through. Unit A allows \\(\\frac{I_{\\mathrm{FLA}}}{0.0575} = 17.4\\) times full-load current, against 12.5 times for unit B. Multiplying by the per-unit impedance, instead of dividing, would make a stiffer transformer look weaker.",
     "reference": "Engineering fundamentals (infinite-bus short-circuit estimate from percent impedance)",
     "verified": true,
     "kb": "formulas-level-2.md#f2-xfmr"
@@ -2614,7 +2614,7 @@
       "0.040%"
     ],
     "answer": 2,
-    "explanation": "Formula: PF = watts ÷ (V × I).\n1. VA = 10,000 V × 0.002 A = 20 VA.\n2. PF = 0.08 W ÷ 20 VA = 0.0040.\n3. 0.0040 × 100 = 0.40%.\nAnswer: 0.40%.\nWatch out: The percent sign matters: 0.40 on its own, or 40%, would be a hundred times worse. 4.0% and 0.040% are decimal-point slips.",
+    "explanation": "Formula: \\(\\mathrm{PF} = \\frac{\\text{watts}}{V \\times I}\\).\n1. \\(\\mathrm{VA} = 10{,}000\\ \\mathrm{V} \\times 0.002\\ \\mathrm{A} = 20\\ \\mathrm{VA}\\).\n2. \\(\\mathrm{PF} = \\frac{0.08\\ \\mathrm{W}}{20\\ \\mathrm{VA}} = 0.0040\\).\n3. \\(0.0040 \\times 100 = 0.40\\%\\).\nAnswer: 0.40%.\nWatch out: The percent sign matters: 0.40 on its own, or 40%, would be a hundred times worse. 4.0% and 0.040% are decimal-point slips.",
     "formula": "tan-delta-power-factor",
     "reference": "Engineering fundamentals (insulation power factor = watts / volt-amperes); IEEE C57.152-2025, 7.2.14.1.1 (PF, DF, and tan delta)",
     "verified": true,
@@ -2625,15 +2625,15 @@
     "level": "III",
     "topic": "transformers",
     "domain": "theory",
-    "question": "An insulation power factor is 0.40%. Without a calculator, about what is the tan \u03b4, and why?",
+    "question": "An insulation power factor is 0.40%. Without a calculator, about what is the \\(\\tan \\delta\\), and why?",
     "choices": [
-      "About 40%, because tan \u03b4 is always larger than the power factor by a factor of 100",
-      "About 0.0040%, because tan \u03b4 is the power factor divided by 100",
-      "About 90%, because tan \u03b4 is measured from the voltage axis",
+      "About 40%, because \\(\\tan \\delta\\) is always larger than the power factor by a factor of 100",
+      "About 0.0040%, because \\(\\tan \\delta\\) is the power factor divided by 100",
+      "About 90%, because \\(\\tan \\delta\\) is measured from the voltage axis",
       "About 0.40% (0.0040), because for a small loss angle the sine, the tangent, and the angle in radians are nearly the same number"
     ],
     "answer": 3,
-    "explanation": "Formula: PF = sin δ and DF = tan δ. For small δ, sin δ ≈ tan δ ≈ δ in radians.\n1. PF = 0.40% = 0.0040, so δ ≈ 0.0040 rad.\n2. tan δ = 0.0040 ÷ √(1 − 0.0040²) = 0.004000032.\n3. That is 0.40% to every digit a meter shows, so tan δ ≈ 0.40%.\nWatch out: 40%, 0.0040% and 90% are off by a power of ten or more.",
+    "explanation": "Formula: \\(\\mathrm{PF} = \\sin \\delta\\) and \\(\\text{DF} = \\tan \\delta\\). For small \\(\\delta\\), \\(\\sin \\delta \\approx \\tan \\delta \\approx \\delta\\) in radians.\n1. \\(\\mathrm{PF} = 0.40\\% = 0.0040\\), so \\(\\delta \\approx 0.0040\\ \\mathrm{rad}\\).\n2. \\(\\tan \\delta = \\frac{0.0040}{\\sqrt{1 - 0.0040^{2}}} = 0.004000032\\).\n3. That is 0.40% to every digit a meter shows, so \\(\\tan \\delta \\approx 0.40\\%\\).\nWatch out: 40%, 0.0040% and 90% are off by a power of ten or more.",
     "formula": "tan-delta-power-factor",
     "reference": "IEEE C57.152-2025, 7.2.14.1.1 (PF, DF, and tan delta)",
     "verified": true,

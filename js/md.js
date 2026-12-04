@@ -1,5 +1,20 @@
-/* Small markdown renderer for the study pages. Escapes HTML first. */
+/* Small markdown renderer for the study pages. Escapes HTML first.
+   Math spans, \( ... \) and $$ ... $$, are set aside before the markdown rules run,
+   so underscores, asterisks, pipes and backslashes inside them reach KaTeX unchanged. */
 (function (global) {
+  var MATH_RE = /\\\([\s\S]*?\\\)|\$\$[\s\S]+?\$\$/g;
+  var SLOT_RE = /\u0000(\d+)\u0000/g;
+  function stashMath(s) {
+    var math = [];
+    var text = String(s).replace(SLOT_RE, "").replace(MATH_RE, function (m) {
+      math.push(m);
+      return "\u0000" + (math.length - 1) + "\u0000";
+    });
+    return { text: text, math: math };
+  }
+  function restoreMath(s, math, fn) {
+    return s.replace(SLOT_RE, function (_, n) { return fn(math[Number(n)]); });
+  }
   function esc(s) {
     return String(s)
       .replace(/&/g, "&amp;")
@@ -7,23 +22,28 @@
       .replace(/>/g, "&gt;");
   }
   function inline(s) {
-    return esc(s)
+    var held = stashMath(s);
+    var html = esc(held.text)
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/(^|[\s(])\*([^*]+)\*/g, "$1<em>$2</em>")
       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
       .replace(/\[([^\]]+)\]\(#\/([^)]+)\)/g, '<a href="#/$2">$1</a>');
+    return restoreMath(html, held.math, esc);
   }
   function slugOf(text, explicit) {
     if (explicit) return explicit;
     return text.toLowerCase().replace(/[`*_]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
   function splitCells(line) {
-    var s = String(line).trim();
+    var held = stashMath(String(line).trim());
+    var s = held.text;
     if (!s) return [];
     if (s.charAt(0) === "|") s = s.slice(1);
     if (s.charAt(s.length - 1) === "|") s = s.slice(0, -1);
-    return s.split("|").map(function (c) { return c.trim(); });
+    return s.split("|").map(function (c) {
+      return restoreMath(c.trim(), held.math, function (m) { return m; });
+    });
   }
   function isDivider(line) {
     if (String(line).indexOf("|") === -1) return false;
@@ -133,5 +153,5 @@
     }
     return out.join("\n");
   }
-  global.NetaMd = { render: renderMarkdown };
+  global.NetaMd = { render: renderMarkdown, inline: inline };
 })(typeof window !== "undefined" ? window : globalThis);

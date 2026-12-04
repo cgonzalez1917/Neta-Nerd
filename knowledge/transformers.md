@@ -26,7 +26,7 @@ A shorted turn drives excitation current up hard on the affected phase. Ratio an
 
 *Level: II*
 
-Insulation power factor is watts over volt-amperes, the cosine of the angle between voltage and current in the insulation. For the small angles you see on good insulation it is nearly the same number as dissipation factor (tan δ).
+Insulation power factor is watts over volt-amperes, the cosine of the angle between voltage and current in the insulation. For the small angles you see on good insulation it is nearly the same number as dissipation factor (\(\tan \delta\)).
 
 Correct liquid-filled results to 20 °C before you compare them (ATS 7.2.2.D.4). Use top-oil temperature for the correction the test-set manual specifies, and do not compare a raw July number with a raw January number.
 
@@ -34,7 +34,7 @@ ATS-2025 Table 100.3, in the absence of consensus standards, recommended maximum
 
 MTS-2023 Table 100.3 is a maintenance table and it is not the same. Oil maximum for power transformers there is 1.0%. Distribution transformers and apparatus, oil, 2.0%. Other fluids have their own columns. Do not paste an acceptance limit into a maintenance report or the reverse.
 
-Worked: 10 kV test, 1.50 mA, 0.075 W. `VA = 10000 × 0.0015 = 15`. `PF = 0.075 / 15 = 0.005 = 0.50%`.
+Worked: 10 kV test, 1.50 mA, 0.075 W. \(\mathrm{VA} = 10000 \times 0.0015 = 15\). \(\mathrm{PF} = \frac{0.075}{15} = 0.005 = 0.50\%\).
 
 Bushings, ATS 7.2.2.D.5: investigate power factor more than 50 percent off the nameplate, capacitance more than 5 percent off the nameplate, and hot-collar watts above 0.1 W.
 
@@ -96,8 +96,8 @@ The nameplate is the first test you run on a transformer, and ATS starts every t
   - 4160Y/2400: permanently wye, with a fully insulated neutral brought out.
   - 12470GrdY/7200: wye with reduced insulation at the neutral end. Use it only where the neutral is effectively grounded.
   - 240/120: 240 V at full kVA, or three-wire with half the kVA from the midpoint to each outer terminal. 120/240 is series or parallel.
-  - 240 × 480: series or parallel only, not three-wire.
-  - E1 is √3 × E. So 7,200 V delta pairs with 12,470 V wye.
+  - \(240 \times 480\): series or parallel only, not three-wire.
+  - E1 is \(\sqrt{3} \times E\). So 7,200 V delta pairs with 12,470 V wye.
 - **Taps.** Tap voltages are separated by a slash or listed in a table. Tap 1 (or A) gives the highest HV-to-LV ratio. Units of 501 kVA and over list rated currents on every tap. A load tap changer uses N, then R and L positions.
 - **Percent impedance.** Given between each pair of windings, with the voltage connection and kVA base. It is the tested value at 501 kVA and over. Use it for fault-current math. See [per-unit fault current](#/study/math.md/per-unit).
 - **Polarity or phasor diagram.** Single-phase units of 200 kVA or less with HV of 8,660 V or less are additive. All other single-phase units are subtractive. On three-phase delta-wye or wye-delta units, the LV side lags the HV side by 30°.
@@ -120,7 +120,7 @@ The nameplate is the first test you run on a transformer, and ATS starts every t
 - Reading 2400/4160Y as two tap voltages.
 - Assuming tap 5 is the highest voltage. Tap 1 is the highest ratio.
 - Calling a GrdY winding suitable for an ungrounded system.
-- Comparing %Z from the plate against a value calculated on a different kVA base.
+- Comparing \(\%Z\) from the plate against a value calculated on a different kVA base.
 
 ### Safety
 
@@ -183,9 +183,9 @@ A sealed tank can be under pressure or vacuum. Follow the manufacturer before op
 
 Sources: IEEE C57.12.90-2021 6.2.3, 8.1 and 9.1; the NETA formula sheet.
 
-- **Rated current.** I = VA ÷ (√3 × V line to line). A 750 kVA, 12,470 V to 480 V unit carries about 34.7 A on the primary and 902 A on the secondary. Current steps up by the same ratio the voltage steps down.
+- **Rated current.** \(I = \frac{\mathrm{VA}}{\sqrt{3} \times V_{\mathrm{line-to-line}}}\). A 750 kVA, 12,470 V to 480 V unit carries about 34.7 A on the primary and 902 A on the secondary. Current steps up by the same ratio the voltage steps down.
 - **AC polarity check.** Tie H1 to the adjacent low-voltage lead, apply a convenient voltage to the whole high-voltage winding, and read across the other high-to-low pair. Less than the applied voltage (it reads the difference) is subtractive. More than the applied voltage (it reads the sum) is additive. Worked: a 10:1 unit with 240 V applied reads 216 V if subtractive, 264 V if additive.
-- **Two kinds of loss.** No-load loss comes from exciting the core. It follows voltage, frequency, and waveform, not load. Load loss is I²R in the windings plus stray loss from leakage flux, and it goes roughly with current squared. At half load, load loss is about a quarter of its full-load value while core loss stays put.
+- **Two kinds of loss.** No-load loss comes from exciting the core. It follows voltage, frequency, and waveform, not load. Load loss is \(I^{2} R\) in the windings plus stray loss from leakage flux, and it goes roughly with current squared. At half load, load loss is about a quarter of its full-load value while core loss stays put.
 - **Impedance voltage.** It's the voltage that drives rated current through one winding with the other shorted, stated as a percent of that winding's rated voltage. Its resistive part is in phase with the current and goes with load loss. Its reactive part is 90° from the current and comes from leakage flux.
 
 ## Inrush and overexcitation {#inrush}
@@ -196,7 +196,7 @@ Source: IEEE C37.91-2021, 6.5.3 and 6.5.4.
 
 - **Inrush.** Energizing a transformer can draw a large magnetizing current in the energized winding only. A differential relay sees it as operating current. Inrush is rich in harmonics, especially the second, and has a near-zero stretch every cycle. Second-harmonic restraint uses that to block a trip. Energizing a unit next to one that's already energized can produce a long inrush with little second harmonic, which is why each parallel transformer gets its own differential relay.
 - **Overexcitation.** Too many volts per hertz saturates the core equally on both half-cycles, so the exciting current shows odd harmonics (third and fifth) and almost no even ones. Delta windings and delta CTs can cancel the third, so relays use the fifth. Overexcitation heats the core and structure. Protection is a V/Hz function set from the manufacturer's limits.
-- **Worked V/Hz.** A 60 Hz transformer at rated voltage on 50 Hz runs at 60/50 = 120% V/Hz.
+- **Worked V/Hz.** A 60 Hz transformer at rated voltage on 50 Hz runs at \(60/50 = 120\%\) V/Hz.
 
 ## Level IV {#transformers-level-iv}
 

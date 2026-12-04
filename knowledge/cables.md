@@ -14,11 +14,11 @@ Both ends of a shielded cable under test are isolated. The shield is the return.
 
 *Level: II*
 
-Very low frequency withstand is the field AC test ATS points at for shielded cable. Table 100.6.3 (ATS-2025) is the acceptance table, sinusoidal, phase-to-ground, adapted from IEEE 400.2. Checked row: a 15 kV system, acceptance test voltage 21 kV rms. The notes: hold at least 30 minutes without failure; 60 minutes if the circuit is critical; if it fails and you repair it, the full test is repeated. For a cosine-rectangular waveform, multiply the rms table value by √2.
+Very low frequency withstand is the field AC test ATS points at for shielded cable. Table 100.6.3 (ATS-2025) is the acceptance table, sinusoidal, phase-to-ground, adapted from IEEE 400.2. Checked row: a 15 kV system, acceptance test voltage 21 kV rms. The notes: hold at least 30 minutes without failure; 60 minutes if the circuit is critical; if it fails and you repair it, the full test is repeated. For a cosine-rectangular waveform, multiply the rms table value by \(\sqrt{2}\).
 
 Maintenance is not that table. MTS-2023 Table 100.6.3, 15 kV system, maintenance voltage 16 kV rms phase-to-ground, same 30-minute note in that edition. Quoting 21 kV on a maintenance ticket, or 16 kV on a new-cable acceptance, is the ATS-versus-MTS miss.
 
-Why 0.1 Hz: charging current is `2πfCV`. Dropping from 60 Hz to 0.1 Hz cuts that current by about 600, which is why a portable set can energize a long cable. The standard still cares that the voltage and the time are the ones in the table. A short, timid test can leave a weak spot in service.
+Why 0.1 Hz: charging current is \(2 \pi f C V\). Dropping from 60 Hz to 0.1 Hz cuts that current by about 600, which is why a portable set can energize a long cable. The standard still cares that the voltage and the time are the ones in the table. A short, timid test can leave a weak spot in service.
 
 ATS Table 100.6.1 note 2: after 5 years of service, DC testing is not recommended for those extruded dielectric cables. DC on aged XLPE is the test that can damage sound insulation. Do not “just hipot it DC because the truck has a DC set.”
 
@@ -26,7 +26,7 @@ ATS Table 100.6.1 note 2: after 5 years of service, DC testing is not recommende
 
 *Level: II*
 
-- Using phase-to-phase voltage as Uo.
+- Using phase-to-phase voltage as \(U_{o}\).
 - Starting a withstand with a miserable megger reading and hoping the hipot “cleans it up.”
 - Forgetting the shield ground, or leaving a surge arrester connected so the arrester becomes the test.
 - Treating a tan-delta tip-up in “percent” when the table is in thousandths.
@@ -35,7 +35,7 @@ ATS Table 100.6.1 note 2: after 5 years of service, DC testing is not recommende
 
 *Level: II*
 
-A time-domain reflectometer sends a low-voltage pulse between conductor and shield and times the echoes. The reflection coefficient is (Zd - Zo)/(Zd + Zo): +1 for an open, -1 for a short. TDR finds length, joints, opens, and corroded neutrals, not insulation quality. There is a blind spot near the injection point that depends on pulse width. ATS 7.3.3.B.3 and D.3 want the graphical records to clearly identify the cable length and the characteristic signature of the cable, and each phase's trace to match the others. A passed withstand test does not replace that record. If you take the optional TDR, noisy plots that do not show a clear length or signature are not complete; rerun them or document why the optional test cannot be used. Thumping to locate a fault should use the least voltage and time that works. On separable connectors, the test point is a capacitively coupled voltage-sensing tap, and a parked elbow sits on an insulated parking bushing. NEC 315.10 uses 100% insulation level where ground faults clear within a minute and 133% where they clear within an hour.
+A time-domain reflectometer sends a low-voltage pulse between conductor and shield and times the echoes. The reflection coefficient is \(\frac{Z_{d} - Z_{o}}{Z_{d} + Z_{o}}\): +1 for an open, -1 for a short. TDR finds length, joints, opens, and corroded neutrals, not insulation quality. There is a blind spot near the injection point that depends on pulse width. ATS 7.3.3.B.3 and D.3 want the graphical records to clearly identify the cable length and the characteristic signature of the cable, and each phase's trace to match the others. A passed withstand test does not replace that record. If you take the optional TDR, noisy plots that do not show a clear length or signature are not complete; rerun them or document why the optional test cannot be used. Thumping to locate a fault should use the least voltage and time that works. On separable connectors, the test point is a capacitively coupled voltage-sensing tap, and a parked elbow sits on an insulated parking bushing. NEC 315.10 uses 100% insulation level where ground faults clear within a minute and 133% where they clear within an hour.
 
 ## Shield and window-CT checks {#shield-tests}
 
@@ -55,9 +55,9 @@ Sources: ATS-2025 7.3.3; IEEE C57.13.3-2014 A.2; IEEE 242-2001 10.5.2.3.4.
 
 *Level: III*
 
-Table 100.6.6 defines the voltage steps for VLF tan delta. Uo is nominal rms phase-to-ground. The note’s example: a new 15 kV cable, `Uo = 15 / √3 = 8.7 kV`. An existing cable operating at 13.8 kV uses `13.8 / √3 ≈ 8.0 kV`, not the nameplate system voltage, when you are testing the cable as it is operated. Steps are 0.5 Uo, 1.0 Uo, and 1.5 Uo, with several readings at each step.
+Table 100.6.6 defines the voltage steps for VLF tan delta. \(U_{o}\) is nominal rms phase-to-ground. The note’s example: a new 15 kV cable, \(U_{o} = \frac{15}{\sqrt{3}} = 8.7\ \mathrm{kV}\). An existing cable operating at 13.8 kV uses \(\frac{13.8}{\sqrt{3}} \approx 8.0\ \mathrm{kV}\), not the nameplate system voltage, when you are testing the cable as it is operated. Steps are \(0.5 U_{o}\), \(1.0 U_{o}\), and \(1.5 U_{o}\), with several readings at each step.
 
-Table 100.6.7.1, PE-based insulations, values in units of 10⁻³, sinusoidal 0.1 Hz: standard deviation at a step is acceptable below 0.1, further study 0.1 to 0.5, action required above 0.5. Tip-up (1.5 Uo minus 0.5 Uo) acceptable below 5, action required above 80. Mean value at a step acceptable below 4, action required above 50. If any one criterion is in the worse column, the cable takes that worse grade.
+Table 100.6.7.1, PE-based insulations, values in units of \(10^{-3}\), sinusoidal 0.1 Hz: standard deviation at a step is acceptable below 0.1, further study 0.1 to 0.5, action required above 0.5. Tip-up (\(1.5 U_{o}\) minus \(0.5 U_{o}\)) acceptable below 5, action required above 80. Mean value at a step acceptable below 4, action required above 50. If any one criterion is in the worse column, the cable takes that worse grade.
 
 EPR has its own table (100.6.7.2) and depends on the fill. Do not grade an EPR cable with the PE numbers.
 
@@ -70,7 +70,7 @@ Sources: IEEE 400.2-2024 Clause 3, 5.2.4, 5.3.4 and 5.4.3.
 - **Simple withstand (SW):** a set voltage for a set time. If the cable survives, it passes. On new cable it mainly finds gross workmanship defects, and it doesn't show how the insulation responds during the test.
 - **Monitored withstand (MW):** the same withstand while tan delta, PD, or leakage is watched. Those readings join the pass/fail result.
 - **Figures of merit, most to least sensitive:** tan delta stability over time at constant voltage, then tip-up (the change between voltage steps), then the mean value.
-- **Units.** Tables list tan delta in 10⁻³. Multiply by 100 for percent: 0.1 × 10⁻³ = 0.01%.
+- **Units.** Tables list tan delta in \(10^{-3}\). Multiply by 100 for percent: \(0.1 \times 10^{-3} = 0.01\%\).
 - These figures are most useful compared with history for the same cable type, including its splices and terminations.
 
 ## Partial discharge on cable {#cable-pd}

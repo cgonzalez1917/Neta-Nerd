@@ -12,7 +12,7 @@
       "None; all are under 100 \u00b5\u03a9"
     ],
     "answer": 2,
-    "explanation": "Formula: investigation line = lowest × 1.5 (50% of the lowest above it).\n1. 40 µΩ × 1.5 = 60 µΩ.\n2. 70 µΩ is over 60 µΩ, so investigate it. 48 µΩ is under.\nAnswer: 70 µΩ.\nWatch out: There is no universal 100 µΩ ceiling in the ATS wording.",
+    "explanation": "Formula: \\(\\text{investigation line} = \\text{lowest} \\times 1.5\\) (50% of the lowest above it).\n1. \\(40\\ \\mu\\Omega \\times 1.5 = 60\\ \\mu\\Omega\\).\n2. 70 µΩ is over 60 µΩ, so investigate it. 48 µΩ is under.\nAnswer: 70 µΩ.\nWatch out: There is no universal 100 µΩ ceiling in the ATS wording.",
     "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025 7.6.1.2.D.2 and 7.4.D.1",
     "verified": true,
@@ -70,7 +70,7 @@
       "200 M\u03a9"
     ],
     "answer": 2,
-    "explanation": "Formula: minimum MΩ = 100 ÷ length in feet.\n1. 100 ÷ 200 ft = 0.5 MΩ.\nAnswer: 0.5 MΩ.\nWatch out: A shorter run has a higher minimum. Do not apply a withstand until the reading is above that floor.",
+    "explanation": "Formula: \\(\\text{minimum}\\ \\mathrm{M}\\Omega = \\frac{100}{\\text{length in feet}}\\).\n1. \\(\\frac{100}{200\\ \\mathrm{ft}} = 0.5\\ \\mathrm{M}\\Omega\\).\nAnswer: 0.5 MΩ.\nWatch out: A shorter run has a higher minimum. Do not apply a withstand until the reading is above that floor.",
     "formula": "per-length-normalization",
     "reference": "ANSI/NETA ATS-2025 7.4.D.2.a (minimum megohms = 100 / length in feet)",
     "verified": true,
@@ -125,7 +125,7 @@
       "0.500 \u03a9"
     ],
     "answer": 1,
-    "explanation": "Formula: R2 = R1 × (T_s + T_k) ÷ (T_m + T_k), with T_k = 234.5 for copper.\n1. Numerator: 85 + 234.5 = 319.5.\n2. Denominator: 20 + 234.5 = 254.5.\n3. R85 = 0.500 Ω × 319.5 ÷ 254.5 = 0.500 Ω × 1.2554 = 0.628 Ω.\nAnswer: 0.628 Ω.\nWatch out: Inverting the ratio gives 0.398 Ω.",
+    "explanation": "Formula: \\(R_{2} = \\frac{R_{1} \\times (T_{s} + T_{k})}{T_{m} + T_{k}}\\), with \\(T_{k} = 234.5\\) for copper.\n1. Numerator: \\(85 + 234.5 = 319.5\\).\n2. Denominator: \\(20 + 234.5 = 254.5\\).\n3. \\(R_{85} = \\frac{0.500\\ \\Omega \\times 319.5}{254.5} = 0.500\\ \\Omega \\times 1.2554 = 0.628\\ \\Omega\\).\nAnswer: 0.628 Ω.\nWatch out: Inverting the ratio gives 0.398 Ω.",
     "formula": "resistance-temperature",
     "reference": "IEEE C57.12.90-2021, 5.2, Equation (1)",
     "verified": true,
@@ -162,7 +162,7 @@
       "0.40 \u03a9"
     ],
     "answer": 2,
-    "explanation": "Formula (closed delta): each reading = 2/3 of one phase, so R_phase = 1.5 × reading.\n1. Sum of the three readings: 0.20 + 0.20 + 0.20 = 0.60 Ω.\n2. 0.60 Ω × 1.5 = 0.90 Ω, which is the sum of the three phase resistances.\n3. Per phase: 1.5 × 0.20 Ω = 0.30 Ω, and 3 × 0.30 Ω = 0.90 Ω.\nAnswer: 0.90 Ω.\nWatch out: For a wye measured terminal to terminal, each reading is two phases in series, so the sum is divided by 2.\nSource: IEEE C57.12.90-2021, 5.4.1 and 5.4.2.",
+    "explanation": "Formula (closed delta): each reading = 2/3 of one phase, so \\(R_{\\mathrm{phase}} = 1.5 \\times \\text{reading}\\).\n1. Sum of the three readings: \\(0.20 + 0.20 + 0.20 = 0.60\\ \\Omega\\).\n2. \\(0.60\\ \\Omega \\times 1.5 = 0.90\\ \\Omega\\), which is the sum of the three phase resistances.\n3. Per phase: \\(1.5 \\times 0.20\\ \\Omega = 0.30\\ \\Omega\\), and \\(3 \\times 0.30\\ \\Omega = 0.90\\ \\Omega\\).\nAnswer: 0.90 Ω.\nWatch out: For a wye measured terminal to terminal, each reading is two phases in series, so the sum is divided by 2.\nSource: IEEE C57.12.90-2021, 5.4.1 and 5.4.2.",
     "formula": "resistance-temperature",
     "reference": "IEEE C57.12.90-2021, 5.4.1 and 5.4.2",
     "verified": true,
@@ -212,12 +212,12 @@
     "question": "A low-voltage power breaker has no published contact-resistance range. At 100 A dc you read pole millivolt drops of 6.0, 6.4, and 9.3 mV. Under ATS 7.6.1.2:",
     "choices": [
       "All pass, because they're under 100 µΩ",
-      "Investigate the 93 µΩ pole; it's more than 50% above the lowest pole (60 µΩ × 1.5 = 90 µΩ)",
+      "Investigate the 93 µΩ pole; it's more than 50% above the lowest pole (\\(60\\ \\mu\\Omega \\times 1.5 = 90\\ \\mu\\Omega\\))",
       "Investigate the 64 µΩ pole",
       "Retest at 10 A before judging"
     ],
     "answer": 1,
-    "explanation": "Formula: R = V ÷ I, then investigation line = lowest × 1.5.\n1. 6.0 mV ÷ 100 A = 60 µΩ. 6.4 mV ÷ 100 A = 64 µΩ. 9.3 mV ÷ 100 A = 93 µΩ.\n2. Line: 60 µΩ × 1.5 = 90 µΩ.\n3. 93 µΩ is over 90 µΩ, so investigate that pole.\nWatch out: There is no universal 100 µΩ pass line.\nSource: ANSI/NETA ATS-2025 7.6.1.2.D.2; arithmetic.",
+    "explanation": "Formula: \\(R = \\frac{V}{I}\\), then \\(\\text{investigation line} = \\text{lowest} \\times 1.5\\).\n1. \\(\\frac{6.0\\ \\mathrm{mV}}{100\\ \\mathrm{A}} = 60\\ \\mu\\Omega\\). \\(\\frac{6.4\\ \\mathrm{mV}}{100\\ \\mathrm{A}} = 64\\ \\mu\\Omega\\). \\(\\frac{9.3\\ \\mathrm{mV}}{100\\ \\mathrm{A}} = 93\\ \\mu\\Omega\\).\n2. Line: \\(60\\ \\mu\\Omega \\times 1.5 = 90\\ \\mu\\Omega\\).\n3. 93 µΩ is over 90 µΩ, so investigate that pole.\nWatch out: There is no universal 100 µΩ pass line.\nSource: ANSI/NETA ATS-2025 7.6.1.2.D.2; arithmetic.",
     "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025 7.6.1.2.D.2; arithmetic",
     "verified": true,
@@ -236,7 +236,7 @@
       "Average them and compare with 100 µΩ"
     ],
     "answer": 1,
-    "explanation": "Formula: with a published range, judge against the top of the range. The 50% rule is the fallback only.\n1. Top of the manufacturer's range: 150 µΩ.\n2. Readings: 90, 95 and 140 µΩ are all under 150 µΩ, so all pass.\n3. For comparison, the fallback line would be 90 µΩ × 1.5 = 135 µΩ, which does not apply here.\nWatch out: Note the spread and trend it next time.\nSource: ANSI/NETA ATS-2025 7.24.1.D.3.",
+    "explanation": "Formula: with a published range, judge against the top of the range. The 50% rule is the fallback only.\n1. Top of the manufacturer's range: 150 µΩ.\n2. Readings: 90, 95 and 140 µΩ are all under 150 µΩ, so all pass.\n3. For comparison, the fallback line would be \\(90\\ \\mu\\Omega \\times 1.5 = 135\\ \\mu\\Omega\\), which does not apply here.\nWatch out: Note the spread and trend it next time.\nSource: ANSI/NETA ATS-2025 7.24.1.D.3.",
     "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025 7.24.1.D.3",
     "verified": true,

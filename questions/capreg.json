@@ -48,7 +48,7 @@
       "108 A"
     ],
     "answer": 2,
-    "explanation": "Formula: I = kvar × 1000 ÷ (√3 × V), then multiply by the required factor.\n1. I = 60,000 var ÷ (1.732 × 480 V) = 72.2 A.\n2. 72.2 A × 1.35 = 97.4 A.\nAnswer: 97 A.\nWatch out: The 1.25 multiplier is for continuous loads and does not apply here.\nSource: NFPA 70-2023 460.8(A).",
+    "explanation": "Formula: \\(I = \\frac{\\mathrm{kvar} \\times 1000}{\\sqrt{3} \\times V}\\), then multiply by the required factor.\n1. \\(I = \\frac{60{,}000\\ \\mathrm{var}}{1.732 \\times 480\\ \\mathrm{V}} = 72.2\\ \\mathrm{A}\\).\n2. \\(72.2\\ \\mathrm{A} \\times 1.35 = 97.4\\ \\mathrm{A}\\).\nAnswer: 97 A.\nWatch out: The 1.25 multiplier is for continuous loads and does not apply here.\nSource: NFPA 70-2023 460.8(A).",
     "formula": "full-load-current",
     "reference": "NFPA 70-2023 460.8(A)",
     "verified": true,
@@ -157,7 +157,7 @@
       "45 \u00b5F"
     ],
     "answer": 1,
-    "explanation": "Formula: between two delta terminals you see one capacitor C in parallel with the other two in series (C ÷ 2).\n1. C + C ÷ 2 = 1.5 × C.\n2. 1.5 × C = 30 µF, so C = 30 µF ÷ 1.5 = 20 µF.\nAnswer: 20 µF.\nSource: ANSI/NETA ATS-2025 7.20.1.B.3; Engineering fundamentals (series and parallel capacitance).",
+    "explanation": "Formula: between two delta terminals you see one capacitor C in parallel with the other two in series (\\(\\frac{C}{2}\\)).\n1. \\(C + \\frac{C}{2} = 1.5 \\times C\\).\n2. \\(1.5 \\times C = 30\\ \\mu\\mathrm{F}\\), so \\(C = \\frac{30\\ \\mu\\mathrm{F}}{1.5} = 20\\ \\mu\\mathrm{F}\\).\nAnswer: 20 µF.\nSource: ANSI/NETA ATS-2025 7.20.1.B.3; Engineering fundamentals (series and parallel capacitance).",
     "formula": "series-parallel-circuits",
     "reference": "ANSI/NETA ATS-2025 7.20.1.B.3; Engineering fundamentals (series and parallel capacitance)",
     "verified": true,
@@ -176,9 +176,9 @@
       "34.6 kvar"
     ],
     "answer": 2,
-    "explanation": "Formula: XC = 1 ÷ (2π × f × C), then Q = V² ÷ XC.\n1. C = 230 µF = 230 × 10⁻⁶ F.\n2. XC = 1 ÷ (2π × 60 Hz × 230×10⁻⁶ F) = 11.53 Ω.\n3. Q = (480 V)² ÷ 11.53 Ω = 19,980 var.\n4. 19,980 var ≈ 20 kvar.\nAnswer: 20 kvar.\nWatch out: Comparing the result with the nameplate kvar is a quick check on capacitance.\nSource: NETA Electrical Formulae Sheet (updated June 29, 2017) (XC = 1/(2 pi f C)); Engineering fundamentals (Q = V^2/XC).",
+    "explanation": "Formula: \\(X_{C} = \\frac{1}{2 \\pi \\times f \\times C}\\), then \\(Q = \\frac{V^{2}}{X_{C}}\\).\n1. \\(C = 230\\ \\mu\\mathrm{F} = 230 \\times 10^{-6}\\ \\mathrm{F}\\).\n2. \\(X_{C} = \\frac{1}{2 \\pi \\times 60\\ \\mathrm{Hz} \\times 230 \\times 10^{-6}\\ \\mathrm{F}} = 11.53\\ \\Omega\\).\n3. \\(Q = \\frac{(480\\ \\mathrm{V})^{2}}{11.53\\ \\Omega} = 19{,}980\\ \\mathrm{var}\\).\n4. \\(19{,}980\\ \\mathrm{var} \\approx 20\\ \\mathrm{kvar}\\).\nAnswer: 20 kvar.\nWatch out: Comparing the result with the nameplate kvar is a quick check on capacitance.\nSource: NETA Electrical Formulae Sheet (updated June 29, 2017) (\\(X_{C} = \\frac{1}{2 \\pi f C}\\)); Engineering fundamentals (\\(Q = V^{2}/X_{C}\\)).",
     "formula": "capacitor-kvar",
-    "reference": "NETA Electrical Formulae Sheet (updated June 29, 2017) (XC = 1/(2 pi f C)); Engineering fundamentals (Q = V^2/XC)",
+    "reference": "NETA Electrical Formulae Sheet (updated June 29, 2017) (\\(X_{C} = \\frac{1}{2 \\pi f C}\\)); Engineering fundamentals (\\(Q = V^{2}/X_{C}\\))",
     "verified": true,
     "kb": "apparatus.md#capacitors"
   },
@@ -213,7 +213,7 @@
       "34 kV"
     ],
     "answer": 1,
-    "explanation": "Formula: field ac test voltage ≤ percent × factory test voltage.\n1. 75% = 0.75.\n2. 0.75 × 34 kV = 25.5 kV.\nAnswer: 25.5 kV.\nWatch out: A dc test may go up to 100% of the factory rms value.\nSource: ANSI/NETA ATS-2025 7.20.3.1.D.4.",
+    "explanation": "Formula: \\(\\text{field ac test voltage} \\le \\text{percent} \\times \\text{factory test voltage}\\).\n1. \\(75\\% = 0.75\\).\n2. \\(0.75 \\times 34\\ \\mathrm{kV} = 25.5\\ \\mathrm{kV}\\).\nAnswer: 25.5 kV.\nWatch out: A dc test may go up to 100% of the factory rms value.\nSource: ANSI/NETA ATS-2025 7.20.3.1.D.4.",
     "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.20.3.1.D.4",
     "verified": true,
@@ -232,7 +232,7 @@
       "Fails only if the adjacent step also deviates by the same amount"
     ],
     "answer": 0,
-    "explanation": "Formula: percent error = (measured − calculated) ÷ calculated × 100.\n1. 60.42 − 60.00 = 0.42.\n2. 0.42 ÷ 60.00 = 0.007, which is 0.7%.\n3. The step is held to 0.5%, and 0.7% is over that, so investigate.\nAnswer: Investigated; 0.7% off, limit 0.5%.\nSource: ANSI/NETA ATS-2025 7.12.1.1.B.10 and D.10.",
+    "explanation": "Formula: \\(\\text{percent error} = \\frac{\\text{measured} - \\text{calculated}}{\\text{calculated}} \\times 100\\).\n1. \\(60.42 - 60.00 = 0.42\\).\n2. \\(\\frac{0.42}{60.00} = 0.007\\), which is 0.7%.\n3. The step is held to 0.5%, and 0.7% is over that, so investigate.\nAnswer: Investigated; 0.7% off, limit 0.5%.\nSource: ANSI/NETA ATS-2025 7.12.1.1.B.10 and D.10.",
     "formula": "percent-error",
     "reference": "ANSI/NETA ATS-2025 7.12.1.1.B.10 and D.10",
     "verified": true,

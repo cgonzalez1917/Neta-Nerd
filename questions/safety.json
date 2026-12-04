@@ -1594,7 +1594,7 @@
     "question": "A 240 V single-phase panel needs an incident energy estimate. IEEE 1584-2018 says:",
     "choices": [
       "Single-phase systems never need an arc-flash calculation",
-      "Divide the three-phase result by \u221a3",
+      "Divide the three-phase result by \\(\\sqrt{3}\\)",
       "Use the dc method instead",
       "The model does not cover single phase. Using the three-phase equations with the single-phase bolted current gives a result expected to be conservative"
     ],
@@ -1653,7 +1653,7 @@
       "0.100 s"
     ],
     "answer": 2,
-    "explanation": "Formula: total clearing time ≈ 1.10 × average melt time + 0.004 s.\n1. 1.10 × 0.050 s = 0.055 s.\n2. 0.055 s + 0.004 s = 0.059 s.\nAnswer: 0.059 s.\nWatch out: If a total-clearing curve exists, use that curve instead.\nSource: ANSI/NETA ATS-2025 6.3 item 6; ref. IEEE 1584-2018, 6.9.2.",
+    "explanation": "Formula: \\(\\text{total clearing time} \\approx 1.10 \\times \\text{average melt time} + 0.004\\ \\mathrm{s}\\).\n1. \\(1.10 \\times 0.050\\ \\mathrm{s} = 0.055\\ \\mathrm{s}\\).\n2. \\(0.055\\ \\mathrm{s} + 0.004\\ \\mathrm{s} = 0.059\\ \\mathrm{s}\\).\nAnswer: 0.059 s.\nWatch out: If a total-clearing curve exists, use that curve instead.\nSource: ANSI/NETA ATS-2025 6.3 item 6; ref. IEEE 1584-2018, 6.9.2.",
     "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 6.3 item 6; ref. IEEE 1584-2018, 6.9.2",
     "verified": true,
@@ -1708,7 +1708,7 @@
       "It replaces the need for a short-circuit study"
     ],
     "answer": 2,
-    "explanation": "Arcing current varies. The variation factor gives a lower bound, Iarc_min, and that lower current may trip the device later. Check both and keep the worse result. The guide says the effect is largest from 208 V to 600 V.",
+    "explanation": "Arcing current varies. The variation factor gives a lower bound, \\(I_{\\mathrm{arc,min}}\\), and that lower current may trip the device later. Check both and keep the worse result. The guide says the effect is largest from 208 V to 600 V.",
     "reference": "ANSI/NETA ATS-2025 6.3 items 5 and 6; ref. IEEE 1584-2018, 4.5",
     "verified": true,
     "kb": "safety.md#arc-flash"
@@ -1918,13 +1918,13 @@
     "domain": "theory",
     "question": "In IEEE 1584-2018, how is the reduced arcing current found, and which incident energy is reported?",
     "choices": [
-      "Iarc_min = Iarc \u00d7 (1 \u2212 0.5 \u00d7 VarCf); report the higher of the two results",
-      "Iarc_min = 0.85 \u00d7 Iarc; report the average",
-      "Iarc_min = Iarc \u00d7 VarCf; report the lower result",
+      "\\(I_{\\mathrm{arc,min}} = I_{\\mathrm{arc}} \\times (1 - 0.5 \\times \\mathrm{VarCf})\\); report the higher of the two results",
+      "\\(I_{\\mathrm{arc,min}} = 0.85 \\times I_{\\mathrm{arc}}\\); report the average",
+      "\\(I_{\\mathrm{arc,min}} = I_{\\mathrm{arc}} \\times \\mathrm{VarCf}\\); report the lower result",
       "It is only used above 600 V"
     ],
     "answer": 0,
-    "explanation": "Iarc_min = Iarc \u00d7 (1 \u2212 0.5 \u00d7 VarCf), with the correction factor from Table 2. Repeat the arc-duration, energy, and boundary steps at Iarc_min and use the higher result. The effect is largest from 208 V to 600 V. Source: IEEE 1584-2018, 4.3 and 4.5, Equation (2).",
+    "explanation": "\\(I_{\\mathrm{arc,min}} = I_{\\mathrm{arc}} \\times (1 - 0.5 \\times \\mathrm{VarCf})\\), with the correction factor from Table 2. Repeat the arc-duration, energy, and boundary steps at \\(I_{\\mathrm{arc,min}}\\) and use the higher result. The effect is largest from 208 V to 600 V. Source: IEEE 1584-2018, 4.3 and 4.5, Equation (2).",
     "reference": "IEEE 1584-2018, 4.5, Equation (2); 4.3",
     "verified": true,
     "kb": "safety.md#arc-flash"
@@ -1936,10 +1936,10 @@
     "domain": "theory",
     "question": "Which enclosure was the 600 V test box used to develop the IEEE 1584-2018 model?",
     "choices": [
-      "508 \u00d7 508 \u00d7 508 mm (20 in cube)",
+      "\\(508 \\times 508 \\times 508\\ \\mathrm{mm}\\) (20 in cube)",
       "660.4 mm (26 in) cube",
       "914.4 mm (36 in) cube",
-      "1143 \u00d7 762 \u00d7 762 mm"
+      "\\(1143 \\times 762 \\times 762\\ \\mathrm{mm}\\)"
     ],
     "answer": 0,
     "explanation": "Tested enclosures were a 20 in cube at 600 V, a 26 in cube at 2700 V, and a 36 in cube at 14,300 V. Limits include a maximum height or width of 49 in and a width more than four times the gap. Source: IEEE 1584-2018, 4.2.",
@@ -2168,7 +2168,7 @@
     "level": "III",
     "topic": "electrical-safety",
     "domain": "safety",
-    "question": "Available fault current is 25 kA with a 15-cycle clearing time and low X/R. If you size grounds by ASTM F855 Table 1 withstand ratings, so the set can be reused, the smallest grade that covers it is:",
+    "question": "Available fault current is 25 kA with a 15-cycle clearing time and low \\(X/R\\). If you size grounds by ASTM F855 Table 1 withstand ratings, so the set can be reused, the smallest grade that covers it is:",
     "choices": [
       "Grade 1",
       "Grade 2",
@@ -2176,7 +2176,7 @@
       "Grade 5"
     ],
     "answer": 2,
-    "explanation": "Table 1 withstand ratings for 15 cycles are 14 kA (Grade 1), 21 kA (Grade 2), and 27 kA (Grade 3). Grade 3, with 2/0 copper, is the first one at or above 25 kA. Table 1 applies where asymmetry is 20% or less (X/R up to about 1.8). Source: ASTM F855-23, 1.6 and Table 1.",
+    "explanation": "Table 1 withstand ratings for 15 cycles are 14 kA (Grade 1), 21 kA (Grade 2), and 27 kA (Grade 3). Grade 3, with 2/0 copper, is the first one at or above 25 kA. Table 1 applies where asymmetry is 20% or less (\\(X/R\\) up to about 1.8). Source: ASTM F855-23, 1.6 and Table 1.",
     "reference": "ASTM F855-23, 1.6 and Table 1",
     "verified": true,
     "kb": "safety.md#grounds"
@@ -2204,7 +2204,7 @@
     "level": "III",
     "topic": "electrical-safety",
     "domain": "safety",
-    "question": "At a substation bus, X/R is about 15, so the fault is highly asymmetrical. Which ASTM F855 ratings apply?",
+    "question": "At a substation bus, \\(X/R\\) is about 15, so the fault is highly asymmetrical. Which ASTM F855 ratings apply?",
     "choices": [
       "Table 1 withstand ratings, unchanged",
       "Table 1 withstand ratings, derated by 20% for asymmetry",
@@ -2212,7 +2212,7 @@
       "The continuous current rating only"
     ],
     "answer": 2,
-    "explanation": "Table 1 ratings are for asymmetry up to 20% (X/R up to about 1.8). Above that, F855 points to Table 2: ultimate assembly ratings for high X/R, tested at X/R 30. Assemblies subjected to those currents are not to be reused. Source: ASTM F855-23, 1.6.1 and Table 2.",
+    "explanation": "Table 1 ratings are for asymmetry up to 20% (\\(X/R\\) up to about 1.8). Above that, F855 points to Table 2: ultimate assembly ratings for high \\(X/R\\), tested at \\(X/R\\) 30. Assemblies subjected to those currents are not to be reused. Source: ASTM F855-23, 1.6.1 and Table 2.",
     "reference": "ASTM F855-23, 1.6.1 and Table 2",
     "verified": true,
     "kb": "safety.md#grounds"
@@ -2370,11 +2370,11 @@
     "choices": [
       "Test flammables first, then oxygen, then toxics",
       "Skip testing if the cover was off for an hour",
-      "Test oxygen, then flammables, with a calibrated \u00b110% instrument",
+      "Test oxygen, then flammables, with a calibrated \\(\\pm 10\\%\\) instrument",
       "Use a meter calibrated within the last five years"
     ],
     "answer": 2,
-    "explanation": "1910.269(e) wants calibrated test instruments accurate to \u00b110%, oxygen tested before entry (unless continuous forced air is in place), flammables tested after oxygen, and an attendant with first-aid training. Source: 29 CFR 1910.269(e)(7), (e)(8), (e)(9) and (e)(10).",
+    "explanation": "1910.269(e) wants calibrated test instruments accurate to \\(\\pm 10\\%\\), oxygen tested before entry (unless continuous forced air is in place), flammables tested after oxygen, and an attendant with first-aid training. Source: 29 CFR 1910.269(e)(7), (e)(8), (e)(9) and (e)(10).",
     "reference": "29 CFR 1910.269(e)(7), (e)(8), (e)(9) and (e)(10)",
     "verified": true,
     "kb": "safety.md#confined-entry"
@@ -2608,7 +2608,7 @@
       "200 ft\u00b3 for either"
     ],
     "answer": 1,
-    "explanation": "Formula: purge gas volume = number of volume changes × enclosure volume.\n1. Control panel: 4 × 20 ft³ = 80 ft³.\n2. Motor (rotating machine): 10 × 20 ft³ = 200 ft³.\nWatch out: The enclosure also has to keep its positive pressure during the purge.\nSource: NFPA 496-2027, 5.4.1 to 5.4.2 and 5.5.1 to 5.5.1.1.",
+    "explanation": "Formula: \\(\\text{purge gas volume} = \\text{number of volume changes} \\times \\text{enclosure volume}\\).\n1. Control panel: \\(4 \\times 20\\ \\mathrm{ft}^{3} = 80\\ \\mathrm{ft}^{3}\\).\n2. Motor (rotating machine): \\(10 \\times 20\\ \\mathrm{ft}^{3} = 200\\ \\mathrm{ft}^{3}\\).\nWatch out: The enclosure also has to keep its positive pressure during the purge.\nSource: NFPA 496-2027, 5.4.1 to 5.4.2 and 5.5.1 to 5.5.1.1.",
     "formula": "unit-conversion",
     "reference": "NFPA 496-2027, 5.4.1 to 5.4.2 and 5.5.1 to 5.5.1.1 (background: not on the ETT reference list)",
     "verified": true,
@@ -2979,7 +2979,7 @@
     "level": "IV",
     "topic": "electrical-safety",
     "domain": "safety",
-    "question": "A supervisor wants to solve an arc-flash problem on a 480 V lineup by buying higher-rated clothing and leaving the equipment and work methods unchanged. What does NFPA 70E's hierarchy of risk control require you to consider first?",
+    "question": "A supervisor wants to solve an arc-flash problem on a 480 V lineup by buying higher-rated clothing and leaving the equipment and work methods unchanged. What does NFPA \\(70 E'_{s}\\) hierarchy of risk control require you to consider first?",
     "choices": [
       "PPE is the preferred first control because it is the fastest to implement",
       "Start at the top of the hierarchy (elimination, then substitution, then engineering controls) and use PPE only after those higher-order measures are addressed",

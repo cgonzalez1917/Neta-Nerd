@@ -23,7 +23,7 @@
     "level": "II",
     "topic": "cables",
     "domain": "component",
-    "question": "Table 100.6.6's worked note: Uo for a new 15 kV cable is:",
+    "question": "Table 100.6.6's worked note: \\(U_{o}\\) for a new 15 kV cable is:",
     "choices": [
       "15 kV",
       "8.7 kV",
@@ -31,7 +31,7 @@
       "1.5 kV"
     ],
     "answer": 1,
-    "explanation": "Formula: Uo = phase-to-phase voltage ÷ √3.\n1. 15 kV ÷ 1.732 = 8.66 kV, which rounds to 8.7 kV.\nAnswer: 8.7 kV.\nWatch out: 21 kV is the acceptance VLF withstand, not Uo. The tan-delta steps are 0.5, 1.0 and 1.5 times Uo.",
+    "explanation": "Formula: \\(U_{o} = \\frac{\\text{phase-to-phase voltage}}{\\sqrt{3}}\\).\n1. \\(\\frac{15\\ \\mathrm{kV}}{1.732} = 8.66\\ \\mathrm{kV}\\), which rounds to 8.7 kV.\nAnswer: 8.7 kV.\nWatch out: 21 kV is the acceptance VLF withstand, not \\(U_{o}\\). The tan-delta steps are 0.5, 1.0 and 1.5 times \\(U_{o}\\).",
     "formula": "unit-conversion",
     "reference": "ANSI/NETA ATS-2025 Table 100.6.6 note",
     "verified": true,
@@ -50,9 +50,9 @@
       "It does not change"
     ],
     "answer": 2,
-    "explanation": "Formula: I = 2π × f × C × V, so at the same C and V the current scales with frequency.\n1. Frequency ratio: 60 Hz ÷ 0.1 Hz = 600.\n2. The charging current at 0.1 Hz is 1/600 of the current at 60 Hz, which is why a VLF set can energize a cable a 60 Hz set cannot.\nAnswer: 600 times.",
+    "explanation": "Formula: \\(I = 2 \\pi \\times f \\times C \\times V\\), so at the same C and V the current scales with frequency.\n1. Frequency ratio: \\(\\frac{60\\ \\mathrm{Hz}}{0.1\\ \\mathrm{Hz}} = 600\\).\n2. The charging current at 0.1 Hz is 1/600 of the current at 60 Hz, which is why a VLF set can energize a cable a 60 Hz set cannot.\nAnswer: 600 times.",
     "formula": "cable-test-math",
-    "reference": "Engineering fundamentals (I = 2\u03c0fCV); ANSI/NETA ATS-2025 Table 100.6.3",
+    "reference": "Engineering fundamentals (\\(I = 2 \\pi f C V\\)); ANSI/NETA ATS-2025 Table 100.6.3",
     "verified": true,
     "kb": "cables.md#vlf"
   },
@@ -69,7 +69,7 @@
       "Both 8.7 kV"
     ],
     "answer": 1,
-    "explanation": "ATS-2025 Table 100.6.3 acceptance for 15 kV is 21 kV rms. MTS-2023 Table 100.6.3 maintenance for 15 kV is 16 kV rms. Both notes use a 30-minute minimum. 8.7 kV is Uo for a 15 kV system, not the withstand.",
+    "explanation": "ATS-2025 Table 100.6.3 acceptance for 15 kV is 21 kV rms. MTS-2023 Table 100.6.3 maintenance for 15 kV is 16 kV rms. Both notes use a 30-minute minimum. 8.7 kV is \\(U_{o}\\) for a 15 kV system, not the withstand.",
     "reference": "ANSI/NETA ATS-2025 Table 100.6.3; ANSI/NETA MTS-2023 Table 100.6.3",
     "verified": true,
     "kb": "cables.md#vlf"
@@ -97,15 +97,15 @@
     "level": "III",
     "topic": "cables",
     "domain": "component",
-    "question": "PE-insulated cable, VLF tan delta, sinusoidal 0.1 Hz. Table 100.6.7.1 says tip-up (1.5 Uo minus 0.5 Uo) requires action when it is:",
+    "question": "PE-insulated cable, VLF tan delta, sinusoidal 0.1 Hz. Table 100.6.7.1 says tip-up (\\(1.5 U_{o}\\) minus \\(0.5 U_{o}\\)) requires action when it is:",
     "choices": [
-      "Above 5 \u00d7 10\u207b\u00b3",
-      "Above 80 \u00d7 10\u207b\u00b3",
-      "Above 0.1 \u00d7 10\u207b\u00b3",
+      "Above \\(5 \\times 10^{-3}\\)",
+      "Above \\(80 \\times 10^{-3}\\)",
+      "Above \\(0.1 \\times 10^{-3}\\)",
       "Any positive number"
     ],
     "answer": 1,
-    "explanation": "Acceptable tip-up is below 5 (in units of 10\u207b\u00b3), further study is 5 to 80, and action required is above 80. If any one of standard deviation, tip-up, or mean lands in a worse column, the cable takes that worse grade. EPR uses Table 100.6.7.2, not this one.",
+    "explanation": "Acceptable tip-up is below 5 (in units of \\(10^{-3}\\)), further study is 5 to 80, and action required is above 80. If any one of standard deviation, tip-up, or mean lands in a worse column, the cable takes that worse grade. EPR uses Table 100.6.7.2, not this one.",
     "reference": "ANSI/NETA ATS-2025 Table 100.6.7.1",
     "verified": true,
     "kb": "cables.md#tan-delta"
@@ -123,7 +123,7 @@
       "28 kV DC"
     ],
     "answer": 1,
-    "explanation": "The 5 kV row is 10 kV rms. 21 kV is the 15 kV row. The notes still want at least 30 minutes, and a cosine-rectangular waveform is the rms value times \u221a2.",
+    "explanation": "The 5 kV row is 10 kV rms. 21 kV is the 15 kV row. The notes still want at least 30 minutes, and a cosine-rectangular waveform is the rms value times \\(\\sqrt{2}\\).",
     "reference": "ANSI/NETA ATS-2025 Table 100.6.3",
     "verified": true,
     "kb": "cables.md#vlf"
@@ -136,7 +136,7 @@
     "question": "For a cosine-rectangular VLF set, ATS Table 100.6.3 says to take the sinusoidal rms value and:",
     "choices": [
       "Leave it unchanged",
-      "Multiply by \u221a2",
+      "Multiply by \\(\\sqrt{2}\\)",
       "Divide by 600",
       "Use the maintenance column instead"
     ],
@@ -151,7 +151,7 @@
     "level": "II",
     "topic": "cables",
     "domain": "component",
-    "question": "PE-insulated cable, tan delta in units of 10\u207b\u00b3. A mean value that requires action under Table 100.6.7.1 is:",
+    "question": "PE-insulated cable, tan delta in units of \\(10^{-3}\\). A mean value that requires action under Table 100.6.7.1 is:",
     "choices": [
       "Above 4",
       "Above 50",
@@ -169,7 +169,7 @@
     "level": "III",
     "topic": "cables",
     "domain": "component",
-    "question": "An EPR cable\u2019s tan-delta mean is 40 \u00d7 10\u207b\u00b3. Using Table 100.6.7.2, that result is:",
+    "question": "An EPR cable\u2019s tan-delta mean is \\(40 \\times 10^{-3}\\). Using Table 100.6.7.2, that result is:",
     "choices": [
       "Acceptable, because PE\u2019s action line is 50",
       "Further study (35 to 120), not yet action-required",
@@ -465,7 +465,7 @@
       "No wait is needed if a discharge stick was used"
     ],
     "answer": 1,
-    "explanation": "Formula: grounded time ≥ 4 × previous test duration.\n1. 4 × 15 min = 60 min.\nSource: IEEE 400.1-2018, 4.3.",
+    "explanation": "Formula: \\(\\text{grounded time} \\ge 4 \\times \\text{previous test duration}\\).\n1. \\(4 \\times 15\\ \\mathrm{min} = 60\\ \\mathrm{min}\\).\nSource: IEEE 400.1-2018, 4.3.",
     "formula": "unit-conversion",
     "reference": "IEEE 400.1-2018, 4.3",
     "verified": true,
@@ -484,7 +484,7 @@
       "280 k\u03a9"
     ],
     "answer": 3,
-    "explanation": "Formula: minimum discharge resistor = 5,000 Ω per kV × test kV.\n1. 5,000 Ω/kV × 56 kV = 280,000 Ω.\n2. 280,000 Ω = 280 kΩ.\nAnswer: 280 kΩ.\nWatch out: The resistor must also withstand the full test voltage and the stored energy (½ C V²).\nSource: IEEE 400.1-2018, 3.2.3.",
+    "explanation": "Formula: \\(\\text{minimum discharge resistor} = 5{,}000\\ \\Omega\\ \\text{per kV} \\times \\text{test kV}\\).\n1. \\(5{,}000\\ \\Omega/\\mathrm{kV} \\times 56\\ \\mathrm{kV} = 280{,}000\\ \\Omega\\).\n2. \\(280{,}000\\ \\Omega = 280\\ \\mathrm{k}\\Omega\\).\nAnswer: 280 kΩ.\nWatch out: The resistor must also withstand the full test voltage and the stored energy (½ C \\(V^{2}\\)).\nSource: IEEE 400.1-2018, 3.2.3.",
     "formula": "unit-conversion",
     "reference": "IEEE 400.1-2018, 3.2.3",
     "verified": true,
@@ -513,7 +513,7 @@
     "level": "III",
     "topic": "cables",
     "domain": "theory",
-    "question": "On a 1.5 km paper-insulated three-phase feeder, the dc test gives insulation resistances (V \u00f7 I) of 9000, 8000, and 2500 M\u03a9. What does that suggest?",
+    "question": "On a 1.5 km paper-insulated three-phase feeder, the dc test gives insulation resistances (\\(\\frac{V}{I}\\)) of 9000, 8000, and 2500 M\u03a9. What does that suggest?",
     "choices": [
       "All phases are fine since each is above 1000 M\u03a9",
       "The ratio between the best and worst phase is above 3:1, so the low phase is suspect",
@@ -521,7 +521,7 @@
       "Long cables always show this spread"
     ],
     "answer": 1,
-    "explanation": "Formula: phase ratio = best insulation resistance ÷ worst.\n1. 9,000 MΩ ÷ 2,500 MΩ = 3.6.\n2. 3.6 is above the 3:1 guide for cables longer than about 1,000 m, so the low phase is suspect.\nSource: IEEE 400.1-2018, 5.2.",
+    "explanation": "Formula: \\(\\text{phase ratio} = \\frac{\\text{best insulation resistance}}{\\text{worst}}\\).\n1. \\(\\frac{9{,}000\\ \\mathrm{M}\\Omega}{2{,}500\\ \\mathrm{M}\\Omega} = 3.6\\).\n2. 3.6 is above the 3:1 guide for cables longer than about 1,000 m, so the low phase is suspect.\nSource: IEEE 400.1-2018, 5.2.",
     "formula": "percent-difference",
     "reference": "IEEE 400.1-2018, 5.2",
     "verified": true,
@@ -792,7 +792,7 @@
       "+0.33: a small upright bump"
     ],
     "answer": 0,
-    "explanation": "Formula: ρ = (Zd − Zo) ÷ (Zd + Zo).\n1. Zd − Zo = 10 Ω − 30 Ω = −20 Ω.\n2. Zd + Zo = 10 Ω + 30 Ω = 40 Ω.\n3. ρ = −20 ÷ 40 = −0.5.\nAnswer: -0.5: inverted, half amplitude.\nWatch out: A lower impedance reflects inverted. A dead short is −1 and an open is +1.\nSource: IEEE 400-2023, 6.5.",
+    "explanation": "Formula: \\(\\rho = \\frac{Z_{d} - Z_{o}}{Z_{d} + Z_{o}}\\).\n1. \\(Z_{d} - Z_{o} = 10\\ \\Omega - 30\\ \\Omega = -20\\ \\Omega\\).\n2. \\(Z_{d} + Z_{o} = 10\\ \\Omega + 30\\ \\Omega = 40\\ \\Omega\\).\n3. \\(\\rho = \\frac{-20}{40} = -0.5\\).\nAnswer: -0.5: inverted, half amplitude.\nWatch out: A lower impedance reflects inverted. A dead short is −1 and an open is +1.\nSource: IEEE 400-2023, 6.5.",
     "formula": "cable-test-math",
     "reference": "IEEE 400-2023, 6.5",
     "verified": true,
@@ -829,7 +829,7 @@
       "Investigated, because shields must read under 1 ohm"
     ],
     "answer": 2,
-    "explanation": "Formula: resistance per 1,000 ft = measured ohms ÷ length in thousands of feet.\n1. 2,500 ft = 2.5 thousand feet.\n2. 31 Ω ÷ 2.5 = 12.4 Ω per 1,000 ft.\n3. 12.4 Ω per 1,000 ft is above the 10 Ω per 1,000 ft investigate level.\nAnswer: Investigated; about 12.4 ohms per 1000 ft.\nWatch out: Always normalize to length before judging.\nSource: ANSI/NETA ATS-2025 7.3.3.B.2 and D.2.",
+    "explanation": "Formula: \\(\\text{resistance per 1{,}000 ft} = \\frac{\\text{measured ohms}}{\\text{length in thousands of feet}}\\).\n1. \\(2{,}500\\ \\mathrm{ft} = 2.5\\) thousand feet.\n2. \\(\\frac{31\\ \\Omega}{2.5} = 12.4\\ \\Omega\\) per 1,000 ft.\n3. 12.4 Ω per 1,000 ft is above the 10 Ω per 1,000 ft investigate level.\nAnswer: Investigated; about 12.4 ohms per 1000 ft.\nWatch out: Always normalize to length before judging.\nSource: ANSI/NETA ATS-2025 7.3.3.B.2 and D.2.",
     "formula": "per-length-normalization",
     "reference": "ANSI/NETA ATS-2025 7.3.3.B.2 and D.2",
     "verified": true,
@@ -894,7 +894,7 @@
     "level": "II",
     "topic": "cables",
     "domain": "theory",
-    "question": "A tan delta report lists 0.1 \u00d7 10\u207b\u00b3. The same value as a percentage is:",
+    "question": "A tan delta report lists \\(0.1 \\times 10^{-3}\\). The same value as a percentage is:",
     "choices": [
       "0.001%",
       "0.01%",
@@ -902,7 +902,7 @@
       "1%"
     ],
     "answer": 1,
-    "explanation": "Formula: percent = decimal value × 100.\n1. 0.1 × 10⁻³ = 0.0001.\n2. 0.0001 × 100 = 0.01%.\nAnswer: 0.01%.\nWatch out: Mixing up the units can make a good cable look 100 times worse.\nSource: IEEE 400.2-2024, 5.4.3.",
+    "explanation": "Formula: \\(\\text{percent} = \\text{decimal value} \\times 100\\).\n1. \\(0.1 \\times 10^{-3} = 0.0001\\).\n2. \\(0.0001 \\times 100 = 0.01\\%\\).\nAnswer: 0.01%.\nWatch out: Mixing up the units can make a good cable look 100 times worse.\nSource: IEEE 400.2-2024, 5.4.3.",
     "formula": "unit-conversion",
     "reference": "IEEE 400.2-2024, 5.4.3",
     "verified": true,
