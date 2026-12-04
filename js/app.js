@@ -1765,6 +1765,15 @@
     if (row && (row.status === "pending" || row.status === "done" || row.status === "queued")) return row;
     return null;
   }
+  function markDraftsTimedOut(session, qids) {
+    if (!session) return;
+    (qids || []).forEach(function (qid) {
+      if (!qid) return;
+      var row = knownDraft(qid, session);
+      if (row && row.status === "done") return;
+      rememberDraft(session, qid, { status: "error", jobId: row && row.jobId ? row.jobId : "" });
+    });
+  }
   function prefireOn() {
     return !!(window.NetaTutorReview && window.NetaTutorReview.acceptPrefire(authUser()));
   }
@@ -1901,10 +1910,11 @@
     (show || []).forEach(function (row) {
       var draft = row.draft || {};
       var miss = row.miss || {};
-      if (draft.status !== "done") {
+      if (draft.status === "pending" || draft.status === "queued" || !draft.status) {
         if (miss.qid) drafting.push(miss.qid);
         return;
       }
+      if (draft.status !== "done") return;
       if (draft.summary) summary.push(draft.summary);
       var items = Array.isArray(draft.breakdown) ? draft.breakdown : [];
       items.forEach(function (item) {
@@ -1996,7 +2006,8 @@
     app.append(box);
     var token = state.draftWatch || 0;
     var session = result.tutorSession;
-    function paint(drafts) {
+    var started = Date.now();
+    function paint(drafts, timedOut) {
       var body = box.querySelector("[data-tutor=draft-body]");
       if (!body || token !== state.draftWatch) return;
       body.replaceChildren();
@@ -2022,6 +2033,8 @@
           var md = h("div", { class: "tutor-md" });
           fillTutorMarkdown(md, draft.answer);
           body.append(md);
+        } else if (timedOut || (draft && draft.status === "error")) {
+          body.append(h("p", { class: "tutor-drafting", "data-qid": row.id }, (row.id || "Miss") + " — draft timed out — ask tutor directly"));
         } else {
           waiting = true;
           body.append(h("p", { class: "tutor-drafting", "data-qid": row.id }, (row.id || "Miss") + " — drafting…"));
@@ -2031,6 +2044,7 @@
     }
     function poll() {
       if (token !== state.draftWatch) return;
+      var timedOut = Date.now() - started >= TUTOR_GIVE_UP_MS;
       fetch("/api/tutor/drafts?session=" + encodeURIComponent(session), {
         credentials: "same-origin",
         cache: "no-store"
@@ -2038,9 +2052,19 @@
         if (token !== state.draftWatch) return;
         var drafts = body && Array.isArray(body.drafts) ? body.drafts : [];
         drafts.forEach(function (row) { if (row && row.qid) rememberDraft(session, row.qid, row); });
-        if (paint(drafts)) state.draftPoll = setTimeout(poll, TUTOR_POLL_MS);
+        if (timedOut) {
+          markDraftsTimedOut(session, misses.map(function (row) { return row.id; }));
+          paint(drafts, true);
+          return;
+        }
+        if (paint(drafts, false)) state.draftPoll = setTimeout(poll, TUTOR_POLL_MS);
       }).catch(function () {
         if (token !== state.draftWatch) return;
+        if (Date.now() - started >= TUTOR_GIVE_UP_MS) {
+          markDraftsTimedOut(session, misses.map(function (row) { return row.id; }));
+          paint([], true);
+          return;
+        }
         state.draftPoll = setTimeout(poll, TUTOR_POLL_MS);
       });
     }
@@ -2243,8 +2267,34 @@
 
     function watchDrafted(session, misses, index) {
       var token = state.draftWatch || 0;
+      var started = Date.now();
+      function finishDraftTimeout(next) {
+        var leftover = (next && next.drafting) || [];
+        markDraftsTimedOut(session, leftover);
+        var pending = misses.filter(function (miss) { return leftover.indexOf(miss.qid) !== -1; });
+        if (messages[index]) {
+          messages[index].drafting = [];
+          if (next) {
+            messages[index].content = next.content || "";
+            messages[index].summary = next.summary;
+            messages[index].breakdown = next.breakdown;
+            messages[index].studyNext = next.studyNext;
+            messages[index].quickDrill = next.quickDrill;
+            messages[index].citations = next.citations;
+          }
+          if (!pending.length && !messages[index].content && !(messages[index].breakdown && messages[index].breakdown.length)) {
+            messages[index].content = "Draft timed out — ask tutor directly.";
+          }
+          saveTutorChat(user, messages);
+          paintLog("hold");
+        }
+        if (!pending.length) return;
+        var text = "Review the questions I missed that are not already drafted and spot patterns. What should I study next?\n\n" + promptLines(pending);
+        sendQuestion(text.length > 2000 ? text.slice(0, 2000) : text);
+      }
       function tick() {
         if (token !== state.draftWatch || !live()) return;
+        var timedOut = Date.now() - started >= TUTOR_GIVE_UP_MS;
         fetch("/api/tutor/drafts?session=" + encodeURIComponent(session), {
           credentials: "same-origin",
           cache: "no-store"
@@ -2262,9 +2312,23 @@
           messages[index].drafting = next.drafting;
           saveTutorChat(user, messages);
           paintLog("hold");
-          if (next.drafting.length) state.draftPoll = setTimeout(tick, TUTOR_POLL_MS);
+          if (next.drafting.length && !timedOut) state.draftPoll = setTimeout(tick, TUTOR_POLL_MS);
+          else if (next.drafting.length) finishDraftTimeout(next);
         }).catch(function () {
           if (token !== state.draftWatch || !live()) return;
+          if (Date.now() - started >= TUTOR_GIVE_UP_MS) {
+            var current = messages[index] || {};
+            finishDraftTimeout({
+              content: current.content,
+              summary: current.summary,
+              breakdown: current.breakdown,
+              studyNext: current.studyNext,
+              quickDrill: current.quickDrill,
+              citations: current.citations,
+              drafting: current.drafting || []
+            });
+            return;
+          }
           state.draftPoll = setTimeout(tick, TUTOR_POLL_MS);
         });
       }
