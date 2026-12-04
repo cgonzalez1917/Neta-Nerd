@@ -61,7 +61,7 @@ Walking the internal scheme logic is in [walking relay logic](#/study/relays.md/
 
 See the Level III page for the 51–86–52 order, `a` versus `b` contacts, and key interlocks. Short version: the 51 (or 50) decides, the 86 remembers, the 52 opens. An 86 `b` contact in the close circuit is closed only while the lockout is reset.
 
-Which fault current to take from a study, including the saturated subtransient reactance Xd'' for an initial generator-bus current, is in [applying study data](#/study/apparatus.md/studies-apply).
+Which fault current to take from a study, including the saturated subtransient reactance \(X''_{d}\) for an initial generator-bus current, is in [applying study data](#/study/apparatus.md/studies-apply).
 
 Saturation of a CT is not instantaneous. Some high-speed instantaneous overcurrent elements can still operate in the time-to-saturation window. See [relaying CT application](#/study/instrument-transformers.md/ct-application).
 
@@ -105,9 +105,9 @@ Sources: IEEE C37.2-2022 4.2.1 and 4.5.1; SEL-751 instruction manual Section 4 (
 - **Contacts are gates.** Contacts in series make an AND. Contacts in parallel make an OR. A b contact is a NOT of its device.
 - **Drawn at rest.** Diagrams show b contacts closed and a contacts open, with the device non-operated. aa is an early a, bb is an early b, and LC is the breaker's latch-check switch.
 - **Seal-in.** SV05 := (SV05 OR IN101) AND (IN103 OR RB02). The output feeds its own OR, like a relay contact across a start button, and holds until the AND term goes false.
-- **Precedence in SELOGIC,** high to low: parentheses, NOT, R_TRIG and F_TRIG, math, comparisons, AND, OR. So A OR B AND C means A OR (B AND C). Use parentheses rather than relying on memory.
+- **Precedence in SELOGIC,** high to low: parentheses, NOT, \(R_{\mathrm{TRIG}}\) and \(F_{\mathrm{TRIG}}\), math, comparisons, AND, OR. So A OR B AND C means A OR (B AND C). Use parentheses rather than relying on memory.
 - **NOT of a group.** NOT(RB01 OR SV02) is a NOR: it is 1 only when both inputs are 0.
-- **Edges.** R_TRIG and F_TRIG pulse for one processing interval. They're used for event triggers and counters.
+- **Edges.** \(R_{\mathrm{TRIG}}\) and \(F_{\mathrm{TRIG}}\) pulse for one processing interval. They're used for event triggers and counters.
 - **Latches.** SET makes the latch bit 1, and RST makes it 0. If both are true, reset wins. The state is kept through a power loss, but an output contact driven by it drops until the relay restarts.
 - **Math with NOT.** MV01 := 12 * IN101 + (MV01 + 1) * NOT IN101 is an if/else: 12 when the input is on, otherwise count up.
 
@@ -162,7 +162,7 @@ Sources: Blackburn and Domin, Protective Relaying, 4th ed., Chapters 8.9 through
 
 - **Loss of field (40).** Normal generation sits slightly lagging, in the first quadrant of the P-Q plane. When the field breaker opens, or excitation is lost, operation moves into the fourth quadrant and the system has to supply the missing vars (8.11.1). If the system can feed those vars without a steep voltage decline, the unit may keep running as an induction generator; otherwise it can fall out of step. The change is not instantaneous, so an early alarm may let an operator restore the field.
 
-  Complete-loss setting (mode 1): a smaller circle in the fourth quadrant, diameter on the order of the synchronous reactance Xd, with the top of the circle 50% to 75% of the transient reactance Xd' below the origin. A trip in about 0.2 to 0.3 s is typical when the unit is to be shut down.
+  Complete-loss setting (mode 1): a smaller circle in the fourth quadrant, diameter on the order of the synchronous reactance \(X_{d}\), with the top of the circle 50% to 75% of the transient reactance \(X'_{d}\) below the origin. A trip in about 0.2 to 0.3 s is typical when the unit is to be shut down.
 
   Partial-plus-complete setting (mode 2): a wider circle, preferably inside the minimum-excitation limiter and outside the capability and steady-state stability curves. A directional unit is required so nearby faults and stable swings do not operate it; the 40 then operates below the directional line and inside the circle. Where used, an undervoltage element that drops out in the 87% to 80% band of rated voltage supervises the scheme. If voltage stays healthy, alarm and a delayed trip, typically 10 s to 1 min, give the operator time to restore field. If voltage falls below that dropout, trip in about 0.2 to 0.3 s. Large, important units often run both the small and the wide 40 settings.
 
@@ -180,39 +180,39 @@ Sources: Blackburn and Domin, Protective Relaying, 4th ed., Chapters 8.9 through
 
 Sources: IEEE C37.102-2023, 4.3.3.2.2, 4.5.2.4, 4.5.3, 4.5.5, 4.5.6.3, 4.6.2.3, and 5.4; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J. The machine data below are a worked example, not settings for a real unit.
 
-**Example machine.** 120 MVA, 13.8 kV, Xd = 1.80 pu, Xd' = 0.25 pu. CTs 6000:5 (ratio 1200). VTs 14,400:120 (ratio 120).
+**Example machine.** 120 MVA, 13.8 kV, \(X_{d} = 1.80\ \mathrm{pu}\), \(X'_{d} = 0.25\ \mathrm{pu}\). CTs 6000:5 (ratio 1200). VTs 14,400:120 (ratio 120).
 
 **Ohms on the relay side.**
 
-1. Base impedance: `Zb = kV^2 / MVA = 13.8^2 / 120 ≈ 1.587 ohms` primary.
-2. Relay ohms = primary ohms x CTR / VTR = 1.587 x 1200 / 120 ≈ 15.87 ohms for 1.0 pu.
-3. So Xd is about 1.80 x 15.87 ≈ 28.6 ohms and Xd'/2 is about 0.125 x 15.87 ≈ 1.98 ohms.
+1. Base impedance: \(Z_{b} = \frac{\mathrm{kV}^{2}}{\mathrm{MVA}} = \frac{13.8^{2}}{120} \approx 1.587\ \mathrm{ohms}\) primary.
+2. Relay ohms = primary \(\frac{\mathrm{ohms} \times \mathrm{CTR}}{\mathrm{VTR}} = \frac{1.587 \times 1200}{120} \approx 15.87\ \mathrm{ohms}\) for 1.0 pu.
+3. So \(X_{d}\) is about \(1.80 \times 15.87 \approx 28.6\ \mathrm{ohms}\) and \(X'_{d}/2\) is about \(0.125 \times 15.87 \approx 1.98\ \mathrm{ohms}\).
 
-A frequent slip is inverting the ratio (VTR / CTR), which shrinks every value by a factor of 100.
+A frequent slip is inverting the ratio (\(\frac{\mathrm{VTR}}{\mathrm{CTR}}\)), which shrinks every value by a factor of 100.
 
-**Loss of field (40), two-zone mho, offset Xd'/2.**
+**Loss of field (40), two-zone mho, offset \(X'_{d}/2\).**
 
 - Zone 1: diameter 1.0 pu (about 15.9 ohms), offset about 1.98 ohms, short delay.
-- Zone 2: diameter Xd (about 28.6 ohms), same offset, delay near half a second.
-- The far edge of the zone 2 circle sits at offset plus diameter: 1.98 + 28.6 ≈ 30.5 ohms.
+- Zone 2: diameter \(X_{d}\) (about 28.6 ohms), same offset, delay near half a second.
+- The far edge of the zone 2 circle sits at offset plus diameter: \(1.98 + 28.6 \approx 30.5\ \mathrm{ohms}\).
 
-**Second scheme with a directional unit.** With a 0.20 pu system reactance Xs (3.17 ohms on the relay base), the outer reach is `1.1 x Xd + Xs = 31.4 + 3.17 ≈ 34.6 ohms` and its offset is Xs.
+**Second scheme with a directional unit.** With a 0.20 pu system reactance \(X_{s}\) (3.17 ohms on the relay base), the outer reach is \(1.1 \times X_{d} + X_{s} = 31.4 + 3.17 \approx 34.6\ \mathrm{ohms}\) and its offset is \(X_{s}\).
 
-**Reverse power (32).** A 1.0 MW reverse-power setting on this machine is `1,000,000 / (1200 x 120) ≈ 6.94 W` three-phase secondary. Divide per phase only if the relay asks for it. For a 2 MW diesel on 150:5 and 4200:120, 10% is 200 kW, which is `200,000 / (30 x 35) ≈ 190 W` secondary, with a delay of about 6 to 10 s.
+**Reverse power (32).** A 1.0 MW reverse-power setting on this machine is \(\frac{1{,}000{,}000}{1200 \times 120} \approx 6.94\ \mathrm{W}\) three-phase secondary. Divide per phase only if the relay asks for it. For a 2 MW diesel on 150:5 and 4200:120, 10% is 200 kW, which is \(\frac{200{,}000}{30 \times 35} \approx 190\ \mathrm{W}\) secondary, with a delay of about 6 to 10 s.
 
 **Volts per hertz (24).** Per-unit V/Hz is per-unit voltage divided by per-unit frequency.
 
-- Rated voltage at 54 Hz: `1.0 / 0.90 ≈ 1.11 pu`.
-- 14.49 kV at 58 Hz: `1.05 / 0.967 ≈ 1.086 pu`.
-- On the relay side, the VT base for 13.8 kV is 13,800 / 120 = 115 V, not 120 V. A 126 V reading at 57 Hz is `(126 / 115) / 0.95 ≈ 1.15 pu`.
+- Rated voltage at 54 Hz: \(\frac{1.0}{0.90} \approx 1.11\ \mathrm{pu}\).
+- 14.49 kV at 58 Hz: \(\frac{1.05}{0.967} \approx 1.086\ \mathrm{pu}\).
+- On the relay side, the VT base for 13.8 kV is \(\frac{13{,}800}{120} = 115\ \mathrm{V}\), not 120 V. A 126 V reading at 57 Hz is \(\frac{\frac{126}{115}}{0.95} \approx 1.15\ \mathrm{pu}\).
 
-**Inadvertent energization.** Rated current is `120,000 / (1.732 x 13.8) ≈ 5020 A`. If the weakest close-in event drives 1.2 pu, a pickup at half of that is about 3012 A primary, or about 2.5 A secondary. Backfeed from an auxiliary transformer can be only about 0.1 pu, roughly 0.42 A secondary here, which is why a separate low setting or other logic is used for that case.
+**Inadvertent energization.** Rated current is \(\frac{120{,}000}{1.732 \times 13.8} \approx 5020\ \mathrm{A}\). If the weakest close-in event drives 1.2 pu, a pickup at half of that is about 3012 A primary, or about 2.5 A secondary. Backfeed from an auxiliary transformer can be only about 0.1 pu, roughly 0.42 A secondary here, which is why a separate low setting or other logic is used for that case.
 
-**Negative sequence (46).** The heating limit is `I2^2 x t = K`. With K = 10 and I2 = 0.5 pu, `t = 10 / 0.25 = 40 s`. For a 400 MVA directly cooled rotor the continuous I2 limit is `8 - (400 - 350) / 300 ≈ 7.83%`.
+**Negative sequence (46).** The heating limit is \(I_{2}^{2} \times t = K\). With \(K = 10\) and \(I_{2} = 0.5\ \mathrm{pu}\), \(t = \frac{10}{0.25} = 40\ \mathrm{s}\). For a 400 MVA directly cooled rotor the continuous I2 limit is \(8 - \frac{400 - 350}{300} \approx 7.83\%\).
 
 **Voltage-restrained overcurrent (51V).** If the restrained element runs down to 25% of its pickup at zero volts, a 6.0 A setting becomes 1.5 A during a close-in fault.
 
-**Stator ground (59G).** A terminal ground fault puts full line-to-neutral voltage, 13,800 / 1.732 ≈ 7967 V, on the grounding transformer. Through 14,400:240 (60:1) the relay sees about 133 V. A 5 V pickup reaches to `5 / 133 ≈ 3.8%` of the winding from the neutral, covering roughly 96%.
+**Stator ground (59G).** A terminal ground fault puts full line-to-neutral voltage, \(\frac{13{,}800}{1.732} \approx 7967\ \mathrm{V}\), on the grounding transformer. Through 14,400:240 (60:1) the relay sees about 133 V. A 5 V pickup reaches to \(\frac{5}{133} \approx 3.8\%\) of the winding from the neutral, covering roughly 96%.
 
 ## Reduced-frequency protection {#testing-reduced-frequency}
 
@@ -228,37 +228,37 @@ Sources: IEEE C37.112-2018, 3.2 Equations (1) to (3), 3.3, 3.4, Table 1, and Ann
 
 **The operate equation.** For a constant current, the IEEE family of curves gives
 
-`t = A / (M^p - 1) + B`
+\(t = \frac{A}{M^{p} - 1} + B\)
 
 where M is the multiple of pickup (current seen by the relay divided by its pickup, both on the same side of the CT). The constants for the three standard IEEE shapes are:
 
-- Moderately inverse (MI): `A = 0.0515`, `B = 0.1140`, `p = 0.02`, reset constant `tr = 4.85`.
-- Very inverse (VI): `A = 19.61`, `B = 0.491`, `p = 2`, `tr = 21.6`.
-- Extremely inverse (EI): `A = 28.2`, `B = 0.1217`, `p = 2`, `tr = 29.1`.
+- Moderately inverse (MI): \(A = 0.0515\), \(B = 0.1140\), \(p = 0.02\), reset constant \(t_{r} = 4.85\).
+- Very inverse (VI): \(A = 19.61\), \(B = 0.491\), \(p = 2\), \(t_{r} = 21.6\).
+- Extremely inverse (EI): \(A = 28.2\), \(B = 0.1217\), \(p = 2\), \(t_{r} = 29.1\).
 
-**The time dial.** C37.112 does not fix a time-dial scale. In this bank, a "time-dial factor" multiplies A, B, and tr together, so a factor of 0.5 halves the whole curve. Scale both terms, not just A.
+**The time dial.** C37.112 does not fix a time-dial scale. In this bank, a "time-dial factor" multiplies A, B, and \(t_{r}\) together, so a factor of 0.5 halves the whole curve. Scale both terms, not just A.
 
-**Worked example, VI at M = 5, factor 1.0.**
+**Worked example, VI at \(M = 5\), factor 1.0.**
 
-1. `M^2 - 1 = 25 - 1 = 24`.
-2. `A / 24 = 19.61 / 24 ≈ 0.817 s`.
-3. Add B: `0.817 + 0.491 ≈ 1.31 s`.
+1. \(M^{2} - 1 = 25 - 1 = 24\).
+2. \(\frac{A}{24} = \frac{19.61}{24} \approx 0.817\ \mathrm{s}\).
+3. Add B: \(0.817 + 0.491 \approx 1.31\ \mathrm{s}\).
 
-**Worked example, MI at M = 10.** The exponent is 0.02, not 2. `10^0.02 ≈ 1.0471`, so the bottom is about 0.0471 and `0.0515 / 0.0471 ≈ 1.093 s`. Add B and t is about 1.21 s. If you key p as 2 you get roughly 0.11 s, which is far too fast.
+**Worked example, MI at \(M = 10\).** The exponent is 0.02, not 2. \(10^{0.02} \approx 1.0471\), so the bottom is about 0.0471 and \(\frac{0.0515}{0.0471} \approx 1.093\ \mathrm{s}\). Add B and t is about 1.21 s. If you key p as 2 you get roughly 0.11 s, which is far too fast.
 
-**Getting M from a fault study.** Convert the pickup to primary amps first. A 5.0 A pickup on 600:5 CTs (ratio 120) is 600 A primary, so a 4800 A fault is M = 8. Then VI gives `19.61 / 63 + 0.491 ≈ 0.80 s`.
+**Getting M from a fault study.** Convert the pickup to primary amps first. A 5.0 A pickup on 600:5 CTs (ratio 120) is 600 A primary, so a 4800 A fault is \(M = 8\). Then VI gives \(\frac{19.61}{63} + 0.491 \approx 0.80\ \mathrm{s}\).
 
-**Solving for the dial.** If you need 0.60 s from an EI curve at M = 6, find the factor-1.0 time first: `28.2 / 35 + 0.1217 ≈ 0.927 s`. Then the factor is `0.60 / 0.927 ≈ 0.65`.
+**Solving for the dial.** If you need 0.60 s from an EI curve at \(M = 6\), find the factor-1.0 time first: \(\frac{28.2}{35} + 0.1217 \approx 0.927\ \mathrm{s}\). Then the factor is \(\frac{0.60}{0.927} \approx 0.65\).
 
-**Reset.** For an electromechanical-style reset, `t_reset = tr / (M^2 - 1)` with M below 1. This is a negative number; read its size. At M = 0 the reset time equals tr times the dial factor, for example 0.5 x 21.6 = 10.8 s for VI. If a recloser's dead time is shorter than that, the relay starts the next shot partly wound up.
+**Reset.** For an electromechanical-style reset, \(t_{\mathrm{reset}} = \frac{t_{r}}{M^{2} - 1}\) with M below 1. This is a negative number; read its size. At \(M = 0\) the reset time equals \(t_{r}\) times the dial factor, for example \(0.5 \times 21.6 = 10.8\ \mathrm{s}\) for VI. If a recloser's dead time is shorter than that, the relay starts the next shot partly wound up.
 
-**Currents that change during a fault.** The standard expresses operation as an integral: the relay trips when the sum of (time spent / operate time at that current) reaches 1. Example: 0.5 s at M = 5 (VI, full time 1.31 s) uses about 0.382 of the travel. The rest, 0.618, at M = 10 (full time about 0.689 s) takes about 0.426 s. Total is close to 0.93 s.
+**Currents that change during a fault.** The standard expresses operation as an integral: the relay trips when the sum of (time spent / operate time at that current) reaches 1. Example: 0.5 s at \(M = 5\) (VI, full time 1.31 s) uses about 0.382 of the travel. The rest, 0.618, at \(M = 10\) (full time about 0.689 s) takes about 0.426 s. Total is close to 0.93 s.
 
-**High multiples.** Because B is a fixed floor, the curve flattens at high M. At M = 40 a VI curve is about 0.503 s, mostly B. Annex A.3 also points out that the electromechanical designs the equations model stop getting faster beyond a few multiples of pickup, sooner for MI than for EI.
+**High multiples.** Because B is a fixed floor, the curve flattens at high M. At \(M = 40\) a VI curve is about 0.503 s, mostly B. Annex A.3 also points out that the electromechanical designs the equations model stop getting faster beyond a few multiples of pickup, sooner for MI than for EI.
 
-**Conformance band.** C37.112 uses a band of 0.85 to 1.15 times the equation time, over 1.5 to 20 times pickup, to say whether a relay's curve has the named shape. It is a shape test, not the acceptance tolerance for your test. At M = 5 on VI the band is about 1.11 to 1.50 s.
+**Conformance band.** C37.112 uses a band of 0.85 to 1.15 times the equation time, over 1.5 to 20 times pickup, to say whether a relay's curve has the named shape. It is a shape test, not the acceptance tolerance for your test. At \(M = 5\) on VI the band is about 1.11 to 1.50 s.
 
-**IEC curves.** IEC 60255-151 writes the operate time as `TMS x [k / ((G / GS)^alpha - 1) + c]`. The constants are in that standard's annex; use the relay's own table. Two points carry over: time scales in direct proportion to TMS (1.20 s at TMS 0.30 becomes 0.40 s at TMS 0.10), and the dependent-time range runs from 2 x GS up to GD, where GD is at least 20 x GS. The relay must start no lower than GS and no higher than 1.3 x GS.
+**IEC curves.** IEC 60255-151 writes the operate time as \(\mathrm{TMS} \times \left[\frac{k}{(G/G_{S})^{\alpha} - 1} + c\right]\). The constants are in that standard's annex; use the relay's own table. Two points carry over: time scales in direct proportion to TMS (1.20 s at TMS 0.30 becomes 0.40 s at TMS 0.10), and the dependent-time range runs from 2 x GS up to GD, where GD is at least 20 x GS. The relay must start no lower than GS and no higher than 1.3 x GS.
 
 ## Feeder coordination math {#coordination}
 
@@ -273,14 +273,14 @@ Sources: IEEE C37.230-2020, 5.2, 6.1.1, 6.1.3, 6.2, and 6.2.1; IEEE C37.112-2018
 - Relay to relay, induction disk: 0.30 s when field calibrated, 0.35 s if not. Static relays: 0.20 s calibrated, 0.25 s if not.
 - Relay backing up a fuse: start from the fuse total clearing time and add 0.22 s (induction disk) or 0.12 s (static). There is no breaker time in this margin because the fuse is the device that clears. IEEE 242 Table 15-3 assumes relay settings that were field-tested and calibrated.
 
-Example: two VI relays at the same fault. The downstream relay, factor 0.5 at M = 15, is `0.5 x (19.61 / 224 + 0.491) ≈ 0.289 s`. The upstream relay, factor 0.4 at M = 5, is `0.4 x 1.31 ≈ 0.523 s`. The gap is about 0.23 s, which meets a 0.20 s static margin but not a 0.30 s induction-disk margin.
+Example: two VI relays at the same fault. The downstream relay, factor 0.5 at \(M = 15\), is \(0.5 \times \left(\frac{19.61}{224} + 0.491\right) \approx 0.289\ \mathrm{s}\). The upstream relay, factor 0.4 at \(M = 5\), is \(0.4 \times 1.31 \approx 0.523\ \mathrm{s}\). The gap is about 0.23 s, which meets a 0.20 s static margin but not a 0.30 s induction-disk margin.
 
-**Transformer inrush.** Plot inrush as points the fast trip must clear. For a 150 kVA single-phase unit at 7.2 kV, full-load current is `150 / 7.2 ≈ 20.8 A`. Using the conservative small-unit factors of 12 at 0.1 s and 25 at 0.01 s gives about 250 A and 521 A. Larger three-phase units use smaller factors.
+**Transformer inrush.** Plot inrush as points the fast trip must clear. For a 150 kVA single-phase unit at 7.2 kV, full-load current is \(\frac{150}{7.2} \approx 20.8\ \mathrm{A}\). Using the conservative small-unit factors of 12 at 0.1 s and 25 at 0.01 s gives about 250 A and 521 A. Larger three-phase units use smaller factors.
 
 **Shifting curves across a delta-wye bank.** Put both curves on one voltage base before you compare them.
 
-- Phase faults: shift the high-side curve by the turns ratio. For the closest phase-to-phase case, C37.230 uses 87% of the turns ratio. On 115/13.2 kV that is `0.87 x 8.71 ≈ 7.58`, so a 200 A high-side pickup plots at about 1516 A on the 13.2 kV base.
-- Ground faults on the wye side: the high side sees less current per phase. The shift factor is about the turns ratio times 1.732. On 138/12.5 kV, `1.732 x 11.04 ≈ 19.1`, so 100 A high side is about 1912 A on the feeder base.
+- Phase faults: shift the high-side curve by the turns ratio. For the closest phase-to-phase case, C37.230 uses 87% of the turns ratio. On 115/13.2 kV that is \(0.87 \times 8.71 \approx 7.58\), so a 200 A high-side pickup plots at about 1516 A on the 13.2 kV base.
+- Ground faults on the wye side: the high side sees less current per phase. The shift factor is about the turns ratio times 1.732. On 138/12.5 kV, \(1.732 \times 11.04 \approx 19.1\), so 100 A high side is about 1912 A on the feeder base.
 
 **Fuse saving with a recloser.** The fast curve saves the fuse only where it is below the fuse's minimum-melt curve. If those curves cross at 800 A, a 1500 A fault melts the fuse and trips the fast curve too, so every customer still gets a blink. Partial-range fuse saving stops the fast curve's reach near the crossing so higher faults are left to the fuse.
 

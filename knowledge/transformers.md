@@ -4,7 +4,7 @@
 
 ATS 7.2.2.B.3: turns-ratio tests at all tap positions on a liquid-filled transformer, not only the as-found tap. 7.2.2.D.3: results shall not deviate by more than one-half percent from either the adjacent coils or the calculated ratio.
 
-Calculated ratio for a 13800 / 480 nameplate is 28.75, line to line. Percent deviation is on the math page. 0.70% is a fail of this screen even if the set “looks close.”
+Calculated ratio for a \(\frac{13800}{480}\) nameplate is 28.75, line to line. Percent deviation is on the math page. 0.70% is a fail of this screen even if the set “looks close.”
 
 Check the test-set self-test and the lead marks before you condemn a winding. A reversed lead looks like a ratio with the polarity flipped.
 
@@ -26,7 +26,7 @@ A shorted turn drives excitation current up hard on the affected phase. Ratio an
 
 *Level: II*
 
-Insulation power factor is watts over volt-amperes, the cosine of the angle between voltage and current in the insulation. For the small angles you see on good insulation it is nearly the same number as dissipation factor (tan δ).
+Insulation power factor is watts over volt-amperes, the cosine of the angle between voltage and current in the insulation. For the small angles you see on good insulation it is nearly the same number as dissipation factor (\(\tan \delta\)).
 
 Correct liquid-filled results to 20 °C before you compare them (ATS 7.2.2.D.4). Use top-oil temperature for the correction the test-set manual specifies, and do not compare a raw July number with a raw January number.
 
@@ -34,7 +34,7 @@ ATS-2025 Table 100.3, in the absence of consensus standards, recommended maximum
 
 MTS-2023 Table 100.3 is a maintenance table and it is not the same. Oil maximum for power transformers there is 1.0%. Distribution transformers and apparatus, oil, 2.0%. Other fluids have their own columns. Do not paste an acceptance limit into a maintenance report or the reverse.
 
-Worked: 10 kV test, 1.50 mA, 0.075 W. `VA = 10000 × 0.0015 = 15`. `PF = 0.075 / 15 = 0.005 = 0.50%`.
+Worked: 10 kV test, 1.50 mA, 0.075 W. \(\mathrm{VA} = 10000 \times 0.0015 = 15\). \(\mathrm{PF} = \frac{0.075}{15} = 0.005 = 0.50\%\).
 
 Bushings, ATS 7.2.2.D.5: investigate power factor more than 50 percent off the nameplate, capacitance more than 5 percent off the nameplate, and hot-collar watts above 0.1 W.
 
@@ -96,8 +96,8 @@ The nameplate is the first test you run on a transformer, and ATS starts every t
   - 4160Y/2400: permanently wye, with a fully insulated neutral brought out.
   - 12470GrdY/7200: wye with reduced insulation at the neutral end. Use it only where the neutral is effectively grounded.
   - 240/120: 240 V at full kVA, or three-wire with half the kVA from the midpoint to each outer terminal. 120/240 is series or parallel.
-  - 240 × 480: series or parallel only, not three-wire.
-  - E1 is √3 × E. So 7,200 V delta pairs with 12,470 V wye.
+  - \(240 \times 480\): series or parallel only, not three-wire.
+  - E1 is \(\sqrt{3} \times E\). So 7,200 V delta pairs with 12,470 V wye.
 - **Taps.** Tap voltages are separated by a slash or listed in a table. Tap 1 (or A) gives the highest HV-to-LV ratio. Units of 501 kVA and over list rated currents on every tap. A load tap changer uses N, then R and L positions.
 - **Percent impedance.** Given between each pair of windings, with the voltage connection and kVA base. It is the tested value at 501 kVA and over. Use it for fault-current math. See [per-unit fault current](#/study/math.md/per-unit).
 - **Polarity or phasor diagram.** Single-phase units of 200 kVA or less with HV of 8,660 V or less are additive. All other single-phase units are subtractive. On three-phase delta-wye or wye-delta units, the LV side lags the HV side by 30°.
@@ -120,7 +120,7 @@ The nameplate is the first test you run on a transformer, and ATS starts every t
 - Reading 2400/4160Y as two tap voltages.
 - Assuming tap 5 is the highest voltage. Tap 1 is the highest ratio.
 - Calling a GrdY winding suitable for an ungrounded system.
-- Comparing %Z from the plate against a value calculated on a different kVA base.
+- Comparing \(\%Z\) from the plate against a value calculated on a different kVA base.
 
 ### Safety
 
@@ -183,9 +183,9 @@ A sealed tank can be under pressure or vacuum. Follow the manufacturer before op
 
 Sources: IEEE C57.12.90-2021 6.2.3, 8.1 and 9.1; the NETA formula sheet.
 
-- **Rated current.** I = VA ÷ (√3 × V line to line). A 750 kVA, 12,470 V to 480 V unit carries about 34.7 A on the primary and 902 A on the secondary. Current steps up by the same ratio the voltage steps down.
+- **Rated current.** I = VA ÷ (\(\sqrt{3} \times V\) line to line). A 750 kVA, 12,470 V to 480 V unit carries about 34.7 A on the primary and 902 A on the secondary. Current steps up by the same ratio the voltage steps down.
 - **AC polarity check.** Tie H1 to the adjacent low-voltage lead, apply a convenient voltage to the whole high-voltage winding, and read across the other high-to-low pair. Less than the applied voltage (it reads the difference) is subtractive. More than the applied voltage (it reads the sum) is additive. Worked: a 10:1 unit with 240 V applied reads 216 V if subtractive, 264 V if additive.
-- **Two kinds of loss.** No-load loss comes from exciting the core. It follows voltage, frequency, and waveform, not load. Load loss is I²R in the windings plus stray loss from leakage flux, and it goes roughly with current squared. At half load, load loss is about a quarter of its full-load value while core loss stays put.
+- **Two kinds of loss.** No-load loss comes from exciting the core. It follows voltage, frequency, and waveform, not load. Load loss is \(I^{2} R\) in the windings plus stray loss from leakage flux, and it goes roughly with current squared. At half load, load loss is about a quarter of its full-load value while core loss stays put.
 - **Impedance voltage.** It's the voltage that drives rated current through one winding with the other shorted, stated as a percent of that winding's rated voltage. Its resistive part is in phase with the current and goes with load loss. Its reactive part is 90° from the current and comes from leakage flux.
 
 ## Inrush and overexcitation {#inrush}
@@ -196,7 +196,7 @@ Source: IEEE C37.91-2021, 6.5.3 and 6.5.4.
 
 - **Inrush.** Energizing a transformer can draw a large magnetizing current in the energized winding only. A differential relay sees it as operating current. Inrush is rich in harmonics, especially the second, and has a near-zero stretch every cycle. Second-harmonic restraint uses that to block a trip. Energizing a unit next to one that's already energized can produce a long inrush with little second harmonic, which is why each parallel transformer gets its own differential relay.
 - **Overexcitation.** Too many volts per hertz saturates the core equally on both half-cycles, so the exciting current shows odd harmonics (third and fifth) and almost no even ones. Delta windings and delta CTs can cancel the third, so relays use the fifth. Overexcitation heats the core and structure. Protection is a V/Hz function set from the manufacturer's limits.
-- **Worked V/Hz.** A 60 Hz transformer at rated voltage on 50 Hz runs at 60/50 = 120% V/Hz.
+- **Worked V/Hz.** A 60 Hz transformer at rated voltage on 50 Hz runs at \(60/50 = 120\%\) V/Hz.
 
 ## Level IV {#transformers-level-iv}
 
@@ -217,7 +217,7 @@ Do not judge a natural ester with a mineral-oil playbook. The numbers below are 
 - **Flash and fire point, as received (4.10 and Table 2).** Unused natural ester is expected to show a minimum flash point of 275 °C and a minimum fire point of 300 °C, both by ASTM D92. Lower values suggest contamination with a lower-flash material such as conventional mineral oil. Those D92 results are laboratory response data, not a complete fire-risk assessment by themselves.
 - **Water.** Absolute milligram-per-kilogram limits written for mineral oil do not transfer (4.16 and Annex B). Natural esters hold far more water in solution at a given temperature, on the order of 15 to 20 times as much at saturation at room temperature. Dielectric strength tracks percent of saturation, and that curve is essentially the same for both liquids, so compare by relative saturation, not by a mineral-oil ppm cap.
 - **Oxidation and tanks (4.15, 4.9).** Natural esters are not as oxidation-resistant as mineral oil. Free-breathing tanks, including a conservator with no bladder, are not recommended. Continuous, long-term exchange of air should be avoided, especially at operating temperature. Oxidation shows up first as a rise in viscosity. Natural esters are already more viscous than mineral oil; a further rise can hurt cooling and, over time, the insulation system's dielectric strength.
-- **Acceptance water and dielectric, Table 3.** After unused natural ester has been processed into new equipment, or after a site fill, and has stood for the required time, dissolved water by ASTM D1533 is limited to 300 mg/kg at 69 kV and below, 150 mg/kg above 69 kV and below 230 kV, and 100 mg/kg at 230 kV and above. The fire point minimum remains 300 °C in every class. Those after-fill water numbers are tighter than the 200 mg/kg as-received shipment limit in Table 2. In-service continued-use water limits in Table 4 are higher (450 / 350 / 200 mg/kg). ASTM D1816, 1 mm gap, minima in Table 3 are 25 kV, 30 kV, and 35 kV for those same three voltage classes; the 2 mm gap minima are 45 kV, 55 kV, and 60 kV. In-service Table 4 1 mm figures are lower (23 / 28 / 30 kV).
+- **Acceptance water and dielectric, Table 3.** After unused natural ester has been processed into new equipment, or after a site fill, and has stood for the required time, dissolved water by ASTM D1533 is limited to 300 mg/kg at 69 kV and below, 150 mg/kg above 69 kV and below 230 kV, and 100 mg/kg at 230 kV and above. The fire point minimum remains 300 °C in every class. Those after-fill water numbers are tighter than the 200 mg/kg as-received shipment limit in Table 2. In-service continued-use water limits in Table 4 are higher (\(\frac{\frac{450}{350}}{200}\) mg/kg). ASTM D1816, 1 mm gap, minima in Table 3 are 25 kV, 30 kV, and 35 kV for those same three voltage classes; the 2 mm gap minima are 45 kV, 55 kV, and 60 kV. In-service Table 4 1 mm figures are lower (\(\frac{\frac{23}{28}}{30\ \mathrm{kV}}\)).
 - **Sit time after a fill (Clause 7).** Natural esters generally take longer to impregnate cellulose than mineral oil. If the manufacturer has no better figure, consider at least 8 hours, with 24 hours preferred, for a distribution transformer, and at least 24 hours, or more, for a power transformer, and run any circulating pumps for at least several hours of that time. Do not high-potential or energize on the mineral-oil wait. A cautious alternative is to wait until the unit has returned to ambient temperature.
 - **In-service fire point (Table 4 note d, 6.5 note 1).** A fire point under 300 °C on a unit that must keep a less-flammable or K-class rating is a sign of leftover mineral oil and should be investigated. It is not acceptable for that rating.
 - **Heating and fill (6.4.1, 6.5).** If the liquid must be warmed so it will pump, keep heater surface loading at or below 1.9 W/cm², which is 12 W per square inch, and keep the heater face at 100 °C or less. Scorching shows up as a high dissipation factor, a darkened liquid, a burnt odor, or charred residue on the element. During a fill, ground all accessible bushing terminals, the tank, and the filtering equipment including the hoses: liquid moving through filter paper or ungrounded hoses can charge the windings. Prefer equipment used only on natural ester. Otherwise flush with a volume equal to at least 5% of the ester charge so leftover mineral oil does not pull the fire point down. Do not exceed the tank vacuum limit on the nameplate.

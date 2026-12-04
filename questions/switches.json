@@ -282,7 +282,7 @@
       "30 kA"
     ],
     "answer": 1,
-    "explanation": "Formula: for a triangular wave, rms = peak ÷ √3.\n1. 30 kA ÷ 1.732 = 17.3 kA.\nAnswer: 17.3 kA.\nWatch out: Dividing by √2 (using 0.707) would overstate it at 21.2 kA.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (triangular wave).",
+    "explanation": "Formula: for a triangular wave, \\(\\mathrm{rms} = \\frac{\\text{peak}}{\\sqrt{3}}\\).\n1. \\(\\frac{30\\ \\mathrm{kA}}{1.732} = 17.3\\ \\mathrm{kA}\\).\nAnswer: 17.3 kA.\nWatch out: Dividing by \\(\\sqrt{2}\\) (using 0.707) would overstate it at 21.2 kA.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (triangular wave).",
     "formula": "ac-peak-rms",
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (triangular wave)",
     "verified": true,
@@ -301,7 +301,7 @@
       "48 kA"
     ],
     "answer": 3,
-    "explanation": "Formula: peak = 1.4 × 1.7 × I_sym.\n1. Multiplier: 1.4 × 1.7 = 2.38, about 2.4.\n2. 20 kA × 2.4 = 48 kA.\nAnswer: 48 kA.\nWatch out: A current-limiting fuse clears before the current reaches that peak.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (first half-cycle current).",
+    "explanation": "Formula: \\(\\text{peak} = 1.4 \\times 1.7 \\times I_{\\mathrm{sym}}\\).\n1. Multiplier: \\(1.4 \\times 1.7 = 2.38\\), about 2.4.\n2. \\(20\\ \\mathrm{kA} \\times 2.4 = 48\\ \\mathrm{kA}\\).\nAnswer: 48 kA.\nWatch out: A current-limiting fuse clears before the current reaches that peak.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (first half-cycle current).",
     "formula": "xr-offset",
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (first half-cycle current)",
     "verified": true,
@@ -320,7 +320,7 @@
       "Acceptable: the limit is 50% of the lowest"
     ],
     "answer": 0,
-    "explanation": "Formula: ratio = highest ÷ lowest, compared with the allowed spread.\n1. 0.60 mΩ ÷ 0.50 mΩ = 1.20, which is 20% above the lowest.\n2. The spread allowed between fuses is 15%, and 20% is over it, so investigate the 0.60 mΩ fuse.\nWatch out: The 50% rule is for contact and bolted-connection resistance, not fuses.\nSource: ANSI/NETA ATS-2025, 7.5.1.1.B.4 and D.4.",
+    "explanation": "Formula: \\(\\text{ratio} = \\frac{\\text{highest}}{\\text{lowest}}\\), compared with the allowed spread.\n1. \\(\\frac{0.60\\ \\mathrm{m}\\Omega}{0.50\\ \\mathrm{m}\\Omega} = 1.20\\), which is 20% above the lowest.\n2. The spread allowed between fuses is 15%, and 20% is over it, so investigate the 0.60 mΩ fuse.\nWatch out: The 50% rule is for contact and bolted-connection resistance, not fuses.\nSource: ANSI/NETA ATS-2025, 7.5.1.1.B.4 and D.4.",
     "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025, 7.5.1.1.B.4 and D.4",
     "verified": true,
@@ -483,7 +483,7 @@
       "The table lists an 8:1 line-to-load ratio for a time-delay RK1 supplying a time-delay RK5, so 400 A to 50 A (8:1) meets that row. The underlying rule is that the smaller fuse's total-clearing I-squared-t must be less than the larger fuse's melting I-squared-t. This table is for the listed Littelfuse series, not a universal ratio for every manufacturer's fuses"
     ],
     "answer": 3,
-    "explanation": "For a system to be coordinated, the smaller fuse's total-clearing I-squared-t must be less than the larger fuse's melting I-squared-t, so the downstream fuse opens before the upstream element is damaged. Melting and total-clearing curves can be compared, but the simplest method in the paper is its fuse coordination table, which applies only to the listed Littelfuse POWR-PRO and POWR-GARD series. That table gives an 8:1 line-to-load ratio for time-delay RK1 (LLNRK / LLSRK_ID) over time-delay RK5 (FLNR_ID / FLSR_ID / IDSR). A 400 A RK1 over a 50 A RK5 is exactly 8:1. By contrast, Class L to Class L, and Class L to RK1 or Class J, are shown at 2:1 for those same series. Do not treat those ratios as a generic rule for every brand. Source: Littelfuse, Fuse Fundamentals, 2025, Fuse Selectivity and Table 2.",
+    "explanation": "For a system to be coordinated, the smaller fuse's total-clearing I-squared-t must be less than the larger fuse's melting I-squared-t, so the downstream fuse opens before the upstream element is damaged. Melting and total-clearing curves can be compared, but the simplest method in the paper is its fuse coordination table, which applies only to the listed Littelfuse POWR-PRO and POWR-GARD series. That table gives an 8:1 line-to-load ratio for time-delay RK1 (LLNRK / \\(\\mathrm{LLSRK}_{\\mathrm{ID}}\\)) over time-delay RK5 (\\(\\frac{\\mathrm{FLNR}_{\\mathrm{ID}}}{\\mathrm{FLSR}_{\\mathrm{ID}}}\\) / IDSR). A 400 A RK1 over a 50 A RK5 is exactly 8:1. By contrast, Class L to Class L, and Class L to RK1 or Class J, are shown at 2:1 for those same series. Do not treat those ratios as a generic rule for every brand. Source: Littelfuse, Fuse Fundamentals, 2025, Fuse Selectivity and Table 2.",
     "reference": "Littelfuse, Fuse Fundamentals, 2025, Fuse Selectivity and Table 2",
     "verified": true,
     "kb": "apparatus.md#fuse-ratings"

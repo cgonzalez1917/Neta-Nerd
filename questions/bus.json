@@ -120,7 +120,7 @@
       "Proceed to the withstand test to see whether the insulation holds"
     ],
     "answer": 1,
-    "explanation": "Formula: minimum MΩ = 100 ÷ run length in feet (when the manufacturer gives none).\n1. 100 ÷ 350 ft = 0.286 MΩ.\n2. The reading is 0.25 MΩ, which is below 0.286 MΩ, so investigate.\nAnswer: Investigate; the minimum is about 0.29 MΩ.\nWatch out: Do not proceed to the dielectric withstand until insulation resistance is above the minimum.\nSource: ANSI/NETA ATS-2025 7.4.D.2.a.",
+    "explanation": "Formula: \\(\\text{minimum}\\ \\mathrm{M}\\Omega = \\frac{100}{\\text{run length in feet}}\\) (when the manufacturer gives none).\n1. \\(\\frac{100}{350\\ \\mathrm{ft}} = 0.286\\ \\mathrm{M}\\Omega\\).\n2. The reading is 0.25 MΩ, which is below 0.286 MΩ, so investigate.\nAnswer: Investigate; the minimum is about 0.29 MΩ.\nWatch out: Do not proceed to the dielectric withstand until insulation resistance is above the minimum.\nSource: ANSI/NETA ATS-2025 7.4.D.2.a.",
     "formula": "per-length-normalization",
     "reference": "ANSI/NETA ATS-2025 7.4.D.2.a",
     "verified": true,

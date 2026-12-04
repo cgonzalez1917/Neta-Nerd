@@ -26,7 +26,7 @@ Same published format as the other technician exams: closed book, Pearson VUE, o
 These study pages were extended for the material added in later question batches. Start here, then drill the topic page.
 
 - [Relaying CT application](#/study/instrument-transformers.md/ct-application), including knee versus saturation voltage and C-class versus T-class on [excitation analysis](#/study/instrument-transformers.md/excitation-analysis). Source: IEEE C37.110-2023.
-- [Generator protection](#/study/relays.md/generator): loss of field, motoring, volts per hertz, inadvertent energization, and field ground. [Relay logic](#/study/relays.md/logic) and [schemes](#/study/relays.md/schemes) cover end-to-end trip paths and saturated Xd''.
+- [Generator protection](#/study/relays.md/generator): loss of field, motoring, volts per hertz, inadvertent energization, and field ground. [Relay logic](#/study/relays.md/logic) and [schemes](#/study/relays.md/schemes) cover end-to-end trip paths and saturated \(X''_{d}\).
 - [IEC 61850 basics](#/study/relays.md/iec61850): SCL files, GOOSE, MMS, sampled values, and merging units.
 - [Natural ester fluid](#/study/transformers.md/natural-ester-fluid-ieee-c57-147-2018), [sampling](#/study/transformers.md/sampling-insulating-liquid-astm-d923-07), and [through-fault duration](#/study/transformers.md/through-fault). [SFRA](#/study/transformers.md/sfra) for mechanical condition.
 - [Transformer paralleling and phasing](#/study/apparatus.md/paralleling).
@@ -38,7 +38,7 @@ These study pages were extended for the material added in later question batches
 - [Inverse-time curve math](#/study/relays.md/curve-math), [generator setting math](#/study/relays.md/gen-math), and [feeder coordination math](#/study/relays.md/coordination): worked operate times, solving for the dial, reset, coordinating intervals, inrush points, and curve shifts across delta-wye banks. Sources: IEEE C37.112-2018, IEEE C37.102-2023, IEEE C37.230-2020, IEEE 242-2001.
 - [CT saturation math](#/study/instrument-transformers.md/ct-saturation-math): burden voltage, dc offset, taps, remanence, and the primary time constant. Source: IEEE C37.110-2023.
 - [Base changes and fault math](#/study/math.md/fault-math) and [symmetrical components and asymmetry](#/study/math.md/sequence). Sources: Blackburn and Domin 4th ed., IEEE 242-2001.
-- [Paralleling math](#/study/apparatus.md/paralleling-math): voltage-to-angle readings, the %Z window, and load share. Source: Lautenschlager, NETA World, Fall 2008.
+- [Paralleling math](#/study/apparatus.md/paralleling-math): voltage-to-angle readings, the \(\%Z\) window, and load share. Source: Lautenschlager, NETA World, Fall 2008.
 - [Machine wiring tests](#/study/life-safety.md/machine-wiring) (NFPA 79-2024; the exam list names the 2021 edition).
 
 The other life-safety NFPA field tests (hospitals, fire pumps, emergency lighting, and the rest) live on [life-safety power](#/study/life-safety.md/life-safety). Those documents are not on the ETT-2026 reference list, so treat them as background.

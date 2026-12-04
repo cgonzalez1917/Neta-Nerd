@@ -27,7 +27,7 @@
       "2%",
       "10% of nameplate",
       "50% of the lowest value",
-      "1\u00d710\u207b\u00b2 Pa"
+      "\\(1 \\times 10^{-2}\\) Pa"
     ],
     "answer": 2,
     "explanation": "7.6.3.D.3 is the familiar 50-percent-of-the-lowest screen. The 10 percent figure is bushing power factor and capacitance. The pascal number is interrupter pressure, not microhms.",
@@ -78,13 +78,13 @@
     "domain": "component",
     "question": "With no manufacturer vacuum number, interrupter pressure shall not exceed:",
     "choices": [
-      "1\u00d710\u207b\u00b2 Pa, and adjacent poles within two orders of magnitude",
+      "\\(1 \\times 10^{-2}\\) Pa, and adjacent poles within two orders of magnitude",
       "1 Pa, with poles matched within 1%",
       "500 M\u03a9",
       "0.5 \u03a9"
     ],
     "answer": 0,
-    "explanation": "7.6.3.D.9 is 1\u00d710\u207b\u00b2 Pa, and the poles shall not differ by more than two orders of magnitude. A bottle that is a hundred times softer than its neighbor is outside that screen even if you like the absolute number.",
+    "explanation": "7.6.3.D.9 is \\(1 \\times 10^{-2}\\) Pa, and the poles shall not differ by more than two orders of magnitude. A bottle that is a hundred times softer than its neighbor is outside that screen even if you like the absolute number.",
     "reference": "ANSI/NETA ATS-2025 7.6.3.D.9",
     "verified": true,
     "kb": "apparatus.md#mv-vacuum"
@@ -210,7 +210,7 @@
       "37.5 kV"
     ],
     "answer": 1,
-    "explanation": "Formula: field test voltage ≤ percent × factory test voltage.\n1. 75% = 0.75.\n2. 0.75 × 36 kV = 27 kV.\nAnswer: 27 kV.\nWatch out: 37.5 kV is the separate dc field value for this class.\nSource: ANSI/NETA ATS-2025 7.1.1.B.3 and Table 100.2 note 1; ref. IEEE C37.20.2-2025, 6.4 and Table 1.",
+    "explanation": "Formula: \\(\\text{field test voltage} \\le \\text{percent} \\times \\text{factory test voltage}\\).\n1. \\(75\\% = 0.75\\).\n2. \\(0.75 \\times 36\\ \\mathrm{kV} = 27\\ \\mathrm{kV}\\).\nAnswer: 27 kV.\nWatch out: 37.5 kV is the separate dc field value for this class.\nSource: ANSI/NETA ATS-2025 7.1.1.B.3 and Table 100.2 note 1; ref. IEEE C37.20.2-2025, 6.4 and Table 1.",
     "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.1.1.B.3 and Table 100.2 note 1; ref. IEEE C37.20.2-2025, 6.4 and Table 1",
     "verified": true,

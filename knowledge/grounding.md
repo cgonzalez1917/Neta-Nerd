@@ -56,9 +56,9 @@ A reduced-control-voltage trip check is also required (7.14.B.7 and D.7): 55 per
 
 *Level: II*
 
-IEEE 81-2012 7.2.3. Four probes go in a straight line at equal spacing `a`. Current flows through the outer two, and voltage is read across the inner two. `R = V / I`.
+IEEE 81-2012 7.2.3. Four probes go in a straight line at equal spacing `a`. Current flows through the outer two, and voltage is read across the inner two. \(R = \frac{V}{I}\).
 
-With the probes driven no deeper than about a tenth of the spacing, apparent resistivity is `ρ = 2πaR`, in ohm-meters when `a` is in meters. Example: `a = 10 m`, `R = 1.5 Ω` gives about 94 Ω·m.
+With the probes driven no deeper than about a tenth of the spacing, apparent resistivity is \(\rho = 2 \pi a R\), in ohm-meters when `a` is in meters. Example: \(a = 10\ \mathrm{m}\), \(R = 1.5\ \Omega\) gives about 94 Ω·m.
 
 Each spacing samples to a depth of roughly `a`. Take a series of spacings. If the resistivity changes a lot from one spacing to the next, the soil is layered, and that profile is what the grid designer needs.
 
@@ -74,7 +74,7 @@ IEEE 81-2012 8.2.2.4:
 - Put the potential probe in line with it. The 62% position is correct only for fairly uniform soil, probes far enough away to act like hemispheres, and an electrode with no other connections.
 - Take readings on either side of 62%. A flat stretch means the reading is real. A steady slope means the current probe is too close.
 - High probe resistance in dry soil has little effect on accuracy. It can starve the tester of current, so wet the probes or drive them deeper.
-- Where the soil isn't uniform or the electrical center is unclear, Tagg's slope method takes readings at 0.2, 0.4, and 0.6 of the current-probe distance, computes `μ = (R3 − R2) / (R2 − R1)`, and looks up the true probe position in the guide's table.
+- Where the soil isn't uniform or the electrical center is unclear, Tagg's slope method takes readings at 0.2, 0.4, and 0.6 of the current-probe distance, computes \(\mu = \frac{R_{3} - R_{2}}{R_{2} - R_{1}}\), and looks up the true probe position in the guide's table.
 
 ATS 7.13 adds point-to-point checks from the main grounding system to frames, the system neutral, and derived neutrals. Investigate anything above 0.5 Ω (7.13.D.3).
 

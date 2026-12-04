@@ -265,7 +265,7 @@
       "100 ft from the rod, next to the current probe"
     ],
     "answer": 0,
-    "explanation": "Formula: potential probe distance = 0.62 × rod-to-current-probe distance, measured from the rod.\n1. 0.62 × 100 ft = 62 ft from the rod.\nAnswer: 62 ft from the rod.\nWatch out: Measuring 62 ft from the current probe (38 ft from the rod) is the classic mix-up.",
+    "explanation": "Formula: \\(\\text{potential probe distance} = 0.62 \\times \\text{rod-to-current-probe distance}\\), measured from the rod.\n1. \\(0.62 \\times 100\\ \\mathrm{ft} = 62\\ \\mathrm{ft}\\) from the rod.\nAnswer: 62 ft from the rod.\nWatch out: Measuring 62 ft from the current probe (38 ft from the rod) is the classic mix-up.",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 8.2.2.4 and 8.2.2.4.1",
     "verified": true,
@@ -312,7 +312,7 @@
     "level": "II",
     "topic": "grounding",
     "domain": "theory",
-    "question": "A Wenner four-point soil test uses equal probe spacing a = 3 m, probes driven shallow (no deeper than a tenth of the spacing). The meter reads R = 5 \u03a9. Apparent resistivity is about:",
+    "question": "A Wenner four-point soil test uses equal probe spacing \\(a = 3\\ \\mathrm{m}\\), probes driven shallow (no deeper than a tenth of the spacing). The meter reads \\(R = 5\\ \\Omega\\). Apparent resistivity is about:",
     "choices": [
       "94 \u03a9\u00b7m",
       "15 \u03a9\u00b7m",
@@ -320,7 +320,7 @@
       "188 \u03a9\u00b7m"
     ],
     "answer": 0,
-    "explanation": "Formula: ρ = 2π × a × R (shallow probes).\n1. ρ = 2 × 3.1416 × 3 m × 5 Ω.\n2. ρ = 94.2 Ω·m.\nAnswer: 94 Ω·m.\nWatch out: Leaving out the 2 gives 47, and leaving out π gives about 30.",
+    "explanation": "Formula: \\(\\rho = 2 \\pi \\times a \\times R\\) (shallow probes).\n1. \\(\\rho = 2 \\times 3.1416 \\times 3\\ \\mathrm{m} \\times 5\\ \\Omega\\).\n2. \\(\\rho = 94.2\\ \\Omega\\cdot\\mathrm{m}\\).\nAnswer: 94 Ω·m.\nWatch out: Leaving out the 2 gives 47, and leaving out \\(\\pi\\) gives about 30.",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 7.2.3, Equation (3)",
     "verified": true,
@@ -393,7 +393,7 @@
       "52 \u03a9"
     ],
     "answer": 2,
-    "explanation": "Formula: r1 = (r12 + r13 − r23) ÷ 2.\n1. r12 + r13 − r23 = 30 Ω + 34 Ω − 40 Ω = 24 Ω.\n2. r1 = 24 Ω ÷ 2 = 12 Ω.\nAnswer: 12 Ω.\nWatch out: If the electrodes are too close, mutual resistance can give zero or negative answers.",
+    "explanation": "Formula: \\(r_{1} = \\frac{r_{12} + r_{13} - r_{23}}{2}\\).\n1. \\(r_{12} + r_{13} - r_{23} = 30\\ \\Omega + 34\\ \\Omega - 40\\ \\Omega = 24\\ \\Omega\\).\n2. \\(r_{1} = \\frac{24\\ \\Omega}{2} = 12\\ \\Omega\\).\nAnswer: 12 Ω.\nWatch out: If the electrodes are too close, mutual resistance can give zero or negative answers.",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 8.2.2.2, Equation (8)",
     "verified": true,
@@ -466,7 +466,7 @@
       "0.6 \u03a9"
     ],
     "answer": 0,
-    "explanation": "Formula: R = V_LN ÷ I_G.\n1. V_LN = 4,160 V ÷ 1.732 = 2,402 V.\n2. R = 2,402 V ÷ 400 A = 6.0 Ω.\nAnswer: 6.0 Ω.\nWatch out: Using the line-to-line voltage gives 10.4 Ω, which limits the current below the target.",
+    "explanation": "Formula: \\(R = \\frac{V_{\\mathrm{LN}}}{I_{G}}\\).\n1. \\(V_{\\mathrm{LN}} = \\frac{4{,}160\\ \\mathrm{V}}{1.732} = 2{,}402\\ \\mathrm{V}\\).\n2. \\(R = \\frac{2{,}402\\ \\mathrm{V}}{400\\ \\mathrm{A}} = 6.0\\ \\Omega\\).\nAnswer: 6.0 Ω.\nWatch out: Using the line-to-line voltage gives 10.4 Ω, which limits the current below the target.",
     "formula": "ground-fault-current",
     "reference": "IEEE 142-2007, 1.4.3.2",
     "verified": true,
@@ -482,7 +482,7 @@
       "Zero",
       "Half the line-to-neutral voltage",
       "Unchanged at line-to-neutral voltage",
-      "Line-to-line voltage, \u221a3 times their normal line-to-neutral voltage"
+      "Line-to-line voltage, \\(\\sqrt{3}\\) times their normal line-to-neutral voltage"
     ],
     "answer": 3,
     "explanation": "With one phase at ground, the system's capacitive neutral shifts, and the other two phases see full line-to-line voltage to ground. The total charging current that flows into the fault is three times the normal per-phase value.",
@@ -593,7 +593,7 @@
       "5000 V"
     ],
     "answer": 0,
-    "explanation": "Formula: GPR = I_grid × R_grid.\n1. 5,000 A × 0.4 Ω = 2,000 V relative to remote earth.\nAnswer: 2000 V.\nSource: IEEE 80-2013, 8.1 (definition of GPR).",
+    "explanation": "Formula: \\(\\mathrm{GPR} = I_{\\mathrm{grid}} \\times R_{\\mathrm{grid}}\\).\n1. \\(5{,}000\\ \\mathrm{A} \\times 0.4\\ \\Omega = 2{,}000\\ \\mathrm{V}\\) relative to remote earth.\nAnswer: 2000 V.\nSource: IEEE 80-2013, 8.1 (definition of GPR).",
     "formula": "ohms-law",
     "reference": "IEEE 80-2013, 8.1",
     "verified": true,
@@ -630,7 +630,7 @@
       "About 271 V"
     ],
     "answer": 0,
-    "explanation": "Formula: E_touch50 = (1000 + 1.5 × Cs × ρs) × 0.116 ÷ √t.\n1. No surface layer, so Cs = 1 and ρs = 100 Ω·m.\n2. 1000 + 1.5 × 1 × 100 = 1,150 Ω.\n3. 1,150 × 0.116 = 133.4 V·√s.\n4. √0.5 s = 0.707.\n5. 133.4 ÷ 0.707 = 189 V.\nAnswer: About 189 V.\nSource: IEEE 80-2013, 8.4, Equation (32).",
+    "explanation": "Formula: \\(E_{\\mathrm{touch50}} = \\frac{(1000 + 1.5 \\times C_{s} \\times \\rho_{s}) \\times 0.116}{\\sqrt{t}}\\).\n1. No surface layer, so \\(C_{s} = 1\\) and \\(\\rho_{s} = 100\\ \\Omega\\cdot\\mathrm{m}\\).\n2. \\(1000 + 1.5 \\times 1 \\times 100 = 1{,}150\\ \\Omega\\).\n3. \\(1{,}150 \\times 0.116 = 133.4\\ \\mathrm{V} \\cdot \\sqrt{s}\\).\n4. \\(\\sqrt{0.5\\ \\mathrm{s}} = 0.707\\).\n5. \\(\\frac{133.4}{0.707} = 189\\ \\mathrm{V}\\).\nAnswer: About 189 V.\nSource: IEEE 80-2013, 8.4, Equation (32).",
     "formula": "ground-testing",
     "reference": "IEEE 80-2013, 8.4, Equation (32)",
     "verified": true,
@@ -643,13 +643,13 @@
     "domain": "safety",
     "question": "In IEEE 80-2013, what happens to the touch voltage limit for metal-to-metal contact, such as hand to a structure while standing on a grounded platform?",
     "choices": [
-      "It uses \u03c1s = 0, so only the 1000 \u03a9 body resistance limits current and the tolerable voltage is lowest",
+      "It uses \\(\\rho_{s} = 0\\), so only the 1000 \u03a9 body resistance limits current and the tolerable voltage is lowest",
       "It doubles",
       "It uses the step equation",
       "It is ignored"
     ],
     "answer": 0,
-    "explanation": "Formula: E_touch50 = (1000 + 1.5 × Cs × ρs) × 0.116 ÷ √t, with ρs = 0 for metal-to-metal contact.\n1. Only the 1000 Ω body resistance remains.\n2. 1000 × 0.116 = 116 V·√s.\n3. √0.5 s = 0.707.\n4. 116 ÷ 0.707 = 164 V, the lowest of the touch limits.\nSource: IEEE 80-2013, 7.1 and 8.4.",
+    "explanation": "Formula: \\(E_{\\mathrm{touch50}} = \\frac{(1000 + 1.5 \\times C_{s} \\times \\rho_{s}) \\times 0.116}{\\sqrt{t}}\\), with \\(\\rho_{s} = 0\\) for metal-to-metal contact.\n1. Only the 1000 Ω body resistance remains.\n2. \\(1000 \\times 0.116 = 116\\ \\mathrm{V} \\cdot \\sqrt{s}\\).\n3. \\(\\sqrt{0.5\\ \\mathrm{s}} = 0.707\\).\n4. \\(\\frac{116}{0.707} = 164\\ \\mathrm{V}\\), the lowest of the touch limits.\nSource: IEEE 80-2013, 7.1 and 8.4.",
     "formula": "ground-testing",
     "reference": "IEEE 80-2013, 7.1 and 8.4",
     "verified": true,
@@ -660,7 +660,7 @@
     "level": "IV",
     "topic": "grounding",
     "domain": "theory",
-    "question": "Dalziel's body-current equation in IEEE 80-2013 (IB = k/\u221ats) is valid over what range of shock durations?",
+    "question": "Dalziel's body-current equation in IEEE 80-2013 (\\(I_{B} = k/\\sqrt{t_{s}}\\)) is valid over what range of shock durations?",
     "choices": [
       "0.001 s to 1 s",
       "0.03 s to 3.0 s",
@@ -668,7 +668,7 @@
       "Any duration"
     ],
     "answer": 1,
-    "explanation": "The equation is based on tests between 0.03 s and 3.0 s, so it isn't valid for very short or long durations. For 50 kg, k = 0.116, giving 116 mA at 1 s and 367 mA at 0.1 s. Source: IEEE 80-2013, 6.1.",
+    "explanation": "The equation is based on tests between 0.03 s and 3.0 s, so it isn't valid for very short or long durations. For 50 kg, \\(k = 0.116\\), giving 116 mA at 1 s and 367 mA at 0.1 s. Source: IEEE 80-2013, 6.1.",
     "reference": "IEEE 80-2013, 6.1, Equations (7) and (8)",
     "verified": true,
     "kb": "grounding.md#limits"
@@ -686,7 +686,7 @@
       "To protect conductors from frost"
     ],
     "answer": 1,
-    "explanation": "A high-resistivity layer increases the foot contact resistance in the step and touch equations (through Cs\u00b7\u03c1s), reducing body current. It also slows moisture loss from topsoil in dry weather. It does not reduce the grid's resistance or GPR. Source: IEEE 80-2013, 7.4 and 12.5.",
+    "explanation": "A high-resistivity layer increases the foot contact resistance in the step and touch equations (through \\(C_{s} \\cdot \\rho_{s}\\)), reducing body current. It also slows moisture loss from topsoil in dry weather. It does not reduce the grid's resistance or GPR. Source: IEEE 80-2013, 7.4 and 12.5.",
     "reference": "IEEE 80-2013, 7.4 and 12.5",
     "verified": true,
     "kb": "grounding.md#limits"
@@ -696,7 +696,7 @@
     "level": "II",
     "topic": "grounding",
     "domain": "theory",
-    "question": "A Wenner four-point test uses equal spacing a = 10 m with shallow probes and reads R = 1.5 \u03a9. The apparent soil resistivity is about:",
+    "question": "A Wenner four-point test uses equal spacing \\(a = 10\\ \\mathrm{m}\\) with shallow probes and reads \\(R = 1.5\\ \\Omega\\). The apparent soil resistivity is about:",
     "choices": [
       "15 \u03a9\u00b7m",
       "47 \u03a9\u00b7m",
@@ -704,7 +704,7 @@
       "188 \u03a9\u00b7m"
     ],
     "answer": 2,
-    "explanation": "Formula: ρ = 2π × a × R (probes no deeper than a tenth of the spacing).\n1. ρ = 2π × 10 m × 1.5 Ω.\n2. ρ = 94.2 Ω·m.\nAnswer: 94 Ω·m.\nWatch out: 188 Ω·m uses 4πaR, the deep-probe form, without its correction terms.\nSource: IEEE 81-2012, 7.2.3, Equation (3).",
+    "explanation": "Formula: \\(\\rho = 2 \\pi \\times a \\times R\\) (probes no deeper than a tenth of the spacing).\n1. \\(\\rho = 2 \\pi \\times 10\\ \\mathrm{m} \\times 1.5\\ \\Omega\\).\n2. \\(\\rho = 94.2\\ \\Omega\\cdot\\mathrm{m}\\).\nAnswer: 94 Ω·m.\nWatch out: 188 Ω·m uses \\(4 \\pi a R\\), the deep-probe form, without its correction terms.\nSource: IEEE 81-2012, 7.2.3, Equation (3).",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 7.2.3, Equation (3)",
     "verified": true,
@@ -723,7 +723,7 @@
       "Test current flows between the outer two; voltage is measured between the inner two"
     ],
     "answer": 3,
-    "explanation": "The four probes sit in a straight line at equal spacing. Current is passed through the outer pair and the potential is read across the inner pair. V/I is the R used in \u03c1 = 2\u03c0aR. Source: IEEE 81-2012, 7.2.3.",
+    "explanation": "The four probes sit in a straight line at equal spacing. Current is passed through the outer pair and the potential is read across the inner pair. \\(V/I\\) is the R used in \\(\\rho = 2 \\pi a R\\). Source: IEEE 81-2012, 7.2.3.",
     "reference": "IEEE 81-2012, 7.2.3",
     "verified": true,
     "kb": "grounding.md#soil"
@@ -769,7 +769,7 @@
     "level": "III",
     "topic": "grounding",
     "domain": "theory",
-    "question": "Using Tagg's slope method with readings at 0.2, 0.4, and 0.6 of the current-probe distance, you get 2.0 \u03a9, 2.4 \u03a9, and 2.9 \u03a9. The slope coefficient \u03bc is:",
+    "question": "Using Tagg's slope method with readings at 0.2, 0.4, and 0.6 of the current-probe distance, you get 2.0 \u03a9, 2.4 \u03a9, and 2.9 \u03a9. The slope coefficient \\(\\mu\\) is:",
     "choices": [
       "0.80",
       "0.50",
@@ -777,7 +777,7 @@
       "1.25"
     ],
     "answer": 3,
-    "explanation": "Formula: μ = (R3 − R2) ÷ (R2 − R1).\n1. R3 − R2 = 2.9 Ω − 2.4 Ω = 0.5 Ω.\n2. R2 − R1 = 2.4 Ω − 2.0 Ω = 0.4 Ω.\n3. μ = 0.5 ÷ 0.4 = 1.25.\n4. Then look up the potential-probe position for that μ in the method's table and read there.\nAnswer: 1.25.\nSource: IEEE 81-2012, 8.2.2.4 (slope method).",
+    "explanation": "Formula: \\(\\mu = \\frac{R_{3} - R_{2}}{R_{2} - R_{1}}\\).\n1. \\(R_{3} - R_{2} = 2.9\\ \\Omega - 2.4\\ \\Omega = 0.5\\ \\Omega\\).\n2. \\(R_{2} - R_{1} = 2.4\\ \\Omega - 2.0\\ \\Omega = 0.4\\ \\Omega\\).\n3. \\(\\mu = \\frac{0.5}{0.4} = 1.25\\).\n4. Then look up the potential-probe position for that \\(\\mu\\) in the method's table and read there.\nAnswer: 1.25.\nSource: IEEE 81-2012, 8.2.2.4 (slope method).",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 8.2.2.4 (slope method)",
     "verified": true,
@@ -940,7 +940,7 @@
       "10%"
     ],
     "answer": 3,
-    "explanation": "Impedance from a reference point is measured at 10% of the receptacle grounding contacts in the patient care vicinity. Voltage and impedance measurements must be accurate to \u00b15%. Source: NFPA 99-2027, 6.3.3.1.2 to 6.3.3.1.4.1.",
+    "explanation": "Impedance from a reference point is measured at 10% of the receptacle grounding contacts in the patient care vicinity. Voltage and impedance measurements must be accurate to \\(\\pm 5\\%\\). Source: NFPA 99-2027, 6.3.3.1.2 to 6.3.3.1.4.1.",
     "reference": "NFPA 99-2027, 6.3.3.1.2 to 6.3.3.1.4.1 (background: not on the ETT reference list)",
     "verified": true,
     "kb": "life-safety.md#patient-care-grounding"
@@ -976,7 +976,7 @@
       "240,000 ohms"
     ],
     "answer": 1,
-    "explanation": "Formula: resistor = 200 Ω per volt × measured line voltage.\n1. 200 Ω/V × 120 V = 24,000 Ω.\nAnswer: 24,000 ohms (200 × the measured line voltage).\nSource: NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4.",
+    "explanation": "Formula: \\(\\text{resistor} = 200\\ \\Omega\\) \\(\\text{per volt} \\times \\text{measured line voltage}\\).\n1. \\(200\\ \\Omega/V \\times 120\\ \\mathrm{V} = 24{,}000\\ \\Omega\\).\nAnswer: 24,000 ohms (200 × the measured line voltage).\nSource: NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4.",
     "formula": "unit-conversion",
     "reference": "NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4 (background: not on the ETT reference list)",
     "verified": true,
@@ -1067,7 +1067,7 @@
       "As close as possible"
     ],
     "answer": 0,
-    "explanation": "Formula: minimum spacing = sum of the driven depths.\n1. 10 ft + 10 ft = 20 ft.\nSource: NFPA 780-2026, 4.12.2.5.",
+    "explanation": "Formula: \\(\\text{minimum spacing} = \\text{sum of the driven depths}\\).\n1. \\(10\\ \\mathrm{ft} + 10\\ \\mathrm{ft} = 20\\ \\mathrm{ft}\\).\nSource: NFPA 780-2026, 4.12.2.5.",
     "formula": "unit-conversion",
     "reference": "NFPA 780-2026, 4.12.2.5 (background: not on the ETT reference list)",
     "verified": true,
@@ -1266,9 +1266,9 @@
       "About 151 A"
     ],
     "answer": 0,
-    "explanation": "Formula: I_G = V_LN ÷ R_G, with V_LN = V_LL ÷ √3.\n1. V_LN = 480 V ÷ 1.732 = 277.1 V.\n2. I_G = 277.1 V ÷ 5.5 Ω = 50.4 A.\nAnswer: About 50.4 A.\nWatch out: 87.3 A uses 480 V directly, high by √3. 29.1 A divides by √3 twice. 151 A multiplies by 3, which mixes up 3 × I₀ with the fault current itself. A residual relay on a 400:5 CT with a 0.5 A secondary pickup operates at 40 A primary, so 50.4 A is above it.",
+    "explanation": "Formula: \\(I_{G} = \\frac{V_{\\mathrm{LN}}}{R_{G}}\\), with \\(V_{\\mathrm{LN}} = \\frac{V_{\\mathrm{LL}}}{\\sqrt{3}}\\).\n1. \\(V_{\\mathrm{LN}} = \\frac{480\\ \\mathrm{V}}{1.732} = 277.1\\ \\mathrm{V}\\).\n2. \\(I_{G} = \\frac{277.1\\ \\mathrm{V}}{5.5\\ \\Omega} = 50.4\\ \\mathrm{A}\\).\nAnswer: About 50.4 A.\nWatch out: 87.3 A uses 480 V directly, high by \\(\\sqrt{3}\\). 29.1 A divides by \\(\\sqrt{3}\\) twice. 151 A multiplies by 3, which mixes up \\(3 \\times I_{0}\\) with the fault current itself. A residual relay on a 400:5 CT with a 0.5 A secondary pickup operates at 40 A primary, so 50.4 A is above it.",
     "formula": "ground-fault-current",
-    "reference": "Engineering fundamentals (line-to-ground fault, V_LN / R)",
+    "reference": "Engineering fundamentals (line-to-ground fault, \\(\\frac{V_{\\mathrm{LN}}}{R}\\))",
     "verified": true,
     "kb": "formulas-level-3.md#f3-ground"
   },
@@ -1282,11 +1282,11 @@
       "Residual is the average of the three magnitudes, not their sum",
       "Residual is the phasor sum, so a balanced load cancels to nearly zero even though each phase current is large",
       "Residual only counts the largest phase current",
-      "The sum of magnitudes is correct but must be divided by \u221a3"
+      "The sum of magnitudes is correct but must be divided by \\(\\sqrt{3}\\)"
     ],
     "answer": 1,
-    "explanation": "Residual current is the phasor sum of the three phase currents, Ia + Ib + Ic, which equals 3 \u00d7 I\u2080. On a balanced load the three phasors are 120\u00b0 apart and cancel, so a residual relay sees almost nothing even though each phase carries a lot. Adding magnitudes ignores the angles and would report a large 'ground current' on a healthy circuit. Taking the average, keeping only the largest, or dividing the sum by \u221a3 all ignore the angles in the same way.",
-    "reference": "Engineering fundamentals (residual current as the phasor sum, 3I\u2080); IEEE 242-2001, 2.7 Equations (2-4) and (2-5)",
+    "explanation": "Residual current is the phasor sum of the three phase currents, \\(I_{a} + I_{b} + I_{c}\\), which equals \\(3 \\times I_{0}\\). On a balanced load the three phasors are 120\u00b0 apart and cancel, so a residual relay sees almost nothing even though each phase carries a lot. Adding magnitudes ignores the angles and would report a large 'ground current' on a healthy circuit. Taking the average, keeping only the largest, or dividing the sum by \\(\\sqrt{3}\\) all ignore the angles in the same way.",
+    "reference": "Engineering fundamentals (residual current as the phasor sum, \\(3 I_{0}\\)); IEEE 242-2001, 2.7 Equations (2-4) and (2-5)",
     "verified": true,
     "kb": "formulas-level-3.md#f3-ground"
   }

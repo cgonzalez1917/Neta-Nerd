@@ -48,7 +48,7 @@
       "Possible deficiency only"
     ],
     "answer": 1,
-    "explanation": "Above 40 \u00b0C over ambient is the major-discrepancy row. The 21\u201340 \u00b0C ambient band is the one that says monitor until you can fix it. Similar-part \u0394T and ambient \u0394T are different columns.",
+    "explanation": "Above 40 \u00b0C over ambient is the major-discrepancy row. The 21\u201340 \u00b0C ambient band is the one that says monitor until you can fix it. Similar-part \\(\\Delta T\\) and ambient \\(\\Delta T\\) are different columns.",
     "reference": "ANSI/NETA ATS-2025 Table 100.18",
     "verified": true,
     "kb": "thermography.md#delta-t"
@@ -202,7 +202,7 @@
     "level": "III",
     "topic": "thermography",
     "domain": "theory",
-    "question": "A 100 A breaker terminal has a rated total temperature of 95 \u00b0C at a 40 \u00b0C rated ambient. It carries 50 A in 25 \u00b0C air and measures 45 \u00b0C. Using Gill's standards-based method with n = 2, the result is:",
+    "question": "A 100 A breaker terminal has a rated total temperature of 95 \u00b0C at a 40 \u00b0C rated ambient. It carries 50 A in 25 \u00b0C air and measures 45 \u00b0C. Using Gill's standards-based method with \\(n = 2\\), the result is:",
     "choices": [
       "Limit about 38.8 \u00b0C, so it is over spec",
       "Corrected limit 95 \u00b0C, so the terminal is fine",
@@ -210,7 +210,7 @@
       "Corrected limit about 65 \u00b0C, so it needs monitoring only"
     ],
     "answer": 0,
-    "explanation": "Formula: T_limit = (T_rated total − T_rated ambient) × (I_measured ÷ I_rated)^n + T_ambient, with n = 2.\n1. Rise at rated load: 95 °C − 40 °C = 55 °C.\n2. Load factor: (50 A ÷ 100 A)² = 0.5² = 0.25.\n3. Scaled rise: 55 °C × 0.25 = 13.75 °C.\n4. Add ambient: 13.75 °C + 25 °C = 38.75 °C.\n5. Measured 45 °C > 38.75 °C, so it is over spec.\nAnswer: Limit about 38.8 °C, so it is over spec.\nWatch out: Using n = 1 gives the wrong 52.5 °C.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.10.2.2; ANSI/NETA ATS-2025 Table 100.18 note 2.",
+    "explanation": "Formula: \\(T_{\\mathrm{limit}} = (T_{\\mathrm{rated\\ total}} - T_{\\mathrm{rated\\ ambient}}) \\times \\left(\\frac{I_{\\mathrm{measured}}}{I_{\\mathrm{rated}}}\\right)^{n} + T_{\\mathrm{ambient}}\\), with \\(n = 2\\).\n1. Rise at rated load: \\(95\\,{}^{\\circ}\\mathrm{C} - 40\\,{}^{\\circ}\\mathrm{C} = 55\\,{}^{\\circ}\\mathrm{C}\\).\n2. Load factor: \\((\\frac{50\\ \\mathrm{A}}{100\\ \\mathrm{A}})^{2} = 0.5^{2} = 0.25\\).\n3. Scaled rise: \\(55\\,{}^{\\circ}\\mathrm{C} \\times 0.25 = 13.75\\,{}^{\\circ}\\mathrm{C}\\).\n4. Add ambient: \\(13.75\\,{}^{\\circ}\\mathrm{C} + 25\\,{}^{\\circ}\\mathrm{C} = 38.75\\,{}^{\\circ}\\mathrm{C}\\).\n5. Measured \\(45\\,{}^{\\circ}\\mathrm{C} > 38.75\\,{}^{\\circ}\\mathrm{C}\\), so it is over spec.\nAnswer: Limit about 38.8 °C, so it is over spec.\nWatch out: Using \\(n = 1\\) gives the wrong 52.5 °C.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.10.2.2; ANSI/NETA ATS-2025 Table 100.18 note 2.",
     "formula": "i2r-heating-scaling",
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.10.2.2; ANSI/NETA ATS-2025 Table 100.18 note 2",
     "verified": true,
@@ -229,7 +229,7 @@
       "About 9 \u00b0C, repair as time permits"
     ],
     "answer": 2,
-    "explanation": "Formula: ΔT scales with I², so ΔT_full = ΔT_now × (I_full ÷ I_now)².\n1. Current ratio: 100% ÷ 50% = 2.\n2. Heating factor: 2² = 4.\n3. ΔT = 6 °C × 4 = 24 °C.\n4. Over 15 °C between similar components is a major discrepancy.\nAnswer: About 24 °C, a major discrepancy.\nWatch out: That is why load conditions must be in the report.\nSource: ANSI/NETA ATS-2025 Table 100.18 and note 1.",
+    "explanation": "Formula: \\(\\Delta T\\) scales with \\(I^{2}\\), so \\(\\Delta T_{\\mathrm{full}} = \\Delta T_{\\mathrm{now}} \\times \\left(\\frac{I_{\\mathrm{full}}}{I_{\\mathrm{now}}}\\right)^{2}\\).\n1. Current ratio: \\(\\frac{100\\%}{50\\%} = 2\\).\n2. Heating factor: \\(2^{2} = 4\\).\n3. \\(\\Delta T = 6\\,{}^{\\circ}\\mathrm{C} \\times 4 = 24\\,{}^{\\circ}\\mathrm{C}\\).\n4. Over 15 °C between similar components is a major discrepancy.\nAnswer: About 24 °C, a major discrepancy.\nWatch out: That is why load conditions must be in the report.\nSource: ANSI/NETA ATS-2025 Table 100.18 and note 1.",
     "formula": "i2r-heating-scaling",
     "reference": "ANSI/NETA ATS-2025 Table 100.18 and note 1",
     "verified": true,
@@ -284,7 +284,7 @@
       "Eight times as much"
     ],
     "answer": 2,
-    "explanation": "Formula: heat ∝ I² × R, with R unchanged.\n1. Current ratio: 80% ÷ 40% = 2.\n2. Heat ratio: 2² = 4, so four times as much.\nAnswer: Four times as much.\nWatch out: The temperature the joint reaches is harder to predict than the heat, because cooling and surroundings vary. Surveys are run at as high a normal load as you can get.\nSource: Fluke, Introduction to Thermography Principles, ch. 6 (electrical applications).",
+    "explanation": "Formula: heat ∝ \\(I^{2} \\times R\\), with R unchanged.\n1. Current ratio: \\(\\frac{80\\%}{40\\%} = 2\\).\n2. Heat ratio: \\(2^{2} = 4\\), so four times as much.\nAnswer: Four times as much.\nWatch out: The temperature the joint reaches is harder to predict than the heat, because cooling and surroundings vary. Surveys are run at as high a normal load as you can get.\nSource: Fluke, Introduction to Thermography Principles, ch. 6 (electrical applications).",
     "formula": "i2r-heating-scaling",
     "reference": "Fluke, Introduction to Thermography Principles, ch. 6 (electrical applications)",
     "verified": true,
@@ -334,12 +334,12 @@
     "question": "During a survey, a lightly loaded feeder shows a small temperature rise at one lug compared with the matching lugs. Why does it deserve more attention than the size of the rise suggests?",
     "choices": [
       "Lightly loaded circuits can't overheat, so the reading has to be an instrument error",
-      "The heat follows I²R, so if the load grows the same resistance runs much hotter, and the temperature it will reach is hard to predict",
-      "ATS Table 100.18 doubles any ΔT measured below 50% load",
+      "The heat follows \\(I^{2} R\\), so if the load grows the same resistance runs much hotter, and the temperature it will reach is hard to predict",
+      "ATS Table 100.18 doubles any \\(\\Delta T\\) measured below 50% load",
       "Light load raises the surface emissivity"
     ],
     "answer": 1,
-    "explanation": "The heat a high-resistance connection makes is predictable from I²R. The temperature it ends up at isn't. A small rise at light load can become a large one when the circuit picks up load, so findings on lightly loaded gear get special attention. Some practices call for at least 40% load, or the highest normal load, during the survey, and the ATS table notes say load current has a major effect on ΔT. Record the load with the image. Source: Fluke, Introduction to Thermography Principles, ch. 6; ANSI/NETA ATS-2025 Table 100.18 notes.",
+    "explanation": "The heat a high-resistance connection makes is predictable from \\(I^{2} R\\). The temperature it ends up at isn't. A small rise at light load can become a large one when the circuit picks up load, so findings on lightly loaded gear get special attention. Some practices call for at least 40% load, or the highest normal load, during the survey, and the ATS table notes say load current has a major effect on \\(\\Delta T\\). Record the load with the image. Source: Fluke, Introduction to Thermography Principles, ch. 6; ANSI/NETA ATS-2025 Table 100.18 notes.",
     "reference": "Fluke, Introduction to Thermography Principles, ch. 6 (electrical applications); ANSI/NETA ATS-2025 Table 100.18 notes",
     "verified": true,
     "kb": "thermography.md#hot-phase-l3"

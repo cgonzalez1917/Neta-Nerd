@@ -24,7 +24,7 @@ Control-power transformer tests and control-transfer-relay function are separate
 
 ATS-2025 7.6.3 is the vacuum medium-voltage breaker. Insulation resistance with no manufacturer voltage uses Table 100.1. Control wiring is not less than 2 MΩ. Contact resistance uses the manufacturer’s band or, if there is none, the 50-percent-of-the-lowest screen against adjacent poles. Close and trip coil pickup uses Table 100.20 when the manual is silent.
 
-The vacuum bottle itself is a withstand across the open interrupter. With no manufacturer pressure number, ATS 7.6.3.D.9 says each interrupter’s pressure shall not be greater than 1×10⁻² Pa and shall not differ from the adjacent poles by more than two orders of magnitude. A magnetron atmospheric-condition test is optional. Bushing power factor and capacitance, when they are tested, should stay within 10 percent of the nameplate; hot-collar results are compared with similar bushings.
+The vacuum bottle itself is a withstand across the open interrupter. With no manufacturer pressure number, ATS 7.6.3.D.9 says each interrupter’s pressure shall not be greater than \(1 \times 10^{-2}\) Pa and shall not differ from the adjacent poles by more than two orders of magnitude. A magnetron atmospheric-condition test is optional. Bushing power factor and capacitance, when they are tested, should stay within 10 percent of the nameplate; hot-collar results are compared with similar bushings.
 
 ## Network protectors {#network}
 
@@ -116,7 +116,7 @@ Adjustable-speed drives are ATS 7.17. The drive's motor overcurrent settings are
 
 *Level: II*
 
-ATS 7.11 checks meter accuracy, the instrument multiplier (CT ratio times VT ratio), and intact CT and VT secondaries. Digital meters also get their firmware recorded and owner settings loaded, and readings are compared with real load after energization. By Blondel's theorem, N wires need N - 1 elements. With a disk meter, kW = 3.6 x revolutions x Kh x multiplier / seconds. Percent registration is registered energy divided by true energy, times 100. Percent error is the difference from 100.
+ATS 7.11 checks meter accuracy, the instrument multiplier (CT ratio times VT ratio), and intact CT and VT secondaries. Digital meters also get their firmware recorded and owner settings loaded, and readings are compared with real load after energization. By Blondel's theorem, N wires need \(N - 1\) elements. With a disk meter, \(\mathrm{kW} = 3.6\) x revolutions x \(K_{h}\) x multiplier / seconds. Percent registration is registered energy divided by true energy, times 100. Percent error is the difference from 100.
 
 ## Studies and maintenance intervals {#studies}
 
@@ -335,9 +335,9 @@ The photo questions cite the maker product page each photo came from, and `img/q
 
 Sources: the NETA formula sheet; Gill, 2nd ed., ch. 10.
 
-- Synchronous speed = 120 × f ÷ poles. A 4-pole motor on 60 Hz: 1,800 rpm. On 50 Hz: 1,500 rpm.
-- Slip (%) = (synchronous rpm − actual rpm) ÷ synchronous rpm × 100. 1,750 rpm on a 1,800 rpm field is about 2.8%. An induction rotor has to slip to have current induced in it.
-- Torque (lb-ft) = 5,252 × hp ÷ rpm, which the formula sheet writes as 33,000 × hp ÷ (6.28 × rpm). 10 hp at 1,750 rpm is about 30 lb-ft.
+- Synchronous speed = \(\frac{120 \times f}{\text{poles}}\). A 4-pole motor on 60 Hz: 1,800 rpm. On 50 Hz: 1,500 rpm.
+- Slip (%) = (synchronous rpm − actual rpm) ÷ synchronous \(\mathrm{rpm} \times 100\). 1,750 rpm on a 1,800 rpm field is about 2.8%. An induction rotor has to slip to have current induced in it.
+- Torque (lb-ft) = \(\frac{5{,}252 \times \mathrm{hp}}{\mathrm{rpm}}\), which the formula sheet writes as \(\frac{33{,}000 \times \mathrm{hp}}{6.28 \times \mathrm{rpm}}\). 10 hp at 1,750 rpm is about 30 lb-ft.
 
 ## Bus construction types {#bus-types}
 
@@ -415,7 +415,7 @@ MTS Appendix B gives base months for visual, mechanical, and electrical work and
 
 If the field setting sheet on a main is faster than the coordination study, hold the test and get the setting reconciled with the study before you energize or apply the field setting (IEEE 242-2001 Ch. 15). The coordination on the plot is not the coordination that will be in service if the as-left file does not match.
 
-For a short-circuit study whose goal is the largest initial current at a generator bus, use the saturated subtransient reactance, Xd''. A synchronous machine normally runs saturated, and the saturated value is lower than the unsaturated figure, so it yields the higher current (Blackburn, 2.8). Convert that reactance to the study MVA base before you use it. Time-delayed currents answer other questions, such as relay sensitivity, and are not a substitute for that initial-current check.
+For a short-circuit study whose goal is the largest initial current at a generator bus, use the saturated subtransient reactance, \(X''_{d}\). A synchronous machine normally runs saturated, and the saturated value is lower than the unsaturated figure, so it yields the higher current (Blackburn, 2.8). Convert that reactance to the study MVA base before you use it. Time-delayed currents answer other questions, such as relay sensitivity, and are not a substitute for that initial-current check.
 
 ## Commissioning (ECS) {#commissioning}
 
@@ -444,18 +444,18 @@ Sources: NFPA 70-2023 110.9, 240.60, 240.67 and 240.83(C); Gill 2nd ed. 7.2.2 an
   - Current-limiting, 200,000 A symmetrical: Class J, T, RK1, RK5, R, G, CC (and L).
   - Class K: 50,000 to 200,000 A.
   - Class L: 601 to 6000 A at 600 V.
-- **Current limitation.** A current-limiting fuse clears in less than a half cycle. Total clearing time is melting time plus arcing time. Gill takes the first half-cycle asymmetrical rms as 1.4 times the symmetrical rms and the peak as 1.7 times that, about 2.4 times the symmetrical rms. Let-through is close to a triangle, so its rms is the peak divided by √3. Worked: a 30 kA peak is about 17.3 kA rms.
+- **Current limitation.** A current-limiting fuse clears in less than a half cycle. Total clearing time is melting time plus arcing time. Gill takes the first half-cycle asymmetrical rms as 1.4 times the symmetrical rms and the peak as 1.7 times that, about 2.4 times the symmetrical rms. Let-through is close to a triangle, so its rms is the peak divided by \(\sqrt{3}\). Worked: a 30 kA peak is about 17.3 kA rms.
 - **Arc energy reduction, fuses 1200 A and up (240.67).** Documentation of the fuse locations. A fuse that clears in 0.07 s or less at the arcing current, or a listed means set below the arcing current (differential relaying, an energy-reducing maintenance switch, active arc-flash mitigation, electronically actuated current-limiting fuses). Performance testing by primary injection or another approved method at first installation, with a written record for the AHJ.
 
 
 Littelfuse, Fuse Fundamentals, 2025, is a manufacturer paper, not a UL standard. Use it for the application ideas below, and stay inside what that paper actually says. Coordination ratios in its Table 2 apply only to the listed Littelfuse POWR-PRO and POWR-GARD series, not to every brand.
 
 - **Overload versus short circuit.** An overload is overcurrent that stays in the normal current paths, with no insulation breakdown: too much connected load, overloaded machinery, or a mechanical failure such as a failed bearing. If it is not interrupted in time, a sustained overload overheats parts and damages insulation. A short circuit is current that has left the normal path and must be interrupted quickly because of heating, magnetic stress, and arcing. Used as intended, a fuse can cover overloads as well as short circuits. In some uses, such as backing up a breaker or providing motor-branch short-circuit protection, the fuse may be applied for short-circuit duty only.
-- **Current limitation.** The paper describes a current-limiting fuse as one that opens and clears a short circuit in less than 180 electrical degrees, that is, in the first half-cycle, and that greatly reduces the destructive heat energy expressed as I²t. Supplemental and Class K fuses are the usual exceptions; most other everyday classes used in modern systems are treated as current-limiting under that description. Because I²t scales with the square of current, a tenfold current rise is a hundredfold energy rise.
+- **Current limitation.** The paper describes a current-limiting fuse as one that opens and clears a short circuit in less than 180 electrical degrees, that is, in the first half-cycle, and that greatly reduces the destructive heat energy expressed as \(I^{2} t\). Supplemental and Class K fuses are the usual exceptions; most other everyday classes used in modern systems are treated as current-limiting under that description. Because \(I^{2} t\) scales with the square of current, a tenfold current rise is a hundredfold energy rise.
 - **Voltage rating.** Call that rating the highest ac or dc value the fuse is built to carry, and to interrupt, under. It has to be at least the highest voltage on the circuit where the fuse is installed. A fuse may be listed ac only, dc only, or both. A dc circuit needs a fuse specifically listed for dc. Using an ac-only fuse on dc, or exceeding the voltage rating, can lead to a violent fuse failure. A higher ac rating is not a reason to put an ac-only fuse on a 250 V dc control circuit.
 - **Interrupting rating.** That rating is the largest short-circuit current the fuse is listed to clear, at its rated voltage. A UL-listed fuse must clear every overcurrent between its ampere rating and that interrupting rating. Standard UL listings go as high as 300 kA. NEC 110.9 requires any device meant to open fault current to be listed for at least the available short-circuit current at its line-side terminals. In the paper's example, a board with 125 kA available is fitted with 200 kA fuses, which meets the duty and leaves margin if available current later increases.
 - **Class R.** UL 248-12 covers Class R at 250 V and 600 V ac (and listed dc ratings), from 0 to 600 A, with a 200 kA rms symmetrical interrupting rating. The class splits into RK1 and RK5. Class R may or may not be a time-delay type; a time-delay fuse in that class must hold 500% of its current rating for a minimum of 10 seconds. RK1 offers a high degree of current limitation and can provide IEC Type 2 (no-damage) protection for motor starters and controls. RK5 offers a moderate degree that is adequate for most applications. Class R fuses fit rejection holders that will not accept a non-Class R fuse.
-- **Selectivity, Table 2 of that paper.** For a pair to be coordinated, the downstream fuse has to finish clearing with less I²t than it takes to melt the upstream fuse. For the listed Littelfuse series, that table gives an 8:1 line-to-load ratio for a time-delay RK1 supplying a time-delay RK5, so a 400 A RK1 over a 50 A RK5 meets that row. Class L to Class L, and Class L to RK1 or Class J, are shown at 2:1 for those same series. Do not treat those ratios as a generic rule for every manufacturer.
+- **Selectivity, Table 2 of that paper.** For a pair to be coordinated, the downstream fuse has to finish clearing with less \(I^{2} t\) than it takes to melt the upstream fuse. For the listed Littelfuse series, that table gives an 8:1 line-to-load ratio for a time-delay RK1 supplying a time-delay RK5, so a 400 A RK1 over a 50 A RK5 meets that row. Class L to Class L, and Class L to RK1 or Class J, are shown at 2:1 for those same series. Do not treat those ratios as a generic rule for every manufacturer.
 
 ## Low-voltage switch test values {#switch-values}
 
@@ -475,8 +475,8 @@ Source: ATS-2025 7.5.1.1 and Table 100.1.
 
 Sources: Gill 2nd ed. 12.6.3.9 and 10.4.4; NEMA MG 1-2016 (Rev 2018) 14.3, from the summary of changes in the held excerpt. The MG 1 12.45 and 14.36 derating text isn't in the held excerpt.
 
-- **Formula:** percent unbalance = largest deviation from the average ÷ average × 100. Use it for voltage and for current.
-- **Worked, voltage:** 460, 467, 450 V. Average 459. Largest deviation 9. 9 ÷ 459 × 100 ≈ 1.96%.
+- **Formula:** percent unbalance = largest deviation from the \(\frac{\text{average}}{\text{average}} \times 100\). Use it for voltage and for current.
+- **Worked, voltage:** 460, 467, 450 V. Average 459. Largest deviation 9. \(\frac{9}{459} \times 100 \approx 1.96\%\).
 - **Worked, current:** 100, 108, 94 A. Average 100.67. Largest deviation 7.33. About 7.3%.
 - **Guidance:** Gill keeps voltage unbalance within 1–2%. The current effect is roughly 8 times larger. About 3% raises winding temperature by about 25%, 2–3% heats like a 10% overload, and a motor is derated at 4%. MG 1 treats more than 1% supply unbalance as an unusual service condition.
 - **Current unbalance** generally stays under 10%. It can be tolerated if the highest leg is within FLA × service factor. When voltage unbalance and distortion are fine but current unbalance is high, suspect the motor: winding damage or an uneven air gap.
@@ -573,7 +573,7 @@ Do not energize over open factory or field acceptance deficiencies. ECS includes
 
 Sources: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1 and the pre-phasing checks; ANSI/NETA ETT-2026, 8.4.2.A.4.
 
-**Voltage between like phases.** Two sources with equal phase-to-ground voltage VLG and an angle between them read `2 x VLG x sin(angle / 2)` across like phases.
+**Voltage between like phases.** Two sources with equal phase-to-ground voltage VLG and an angle between them read \(2 \times \text{VLG} \times \sin(\frac{\text{angle}}{2})\) across like phases.
 
 - 0 degrees: 0 V.
 - 30 degrees: about 0.52 x VLG.
@@ -586,6 +586,6 @@ The reading gives the size of the angle, not whether one side leads or lags. Rea
 
 **Fixing 120 degrees.** If all three pairs read phase-to-phase and rotation matches, roll the leads on one side one position and phase again.
 
-**Impedance window.** With taps matched, the guide wants the two %Z values within 92.5% to 107.5% of each other. For a 5.75% unit, the window is `0.925 x 5.75 ≈ 5.32%` to `1.075 x 5.75 ≈ 6.18%`. A 6.25% unit is outside.
+**Impedance window.** With taps matched, the guide wants the two \(\%Z\) values within 92.5% to 107.5% of each other. For a 5.75% unit, the window is \(0.925 \times 5.75 \approx 5.32\%\) to \(1.075 \times 5.75 \approx 6.18\%\). A 6.25% unit is outside.
 
-**Load sharing.** Parallel paths split load in inverse proportion to impedance on a common base. Two 1000 kVA units at 5.0% and 6.0% carrying 1800 kVA split about `1800 x 6 / 11 ≈ 982 kVA` and `1800 x 5 / 11 ≈ 818 kVA`. The lower-impedance unit takes more of the load.
+**Load sharing.** Parallel paths split load in inverse proportion to impedance on a common base. Two 1000 kVA units at 5.0% and 6.0% carrying 1800 kVA split about \(\frac{1800 \times 6}{11} \approx 982\ \mathrm{kVA}\) and \(\frac{1800 \times 5}{11} \approx 818\ \mathrm{kVA}\). The lower-impedance unit takes more of the load.

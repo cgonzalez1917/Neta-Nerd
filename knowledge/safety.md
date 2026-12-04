@@ -153,7 +153,7 @@ The equipment chapters say which tests to run. They do not print numeric pass li
 
 *Level: II*
 
-Under 29 CFR 1926.962, a line is worked de-energized without grounds only if it is de-energized, can't contact another source, and has no induced-voltage hazard. Grounds form an equipotential zone, are at least No. 2 AWG copper, carry the available fault current for the clearing time, and are installed ground end first with a live-line tool on the line end. Removal is the reverse. Test for absence of nominal voltage first unless a ground is already installed. Grounds may come off for a test only with insulating equipment and isolation. ASTM F855 grades assemblies. A withstand rating can be reused, and an ultimate rating can't. Table 1 covers low X/R, and Table 2 (H grades) covers high X/R. An assembly takes the grade of its weakest component.
+Under 29 CFR 1926.962, a line is worked de-energized without grounds only if it is de-energized, can't contact another source, and has no induced-voltage hazard. Grounds form an equipotential zone, are at least No. 2 AWG copper, carry the available fault current for the clearing time, and are installed ground end first with a live-line tool on the line end. Removal is the reverse. Test for absence of nominal voltage first unless a ground is already installed. Grounds may come off for a test only with insulating equipment and isolation. ASTM F855 grades assemblies. A withstand rating can be reused, and an ultimate rating can't. Table 1 covers low \(X/R\), and Table 2 (H grades) covers high \(X/R\). An assembly takes the grade of its weakest component.
 
 ## Field guide: confined space entry {#confined-entry}
 
@@ -173,7 +173,7 @@ Vaults, manholes, and transformer pits are part of the job. This guide adds the 
 
 *Level: II*
 
-1. Use a calibrated, bump-tested meter. 1910.269(e) wants instruments accurate to ±10%.
+1. Use a calibrated, bump-tested meter. 1910.269(e) wants instruments accurate to \(\pm 10\%\).
 2. Test before entry, in order: oxygen, then flammables, then toxics (1910.146(d)(5)(iii)). Test at different levels, because gases stratify.
 3. Hazardous atmosphere limits: oxygen below 19.5% or above 23.5%, or flammable gas above 10% of LFL (1910.146(b)).
 4. Keep monitoring during the entry.
