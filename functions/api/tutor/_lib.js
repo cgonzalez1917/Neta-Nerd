@@ -17,6 +17,8 @@ import { progressForAsk } from "../progress/_lib.js";
 
 export const JOB_TTL = 86400;
 export const WEBHOOK_TIMEOUT_MS = 8000;
+export const DRAFT_GIVE_UP_MS = 90000;
+export const DRAFT_BUSY_TTL = 90;
 
 const QUESTION_MAX = 2000;
 const HISTORY_MAX = 10;
@@ -564,8 +566,8 @@ export async function searchLibrary(bucket, question) {
   }
 }
 
-export async function writeJob(kv, jobId, record) {
-  await kv.put(jobId, JSON.stringify(record), { expirationTtl: JOB_TTL });
+export async function writeJob(kv, jobId, record, ttl) {
+  await kv.put(jobId, JSON.stringify(record), { expirationTtl: ttl || JOB_TTL });
 }
 
 export async function readJob(kv, jobId) {
@@ -958,11 +960,21 @@ async function readBook(kv, user, session) {
   return book;
 }
 
+function draftJobStale(job) {
+  if (!job || !job.createdAt) return false;
+  const created = Date.parse(job.createdAt);
+  return Number.isFinite(created) && Date.now() - created >= DRAFT_GIVE_UP_MS;
+}
+
 async function busyJob(kv, user) {
   const busy = await readJob(kv, busyKey(user));
   if (!busy || !busy.jobId) return null;
   const job = await readJob(kv, busy.jobId);
-  if (job && job.status === "pending") return busy;
+  if (job && job.status === "pending" && !draftJobStale(job)) return busy;
+  if (job && job.status === "pending") {
+    try { await writeJob(kv, busyKey(user), { jobId: "" }, DRAFT_BUSY_TTL); }
+    catch (e) { /* the next ask can retry */ }
+  }
   return null;
 }
 
@@ -978,7 +990,7 @@ async function settleDraft(env, jobId, existing, status) {
     }
     await writeJob(kv, draftKey(existing.user, existing.session), book);
     const busy = await readJob(kv, busyKey(existing.user));
-    if (busy && busy.jobId === jobId) await writeJob(kv, busyKey(existing.user), { jobId: "" });
+    if (busy && busy.jobId === jobId) await writeJob(kv, busyKey(existing.user), { jobId: "" }, DRAFT_BUSY_TTL);
   } catch (e) { /* the job row is already stored */ }
 }
 
@@ -1046,7 +1058,7 @@ async function handleMissDraft(context, data, user) {
   try {
     await writeJob(kv, jobId, pending);
     await writeJob(kv, draftKey(user, session), book);
-    await writeJob(kv, busyKey(user), { jobId: jobId, session: session });
+    await writeJob(kv, busyKey(user), { jobId: jobId, session: session }, DRAFT_BUSY_TTL);
   } catch (e) {
     return json(503, { error: "tutor_not_configured" });
   }

@@ -13,7 +13,7 @@ import { onRequestPost as askRoute } from "../functions/api/tutor/ask.js";
 import { onRequestPost as callbackRoute } from "../functions/api/tutor/callback.js";
 import { onRequestGet as statusRoute } from "../functions/api/tutor/status.js";
 import { onRequestGet as draftsRoute } from "../functions/api/tutor/drafts.js";
-import { JOB_TTL, REVIEW_LIMITS, WEBHOOK_MAX_BYTES, WEBHOOK_TIMEOUT_MS, scoreChunks } from "../functions/api/tutor/_lib.js";
+import { DRAFT_BUSY_TTL, DRAFT_GIVE_UP_MS, JOB_TTL, REVIEW_LIMITS, WEBHOOK_MAX_BYTES, WEBHOOK_TIMEOUT_MS, scoreChunks } from "../functions/api/tutor/_lib.js";
 import { buildLibrary, chunkPlainText } from "./build-library-index.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -167,6 +167,8 @@ function callback(body, bearer, useEnv) {
 test("timeouts and stealth markup stay fixed", () => {
   assert.equal(JOB_TTL, 86400);
   assert.equal(WEBHOOK_TIMEOUT_MS, 8000);
+  assert.equal(DRAFT_GIVE_UP_MS, 90000);
+  assert.equal(DRAFT_BUSY_TTL, 90);
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.match(html, /<a href="#\/tutor" data-nav="tutor" class="nav-extra" hidden>Tutor<\/a>/);
   const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
@@ -745,6 +747,28 @@ test("miss drafts dedupe, rate-limit, and use the webhook payload path", async (
   const strangerBody = await stranger.json();
   assert.equal(stranger.status, 200);
   assert.deepEqual(strangerBody.drafts, []);
+});
+
+test("a stale in-flight draft does not block the next batch", async () => {
+  const session = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+  const first = await ask({
+    type: "neta_tutor_miss_draft",
+    session: session,
+    misses: [draftMiss("ir-110")]
+  }, "angelo");
+  assert.equal(first.status, 200);
+  const firstBody = await first.json();
+  const stored = kv.rows.get(firstBody.jobId);
+  stored.value.createdAt = new Date(Date.now() - DRAFT_GIVE_UP_MS - 1000).toISOString();
+  const next = await ask({
+    type: "neta_tutor_miss_draft",
+    session: session,
+    misses: [draftMiss("ir-111")]
+  }, "angelo");
+  assert.equal(next.status, 200);
+  const nextBody = await next.json();
+  assert.deepEqual(nextBody.accepted, ["ir-111"]);
+  await callback({ jobId: nextBody.jobId, answer: "ok" }, "Bearer " + callbackSecret);
 });
 
 test("breakdown rendering escapes html and falls back to answer markdown", () => {
