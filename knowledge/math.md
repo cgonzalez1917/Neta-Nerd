@@ -23,7 +23,7 @@ Printed on that official sheet:
 - Balanced wye: line current = phase current, and line voltage = `1.732 ×` phase voltage
 - \(1\ \mathrm{hp} = 746\ \mathrm{W}\)
 - Torque: \(\frac{33{,}000 \times \mathrm{hp}}{6.28 \times \mathrm{rpm}}\) (pound-feet)
-- Resistance per 1000 ft: measured resistance × (length of the run in feet / 1000) (label as printed; see [run length](#/study/math.md/run-length) for which way it scales)
+- Resistance per 1000 ft: \(R_{\text{per 1000 ft}} = R_{\mathrm{measured}} \times \frac{1000}{\text{length}}\) (see [run length](#/study/math.md/run-length) for going the other way)
 - \(C = \frac{\mathrm{VAR}}{2 \pi f V^{2}}\)
 - \(\mathrm{kVAR} = \frac{\mathrm{kV}^{2} \times 1000}{X_{C}}\)
 - Capacitor kvar at another voltage: \(\mathrm{kVAR}_{1} = \mathrm{kVAR}_{2} \times \left(\frac{\mathrm{kV}_{1}}{\mathrm{kV}_{2}}\right)^{2}\)
@@ -79,7 +79,7 @@ Balanced wye: line current equals phase current, and line voltage is 1.732 times
 
 Torque in pound-feet: \(\frac{33{,}000 \times \mathrm{hp}}{6.28 \times \mathrm{rpm}}\). The 6.28 stands in for \(2 \pi\). At 10 hp and 1800 rpm, \(\frac{330{,}000}{6.28 \times 1800} \approx 29.2\ \text{lb-ft}\).
 
-Resistance and length of run: the sheet labels the result resistance per 1000 ft and prints resistance × (length of the run in feet / 1000). Taken literally that label is upside down, so read the right side as scaling a per-1000-ft value up or down to a run: 0.20 Ω per 1000 ft over a 500 ft run is \(0.20 \times \left(\frac{500}{1000}\right) = 0.10\ \Omega\). To go the other way, from a measured run to a per-1000-ft value, multiply by 1000 / length. A 500 ft run that measures 0.20 Ω is 0.40 Ω per 1000 ft. See [run length](#/study/math.md/run-length).
+Resistance and length of run: to get resistance per 1000 ft from a measured run, \(R_{\text{per 1000 ft}} = R_{\mathrm{measured}} \times \frac{1000}{\text{length}}\). A 500 ft run that measures 0.20 Ω is \(0.20 \times \frac{1000}{500} = 0.40\ \Omega\) per 1000 ft. To predict a run from a per-1000-ft value, multiply by length / 1000: 0.40 Ω per 1000 ft over a 250 ft run is \(0.40 \times \frac{250}{1000} = 0.10\ \Omega\). See [run length](#/study/math.md/run-length).
 
 Capacitance from reactive power: \(C = \frac{\mathrm{VAR}}{2 \pi f V^{2}}\), farads. A 10,000 var capacitor at 480 V and 60 Hz is about 115 µF. The companion line is \(\mathrm{kVAR} = \frac{\mathrm{kV}^{2} \times 1000}{X_{C}}\). At 0.48 kV and \(X_{C} = 23.04\ \Omega\), that is \(\frac{0.2304 \times 1000}{23.04} = 10\ \mathrm{kvar}\).
 
@@ -265,7 +265,7 @@ Worked: 480 V rms peaks at 679 V. A scope trace of 340 V peak-to-peak is 170 V p
 
 Conductor resistance is proportional to length. Check the units every time you use the resistance-and-length line: a longer run must read more ohms.
 
-- From a per-1000-ft value to a run: \(R_{\mathrm{run}} = R_{\text{per 1000 ft}} \times \left(\frac{\text{length}}{1000}\right)\). 0.20 Ω per 1000 ft over 2,500 ft is 0.50 Ω. The sheet's right-hand side has this form, even though its label says per 1000 ft.
+- From a per-1000-ft value to a run: \(R_{\mathrm{run}} = R_{\text{per 1000 ft}} \times \left(\frac{\text{length}}{1000}\right)\). 0.20 Ω per 1000 ft over 2,500 ft is 0.50 Ω.
 - From a measured run to a per-1000-ft value: \(R_{\text{per 1000 ft}} = R_{\mathrm{measured}} \times \left(\frac{1000}{\text{length}}\right)\). A 2,000 ft shield that measures 30 Ω is 15 Ω per 1000 ft.
 
 If an answer says a long run reads less than its per-1000-ft value, the fraction is upside down.
