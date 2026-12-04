@@ -102,6 +102,11 @@ const server = http.createServer(async function (req, res) {
   const url = new URL(req.url || "/", "http://localhost");
   const key = req.method + " " + url.pathname;
   try {
+    if (url.pathname === "/api/tutor/ask" && req.method === "POST") {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
     if (url.pathname === "/api/news" && req.method === "GET") {
       const body = fs.readFileSync(path.join(root, "data/news.json"));
       res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });

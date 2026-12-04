@@ -12,7 +12,8 @@ import { mintSession } from "../functions/api/auth/_lib.js";
 import { onRequestPost as askRoute } from "../functions/api/tutor/ask.js";
 import { onRequestPost as callbackRoute } from "../functions/api/tutor/callback.js";
 import { onRequestGet as statusRoute } from "../functions/api/tutor/status.js";
-import { JOB_TTL, WEBHOOK_MAX_BYTES, WEBHOOK_TIMEOUT_MS, scoreChunks } from "../functions/api/tutor/_lib.js";
+import { onRequestGet as draftsRoute } from "../functions/api/tutor/drafts.js";
+import { JOB_TTL, REVIEW_LIMITS, WEBHOOK_MAX_BYTES, WEBHOOK_TIMEOUT_MS, scoreChunks } from "../functions/api/tutor/_lib.js";
 import { buildLibrary, chunkPlainText } from "./build-library-index.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -560,4 +561,247 @@ test("library builder chunks text without printing it", () => {
     "--dir", path.join(dir, "pdf-out")
   ], { encoding: "utf8" });
   assert.equal((pdfRun.stdout + pdfRun.stderr).includes("SECRET-PDF-TOKEN"), false);
+});
+
+function draftMiss(id) {
+  return {
+    qid: id,
+    stem: "Stem for " + id + " about insulation resistance on a feeder.",
+    picked: "the tempting row",
+    correct: "the book row",
+    topic: "Insulation Resistance"
+  };
+}
+
+test("callback schema v2 caps fields, drops unknown keys, and keeps markdown as text", async () => {
+  const created = await ask({ question: "How should I set up an insulation-resistance test on a feeder?" }, "angelo");
+  const jobId = (await created.json()).jobId;
+  const huge = "x".repeat(8000);
+  const items = [];
+  for (let i = 0; i < 11; i++) {
+    items.push({
+      qid: "ir-" + String(i).padStart(3, "0"),
+      title: "T" + i + huge,
+      where: "W" + huge,
+      why: "because",
+      wrongFrom: "the other row",
+      memoryHook: "remember the row",
+      eli5: "<script>alert(1)</script>",
+      extra: "drop me"
+    });
+  }
+  const savedRes = await callback({
+    jobId: jobId,
+    answer: "fallback " + huge,
+    summary: "sum " + huge,
+    studyNext: "read the table",
+    quickDrill: "name the row",
+    leaked: "nope",
+    breakdown: items,
+    citations: [{ book: "Field notes", edition: "study", section: "Insulation", page: 4 }]
+  }, "Bearer " + callbackSecret);
+  assert.equal(savedRes.status, 200);
+  const saved = kv.rows.get(jobId).value;
+  assert.equal(saved.leaked, undefined);
+  assert.equal(saved.breakdown.length, REVIEW_LIMITS.breakdown);
+  assert.equal(saved.breakdown[0].extra, undefined);
+  assert.equal(saved.breakdown[0].title.length, REVIEW_LIMITS.title);
+  assert.equal(saved.breakdown[0].where.length, REVIEW_LIMITS.field);
+  assert.equal(saved.summary.length, REVIEW_LIMITS.summary);
+  assert.ok(saved.answer.length <= 20000);
+  assert.match(saved.breakdown[0].eli5, /<script>alert\(1\)<\/script>/);
+  const body = await (await status(jobId, "angelo")).json();
+  assert.equal(body.breakdown.length, 10);
+  assert.equal(body.studyNext, "read the table");
+  assert.equal(body.quickDrill, "name the row");
+  assert.equal(body.summary.length, REVIEW_LIMITS.summary);
+  assert.equal(body.leaked, undefined);
+  assert.match(body.breakdown[0].eli5, /<script>/);
+  const bare = await callback({ jobId: jobId, breakdown: [{ title: "only structured" }] }, "Bearer " + callbackSecret);
+  assert.equal(bare.status, 400);
+  assert.equal(kv.rows.get(jobId).value.summary.length, REVIEW_LIMITS.summary);
+});
+
+test("signed-out miss drafts do not call the webhook", async () => {
+  const before = webhook.seen.length;
+  const res = await ask({
+    type: "neta_tutor_miss_draft",
+    session: "11111111-1111-4111-8111-111111111111",
+    misses: [draftMiss("ir-001")]
+  });
+  assert.equal(res.status, 401);
+  assert.deepEqual(await res.json(), { error: "unauthorized" });
+  assert.equal(webhook.seen.length, before);
+});
+
+test("miss drafts dedupe, rate-limit, and use the webhook payload path", async () => {
+  const session = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+  const before = webhook.seen.length;
+  const first = await ask({
+    type: "neta_tutor_miss_draft",
+    session: session,
+    misses: [draftMiss("ir-010"), draftMiss("ir-011"), draftMiss("ir-012")],
+    progress: { missed: [], quizzes: [], topicStats: {} }
+  }, "angelo");
+  assert.equal(first.status, 200);
+  const firstBody = await first.json();
+  assert.equal(firstBody.status, "pending");
+  assert.deepEqual(firstBody.accepted, ["ir-010", "ir-011", "ir-012"]);
+  assert.equal(webhook.seen.length, before + 1);
+  const hit = webhook.seen[webhook.seen.length - 1];
+  assert.equal(hit.body.type, "neta_tutor_miss_draft");
+  assert.equal(hit.body.misses.length, 3);
+  assert.equal(hit.body.misses[0].qid, "ir-010");
+  assert.match(hit.body.question, /ir-010/);
+  assert.deepEqual(Object.keys(hit.body).slice(0, 5), ["type", "jobId", "user", "callbackUrl", "question"]);
+  assert.ok(hit.body.misses);
+  assert.equal(new TextEncoder().encode(JSON.stringify(hit.body)).length <= WEBHOOK_MAX_BYTES, true);
+  const blocked = await ask({
+    type: "neta_tutor_miss_draft",
+    session: session,
+    misses: [draftMiss("ir-013")]
+  }, "angelo");
+  assert.equal(blocked.status, 429);
+  assert.equal((await blocked.json()).error, "draft_inflight");
+  assert.equal(webhook.seen.length, before + 1);
+  const done = await callback({
+    jobId: firstBody.jobId,
+    answer: "fallback markdown",
+    summary: "two patterns",
+    studyNext: "open the table",
+    quickDrill: "name the value",
+    breakdown: [{
+      qid: "ir-010",
+      title: "PI cutoff",
+      where: "the insulation table",
+      why: "**5000** is the row",
+      wrongFrom: "100 is the tempting row",
+      memoryHook: "read the row",
+      eli5: "plain words"
+    }]
+  }, "Bearer " + callbackSecret);
+  assert.equal(done.status, 200);
+  const dup = await ask({
+    type: "neta_tutor_miss_draft",
+    session: session,
+    misses: [draftMiss("ir-010"), draftMiss("ir-013")]
+  }, "angelo");
+  assert.equal(dup.status, 200);
+  const dupBody = await dup.json();
+  assert.deepEqual(dupBody.accepted, ["ir-013"]);
+  assert.equal(dupBody.skipped[0].qid, "ir-010");
+  assert.equal(dupBody.skipped[0].reason, "exists");
+  assert.equal(webhook.seen.length, before + 2);
+  await callback({
+    jobId: dupBody.jobId,
+    answer: "ok",
+    breakdown: [{ qid: "ir-013", title: "Thirteen" }]
+  }, "Bearer " + callbackSecret);
+  const more = ["ir-014", "ir-015", "ir-016", "ir-017", "ir-018", "ir-019"];
+  for (let i = 0; i < more.length; i += 3) {
+    const batch = more.slice(i, i + 3).map(draftMiss);
+    const res = await ask({ type: "neta_tutor_miss_draft", session: session, misses: batch }, "angelo");
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.accepted.length, batch.length);
+    const closed = await callback({
+      jobId: body.jobId,
+      answer: "ok",
+      breakdown: [{ qid: batch[0].qid, title: batch[0].qid }]
+    }, "Bearer " + callbackSecret);
+    assert.equal(closed.status, 200);
+  }
+  const limited = await ask({
+    type: "neta_tutor_miss_draft",
+    session: session,
+    misses: [draftMiss("ir-020")]
+  }, "angelo");
+  assert.equal(limited.status, 200);
+  const limitedBody = await limited.json();
+  assert.deepEqual(limitedBody.accepted, []);
+  assert.equal(limitedBody.status, "skipped");
+  assert.equal(limitedBody.skipped[0].reason, "rate");
+  assert.equal(limitedBody.jobId, "");
+  const list = await draftsRoute({
+    request: new Request("https://neta-nerd.test/api/tutor/drafts?session=" + session, {
+      headers: { cookie: "neta_session=" + await tokenFor("angelo") }
+    }),
+    env: env
+  });
+  assert.equal(list.status, 200);
+  const listed = await list.json();
+  const ten = listed.drafts.find(function (row) { return row.qid === "ir-010"; });
+  assert.equal(ten.status, "done");
+  assert.equal(ten.breakdown[0].title, "PI cutoff");
+  assert.equal(ten.eli5 === undefined, true);
+  assert.equal(ten.breakdown[0].eli5, "plain words");
+  assert.equal(listed.drafts.filter(function (row) { return row.status === "done"; }).length, 10);
+  const stranger = await draftsRoute({
+    request: new Request("https://neta-nerd.test/api/tutor/drafts?session=" + session, {
+      headers: { cookie: "neta_session=" + await tokenFor("cristian") }
+    }),
+    env: env
+  });
+  const strangerBody = await stranger.json();
+  assert.equal(stranger.status, 200);
+  assert.deepEqual(strangerBody.drafts, []);
+});
+
+test("breakdown rendering escapes html and falls back to answer markdown", () => {
+  const sandbox = { URL: URL, console: console };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(root, "js/tutor-md.js"), "utf8"), sandbox, { filename: "tutor-md.js" });
+  vm.runInContext(fs.readFileSync(path.join(root, "js/tutor-review.js"), "utf8"), sandbox, { filename: "tutor-review.js" });
+  const review = sandbox.NetaTutorReview;
+  const md = sandbox.NetaTutorMd.render;
+  const attack = review.renderAnswerHtml({
+    who: "Field tech",
+    summary: "<script>alert(1)</script>",
+    citations: [{ book: "NFPA 70E", edition: "2024", section: "Table 130.4(E)(a)", page: "" }],
+    breakdown: [{
+      qid: "ir-001",
+      title: "<img src=x onerror=alert(1)>",
+      where: "See [x](javascript:alert(1))",
+      why: "**right**",
+      wrongFrom: "the other row",
+      memoryHook: "\"read the row\"",
+      eli5: "<script>nope</script>"
+    }],
+    studyNext: "Open the table.",
+    quickDrill: "Name the value."
+  }, md);
+  assert.equal(attack.includes("<script"), false);
+  assert.equal(attack.includes("<img"), false);
+  assert.equal(/href="javascript:/i.test(attack), false);
+  assert.match(attack, /aria-expanded="false"/);
+  assert.match(attack, /role="tablist"/);
+  assert.match(attack, /role="tab"/);
+  assert.match(attack, />ELI5</);
+  assert.match(attack, /Where your answer came from/);
+  assert.match(attack, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(attack, /&lt;img src=x onerror=alert\(1\)&gt;/);
+  assert.match(attack, /Study next/);
+  assert.match(attack, /Quick drill/);
+  assert.match(attack, /NFPA 70E · 2024 · Table 130\.4\(E\)\(a\)/);
+  const plain = review.renderAnswerHtml({ content: "## Check the feeder\n\n**Verify** it." }, md);
+  assert.match(plain, /<h3>Check the feeder<\/h3>/);
+  assert.match(plain, /<strong>Verify<\/strong>/);
+  assert.equal(plain.includes("tutor-breakdown"), false);
+  assert.equal(plain.includes("tutor-miss"), false);
+  const plan = review.planReview(
+    [{ qid: "a" }, { qid: "b" }, { qid: "c" }, { qid: "d" }],
+    [
+      { qid: "a", status: "done" },
+      { qid: "b", status: "pending" },
+      { qid: "c", status: "error" },
+      { qid: "d", status: "queued" }
+    ]
+  );
+  assert.equal(plan.show.map(function (row) { return row.miss.qid; }).join(","), "a,b,d");
+  assert.equal(plan.ask.map(function (row) { return row.qid; }).join(","), "c");
+  assert.equal(review.acceptPrefire(""), false);
+  assert.equal(review.acceptPrefire("guest"), false);
+  assert.equal(review.acceptPrefire("angelo"), true);
+  assert.equal(review.acceptPrefire("cristian"), true);
 });

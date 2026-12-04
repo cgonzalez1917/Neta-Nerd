@@ -14,6 +14,7 @@ import { pbkdf2HashPin } from "../functions/api/auth/_lib.js";
 import { onRequestPost as ask } from "../functions/api/tutor/ask.js";
 import { onRequestPost as callback } from "../functions/api/tutor/callback.js";
 import { onRequestGet as status } from "../functions/api/tutor/status.js";
+import { onRequestGet as drafts } from "../functions/api/tutor/drafts.js";
 import { onRequestGet as progressGet, onRequestPost as progressPost } from "../functions/api/progress/index.js";
 
 const require = createRequire("/tmp/pw/package.json");
@@ -115,6 +116,7 @@ const handlers = {
   "POST /api/tutor/ask": ask,
   "POST /api/tutor/callback": callback,
   "GET /api/tutor/status": status,
+  "GET /api/tutor/drafts": drafts,
   "GET /api/progress": progressGet,
   "POST /api/progress": progressPost
 };
@@ -166,13 +168,32 @@ function sendFile(res, full) {
 }
 
 function postCallback(callbackUrl, jobId, body) {
+  const answer = tutorAnswer(body);
+  const payload = { jobId: jobId, answer: answer, citations: [] };
+  if (body && body.type === "neta_tutor_miss_draft") {
+    const misses = Array.isArray(body.misses) ? body.misses : [];
+    payload.summary = answer;
+    payload.studyNext = "Study the table behind the miss.";
+    payload.quickDrill = "Name the correct value.";
+    payload.breakdown = misses.map(function (miss) {
+      return {
+        qid: miss.qid,
+        title: (miss.qid || "Miss") + " — " + (miss.picked || "picked"),
+        where: "The table for " + (miss.topic || "this topic") + ".",
+        why: "The correct answer is **" + (miss.correct || "the book") + "**.",
+        wrongFrom: "The picked answer was *" + (miss.picked || "the other row") + "*.",
+        memoryHook: "Read the row, then the column.",
+        eli5: "Plain words for " + (miss.qid || "this miss") + "."
+      };
+    });
+  }
   fetch(callbackUrl, {
     method: "POST",
     headers: {
       "content-type": "application/json",
       authorization: "Bearer " + CALLBACK_SECRET
     },
-    body: JSON.stringify({ jobId: jobId, answer: tutorAnswer(body), citations: [] })
+    body: JSON.stringify(payload)
   }).catch(function (err) { console.error("callback " + err.message); });
 }
 
@@ -284,7 +305,9 @@ async function layout(page, label) {
       overflowX: overflowX,
       footerOk: footerOk,
       headerSticky: header ? getComputedStyle(header).position === "sticky" : false,
-      scrollers: scrollers.filter(function (name) { return name.indexOf("td-") !== 0; })
+      scrollers: scrollers.filter(function (name) {
+        return name.indexOf("td-") !== 0 && name.indexOf("tutor-thread") === -1;
+      })
     };
   });
   if (info.overflowX > 1) fail(label + " horizontal overflow " + info.overflowX);
@@ -480,11 +503,30 @@ try {
       await layout(page, tag + " results");
       await shot(page, "results-review-btn-1280x720");
       if (!progressHits.some(function (hit) { return hit.indexOf("POST") === 0; })) fail("quiz did not POST /api/progress");
+      let draftHook = null;
+      for (let i = 0; i < 20; i++) {
+        const hook = await fetch(base + "__mock/last").then(function (res) { return res.json(); });
+        if (hook.body && hook.body.type === "neta_tutor_miss_draft") { draftHook = hook; break; }
+        await page.waitForTimeout(250);
+      }
+      if (!draftHook) fail("quiz did not prefire a miss draft");
+      else {
+        const misses = draftHook.body.misses || [];
+        if (!misses.some(function (row) { return row.qid === missedId; })) fail("draft misses missing " + missedId);
+        const progress = draftHook.body.progress || {};
+        const hit = (progress.recentMisses || []).find(function (row) { return row.questionId === missedId; });
+        if (!hit) fail("draft progress missing " + missedId);
+        if ((progress.recentQuizzes || []).length) assertWebhookProgress(draftHook.body, missedId, "prefire");
+      }
+      const draftJob = draftHook && draftHook.body && draftHook.body.jobId;
       await review.click();
       await page.waitForFunction(function () { return location.hash.indexOf("#/tutor") === 0; });
       await waitForBots(page, 1);
-      const hook = await fetch(base + "__mock/last").then(function (res) { return res.json(); });
-      assertWebhookProgress(hook.body, missedId, "quiz review");
+      await page.locator(".tutor-miss").first().waitFor({ timeout: 15000 });
+      const afterReview = await fetch(base + "__mock/last").then(function (res) { return res.json(); });
+      if (!afterReview.body || afterReview.body.type !== "neta_tutor_miss_draft" || afterReview.body.jobId !== draftJob) {
+        fail("review sent a new tutor job " + JSON.stringify(afterReview.body && afterReview.body.type));
+      }
       if ((await page.locator('[data-tutor="review-misses"]').count()) !== 1) fail("review my misses missing");
       const missTouch = await page.locator('[data-tutor="review-misses"]').evaluate(function (el) {
         return getComputedStyle(el).touchAction;
@@ -504,8 +546,10 @@ try {
       await page.locator(".tutor-msg.is-user", { hasText: "Review my newest missed questions" }).waitFor({ timeout: 10000 });
       await waitForBots(page, 2);
       const second = await fetch(base + "__mock/last").then(function (res) { return res.json(); });
-      assertWebhookProgress(second.body, missedId, "review my misses");
-      if (second.body.question.indexOf("Review my newest missed questions") < 0) fail("second question was not the misses prompt");
+      if (!second.body || second.body.jobId !== draftJob) fail("review my misses fired a new job");
+      if (second.body.question && second.body.question.indexOf("Review my newest missed questions") >= 0) {
+        fail("review my misses repeated a drafted question");
+      }
       void beforeSecond;
     } else {
       await gotoHash(page, "#/tutor", "Part 2");

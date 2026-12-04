@@ -14,6 +14,7 @@ import { pbkdf2HashPin } from "../functions/api/auth/_lib.js";
 import { onRequestPost as ask } from "../functions/api/tutor/ask.js";
 import { onRequestPost as callback } from "../functions/api/tutor/callback.js";
 import { onRequestGet as status } from "../functions/api/tutor/status.js";
+import { onRequestGet as drafts } from "../functions/api/tutor/drafts.js";
 import { onRequestGet as progressGet, onRequestPost as progressPost } from "../functions/api/progress/index.js";
 
 const require = createRequire("/tmp/pw/package.json");
@@ -130,6 +131,7 @@ const handlers = {
   "POST /api/tutor/ask": ask,
   "POST /api/tutor/callback": callback,
   "GET /api/tutor/status": status,
+  "GET /api/tutor/drafts": drafts,
   "GET /api/progress": progressGet,
   "POST /api/progress": progressPost
 };
@@ -180,17 +182,39 @@ function sendFile(res, full) {
   fs.createReadStream(full).pipe(res);
 }
 
-function postCallback(callbackUrl, jobId, excerpts) {
+function postCallback(callbackUrl, jobId, body) {
+  const excerpts = body && body.excerpts;
   const citations = (Array.isArray(excerpts) ? excerpts : []).map(function (row) {
     return { book: row.book, edition: row.edition, section: row.section, page: row.page };
   });
+  const payload = { jobId: jobId, answer: ANSWER, citations: citations };
+  if (body && body.type === "neta_tutor_miss_draft") {
+    const misses = Array.isArray(body.misses) ? body.misses : [];
+    payload.summary = "Two patterns in these misses.";
+    payload.studyNext = "Open the table those misses came from.";
+    payload.quickDrill = "Name the value the book uses.";
+    payload.breakdown = misses.map(function (miss) {
+      return {
+        qid: miss.qid,
+        title: (miss.qid || "Miss") + " — you said " + (miss.picked || "that") + ", answer " + (miss.correct || "the book"),
+        where: "The section named in the question.",
+        why: "The correct value is **" + (miss.correct || "the book value") + "**.",
+        wrongFrom: "The picked answer was *" + (miss.picked || "the other row") + "*.",
+        memoryHook: "\"Read the row, then the column.\"",
+        eli5: "Think of it like a fence that has to be the height the book names."
+      };
+    });
+    if (!payload.breakdown.length) {
+      payload.breakdown = [{ qid: "ir-001", title: "Missed question", where: "The table", why: "The book row.", wrongFrom: "The other row.", memoryHook: "Read the row.", eli5: "Plain words." }];
+    }
+  }
   fetch(callbackUrl, {
     method: "POST",
     headers: {
       "content-type": "application/json",
       "authorization": "Bearer " + CALLBACK_SECRET
     },
-    body: JSON.stringify({ jobId: jobId, answer: ANSWER, citations: citations })
+    body: JSON.stringify(payload)
   }).catch(function (err) { console.error("callback " + err.message); });
 }
 
@@ -221,7 +245,7 @@ const server = http.createServer(async function (req, res) {
       }
       res.writeHead(200, { "content-type": "application/json" });
       res.end('{"ok":true}');
-      postCallback(body.callbackUrl, body.jobId, body.excerpts);
+      postCallback(body.callbackUrl, body.jobId, body);
       return;
     }
     if (url.pathname === "/api/news" && req.method === "GET") {
@@ -389,7 +413,9 @@ async function layout(page, label) {
       overflowX: overflowX,
       footerOk: footerOk,
       headerSticky: header ? getComputedStyle(header).position === "sticky" : false,
-      scrollers: scrollers.filter(function (name) { return name.indexOf("td-") !== 0; })
+      scrollers: scrollers.filter(function (name) {
+        return name.indexOf("td-") !== 0 && name.indexOf("tutor-thread") === -1;
+      })
     };
   });
   if (info.overflowX > 1) fail(label + " horizontal overflow " + info.overflowX);
@@ -462,7 +488,7 @@ async function signOut(page) {
 
 async function askAndRead(page, user) {
   await gotoHash(page, "#/tutor", "Part 2");
-  if (!(await page.locator("text=NEC 2023").count())) fail(user + " tutor disclaimer missing");
+  if (await page.locator("text=Check the book").count()) fail(user + " disclaimer card still present");
   const box = page.locator("textarea[aria-label='Study question']");
   const fontSize = await box.evaluate(function (el) { return parseFloat(getComputedStyle(el).fontSize); });
   if (!(fontSize >= 16)) fail(user + " composer font-size " + fontSize);
@@ -478,10 +504,11 @@ async function askAndRead(page, user) {
     return el.textContent.indexOf(text) >= 0 || el.textContent.indexOf("Answer ready") >= 0;
   }, pendingText, { timeout: 8000 }).then(function () { return true; }).catch(function () { return false; });
   if (!sawPending) fail(user + " status never showed " + pendingText);
-  const pendingNow = await page.locator('[data-tutor="status"]').innerText();
-  if (pendingNow.indexOf(pendingText) >= 0) {
-    const busy = await page.locator('[data-tutor="status"]').getAttribute("aria-busy");
-    if (busy !== "true") fail(user + " pending status was not busy");
+  const pendingState = await page.locator('[data-tutor="status"]').evaluate(function (el) {
+    return { text: el.textContent || "", busy: el.getAttribute("aria-busy") };
+  });
+  if (pendingState.text.indexOf(pendingText) >= 0 && pendingState.busy !== "true") {
+    fail(user + " pending status was not busy");
   }
   await page.locator(".tutor-cite", { hasText: "Field notes · study · Insulation resistance · p. 4" }).waitFor({ timeout: 15000 });
   const xss = await page.locator(".tutor-msg.is-bot .tutor-md").evaluate(function (el) {
@@ -504,6 +531,130 @@ async function askAndRead(page, user) {
   if (!stored || stored.indexOf("Check the feeder") < 0 || stored.indexOf(QUESTION) < 0) fail(user + " chat was not stored");
 }
 
+async function shotTutorLayouts(page, tag) {
+  await page.evaluate(function () {
+    var line = "Set up an insulation-resistance test by isolating the feeder and discharging stored energy before the leads go on. ";
+    var messages = [];
+    for (var i = 0; i < 16; i++) {
+      messages.push({
+        role: i % 2 ? "assistant" : "user",
+        content: "Turn " + (i + 1) + ". " + line.repeat(5),
+        at: Date.now() + i
+      });
+    }
+    localStorage.setItem("neta_tutor_chat_v1:angelo", JSON.stringify({ v: 1, messages: messages }));
+    location.hash = "#/drills";
+  });
+  await page.locator("text=Practice").first().waitFor();
+  await page.evaluate(function () { location.hash = "#/tutor"; });
+  await page.locator(".tutor-thread .tutor-msg").nth(12).waitFor();
+  await page.evaluate(function () { window.scrollTo(0, 0); });
+  const thread = await page.locator(".tutor-thread").evaluate(function (el) {
+    var style = getComputedStyle(el);
+    var first = el.querySelector(".tutor-msg");
+    var footer = document.querySelector(".site-footer").getBoundingClientRect();
+    var compose = document.querySelector(".tutor-compose").getBoundingClientRect();
+    return {
+      height: Math.round(el.getBoundingClientRect().height),
+      scrolls: el.scrollHeight > el.clientHeight + 4,
+      opacity: first ? parseFloat(getComputedStyle(first).opacity) : 1,
+      mask: style.maskImage || style.webkitMaskImage || "",
+      composeTop: compose.top,
+      composeBottom: compose.bottom,
+      footerTop: footer.top,
+      innerHeight: window.innerHeight
+    };
+  });
+  console.log(tag + " thread height " + thread.height + "px");
+  if (!thread.scrolls) fail(tag + " thread does not scroll");
+  if (!(thread.opacity < 0.95)) fail(tag + " older opacity " + thread.opacity);
+  if (!thread.mask || thread.mask === "none") fail(tag + " thread fade missing");
+  if (thread.composeTop < 0 || thread.composeBottom > thread.innerHeight + 2) {
+    fail(tag + " composer not in the first screen " + JSON.stringify(thread));
+  }
+  if (thread.footerTop < thread.innerHeight - 2) fail(tag + " footer shares the first screen " + thread.footerTop);
+  var threadMin = tag.indexOf("390x844") >= 0 ? 480 : 380;
+  if (thread.height < threadMin) fail(tag + " thread height " + thread.height + " < " + threadMin);
+  await layout(page, tag + " long thread");
+  await shot(page, "tutor-thread-" + tag);
+
+  await page.evaluate(function () {
+    var messages = [{
+      role: "assistant",
+      content: "Markdown fallback.",
+      summary: "**Pattern 1: Math setups (2 of 6).** The misses share two setups.",
+      breakdown: [{
+        qid: "ir-001",
+        title: "PI cutoff — you said 100 MΩ, answer 5000 MΩ",
+        where: "ANSI/NETA ATS insulation table.",
+        why: "The limit is the higher value.",
+        wrongFrom: "100 MΩ is a common cable rule of thumb.",
+        memoryHook: "Read the row, then the column.",
+        eli5: "Think of it like a fence. The book says how tall the fence has to be."
+      }],
+      studyNext: "1. Open the insulation table.",
+      quickDrill: "What is the cutoff? *5000 MΩ*",
+      citations: [{ book: "NFPA 70E", edition: "2024", section: "Table 130.4(E)(a)", page: "" }]
+    }];
+    localStorage.setItem("neta_tutor_chat_v1:angelo", JSON.stringify({ v: 1, messages: messages }));
+    location.hash = "#/drills";
+  });
+  await page.locator("text=Practice").first().waitFor();
+  await page.evaluate(function () { location.hash = "#/tutor"; });
+  await page.locator(".tutor-miss-toggle").click();
+  await page.locator(".tutor-tab", { hasText: "ELI5" }).click();
+  await page.locator(".tutor-tabpanel", { hasText: "fence" }).waitFor();
+  await page.locator(".tutor-thread").evaluate(function (el) {
+    var summary = el.querySelector(".tutor-summary");
+    el.scrollTop = summary ? Math.max(0, summary.offsetTop - 4) : 0;
+    el.classList.remove("is-pinned");
+  });
+  const expanded = await page.locator(".tutor-miss-toggle").getAttribute("aria-expanded");
+  const selected = await page.locator(".tutor-tab", { hasText: "ELI5" }).getAttribute("aria-selected");
+  if (expanded !== "true") fail(tag + " miss row aria-expanded " + expanded);
+  if (selected !== "true") fail(tag + " ELI5 tab not selected");
+  await shot(page, "tutor-breakdown-" + tag);
+
+  const drafted = await page.evaluate(async function () {
+    const session = crypto.randomUUID();
+    const res = await fetch("/api/tutor/ask", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        type: "neta_tutor_miss_draft",
+        session: session,
+        misses: [{
+          qid: "ir-001",
+          stem: "A feeder insulation-resistance test is set up how?",
+          picked: "Leave it energized",
+          correct: "Isolate and discharge",
+          topic: "Insulation Resistance"
+        }]
+      })
+    });
+    const body = await res.json();
+    sessionStorage.setItem("netanerd-result-v1", JSON.stringify({
+      mode: "practice",
+      reason: "complete",
+      tutorSession: session,
+      rows: [{ id: "ir-001", choice: 0, correct: false, answered: true }],
+      correct: 0,
+      total: 1,
+      seconds: 20,
+      at: Date.now()
+    }));
+    return { status: res.status, jobId: body.jobId || "", session: session };
+  });
+  if (drafted.status !== 200 || !drafted.jobId) fail(tag + " prefire " + JSON.stringify(drafted));
+  await page.evaluate(function () { location.hash = "#/results"; });
+  await page.locator("h1", { hasText: "Score" }).waitFor();
+  await page.locator("[data-tutor=drafts] .tutor-miss-toggle").waitFor({ timeout: 15000 });
+  await page.locator("[data-tutor=drafts]").scrollIntoViewIfNeeded();
+  await shot(page, "tutor-results-drafts-" + tag);
+  await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
+}
+
 async function runViewport(browser, spec) {
   const context = await browser.newContext({ viewport: { width: spec.width, height: spec.height }, deviceScaleFactor: 1 });
   const page = await context.newPage();
@@ -519,6 +670,7 @@ async function runViewport(browser, spec) {
   await page.goto(base + "#/", { waitUntil: "domcontentloaded" });
   await page.locator("h1", { hasText: "Field desk" }).waitFor();
   await assertNoHints(page, tag + " signed out");
+  await shot(page, "stealth-signed-out-" + tag);
   const nav = await page.locator(".site-nav a:visible").count();
   if (nav !== 5) fail(tag + " signed-out nav " + nav);
   await assertPrivateRedirect(page, "#/tutor");
@@ -536,13 +688,14 @@ async function runViewport(browser, spec) {
 
   await signIn(page, "angelo", spec.width <= 640);
   await askAndRead(page, "angelo");
-  await page.locator(".tutor-msg.is-bot").scrollIntoViewIfNeeded();
+  await page.evaluate(function () { window.scrollTo(0, 0); });
   await layout(page, tag + " tutor");
   await shot(page, "tutor-chat-" + tag);
   await page.locator('[data-tutor="new"]').click();
   await page.locator(".tutor-empty").waitFor();
   const cleared = await page.evaluate(function () { return localStorage.getItem("neta_tutor_chat_v1:angelo"); });
   if (cleared) fail(tag + " new chat left storage");
+  await shotTutorLayouts(page, tag);
   await signOut(page);
   await assertNoHints(page, tag + " after sign-out");
   await assertPrivateRedirect(page, "#/tutor");

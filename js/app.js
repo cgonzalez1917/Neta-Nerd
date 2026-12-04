@@ -320,9 +320,28 @@
     var text = "Review my newest missed questions and spot patterns. What should I study next?\n\n" + lines.join("\n");
     return text.length > 2000 ? text.slice(0, 2000) : text;
   }
+  function missesFromResult(result) {
+    return ((result && result.rows) || []).filter(function (row) {
+      return row && !row.correct && row.choice != null;
+    }).map(function (row) {
+      var q = state.bank && state.bank.byId[row.id];
+      return {
+        qid: row.id,
+        stem: q ? q.question : row.id,
+        picked: q ? answerText(q, row.choice) : "",
+        correct: q ? ((q.choices && q.choices[q.answer]) || "") : "",
+        topic: q ? topicTitle(q.topic) : ""
+      };
+    });
+  }
   function openTutorForQuiz(result) {
     if (!authUser()) return;
-    state.tutorAutoAsk = quizReviewPrompt(result);
+    state.tutorAutoAsk = "";
+    state.tutorReview = {
+      session: (result && result.tutorSession) || "",
+      misses: missesFromResult(result),
+      mode: (result && result.mode) || "quiz"
+    };
     var go = function () {
       if (parseHash() === "/tutor") render();
       else location.hash = "#/tutor";
@@ -807,7 +826,8 @@
       reviewFilter: "all",
       sectionOpen: true,
       hideClock: false,
-      hideCount: false
+      hideCount: false,
+      tutorSession: (window.NetaTutorReview && window.NetaTutorReview.acceptPrefire(authUser())) ? draftSessionNew() : ""
     };
     state.examDialog = null;
     saveMockSession(session);
@@ -883,8 +903,10 @@
     };
     var history = [result].concat(mockHistory()).slice(0, 8);
     saveMockHistory(history);
-    try { sessionStorage.setItem(MOCK_RESULT, JSON.stringify(result)); } catch (e) {}
     publishQuiz(result, rows);
+    result.tutorSession = session.tutorSession || "";
+    try { sessionStorage.setItem(MOCK_RESULT, JSON.stringify(result)); } catch (e) {}
+    queueSessionMisses(session, rows);
     state.examDialog = null;
     clearMockSession();
     location.hash = "#/mock/results";
@@ -919,6 +941,7 @@
       startedAt: Date.now(),
       endsAt: mode === "timed" ? Date.now() + seconds * 1000 : null,
       focus: opts && opts.focus ? opts.focus : null,
+      tutorSession: (window.NetaTutorReview && window.NetaTutorReview.acceptPrefire(authUser())) ? draftSessionNew() : "",
       filters: JSON.parse(JSON.stringify(state.filters)),
       settings: {
         levels: state.filters.levels.slice(),
@@ -971,8 +994,10 @@
     var p = progress();
     p.sessions = [{ mode: result.mode, correct: correct, total: result.total, at: result.at, seconds: result.seconds }].concat(p.sessions || []).slice(0, 8);
     saveProgress(p);
-    try { sessionStorage.setItem("netanerd-result-v1", JSON.stringify(result)); } catch (e) {}
     publishQuiz(result, rows);
+    result.tutorSession = session.tutorSession || "";
+    try { sessionStorage.setItem("netanerd-result-v1", JSON.stringify(result)); } catch (e) {}
+    queueSessionMisses(session, rows);
     clearSession(session);
     location.hash = "#/results";
     state._finishing = false;
@@ -1656,10 +1681,331 @@
     if (typeof window.NetaTutorMd.scrub === "function") window.NetaTutorMd.scrub(node);
   }
 
+  var DRAFT_STORE = "neta_tutor_drafts_v1";
+  var draftQueue = [];
+  var draftTimer = null;
+  var draftSending = false;
+
+  function draftSessionNew() {
+    if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    var text = "s";
+    for (var i = 0; i < 20; i++) text += Math.floor(Math.random() * 16).toString(16);
+    return text;
+  }
+  function readDraftIndex() {
+    var raw = null;
+    try { raw = JSON.parse(sessionStorage.getItem(DRAFT_STORE) || "null"); }
+    catch (e) { raw = null; }
+    if (!raw || typeof raw !== "object") raw = {};
+    if (!raw.sessions || typeof raw.sessions !== "object") raw.sessions = {};
+    if (!raw.qids || typeof raw.qids !== "object") raw.qids = {};
+    return raw;
+  }
+  function writeDraftIndex(index) {
+    try { sessionStorage.setItem(DRAFT_STORE, JSON.stringify(index)); }
+    catch (e) { /* private mode */ }
+  }
+  function rememberDraft(session, qid, row) {
+    if (!session || !qid || !row) return;
+    var index = readDraftIndex();
+    if (!index.sessions[session]) index.sessions[session] = {};
+    index.sessions[session][qid] = { status: row.status || "pending", jobId: row.jobId || "" };
+    index.qids[qid] = { session: session, status: row.status || "pending", jobId: row.jobId || "" };
+    writeDraftIndex(index);
+  }
+  function knownDraft(qid, session) {
+    var index = readDraftIndex();
+    var row = session && index.sessions[session] ? index.sessions[session][qid] : null;
+    if (row && (row.status === "pending" || row.status === "done" || row.status === "queued")) return row;
+    return null;
+  }
+  function prefireOn() {
+    return !!(window.NetaTutorReview && window.NetaTutorReview.acceptPrefire(authUser()));
+  }
+  function sessionTutorId(session) {
+    if (!session || !prefireOn()) return "";
+    if (!session.tutorSession) {
+      session.tutorSession = draftSessionNew();
+      if (session.mode === "mock") saveMockSession(session);
+      else saveSession(session);
+    }
+    return session.tutorSession;
+  }
+  function missPayload(q, choice) {
+    return {
+      qid: q.id,
+      stem: String(q.question || "").slice(0, 500),
+      picked: String(answerText(q, choice)).slice(0, 200),
+      correct: String((q.choices && q.choices[q.answer]) || "").slice(0, 200),
+      topic: String(topicTitle(q.topic) || "").slice(0, 80)
+    };
+  }
+  function enqueueMissDraft(sessionId, miss) {
+    if (!prefireOn() || !sessionId || !miss || !miss.qid) return;
+    if (knownDraft(miss.qid, sessionId)) return;
+    if (draftQueue.some(function (row) { return row.session === sessionId && row.miss.qid === miss.qid; })) return;
+    rememberDraft(sessionId, miss.qid, { status: "queued", jobId: "" });
+    draftQueue.push({ session: sessionId, miss: miss });
+    var pending = draftQueue.filter(function (row) { return row.session === sessionId; }).length;
+    if (pending >= 3) flushDraftsNow();
+    else armDraftTimer();
+  }
+  function armDraftTimer() {
+    if (draftTimer) return;
+    draftTimer = setTimeout(function () {
+      draftTimer = null;
+      flushDraftsNow();
+    }, 4000);
+  }
+  function flushDraftsNow() {
+    if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
+    pumpDrafts();
+  }
+  function queueSessionMisses(session, rows) {
+    if (!prefireOn() || !session) return;
+    var id = sessionTutorId(session);
+    (rows || []).forEach(function (row) {
+      if (!row || row.correct || row.choice == null) return;
+      var q = state.bank && state.bank.byId[row.id];
+      if (!q) return;
+      enqueueMissDraft(id, missPayload(q, row.choice));
+    });
+    flushDraftsNow();
+  }
+  function pumpDrafts() {
+    if (!prefireOn()) { draftQueue = []; return; }
+    if (draftSending || !draftQueue.length) return;
+    var sessionId = draftQueue[0].session;
+    var batch = [];
+    var rest = [];
+    draftQueue.forEach(function (row) {
+      if (row.session === sessionId && batch.length < 3) batch.push(row);
+      else rest.push(row);
+    });
+    draftQueue = rest;
+    draftSending = true;
+    var payload = {
+      type: "neta_tutor_miss_draft",
+      session: sessionId,
+      misses: batch.map(function (row) { return row.miss; })
+    };
+    if (window.NetaAuth && typeof window.NetaAuth.progressSummary === "function") {
+      var summary = window.NetaAuth.progressSummary();
+      if (summary) payload.progress = summary;
+    }
+    fetch("/api/tutor/ask", {
+      method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (body) {
+        return { status: res.status, body: body && typeof body === "object" ? body : {} };
+      });
+    }).then(function (result) {
+      draftSending = false;
+      if (!prefireOn()) return;
+      if (result.status === 429 && result.body.error === "draft_inflight") {
+        draftQueue = batch.concat(draftQueue);
+        if (!draftTimer) {
+          draftTimer = setTimeout(function () { draftTimer = null; flushDraftsNow(); }, 4000);
+        }
+        return;
+      }
+      var drafts = Array.isArray(result.body.drafts) ? result.body.drafts : [];
+      drafts.forEach(function (row) {
+        if (row && row.qid) rememberDraft(sessionId, row.qid, row);
+      });
+      (result.body.accepted || []).forEach(function (qid) {
+        rememberDraft(sessionId, qid, { status: "pending", jobId: result.body.jobId || "" });
+      });
+      if (result.status !== 200) {
+        batch.forEach(function (row) { rememberDraft(sessionId, row.miss.qid, { status: "error", jobId: "" }); });
+      }
+      pumpDrafts();
+    }).catch(function () {
+      draftSending = false;
+      batch.forEach(function (row) { rememberDraft(sessionId, row.miss.qid, { status: "error", jobId: "" }); });
+    });
+  }
+  function localDraftRows(session, misses) {
+    var index = readDraftIndex();
+    var book = session && index.sessions[session] ? index.sessions[session] : {};
+    return (misses || []).map(function (miss) {
+      var row = book[miss.qid] || index.qids[miss.qid];
+      if (!row) return null;
+      return { qid: miss.qid, status: row.status, jobId: row.jobId || "" };
+    }).filter(Boolean);
+  }
+  function mergeDraftLists(server, local) {
+    var byId = {};
+    (local || []).forEach(function (row) { if (row && row.qid) byId[row.qid] = row; });
+    (server || []).forEach(function (row) { if (row && row.qid) byId[row.qid] = row; });
+    return Object.keys(byId).map(function (qid) { return byId[qid]; });
+  }
+  function mergeShown(show) {
+    var summary = [];
+    var breakdown = [];
+    var studyNext = "";
+    var quickDrill = "";
+    var citations = [];
+    var answers = [];
+    var drafting = [];
+    (show || []).forEach(function (row) {
+      var draft = row.draft || {};
+      var miss = row.miss || {};
+      if (draft.status !== "done") {
+        if (miss.qid) drafting.push(miss.qid);
+        return;
+      }
+      if (draft.summary) summary.push(draft.summary);
+      var items = Array.isArray(draft.breakdown) ? draft.breakdown : [];
+      items.forEach(function (item) {
+        if (!item || (item.qid && miss.qid && item.qid !== miss.qid)) return;
+        breakdown.push(item);
+      });
+      if (!items.length && draft.answer) answers.push(draft.answer);
+      if (draft.studyNext) studyNext = draft.studyNext;
+      if (draft.quickDrill) quickDrill = draft.quickDrill;
+      (draft.citations || []).forEach(function (cite) {
+        var stored = citeForStore(cite);
+        if (stored) citations.push(stored);
+      });
+    });
+    return {
+      summary: summary.join("\n\n"),
+      breakdown: breakdown,
+      studyNext: studyNext,
+      quickDrill: quickDrill,
+      citations: citations,
+      content: answers.join("\n\n"),
+      drafting: drafting
+    };
+  }
+  function wireTutorReview(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll(".tutor-miss-toggle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") === "true";
+        var panel = document.getElementById(btn.getAttribute("aria-controls"));
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        if (panel) panel.hidden = open;
+      });
+    });
+    root.querySelectorAll("[role=tablist]").forEach(function (list) {
+      var tabs = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
+      function select(index) {
+        tabs.forEach(function (tab, i) {
+          var on = i === index;
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+          tab.tabIndex = on ? 0 : -1;
+          var panel = document.getElementById(tab.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !on;
+        });
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener("click", function () { select(i); });
+      });
+      list.addEventListener("keydown", function (ev) {
+        var current = tabs.indexOf(document.activeElement);
+        if (current < 0) return;
+        var next = current;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") next = (current + 1) % tabs.length;
+        else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") next = (current - 1 + tabs.length) % tabs.length;
+        else if (ev.key === "Home") next = 0;
+        else if (ev.key === "End") next = tabs.length - 1;
+        else return;
+        ev.preventDefault();
+        select(next);
+        tabs[next].focus();
+      });
+    });
+  }
+  function fillReviewNode(node, message) {
+    if (!node || !window.NetaTutorReview) return;
+    node.innerHTML = window.NetaTutorReview.renderAnswerHtml(message, function (text) {
+      return window.NetaTutorMd && window.NetaTutorMd.render ? window.NetaTutorMd.render(text) : "";
+    });
+    if (window.NetaTutorMd && window.NetaTutorMd.scrub) {
+      node.querySelectorAll(".tutor-md").forEach(function (el) { window.NetaTutorMd.scrub(el); });
+    }
+    wireTutorReview(node);
+  }
+  function stopDraftWatch() {
+    state.draftWatch = (state.draftWatch || 0) + 1;
+    if (state.draftPoll) {
+      clearTimeout(state.draftPoll);
+      state.draftPoll = null;
+    }
+  }
+  function mountTutorDrafts(result) {
+    if (!prefireOn() || !result || !result.tutorSession) return;
+    var misses = (result.rows || []).filter(function (row) { return row && !row.correct && row.choice != null; });
+    if (!misses.length) return;
+    var box = h("div", { class: "panel tutor-drafts", "data-tutor": "drafts", style: "margin-top:14px" },
+      h("h2", {}, "Tutor drafts"),
+      h("div", { "data-tutor": "draft-body" }, h("p", { class: "tutor-drafting" }, "drafting…"))
+    );
+    app.append(box);
+    var token = state.draftWatch || 0;
+    var session = result.tutorSession;
+    function paint(drafts) {
+      var body = box.querySelector("[data-tutor=draft-body]");
+      if (!body || token !== state.draftWatch) return;
+      body.replaceChildren();
+      var byId = {};
+      (drafts || []).forEach(function (row) { if (row && row.qid) byId[row.qid] = row; });
+      var waiting = false;
+      misses.forEach(function (row) {
+        var draft = byId[row.id];
+        if (draft && draft.status === "done" && Array.isArray(draft.breakdown) && draft.breakdown.length) {
+          var node = h("div", { class: "tutor-answer" });
+          var items = draft.breakdown.filter(function (item) { return !item.qid || item.qid === row.id; });
+          fillReviewNode(node, {
+            who: authUser() === "angelo" ? "Field tech" : "Tutor",
+            summary: draft.summary || "",
+            breakdown: items.length ? items : draft.breakdown,
+            studyNext: draft.studyNext || "",
+            quickDrill: draft.quickDrill || "",
+            citations: draft.citations || [],
+            content: draft.answer || ""
+          });
+          body.append(node);
+        } else if (draft && draft.status === "done" && draft.answer) {
+          var md = h("div", { class: "tutor-md" });
+          fillTutorMarkdown(md, draft.answer);
+          body.append(md);
+        } else {
+          waiting = true;
+          body.append(h("p", { class: "tutor-drafting", "data-qid": row.id }, (row.id || "Miss") + " — drafting…"));
+        }
+      });
+      return waiting;
+    }
+    function poll() {
+      if (token !== state.draftWatch) return;
+      fetch("/api/tutor/drafts?session=" + encodeURIComponent(session), {
+        credentials: "same-origin",
+        cache: "no-store"
+      }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (body) {
+        if (token !== state.draftWatch) return;
+        var drafts = body && Array.isArray(body.drafts) ? body.drafts : [];
+        drafts.forEach(function (row) { if (row && row.qid) rememberDraft(session, row.qid, row); });
+        if (paint(drafts)) state.draftPoll = setTimeout(poll, TUTOR_POLL_MS);
+      }).catch(function () {
+        if (token !== state.draftWatch) return;
+        state.draftPoll = setTimeout(poll, TUTOR_POLL_MS);
+      });
+    }
+    poll();
+  }
+
   function renderTutor() {
     var user = authUser();
     if (!user) {
       state.tutorAutoAsk = "";
+      state.tutorReview = null;
       return;
     }
     document.title = "Tutor · Neta Nerd";
@@ -1669,48 +2015,95 @@
       "aria-label": "Study question",
       placeholder: "Ask a study question",
       maxlength: "2000",
-      rows: "3"
+      rows: "1"
     });
+    function growBox() {
+      box.style.height = "auto";
+      var next = Math.min(box.scrollHeight, 140);
+      box.style.height = Math.max(next, 24) + "px";
+    }
     if (state.tutorDraft) box.value = state.tutorDraft;
-    box.addEventListener("input", function () { state.tutorDraft = box.value; });
+    box.addEventListener("input", function () { state.tutorDraft = box.value; growBox(); });
     var status = h("p", { class: "tutor-status", "data-tutor": "status", "aria-live": "polite" });
+    var thinking = h("div", { class: "tutor-thinking", "data-tutor": "thinking", hidden: true, "aria-hidden": "true" },
+      h("i"), h("i"), h("i")
+    );
     var retry = h("button", { type: "button", class: "btn", "data-tutor": "retry" }, "Retry");
     retry.hidden = true;
-    var askBtn = h("button", { type: "button", class: "btn primary", "data-tutor": "ask" }, "Ask");
-    var reviewMisses = h("button", { type: "button", class: "btn", "data-tutor": "review-misses" }, "Review my misses");
-    var log = h("div", { class: "tutor-log", "data-tutor": "log", "aria-label": "Tutor chat" });
+    var askBtn = h("button", { type: "button", class: "tutor-send", "data-tutor": "ask", "aria-label": "Send" }, "Send");
+    var reviewMisses = h("button", {
+      type: "button",
+      class: "btn small tutor-head-btn",
+      "data-tutor": "review-misses",
+      "aria-label": "Review my misses"
+    }, h("span", { class: "tutor-btn-full" }, "Review my misses"), h("span", { class: "tutor-btn-short" }, "Misses"));
+    var log = h("div", { class: "tutor-thread", "data-tutor": "log", role: "log", "aria-label": "Tutor chat" });
 
     function setStatus(text, mode) {
       status.textContent = text || "";
       status.classList.toggle("is-pending", mode === "pending");
       status.classList.toggle("is-warn", mode === "warn");
       status.setAttribute("aria-busy", mode === "pending" ? "true" : "false");
+      thinking.hidden = mode !== "pending";
       retry.hidden = mode !== "retry";
     }
 
-    function messageEl(row) {
+    function messageEl(row, index, total) {
       var mine = row.role === "user";
-      var who = mine ? personName(user) : (user === "angelo" ? "Field tech" : "Tutor");
-      var body = h("div", { class: mine ? "tutor-body" : "tutor-md" });
-      if (mine) body.textContent = row.content;
-      else fillTutorMarkdown(body, row.content);
-      var cites = !mine && Array.isArray(row.citations) ? row.citations.map(citeChipText).filter(Boolean) : [];
-      return h("article", { class: "tutor-msg is-" + (mine ? "user" : "bot") },
-        h("p", { class: "tutor-who" }, who),
+      var older = index < total - 3;
+      var cls = "tutor-msg is-" + (mine ? "user" : "bot") + (older ? " is-older" : "");
+      if (mine) return h("article", { class: cls }, h("div", { class: "tutor-body" }, row.content));
+      var structured = Array.isArray(row.breakdown) && row.breakdown.length;
+      var body = h("div", { class: structured ? "tutor-answer" : "tutor-md" });
+      if (structured) {
+        fillReviewNode(body, {
+          who: user === "angelo" ? "Field tech" : "Tutor",
+          summary: row.summary || "",
+          breakdown: row.breakdown,
+          studyNext: row.studyNext || "",
+          quickDrill: row.quickDrill || "",
+          citations: row.citations || [],
+          content: row.content || "",
+          drafting: row.drafting || []
+        });
+      } else fillTutorMarkdown(body, row.content);
+      var cites = !structured && Array.isArray(row.citations) ? row.citations.map(citeChipText).filter(Boolean) : [];
+      return h("article", { class: cls },
         body,
         cites.length ? h("ul", { class: "tutor-cites" }, cites.map(function (text) {
           return h("li", { class: "tutor-cite" }, text);
-        })) : null
+        })) : null,
+        !structured && row.drafting && row.drafting.length ? h("p", { class: "tutor-drafting" }, "drafting…") : null
       );
+    }
+
+    function pinThread() {
+      var overflows = log.scrollHeight > log.clientHeight + 4;
+      log.classList.toggle("is-overflow", overflows);
+      log.scrollTop = log.scrollHeight;
+      log.classList.toggle("is-pinned", !overflows || log.scrollHeight - log.scrollTop - log.clientHeight < 48);
     }
 
     function paintLog() {
       log.replaceChildren();
       if (!messages.length) {
         log.append(h("p", { class: "meta tutor-empty" }, "No questions in this chat yet."));
-        return;
+        log.append(h("div", { class: "prompt-list" }, TUTOR_PROMPTS.map(function (prompt) {
+          return h("button", {
+            type: "button",
+            class: "prompt",
+            onclick: function () {
+              state.tutorDraft = prompt;
+              box.value = prompt;
+              growBox();
+              box.focus();
+            }
+          }, prompt);
+        })));
+      } else {
+        messages.forEach(function (row, index) { log.append(messageEl(row, index, messages.length)); });
       }
-      messages.forEach(function (row) { log.append(messageEl(row)); });
+      pinThread();
     }
 
     function readJsonResponse(res) {
@@ -1719,10 +2112,19 @@
       });
     }
 
-    function finishAnswer(gen, answer, citations) {
+    function finishAnswer(gen, body) {
       if (gen !== state.tutorGen) return;
-      var stored = (citations || []).map(citeForStore).filter(Boolean);
-      messages.push({ role: "assistant", content: String(answer || ""), citations: stored, at: Date.now() });
+      var stored = ((body && body.citations) || []).map(citeForStore).filter(Boolean);
+      messages.push({
+        role: "assistant",
+        content: String((body && body.answer) || ""),
+        citations: stored,
+        summary: (body && body.summary) || "",
+        breakdown: body && Array.isArray(body.breakdown) ? body.breakdown : [],
+        studyNext: (body && body.studyNext) || "",
+        quickDrill: (body && body.quickDrill) || "",
+        at: Date.now()
+      });
       saveTutorChat(user, messages);
       busy = false;
       askBtn.disabled = false; reviewMisses.disabled = false;
@@ -1738,7 +2140,7 @@
       }).then(readJsonResponse).then(function (result) {
         if (gen !== state.tutorGen) return;
         if (result.status === 200 && result.body.status === "done") {
-          finishAnswer(gen, result.body.answer || "", result.body.citations || []);
+          finishAnswer(gen, result.body);
           return;
         }
         if (result.status === 200 && result.body.status === "error") {
@@ -1816,6 +2218,7 @@
         saveTutorChat(user, messages);
         state.tutorDraft = "";
         box.value = "";
+        growBox();
         paintLog();
         watchJob(gen, result.body.jobId, Date.now());
       }).catch(function () {
@@ -1832,60 +2235,199 @@
       clearTutorChat(user);
       state.tutorDraft = "";
       state.tutorRetry = "";
+      state.tutorReview = null;
       box.value = "";
+      growBox();
       busy = false;
       askBtn.disabled = false; reviewMisses.disabled = false;
       setStatus("", "plain");
       paintLog();
     }
 
+    function promptLines(list) {
+      return list.map(function (miss, i) {
+        return (i + 1) + ". " + miss.stem + " I answered \"" + (miss.picked || "No answer") + "\" and the correct answer was \"" + (miss.correct || "") + "\" (" + (miss.topic || "general") + ").";
+      }).join("\n");
+    }
+
+    function showReuse(userText, misses, session, drafts) {
+      messages.push({ role: "user", content: userText, at: Date.now() });
+      var plan = window.NetaTutorReview.planReview(misses, drafts);
+      var merged = mergeShown(plan.show);
+      messages.push({
+        role: "assistant",
+        content: merged.content || (merged.drafting.length ? "drafting…" : ""),
+        summary: merged.summary,
+        breakdown: merged.breakdown,
+        studyNext: merged.studyNext,
+        quickDrill: merged.quickDrill,
+        citations: merged.citations,
+        drafting: merged.drafting,
+        at: Date.now()
+      });
+      saveTutorChat(user, messages);
+      paintLog();
+      if (!merged.drafting.length || !session) return;
+      var token = state.draftWatch || 0;
+      var index = messages.length - 1;
+      function tick() {
+        if (token !== state.draftWatch) return;
+        fetch("/api/tutor/drafts?session=" + encodeURIComponent(session), {
+          credentials: "same-origin",
+          cache: "no-store"
+        }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (body) {
+          if (token !== state.draftWatch || !messages[index]) return;
+          var rows = body && Array.isArray(body.drafts) ? body.drafts : [];
+          rows.forEach(function (row) { if (row && row.qid) rememberDraft(session, row.qid, row); });
+          var next = mergeShown(window.NetaTutorReview.planReview(misses, mergeDraftLists(rows, localDraftRows(session, misses))).show);
+          messages[index].content = next.content || (next.drafting.length ? "drafting…" : "");
+          messages[index].summary = next.summary;
+          messages[index].breakdown = next.breakdown;
+          messages[index].studyNext = next.studyNext;
+          messages[index].quickDrill = next.quickDrill;
+          messages[index].citations = next.citations;
+          messages[index].drafting = next.drafting;
+          saveTutorChat(user, messages);
+          paintLog();
+          if (next.drafting.length) state.draftPoll = setTimeout(tick, TUTOR_POLL_MS);
+        }).catch(function () {
+          if (token !== state.draftWatch) return;
+          state.draftPoll = setTimeout(tick, TUTOR_POLL_MS);
+        });
+      }
+      tick();
+    }
+
+    function beginReview(review) {
+      var misses = review.misses || [];
+      function go(serverDrafts) {
+        var drafts = mergeDraftLists(serverDrafts, localDraftRows(review.session, misses));
+        var plan = window.NetaTutorReview.planReview(misses, drafts);
+        if (plan.show.length && !plan.ask.length) {
+          showReuse(review.lead || ("Review the questions I missed on this " + (review.mode || "quiz") + "."), misses, review.session, drafts);
+          return;
+        }
+        if (!plan.ask.length) {
+          sendQuestion("I just finished a " + (review.mode || "quiz") + " and did not miss a question. Look at my recent quizzes and weak topics and tell me what to study next.");
+          return;
+        }
+        var text = "Review the questions I missed on this " + (review.mode || "quiz") + " that are not already drafted and spot patterns. What should I study next?\n\n" + promptLines(plan.ask);
+        sendQuestion(text.length > 2000 ? text.slice(0, 2000) : text);
+      }
+      if (!review.session) { go([]); return; }
+      fetch("/api/tutor/drafts?session=" + encodeURIComponent(review.session), {
+        credentials: "same-origin",
+        cache: "no-store"
+      }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (body) {
+        var rows = body && Array.isArray(body.drafts) ? body.drafts : [];
+        rows.forEach(function (row) { if (row && row.qid) rememberDraft(review.session, row.qid, row); });
+        go(rows);
+      }).catch(function () { go([]); });
+    }
+
+    function reviewMissesNow() {
+      var rows = [];
+      if (window.NetaAuth && typeof window.NetaAuth.cloudProgress === "function") {
+        var cloud = window.NetaAuth.cloudProgress() || {};
+        rows = (cloud.missed || []).filter(function (row) { return row && row.questionId && !row.resolved; });
+        rows.sort(function (a, b) { return (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0); });
+      }
+      rows = rows.slice(0, 6);
+      if (!rows.length) {
+        sendQuestion(missesReviewPrompt());
+        return;
+      }
+      var index = readDraftIndex();
+      var drafted = [];
+      var fresh = [];
+      rows.forEach(function (row) {
+        var known = index.qids[row.questionId];
+        var miss = {
+          qid: row.questionId,
+          stem: row.question || row.questionId,
+          picked: row.userAnswer || "No answer",
+          correct: row.correctAnswer || "",
+          topic: row.topic || "general"
+        };
+        if (known && (known.status === "pending" || known.status === "done" || known.status === "queued")) drafted.push(miss);
+        else fresh.push(miss);
+      });
+      if (drafted.length && !fresh.length) {
+        var session = "";
+        drafted.forEach(function (miss) {
+          var known = index.qids[miss.qid];
+          if (known && known.session) session = known.session;
+        });
+        if (!session) {
+          sendQuestion(missesReviewPrompt());
+          return;
+        }
+        beginReview({
+          session: session,
+          misses: drafted,
+          mode: "practice",
+          lead: "Review my newest missed questions and spot patterns. What should I study next?"
+        });
+        return;
+      }
+      if (fresh.length) {
+        var text = "Review my newest missed questions and spot patterns. What should I study next?\n\n" + promptLines(fresh);
+        sendQuestion(text.length > 2000 ? text.slice(0, 2000) : text);
+        return;
+      }
+      sendQuestion(missesReviewPrompt());
+    }
+
+    log.addEventListener("scroll", function () {
+      var overflows = log.scrollHeight > log.clientHeight + 4;
+      var gap = log.scrollHeight - log.scrollTop - log.clientHeight;
+      log.classList.toggle("is-overflow", overflows);
+      log.classList.toggle("is-pinned", !overflows || gap < 48);
+    });
+    box.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) {
+        ev.preventDefault();
+        sendQuestion(box.value);
+      }
+    });
     askBtn.addEventListener("click", function () { sendQuestion(box.value); });
-    reviewMisses.addEventListener("click", function () { sendQuestion(missesReviewPrompt()); });
+    reviewMisses.addEventListener("click", reviewMissesNow);
     retry.addEventListener("click", function () { sendQuestion(state.tutorRetry || box.value); });
     paintLog();
+    growBox();
     setStatus("", "plain");
+    var review = state.tutorReview || null;
+    state.tutorReview = null;
     var autoAsk = state.tutorAutoAsk || "";
     state.tutorAutoAsk = "";
-    if (autoAsk) sendQuestion(autoAsk);
+    if (review) beginReview(review);
+    else if (autoAsk) sendQuestion(autoAsk);
 
     app.append(
       h("div", { class: "tutor-shell is-" + user },
         h("div", { class: "tutor-head" },
-          h("div", {},
-            h("p", { class: "kicker" }, "Tutor"),
-            h("h1", {}, "Study tutor")
-          ),
-          h("button", { type: "button", class: "btn ghost small", "data-tutor": "new", onclick: newChat }, "New chat")
-        ),
-        h("p", { class: "lede" }, "Part 2 of the study desk for " + personName(user) + ". Ask a question. The reply is a study aid."),
-        h("div", { class: "actions tutor-quick" }, reviewMisses),
-        status,
-        log,
-        h("div", { class: "panel study-aid" },
-          h("h2", {}, "Check the book"),
-          h("p", {}, "Study aid only. Verify every value in your own NEC 2023, ANSI/NETA ATS, ANSI/NETA MTS, and NFPA 70E book before you use it in the field.")
-        ),
-        h("div", { class: "panel", style: "margin-top:14px" },
-          h("h2", {}, "Starter prompts"),
-          h("div", { class: "prompt-list" }, TUTOR_PROMPTS.map(function (prompt) {
-            return h("button", {
+          h("h1", {}, "Study tutor"),
+          h("p", { class: "tutor-part" }, "Part 2 of the study desk for " + personName(user) + "."),
+          h("div", { class: "actions tutor-quick" },
+            reviewMisses,
+            h("button", {
               type: "button",
-              class: "prompt",
-              onclick: function () {
-                state.tutorDraft = prompt;
-                box.value = prompt;
-                box.focus();
-              }
-            }, prompt);
-          }))
+              class: "btn ghost small tutor-head-btn",
+              "data-tutor": "new",
+              "aria-label": "New chat",
+              onclick: newChat
+            }, h("span", { class: "tutor-btn-full" }, "New chat"), h("span", { class: "tutor-btn-short" }, "New"))
+          )
         ),
-        h("div", { class: "panel tutor-compose", style: "margin-top:14px" },
-          h("h2", {}, "Ask"),
-          box,
-          h("div", { class: "actions" }, askBtn, retry)
-        )
+        log,
+        thinking,
+        status,
+        h("div", { class: "tutor-compose" }, box, askBtn),
+        retry
       )
     );
+    pinThread();
+    growBox();
   }
 
   function renderProgress() {
@@ -2749,6 +3291,7 @@
         })) : null
       )
     );
+    mountTutorDrafts(result);
   }
 
   function renderRun() {
@@ -2775,6 +3318,7 @@
         recordAnswer(q.id, correct, pickedOriginal(item));
         item.recorded = true;
         trackOutcome(q, correct, pickedOriginal(item), session.mode);
+        if (!correct) enqueueMissDraft(sessionTutorId(session), missPayload(q, pickedOriginal(item)));
       }
       persist();
     }
@@ -2942,6 +3486,7 @@
         }))
       )
     );
+    mountTutorDrafts(result);
   }
 
   function renderAbout() {
@@ -3088,8 +3633,13 @@
     if (state._timer) { clearInterval(state._timer); state._timer = null; }
     if (state._key) { document.removeEventListener("keydown", state._key); state._key = null; }
     stopTutorPoll();
+    stopDraftWatch();
     var path = parseHash();
-    if (holdPrivate(path)) return;
+    if (holdPrivate(path)) {
+      document.body.classList.remove("is-tutor");
+      return;
+    }
+    document.body.classList.toggle("is-tutor", path === "/tutor");
     if (path !== "/progress") state.progressConfirm = false;
     document.body.classList.toggle("exam-driver", path === "/mock/run" && !state.error);
     if (path !== "/mock/run") state.examDialog = null;

@@ -113,7 +113,65 @@ When the bot has an answer, it POSTs to `callbackUrl` (the JSON field, not a URL
 - Body: `{ "jobId": "<same id>", "answer": "markdown", "citations": [{ "book": "", "edition": "", "section": "", "page": "" }] }`
 - Or, on failure: `{ "jobId": "<same id>", "error": "short reason" }`
 
-`/api/tutor/callback` does not accept the session cookie. A missing or wrong bearer token is `401`. The browser then polls `GET /api/tutor/status?jobId=<id>` with the session cookie. One person cannot read the other's job (`403`).
+`answer` stays required. The fields in Callback schema v2 are optional and sit beside it. `/api/tutor/callback` does not accept the session cookie. A missing or wrong bearer token is `401`. The browser then polls `GET /api/tutor/status?jobId=<id>` with the session cookie. One person cannot read the other's job (`403`). A finished job returns `answer` and `citations`, plus `summary`, `breakdown`, `studyNext`, and `quickDrill` when the callback sent them.
+
+## Callback schema v2
+
+The callback still requires `answer` (markdown). The page renders `answer` the way it always has when `breakdown` is missing. When `breakdown` is present, the page shows `summary` on top, then one collapsed row per miss, then `studyNext` and `quickDrill`. Every markdown field is rendered with the same safe renderer as `answer` (`js/tutor-md.js`). Unknown keys are dropped. Strings are trimmed and cut to the cap. The route reads at most 220,000 characters, then applies the caps below.
+
+| Field | Cap |
+| --- | --- |
+| `answer` | 20,000 characters (required) |
+| `summary` | 2,500 characters |
+| `studyNext` | 2,500 characters |
+| `quickDrill` | 2,500 characters |
+| `breakdown` | 10 objects. Later objects are dropped. |
+| `breakdown[].qid` | 40 characters |
+| `breakdown[].title` | 180 characters |
+| `breakdown[].where`, `why`, `wrongFrom`, `memoryHook`, `eli5` | 2,000 characters each |
+
+An item with no title and no text fields is dropped. A missing title falls back to `qid`, then to `Missed question`.
+
+```json
+{
+  "jobId": "11111111-1111-4111-8111-111111111111",
+  "answer": "Markdown fallback if breakdown is absent.",
+  "citations": [{ "book": "NFPA 70E", "edition": "2024", "section": "Table 130.4(E)(a)", "page": "" }],
+  "summary": "Two patterns across the misses.",
+  "breakdown": [{
+    "qid": "ir-001",
+    "title": "PI cutoff — you said 100 MΩ, answer 5000 MΩ",
+    "where": "The table and section to open.",
+    "why": "Why the right answer is right.",
+    "wrongFrom": "Where the picked answer likely came from.",
+    "memoryHook": "A short phrase to remember.",
+    "eli5": "The same idea in plain words."
+  }],
+  "studyNext": "What to read next.",
+  "quickDrill": "One question to try, with the answer."
+}
+```
+
+`wrongFrom` is the tab labeled "Where your answer came from".
+
+## Miss drafts
+
+During a signed-in quiz the page quietly POSTs missed questions to `POST /api/tutor/ask` so a breakdown can be ready before Review with Tutor. Signed-out quizzes do not call it. The body is:
+
+```json
+{
+  "type": "neta_tutor_miss_draft",
+  "session": "quiz session id",
+  "misses": [{ "qid": "ir-001", "stem": "the stem", "picked": "their choice", "correct": "the right choice", "topic": "Insulation Resistance" }],
+  "progress": {}
+}
+```
+
+The webhook uses that same `type`. `buildWebhookPayload` still orders `type`, `jobId`, `user`, `callbackUrl`, `question`, `progress`, `history`, and `excerpts`, and keeps the 16,384-byte cap. `misses` is added after `excerpts` and is dropped first if the body must shrink. The question text also names each miss, so a later cap that only keeps the known keys still describes the miss.
+
+Drafts are stored in `TUTOR_JOBS`. The index key is `draft:<user>:<session>`. A second pending or done draft for the same user, session, and `qid` is skipped. Each quiz accepts at most 10 drafts. A user can have one in-flight draft batch; another batch is `429` with `{ "error": "draft_inflight" }` until the callback finishes. The callback uses schema v2, usually with one or more `breakdown` items.
+
+`GET /api/tutor/drafts?session=<id>` (session cookie) returns `{ "session", "drafts": [{ "qid", "jobId", "status", ...review fields when done }] }`. The results screen and Review with Tutor show a finished breakdown immediately and a "drafting…" line while it is pending. They ask only about misses that are not already pending or done.
 
 ## Library
 
