@@ -372,6 +372,7 @@
     if (!authUser()) return;
     if (!claimReview(button)) return;
     state.tutorAutoAsk = "";
+    reviewPickRows = result && Array.isArray(result.rows) ? result.rows.slice() : null;
     state.tutorReview = {
       session: (result && result.tutorSession) || "",
       misses: missesFromResult(result),
@@ -1731,6 +1732,7 @@
   var draftQueue = [];
   var draftTimer = null;
   var draftSending = false;
+  var reviewPickRows = null;
 
   function draftSessionNew() {
     if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
@@ -1934,7 +1936,8 @@
     root.querySelectorAll(".tutor-miss-toggle").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var open = btn.getAttribute("aria-expanded") === "true";
-        var panel = document.getElementById(btn.getAttribute("aria-controls"));
+        var miss = btn.closest(".tutor-miss");
+        var panel = miss ? miss.querySelector(".tutor-miss-panel") : null;
         btn.setAttribute("aria-expanded", open ? "false" : "true");
         if (panel) panel.hidden = open;
       });
@@ -1946,7 +1949,8 @@
           var on = i === index;
           tab.setAttribute("aria-selected", on ? "true" : "false");
           tab.tabIndex = on ? 0 : -1;
-          var panel = document.getElementById(tab.getAttribute("aria-controls"));
+          var host = tab.closest(".tutor-miss-panel");
+          var panel = host ? host.querySelector("#" + tab.getAttribute("aria-controls")) : null;
           if (panel) panel.hidden = !on;
         });
       }
@@ -1968,10 +1972,83 @@
       });
     });
   }
-  function fillReviewNode(node, message) {
+  function normChoice(text) {
+    return String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+  }
+  function choiceFromRow(q, row) {
+    if (Number.isInteger(row.choice) && row.choice >= 0 && row.choice < q.choices.length) return row.choice;
+    var raw = row.picked != null && row.picked !== "" ? row.picked : row.userAnswer;
+    var want = normChoice(raw);
+    if (!want || want === "No answer") return null;
+    for (var i = 0; i < q.choices.length; i++) {
+      if (normChoice(q.choices[i]) === want) return i;
+    }
+    return null;
+  }
+  function pickInList(q, qid, list) {
+    if (!Array.isArray(list)) return undefined;
+    for (var i = 0; i < list.length; i++) {
+      var row = list[i];
+      if (!row || (row.qid || row.id || row.questionId) !== qid) continue;
+      return choiceFromRow(q, row);
+    }
+    return undefined;
+  }
+  function storedQuizRows() {
+    var found = [];
+    ["netanerd-result-v1", "netanerd-mock-result-v1"].forEach(function (key) {
+      try {
+        var result = JSON.parse(sessionStorage.getItem(key) || "null");
+        if (result && Array.isArray(result.rows)) found.push({ at: Number(result.at) || 0, rows: result.rows });
+      } catch (e) {}
+    });
+    found.sort(function (a, b) { return b.at - a.at; });
+    var rows = [];
+    found.forEach(function (result) { rows = rows.concat(result.rows); });
+    return rows;
+  }
+  function cloudMissRows() {
+    if (!window.NetaAuth || typeof window.NetaAuth.cloudProgress !== "function") return [];
+    var cloud = null;
+    try { cloud = window.NetaAuth.cloudProgress(); }
+    catch (e) { cloud = null; }
+    return cloud && Array.isArray(cloud.missed) ? cloud.missed : [];
+  }
+  /* Stem and choices come from the question bank. The picked choice comes from this session's quiz result or the misses log. */
+  function reviewQuestion(qid, rows) {
+    var q = state.bank && state.bank.byId ? state.bank.byId[qid] : null;
+    if (!q || typeof q.question !== "string" || !q.question || !Array.isArray(q.choices) || !q.choices.length) return null;
+    var lists = [];
+    if (Array.isArray(rows)) lists.push(rows);
+    if (Array.isArray(reviewPickRows)) lists.push(reviewPickRows);
+    lists.push(storedQuizRows());
+    lists.push(cloudMissRows());
+    var picked = null;
+    for (var i = 0; i < lists.length; i++) {
+      var found = pickInList(q, qid, lists[i]);
+      if (found === undefined) continue;
+      picked = found;
+      break;
+    }
+    var image = null;
+    var src = questionImageSrc(q);
+    if (src) {
+      image = {
+        src: src,
+        alt: typeof q.image_alt === "string" ? q.image_alt : "",
+        credit: typeof q.image_credit === "string" ? q.image_credit : "",
+        width: q.image_width,
+        height: q.image_height
+      };
+    }
+    return { stem: q.question, choices: q.choices, answer: q.answer, picked: picked, image: image };
+  }
+  function fillReviewNode(node, message, rows) {
     if (!node || !window.NetaTutorReview) return;
     node.innerHTML = window.NetaTutorReview.renderAnswerHtml(message, function (text) {
       return window.NetaTutorMd && window.NetaTutorMd.render ? window.NetaTutorMd.render(text) : "";
+    }, function (qid) {
+      return reviewQuestion(qid, rows);
     });
     if (window.NetaTutorMd && window.NetaTutorMd.scrub) {
       node.querySelectorAll(".tutor-md").forEach(function (el) { window.NetaTutorMd.scrub(el); });
@@ -2016,7 +2093,7 @@
             quickDrill: draft.quickDrill || "",
             citations: draft.citations || [],
             content: draft.answer || ""
-          });
+          }, result.rows);
           body.append(node);
         } else if (draft && draft.status === "done" && draft.answer) {
           var md = h("div", { class: "tutor-md" });
@@ -2451,6 +2528,7 @@
       state.tutorDraft = "";
       state.tutorRetry = "";
       state.tutorReview = null;
+      reviewPickRows = null;
       box.value = "";
       growBox();
       busy = false;
@@ -2569,6 +2647,7 @@
         rows.sort(function (a, b) { return (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0); });
       }
       rows = rows.slice(0, 6);
+      reviewPickRows = rows.slice();
       if (!rows.length) {
         var emptyLead = missesReviewPrompt();
         var emptyKey = reviewKey(user, "", [], emptyLead);
