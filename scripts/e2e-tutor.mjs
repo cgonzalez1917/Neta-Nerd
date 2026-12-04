@@ -504,10 +504,11 @@ async function askAndRead(page, user) {
     return el.textContent.indexOf(text) >= 0 || el.textContent.indexOf("Answer ready") >= 0;
   }, pendingText, { timeout: 8000 }).then(function () { return true; }).catch(function () { return false; });
   if (!sawPending) fail(user + " status never showed " + pendingText);
-  const pendingNow = await page.locator('[data-tutor="status"]').innerText();
-  if (pendingNow.indexOf(pendingText) >= 0) {
-    const busy = await page.locator('[data-tutor="status"]').getAttribute("aria-busy");
-    if (busy !== "true") fail(user + " pending status was not busy");
+  const pendingState = await page.locator('[data-tutor="status"]').evaluate(function (el) {
+    return { text: el.textContent || "", busy: el.getAttribute("aria-busy") };
+  });
+  if (pendingState.text.indexOf(pendingText) >= 0 && pendingState.busy !== "true") {
+    fail(user + " pending status was not busy");
   }
   await page.locator(".tutor-cite", { hasText: "Field notes · study · Insulation resistance · p. 4" }).waitFor({ timeout: 15000 });
   const xss = await page.locator(".tutor-msg.is-bot .tutor-md").evaluate(function (el) {
@@ -547,23 +548,33 @@ async function shotTutorLayouts(page, tag) {
   await page.locator("text=Practice").first().waitFor();
   await page.evaluate(function () { location.hash = "#/tutor"; });
   await page.locator(".tutor-thread .tutor-msg").nth(12).waitFor();
+  await page.evaluate(function () { window.scrollTo(0, 0); });
   const thread = await page.locator(".tutor-thread").evaluate(function (el) {
     var style = getComputedStyle(el);
     var first = el.querySelector(".tutor-msg");
     var footer = document.querySelector(".site-footer").getBoundingClientRect();
+    var compose = document.querySelector(".tutor-compose").getBoundingClientRect();
     return {
+      height: Math.round(el.getBoundingClientRect().height),
       scrolls: el.scrollHeight > el.clientHeight + 4,
       opacity: first ? parseFloat(getComputedStyle(first).opacity) : 1,
       mask: style.maskImage || style.webkitMaskImage || "",
-      footerGap: Math.abs(footer.bottom - window.innerHeight),
-      pageSlack: document.documentElement.scrollHeight - document.documentElement.clientHeight
+      composeTop: compose.top,
+      composeBottom: compose.bottom,
+      footerTop: footer.top,
+      innerHeight: window.innerHeight
     };
   });
+  console.log(tag + " thread height " + thread.height + "px");
   if (!thread.scrolls) fail(tag + " thread does not scroll");
   if (!(thread.opacity < 0.95)) fail(tag + " older opacity " + thread.opacity);
   if (!thread.mask || thread.mask === "none") fail(tag + " thread fade missing");
-  if (thread.footerGap > 3) fail(tag + " footer gap " + thread.footerGap);
-  if (thread.pageSlack > 2) fail(tag + " tutor page grew " + thread.pageSlack);
+  if (thread.composeTop < 0 || thread.composeBottom > thread.innerHeight + 2) {
+    fail(tag + " composer not in the first screen " + JSON.stringify(thread));
+  }
+  if (thread.footerTop < thread.innerHeight - 2) fail(tag + " footer shares the first screen " + thread.footerTop);
+  var threadMin = tag.indexOf("390x844") >= 0 ? 480 : 380;
+  if (thread.height < threadMin) fail(tag + " thread height " + thread.height + " < " + threadMin);
   await layout(page, tag + " long thread");
   await shot(page, "tutor-thread-" + tag);
 
@@ -677,7 +688,7 @@ async function runViewport(browser, spec) {
 
   await signIn(page, "angelo", spec.width <= 640);
   await askAndRead(page, "angelo");
-  await page.locator(".tutor-msg.is-bot").scrollIntoViewIfNeeded();
+  await page.evaluate(function () { window.scrollTo(0, 0); });
   await layout(page, tag + " tutor");
   await shot(page, "tutor-chat-" + tag);
   await page.locator('[data-tutor="new"]').click();

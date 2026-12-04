@@ -2031,7 +2031,12 @@
     var retry = h("button", { type: "button", class: "btn", "data-tutor": "retry" }, "Retry");
     retry.hidden = true;
     var askBtn = h("button", { type: "button", class: "tutor-send", "data-tutor": "ask", "aria-label": "Send" }, "Send");
-    var reviewMisses = h("button", { type: "button", class: "btn", "data-tutor": "review-misses" }, "Review my misses");
+    var reviewMisses = h("button", {
+      type: "button",
+      class: "btn small tutor-head-btn",
+      "data-tutor": "review-misses",
+      "aria-label": "Review my misses"
+    }, h("span", { class: "tutor-btn-full" }, "Review my misses"), h("span", { class: "tutor-btn-short" }, "Misses"));
     var log = h("div", { class: "tutor-thread", "data-tutor": "log", role: "log", "aria-label": "Tutor chat" });
 
     function setStatus(text, mode) {
@@ -2401,14 +2406,17 @@
     app.append(
       h("div", { class: "tutor-shell is-" + user },
         h("div", { class: "tutor-head" },
-          h("div", {},
-            h("p", { class: "kicker" }, "Tutor"),
-            h("h1", {}, "Study tutor"),
-            h("p", { class: "lede" }, "Part 2 of the study desk for " + personName(user) + ".")
-          ),
+          h("h1", {}, "Study tutor"),
+          h("p", { class: "tutor-part" }, "Part 2 of the study desk for " + personName(user) + "."),
           h("div", { class: "actions tutor-quick" },
             reviewMisses,
-            h("button", { type: "button", class: "btn ghost small", "data-tutor": "new", onclick: newChat }, "New chat")
+            h("button", {
+              type: "button",
+              class: "btn ghost small tutor-head-btn",
+              "data-tutor": "new",
+              "aria-label": "New chat",
+              onclick: newChat
+            }, h("span", { class: "tutor-btn-full" }, "New chat"), h("span", { class: "tutor-btn-short" }, "New"))
           )
         ),
         log,

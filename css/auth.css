@@ -234,41 +234,61 @@ html:has(body.auth-open) { overflow: hidden; }
   font-size: 0.92rem;
 }
 .prompt:hover { border-color: var(--cyan); }
-body.is-tutor {
-  height: 100dvh;
-  max-height: 100dvh;
-  overflow: hidden;
-}
 body.is-tutor main#app {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding-top: 12px;
-  padding-bottom: 12px;
-  overflow: hidden;
+  display: block;
+  padding-top: 8px;
+  padding-bottom: 0;
 }
 .tutor-shell {
-  flex: 1 1 auto;
-  min-height: 0;
+  position: relative;
+  height: calc(100dvh - var(--header-stack, 112px) - 8px);
+  min-height: 360px;
   min-width: 0;
   width: min(820px, 100%);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .tutor-head {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  flex-wrap: nowrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
+  gap: 8px;
   flex: none;
+  min-width: 0;
 }
-.tutor-head > div { min-width: 0; }
-.tutor-head h1 { margin: 0; font-size: 1.45rem; }
-.tutor-head .lede { margin: 4px 0 0; font-size: 0.92rem; }
+.tutor-head h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.15;
+  min-width: 0;
+}
+.tutor-part {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.tutor-head .actions {
+  margin: 0;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.tutor-head .btn.small {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+.tutor-btn-short { display: none; }
 .tutor-thread {
   flex: 1 1 auto;
   min-height: 0;
@@ -451,7 +471,14 @@ body.is-tutor main#app {
 .tutor-quick { margin: 8px 0 0; }
 .quiz-sync li,
 .quiz-sync p { overflow-wrap: anywhere; min-width: 0; }
-.tutor-status { margin: 0; color: var(--cyan); min-height: 1.2em; flex: none; }
+.tutor-status { margin: 0; color: var(--cyan); min-height: 0; flex: none; }
+.tutor-status:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
 .tutor-status.is-warn { color: var(--amber); }
 .tutor-status.is-pending::before {
   content: "";
@@ -470,6 +497,14 @@ body.is-tutor main#app {
 }
 @media (max-width: 640px) {
   .tutor-tabs { flex-wrap: nowrap; flex-direction: column; }
+  .tutor-head h1 { font-size: 1.05rem; }
+  .tutor-head .btn.small {
+    min-height: 30px;
+    padding: 2px 8px;
+    font-size: 0.64rem;
+  }
+  .tutor-btn-full { display: none; }
+  .tutor-btn-short { display: inline; }
   .tutor-compose {
     padding-bottom: calc(6px + env(safe-area-inset-bottom));
   }
