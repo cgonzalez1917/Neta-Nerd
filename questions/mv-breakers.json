@@ -815,5 +815,23 @@
     "image_credit": "Photo: Eaton",
     "image_width": 600,
     "image_height": 536
+  },
+  {
+    "id": "mvbr-046",
+    "level": "III",
+    "topic": "mv-breakers",
+    "domain": "component",
+    "question": "MTS 7.6.1.3 lists an optional operator analysis (first-trip) test before as-found tests and cleaning on a medium-voltage air breaker. What is it compared with, and why is it done first?",
+    "choices": [
+      "With Table 100.20 coil voltages, after lubrication",
+      "Its operating time and trip-coil current waveform are compared with manufacturer data, or with earlier results if there is none. It is done first because exercising the breaker would hide a sluggish mechanism",
+      "With the relay pickup setting, after the breaker has been cycled several times",
+      "With the bolted-connection resistance of adjacent poles"
+    ],
+    "answer": 1,
+    "explanation": "The first trip after a long time closed is the one that counts in service. MTS compares first-trip operating time and the trip-coil current trace with manufacturer data, and falls back to previously obtained results when that data is missing. If the breaker is cycled or lubricated first, a mechanism that would have been slow on a real fault looks healthy.\nSource: ANSI/NETA MTS-2023 7.6.1.3.A.4 and C.1.",
+    "reference": "ANSI/NETA MTS-2023 7.6.1.3.A.4 and C.1",
+    "verified": true,
+    "kb": "neta-wording.md#settings-review"
   }
 ]

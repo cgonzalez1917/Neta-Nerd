@@ -1068,5 +1068,185 @@
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; Blackburn and Domin, Protective Relaying, 4th ed., 2.6 and 2.10; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,
     "kb": "apparatus.md#paralleling-math"
+  },
+  {
+    "id": "sys-060",
+    "level": "II",
+    "topic": "systems",
+    "domain": "theory",
+    "question": "A new 2,500 kVA unit substation is being tested before it is energized for the first time. Which NETA standard sets those inspections and tests?",
+    "choices": [
+      "ANSI/NETA MTS, because every field test is maintenance",
+      "NFPA 70E, because it covers all electrical work",
+      "ANSI/NETA ATS, the acceptance testing specification",
+      "ANSI/NETA ETT, the technician certification standard"
+    ],
+    "answer": 2,
+    "explanation": "ATS exists to judge whether new equipment is ready for its first energization and for final acceptance, and whether it was installed the way the design says. MTS takes over once equipment has been in service. NFPA 70E covers safe work practices, and ETT covers technician certification. Neither is a test specification for the substation.\nSource: ANSI/NETA ATS-2025 Section 1, items 1 and 2; ANSI/NETA MTS-2023 1.1.",
+    "reference": "ANSI/NETA ATS-2025 Section 1; ANSI/NETA MTS-2023 1.1",
+    "verified": true,
+    "kb": "neta-wording.md#acceptance-vs-maintenance"
+  },
+  {
+    "id": "sys-061",
+    "level": "II",
+    "topic": "systems",
+    "domain": "theory",
+    "question": "Five years later the same substation is tested again under MTS. According to MTS 1.1, what is that testing meant to show?",
+    "choices": [
+      "That the installation matches the design drawings for first energization",
+      "That the manufacturer's factory type tests were done",
+      "That the crew is certified to Level III",
+      "Whether the equipment can stay in service, how well it has been maintained, and how dependable it still is"
+    ],
+    "answer": 3,
+    "explanation": "MTS 1.1 says maintenance testing judges whether in-service equipment can keep running, how well it has been kept up, and how dependable it is, inside the applicable standards and the manufacturer's tolerances. Matching the design for first energization is the ATS purpose. That is why the books carry different limits for some of the same tests.\nSource: ANSI/NETA MTS-2023 1.1; ANSI/NETA ATS-2025 Section 1.",
+    "reference": "ANSI/NETA MTS-2023 1.1; ANSI/NETA ATS-2025 Section 1",
+    "verified": true,
+    "kb": "neta-wording.md#acceptance-vs-maintenance"
+  },
+  {
+    "id": "sys-062",
+    "level": "II",
+    "topic": "systems",
+    "domain": "theory",
+    "question": "In the definitions at the back of ATS and MTS, the word \"should\" means:",
+    "choices": [
+      "A mandatory requirement with no deviation allowed",
+      "A recommended or preferred course of action that is not strictly required",
+      "An optional test marked with an asterisk",
+      "A step that needs the owner's written approval"
+    ],
+    "answer": 1,
+    "explanation": "NETA defines \"shall\" as required, with no deviation, and \"should\" as recommended or preferred but not required. ATS test values mostly say shall. MTS test values mostly say should, which reflects judgment on aged equipment. Optional tests are a separate idea, marked with an asterisk.\nSource: ANSI/NETA MTS-2023 Appendix A (Shall, Should); ANSI/NETA ATS-2025 Appendix A.",
+    "reference": "ANSI/NETA MTS-2023 Appendix A; ANSI/NETA ATS-2025 Appendix A",
+    "verified": true,
+    "kb": "neta-wording.md#shall-should"
+  },
+  {
+    "id": "sys-063",
+    "level": "II",
+    "topic": "systems",
+    "domain": "theory",
+    "question": "In both ATS and MTS, an inspection or test item that begins with an asterisk (*) is:",
+    "choices": [
+      "An optional test",
+      "Required on every job",
+      "A test that must be witnessed by the owner",
+      "A test that applies only to medium voltage"
+    ],
+    "answer": 0,
+    "explanation": "Both prefaces say an asterisk marks an optional test. MTS lists what NETA weighed in making a test optional: whether another test gives similar information, how its cost compares, and how common or new the method is. The prefaces add that, depending on the system, some of the optional tests should still be performed.\nSource: ANSI/NETA ATS-2025 Preface (Optional Tests); ANSI/NETA MTS-2023 Preface (Optional Tests).",
+    "reference": "ANSI/NETA ATS-2025 Preface; ANSI/NETA MTS-2023 Preface",
+    "verified": true,
+    "kb": "neta-wording.md#shall-should"
+  },
+  {
+    "id": "sys-064",
+    "level": "II",
+    "topic": "systems",
+    "domain": "theory",
+    "question": "A NETA test-value item says to \"investigate\" a reading, for example a bolted-connection resistance far above similar joints. What does that wording tell you?",
+    "choices": [
+      "The equipment has failed and must be scrapped",
+      "The reading passes as long as the equipment energizes",
+      "The reading is outside the screen and needs follow-up, such as a retest and comparison with similar equipment, earlier results, or manufacturer data, before anyone decides on it",
+      "Nothing; investigate is used only for safety items"
+    ],
+    "answer": 2,
+    "explanation": "Investigate means the number tripped a comparison screen. For bolted joints, that is a gap bigger than half of the lowest similar reading. It is neither a pass nor an automatic reject. Both prefaces say an experienced testing professional should judge what the data mean, taking manufacturer data and the whole picture into account.\nSource: ANSI/NETA MTS-2023 7.2.2.D.1 and Preface (Summary); ANSI/NETA ATS-2025 7.2.2.D.1 and Preface.",
+    "reference": "ANSI/NETA MTS-2023 7.2.2.D.1 and Preface; ANSI/NETA ATS-2025 7.2.2.D.1",
+    "verified": true,
+    "kb": "neta-wording.md#investigate"
+  },
+  {
+    "id": "sys-065",
+    "level": "II",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "Under MTS 5.4, which item must the test data records include?",
+    "choices": [
+      "Only as-left results, since that is the condition in service",
+      "A copy of the manufacturer's instruction manual",
+      "Both the as-found and the as-left results",
+      "The owner's preferred settings, whatever the study says"
+    ],
+    "answer": 2,
+    "explanation": "MTS 5.4 lists the minimum contents of test data records. They include nameplate data, test conditions, the date and technician, and both the as-found and the as-left results. The pair shows what the equipment was doing in service and what it was left doing, which is the record the next crew trends against.\nSource: ANSI/NETA MTS-2023 5.4, item 2.9.",
+    "reference": "ANSI/NETA MTS-2023 5.4",
+    "verified": true,
+    "kb": "neta-wording.md#as-found-as-left"
+  },
+  {
+    "id": "sys-066",
+    "level": "III",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "MTS Appendix B gives liquid-filled transformer oil sampling a base interval of 12 months. The unit is in poor condition on a medium-reliability circuit. The adjusted sampling interval is:",
+    "choices": [
+      "3 months",
+      "12 months",
+      "18 months",
+      "6 months"
+    ],
+    "answer": 3,
+    "explanation": "Formula: adjusted interval = base interval × matrix factor.\n1. Matrix factor for medium reliability and poor condition: 0.50.\n2. 12 months × 0.50 = 6 months.\nAnswer: 6 months.\nWatch out: the 24-month figure on the transformer line just above is for the full visual, mechanical, and electrical tests, not oil sampling.\nSource: ANSI/NETA MTS-2023 Appendix B.",
+    "reference": "ANSI/NETA MTS-2023 Appendix B",
+    "verified": true,
+    "kb": "neta-wording.md#maintenance-intervals"
+  },
+  {
+    "id": "sys-067",
+    "level": "III",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "A flooded lead-acid station battery has a 12-month base interval for visual, mechanical, and electrical work in MTS Appendix B. It is in good condition and serves a low-reliability-requirement load. The adjusted interval is:",
+    "choices": [
+      "12 months",
+      "18 months",
+      "24 months",
+      "30 months"
+    ],
+    "answer": 3,
+    "explanation": "Formula: adjusted interval = base interval × matrix factor.\n1. Matrix factor for low reliability and good condition: 2.5.\n2. 12 months × 2.5 = 30 months.\nAnswer: 30 months.\nWatch out: good condition on a high-reliability load is 0.75, which would give 9 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
+    "reference": "ANSI/NETA MTS-2023 Appendix B",
+    "verified": true,
+    "kb": "neta-wording.md#maintenance-intervals"
+  },
+  {
+    "id": "sys-068",
+    "level": "III",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "How does MTS describe its Appendix B maintenance frequency matrix?",
+    "choices": [
+      "Mandatory maximum intervals that override the owner's program",
+      "A time-based guide only; condition, criticality, and reliability needs must be set, and historical test data and trending should be used with it",
+      "A replacement for manufacturer maintenance instructions",
+      "Intervals for acceptance testing of new equipment"
+    ],
+    "answer": 1,
+    "explanation": "Appendix B says NETA sees the ideal program as reliability-based and unique to each plant and piece of equipment. The time-based matrix is offered as a guide. You decide the equipment condition and the reliability requirement to pick a factor, and the test history and trends round out the program. It is not a fixed legal interval.\nSource: ANSI/NETA MTS-2023 Appendix B.",
+    "reference": "ANSI/NETA MTS-2023 Appendix B",
+    "verified": true,
+    "kb": "neta-wording.md#maintenance-intervals"
+  },
+  {
+    "id": "sys-069",
+    "level": "III",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "A 15 kV switchgear bus section reads 60,000 MΩ at 2,500 V dc. That is far above the 5,000 MΩ MTS Table 100.1 minimum, but the last three tests at similar temperature read 200,000, then 120,000, then 60,000 MΩ. How should it be read?",
+    "choices": [
+      "Above the minimum, but the steady fall from baseline is the more useful result and should be investigated before the next interval",
+      "Clean pass; only the table minimum matters",
+      "A fail, since any drop is a fail",
+      "Not comparable, since IR cannot be trended"
+    ],
+    "answer": 0,
+    "explanation": "Table 100.1 gives a recommended minimum, not a health grade. A table note says IR data can set up a trend, and that departures from the baseline let you evaluate the insulation. Halving at each test points to moisture, contamination, or tracking long before the floor is reached. Correct for temperature before you compare.\nSource: ANSI/NETA MTS-2023 Table 100.1 and notes 2 and 3.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.1 notes 2 and 3",
+    "verified": true,
+    "kb": "neta-wording.md#trending"
   }
 ]

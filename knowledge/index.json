@@ -196,6 +196,15 @@
       ]
     },
     {
+      "file": "neta-wording.md",
+      "title": "Reading NETA wording: acceptance, maintenance, investigate, as-found",
+      "level": "II, III",
+      "levels": [
+        "II",
+        "III"
+      ]
+    },
+    {
       "file": "apparatus.md",
       "title": "MV breakers, reclosers, motors, emergency, fiber, EVSE",
       "level": "II, III, IV",

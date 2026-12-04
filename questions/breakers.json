@@ -1189,5 +1189,59 @@
     "reference": "Engineering fundamentals (generic I\u00b2t short-time band; real trip units follow the manufacturer's published curve)",
     "verified": true,
     "kb": "formulas-level-3.md#f3-lt-st"
+  },
+  {
+    "id": "brkr-066",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "On an MTS maintenance job for a low-voltage power circuit breaker, what does MTS 7.6.1.2 say about the operation counter?",
+    "choices": [
+      "Record both the as-found and the as-left readings",
+      "Reset it to zero after testing",
+      "Record it only if the breaker failed a test",
+      "Ignore it on drawout breakers"
+    ],
+    "answer": 0,
+    "explanation": "MTS wants the counter read twice: when you arrive (as-found) and when you finish (as-left). The difference shows how many operations the testing added, and a counter that advances one count per close-open cycle shows it is working. The as-found reading also feeds the owner's duty and wear records.\nSource: ANSI/NETA MTS-2023 7.6.1.2.A.16 and C.5.",
+    "reference": "ANSI/NETA MTS-2023 7.6.1.2.A.16 and C.5",
+    "verified": true,
+    "kb": "neta-wording.md#as-found-as-left"
+  },
+  {
+    "id": "brkr-067",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "You changed a low-voltage power breaker's trip-unit settings to time the long-time element. Under MTS 7.6.1.2, where do the final as-left settings come from?",
+    "choices": [
+      "The as-found settings, whatever they were",
+      "The trip unit's factory defaults",
+      "The coordination study provided by the end user",
+      "The lowest settings, for the most protection"
+    ],
+    "answer": 2,
+    "explanation": "MTS has you make the final protective-device adjustments per the coordination study from the end user, then perform as-left tests. Test values require the settings to comply with the study. If the as-found settings differ from the study, record them for the report rather than quietly restoring them.\nSource: ANSI/NETA MTS-2023 7.6.1.2.A.14, A.15, and C.4.",
+    "reference": "ANSI/NETA MTS-2023 7.6.1.2.A.14 and C.4",
+    "verified": true,
+    "kb": "neta-wording.md#as-found-as-left"
+  },
+  {
+    "id": "brkr-068",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "Static pole resistance on a low-voltage power breaker during maintenance reads 60, 65, and 95 µΩ. No manufacturer data is available. Under MTS 7.6.1.2.D.3 you should:",
+    "choices": [
+      "Pass all three, since all are under 100 µΩ",
+      "Fail the breaker outright",
+      "Investigate the 60 µΩ pole, since it is the outlier",
+      "Investigate the 95 µΩ pole, since it deviates from the lowest pole by more than 50 percent of that lowest value"
+    ],
+    "answer": 3,
+    "explanation": "Without manufacturer data, MTS compares poles with each other or with similar breakers.\n1. Lowest value: 60 µΩ. 50% of 60 = 30 µΩ.\n2. 95 − 60 = 35 µΩ, which is more than 30.\n3. 65 − 60 = 5 µΩ, well inside.\nAnswer: investigate the 95 µΩ pole.\nWatch out: investigate means find the cause and retest. It is not an automatic reject.\nSource: ANSI/NETA MTS-2023 7.6.1.2.D.3.",
+    "reference": "ANSI/NETA MTS-2023 7.6.1.2.D.3",
+    "verified": true,
+    "kb": "neta-wording.md#investigate"
   }
 ]

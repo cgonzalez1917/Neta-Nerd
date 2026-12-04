@@ -3301,5 +3301,95 @@
     "reference": "Engineering fundamentals (percent-slope differential, definitions as stated in the question; real relays follow the manufacturer's manual)",
     "verified": true,
     "kb": "formulas-level-3.md#f3-diff"
+  },
+  {
+    "id": "relay-182",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "In MTS, the term \"as-found\" describes:",
+    "choices": [
+      "The equipment's condition when it is taken out of service, before any maintenance",
+      "The equipment's condition after all maintenance is finished",
+      "The settings shown in the coordination study",
+      "The factory test values on the nameplate"
+    ],
+    "answer": 0,
+    "explanation": "MTS defines as-found as the condition when the equipment comes out of service, before maintenance. As-left is the condition after all maintenance, and as-left values are the tests taken once the work is done. ATS uses the same pair, with as-found meaning before testing.\nSource: ANSI/NETA MTS-2023 Appendix A (As-found, As-left); ANSI/NETA ATS-2025 Appendix A.",
+    "reference": "ANSI/NETA MTS-2023 Appendix A; ANSI/NETA ATS-2025 Appendix A",
+    "verified": true,
+    "kb": "neta-wording.md#as-found-as-left"
+  },
+  {
+    "id": "relay-183",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "MTS 7.9.1 lists \"perform as-found tests\" before cleaning an electromechanical relay. Why does the order matter?",
+    "choices": [
+      "Cleaning is easier after the relay has been tested",
+      "As-found tests are required only on solid-state relays",
+      "Cleaning and adjustment change how the relay behaves, so testing first records how it actually would have performed in service",
+      "The order does not matter as long as the as-left test passes"
+    ],
+    "answer": 2,
+    "explanation": "Dirt in the disk gap, a dragging bearing, or a tired spring is exactly what maintenance fixes. Test after cleaning and you never learn whether the relay would have operated correctly on the day it came out of service. The item carries an asterisk, so it is optional in MTS, but when you do it, it comes first. The same step appears on most MTS equipment sections.\nSource: ANSI/NETA MTS-2023 7.9.1.A.2 and Appendix A (As-found).",
+    "reference": "ANSI/NETA MTS-2023 7.9.1.A.2",
+    "verified": true,
+    "kb": "neta-wording.md#as-found-as-left"
+  },
+  {
+    "id": "relay-184",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "During maintenance you download a microprocessor relay's settings and find that the as-found settings do not match the engineered setting file. Under MTS 7.9.2, what happens?",
+    "choices": [
+      "Leave the as-found settings, since the relay has been running on them",
+      "Load factory defaults and let the owner sort it out",
+      "Copy the settings from the relay on the next feeder",
+      "Record the mismatch for review, and leave the relay on the newest engineered setting file or study settings"
+    ],
+    "answer": 3,
+    "explanation": "MTS wants the relay left on the settings in the newest engineered setting file, or in the latest coordination and arc-flash study. Where what you found differs from what you leave, that difference gets reviewed. Write down what you found, because it may explain a past misoperation. The study, not the relay, is the authority.\nSource: ANSI/NETA MTS-2023 7.9.2.A.9 and 7.9.2.C.1.",
+    "reference": "ANSI/NETA MTS-2023 7.9.2.A.9 and C.1",
+    "verified": true,
+    "kb": "neta-wording.md#as-found-as-left"
+  },
+  {
+    "id": "relay-185",
+    "level": "III",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "Before injecting any test quantities into an in-service microprocessor relay, MTS 7.9.2 has you download event records, the sequence of events, and the maintenance and statistical data. Why?",
+    "choices": [
+      "To free up memory so the test set can connect",
+      "The in-service record is evidence of how the relay has behaved, and testing adds test events while the records are cleared once testing is done",
+      "Downloads are needed to change the CT ratio",
+      "Only to get the firmware version"
+    ],
+    "answer": 1,
+    "explanation": "Events, the sequence of events, and the maintenance and statistical data are the relay's as-found history. Injection writes test operations into the same logs. MTS then has you reset min/max records and fault counters and delete the event records once testing is complete. Download first or that history is gone.\nSource: ANSI/NETA MTS-2023 7.9.2.A.2, A.3, and B.5.5.",
+    "reference": "ANSI/NETA MTS-2023 7.9.2.A.2, A.3, and B.5.5",
+    "verified": true,
+    "kb": "neta-wording.md#settings-review"
+  },
+  {
+    "id": "relay-186",
+    "level": "III",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "An electromechanical 51 relay's as-found pickup during maintenance is outside the manufacturer's tolerance for its tap. No critical test points were given by the setting engineer. What does MTS 7.9.1 lead you to do?",
+    "choices": [
+      "Record the as-found value, calibrate the element to the manufacturer's tolerance, then record the as-left value",
+      "Change the tap until it trips at the test current",
+      "Leave it, since maintenance never adjusts relays",
+      "Replace the relay with no further testing"
+    ],
+    "answer": 0,
+    "explanation": "MTS says protection elements should be calibrated using the manufacturer's recommended tolerances unless the setting engineer specifies critical test points. The out-of-tolerance as-found number goes on the report first, because it tells the owner how the protection really stood. Then the relay is calibrated and the as-left value is recorded. Moving the tap would change the setting, not fix the calibration.\nSource: ANSI/NETA MTS-2023 7.9.1.D.3 and 5.4.",
+    "reference": "ANSI/NETA MTS-2023 7.9.1.D.3 and 5.4",
+    "verified": true,
+    "kb": "neta-wording.md#settings-review"
   }
 ]
