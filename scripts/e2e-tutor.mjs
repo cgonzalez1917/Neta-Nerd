@@ -33,6 +33,20 @@ function loadBank() {
 }
 
 const bank = loadBank();
+
+function questionOnScreen(stem, choiceTexts) {
+  const matches = bank.filter(function (row) {
+    return String(row.question || "").trim() === String(stem || "").trim();
+  });
+  const shown = choiceTexts.map(function (text) { return String(text || "").trim(); }).filter(Boolean).sort();
+  const exact = matches.find(function (row) {
+    const texts = (row.choices || []).map(function (choice) { return String(choice).trim(); }).sort();
+    if (texts.length !== shown.length) return false;
+    for (let i = 0; i < texts.length; i++) if (texts[i] !== shown[i]) return false;
+    return true;
+  });
+  return exact || (matches.length === 1 ? matches[0] : null);
+}
 const outDir = process.env.ARTIFACTS || "/opt/cursor/artifacts";
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -1063,14 +1077,14 @@ async function finishThreeMissQuiz(page) {
   for (let n = 0; n < 10; n++) {
     await page.locator(".stem").waitFor();
     const stem = (await page.locator(".stem").innerText()).trim();
-    const question = bank.find(function (row) { return String(row.question || "").trim() === stem; });
-    if (!question) throw new Error("stem not in bank");
     const choiceTexts = await page.locator(".choice").evaluateAll(function (nodes) {
       return nodes.map(function (node) {
         const span = node.querySelector("span:last-child");
         return span ? span.textContent.trim() : "";
       });
     });
+    const question = questionOnScreen(stem, choiceTexts);
+    if (!question) throw new Error("stem not in bank");
     const answer = String(question.choices[question.answer]).trim();
     const wrong = choiceTexts.findIndex(function (text) { return text !== answer; });
     const right = choiceTexts.findIndex(function (text) { return text === answer; });
