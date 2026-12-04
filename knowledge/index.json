@@ -60,6 +60,14 @@
       ]
     },
     {
+      "file": "quick-reference-level-2.md",
+      "title": "Level II quick reference",
+      "level": "II",
+      "levels": [
+        "II"
+      ]
+    },
+    {
       "file": "formulas-level-3.md",
       "title": "Level III formula study guide",
       "level": "III",
@@ -68,8 +76,24 @@
       ]
     },
     {
+      "file": "quick-reference-level-3.md",
+      "title": "Level III quick reference",
+      "level": "III",
+      "levels": [
+        "III"
+      ]
+    },
+    {
       "file": "formulas-level-4.md",
       "title": "Level IV formula study guide",
+      "level": "IV",
+      "levels": [
+        "IV"
+      ]
+    },
+    {
+      "file": "quick-reference-level-4.md",
+      "title": "Level IV quick reference",
       "level": "IV",
       "levels": [
         "IV"

@@ -2,7 +2,7 @@
 
 *Level: III*
 
-NETA publishes no official per-level formula sheet. The Level II, III, and IV formula pages are a study grouping, not a NETA outline. Level III assumes you can already use the [Level II formulas](#/study/formulas-level-2.md). This page adds relay curves, trip-unit timing, CT burden, ground-fault current, insulation power factor, a first look at symmetrical components, and the per-unit system, with a worked example for each and drills in the question bank. Converting a per-unit fault into amperes, and solving a coordination study for a time dial, are on the [Level IV formula page](#/study/formulas-level-4.md).
+NETA publishes no official per-level formula sheet. The Level II, III, and IV formula pages are a study grouping, not a NETA outline. Level III assumes you can already use the [Level II formulas](#/study/formulas-level-2.md). This page adds relay curves, trip-unit timing, CT burden, ground-fault current, insulation power factor, a first look at symmetrical components, and the per-unit system, with a worked example for each and drills in the question bank. Converting a per-unit fault into amperes, and solving a coordination study for a time dial, are on the [Level IV formula page](#/study/formulas-level-4.md). Memory aids for these formulas, and the field limits that go with them, are on the [Level III quick reference](#/study/quick-reference-level-3.md).
 
 Where a standard defines something, this page names the standard and the section and does not quote it. Work every field number from the edition and the manufacturer data that apply.
 
