@@ -565,6 +565,200 @@ async function askAndRead(page, user) {
   if (!stored || stored.indexOf("Check the feeder") < 0 || stored.indexOf(QUESTION) < 0) fail(user + " chat was not stored");
 }
 
+async function readQuestionBlock(panel) {
+  return panel.evaluate(function (el) {
+    var block = el.querySelector(".tutor-q");
+    var tabs = el.querySelector("[role=tablist]");
+    if (!block) return { missing: true, text: el.textContent || "" };
+    var wrong = block.querySelector(".tutor-q-mark.is-wrong");
+    var right = block.querySelector(".tutor-q-mark.is-right");
+    return {
+      missing: false,
+      stem: (block.querySelector(".tutor-q-stem") || {}).textContent || "",
+      beforeTabs: !!(tabs && (block.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      scripts: block.querySelectorAll("script, img").length,
+      html: block.innerHTML,
+      colors: {
+        wrong: wrong ? getComputedStyle(wrong).color : "",
+        right: right ? getComputedStyle(right).color : ""
+      },
+      choices: Array.prototype.map.call(block.querySelectorAll(".tutor-q-choice"), function (li) {
+        return {
+          text: (li.querySelector(".tutor-q-text") || {}).textContent || "",
+          yours: li.classList.contains("is-yours"),
+          correct: li.classList.contains("is-correct"),
+          wrongMark: (li.querySelector(".is-wrong") || {}).textContent || "",
+          rightMark: (li.querySelector(".is-right") || {}).textContent || ""
+        };
+      })
+    };
+  });
+}
+
+async function assertOpenedQuestions(page, root, questions, label) {
+  for (const q of questions) {
+    const toggle = page.locator(root + " .tutor-miss-toggle").filter({ hasText: q.id }).first();
+    if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
+    const panelId = await toggle.getAttribute("aria-controls");
+    const info = await readQuestionBlock(page.locator("#" + panelId));
+    if (info.missing) fail(label + " " + q.id + " has no question block");
+    else {
+      if (info.stem !== q.question) fail(label + " " + q.id + " stem " + JSON.stringify(info.stem));
+      if (!info.beforeTabs) fail(label + " " + q.id + " question is not above the tabs");
+      if (info.scripts) fail(label + " " + q.id + " injected html");
+      if (info.html.indexOf("BOT-STEM-SHOULD-NOT-BE-REQUIRED") >= 0) fail(label + " " + q.id + " used bot stem");
+      if (info.choices.length !== q.choices.length) fail(label + " " + q.id + " choice count " + info.choices.length);
+      q.choices.forEach(function (text, i) {
+        if (!info.choices[i] || info.choices[i].text !== text) fail(label + " " + q.id + " choice " + i + " " + JSON.stringify(info.choices[i]));
+      });
+      const yours = info.choices.filter(function (row) { return row.yours; });
+      const right = info.choices.filter(function (row) { return row.correct; });
+      if (yours.length !== 1 || yours[0].text !== q.choices[q.picked]) fail(label + " " + q.id + " picked " + JSON.stringify(yours));
+      else if (yours[0].wrongMark.indexOf("✗") < 0 || yours[0].wrongMark.indexOf("Your answer") < 0) fail(label + " " + q.id + " wrong mark " + yours[0].wrongMark);
+      if (right.length !== 1 || right[0].text !== q.choices[q.answer]) fail(label + " " + q.id + " correct " + JSON.stringify(right));
+      else if (right[0].rightMark.indexOf("✓") < 0 || right[0].rightMark.indexOf("Correct") < 0) fail(label + " " + q.id + " right mark " + right[0].rightMark);
+      if (!info.colors.wrong || info.colors.wrong === info.colors.right) fail(label + " " + q.id + " marks are not distinct " + JSON.stringify(info.colors));
+    }
+  }
+}
+
+async function leaveOneOpen(page, root, qid) {
+  const toggles = page.locator(root + " .tutor-miss-toggle");
+  const count = await toggles.count();
+  for (let i = 0; i < count; i++) {
+    const toggle = toggles.nth(i);
+    const text = await toggle.innerText();
+    const want = text.indexOf(qid) >= 0;
+    const open = (await toggle.getAttribute("aria-expanded")) === "true";
+    if (want !== open) await toggle.click();
+  }
+}
+
+async function frameQuestion(page, root) {
+  await page.locator(root + " .tutor-miss-panel:not([hidden]) .tutor-q").first().evaluate(function (el) {
+    var thread = el.closest(".tutor-thread");
+    if (thread) {
+      var top = el.getBoundingClientRect().top - thread.getBoundingClientRect().top + thread.scrollTop;
+      thread.scrollTop = Math.max(0, top - 8);
+      thread.classList.remove("is-pinned");
+      return;
+    }
+    var header = document.querySelector(".site-header");
+    var bar = header ? header.getBoundingClientRect().height : 0;
+    var y = el.getBoundingClientRect().top + window.scrollY - bar - 8;
+    window.scrollTo(0, Math.max(0, y));
+  });
+}
+
+async function reviewThreeMisses(page, tag) {
+  const bank = JSON.parse(fs.readFileSync(path.join(root, "questions/insulation.json"), "utf8"));
+  const questions = ["ir-001", "ir-002", "ir-003"].map(function (id) {
+    const q = bank.find(function (row) { return row.id === id; });
+    return {
+      id: q.id,
+      question: q.question,
+      choices: q.choices,
+      answer: q.answer,
+      picked: (q.answer + 1) % q.choices.length
+    };
+  });
+  await page.evaluate(function () { location.hash = "#/drills"; });
+  await page.locator("text=Practice").first().waitFor();
+  const drafted = await page.evaluate(async function (pack) {
+    const session = crypto.randomUUID();
+    const res = await fetch("/api/tutor/ask", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        type: "neta_tutor_miss_draft",
+        session: session,
+        misses: pack.map(function (q) {
+          return {
+            qid: q.id,
+            stem: "BOT-STEM-SHOULD-NOT-BE-REQUIRED",
+            picked: q.choices[q.picked],
+            correct: q.choices[q.answer],
+            topic: "Insulation Resistance"
+          };
+        })
+      })
+    });
+    const body = await res.json();
+    sessionStorage.setItem("netanerd-result-v1", JSON.stringify({
+      mode: "practice",
+      reason: "complete",
+      tutorSession: session,
+      rows: pack.map(function (q) {
+        return { id: q.id, choice: q.picked, correct: false, answered: true };
+      }),
+      correct: 0,
+      total: pack.length,
+      seconds: 40,
+      at: Date.now()
+    }));
+    return { status: res.status, jobId: body.jobId || "", error: body.error || "" };
+  }, questions);
+  if (drafted.status !== 200 || !drafted.jobId) fail(tag + " three-miss draft " + JSON.stringify(drafted));
+  await page.evaluate(function () { location.hash = "#/results"; });
+  await page.locator("h1", { hasText: "Score" }).waitFor();
+  await page.locator("[data-tutor=drafts] .tutor-miss-toggle").nth(2).waitFor({ timeout: 15000 });
+  const draftCount = await page.locator("[data-tutor=drafts] .tutor-miss-toggle").count();
+  if (draftCount !== 3) fail(tag + " drafts toggles " + draftCount);
+  await assertOpenedQuestions(page, "[data-tutor=drafts]", questions, tag + " results");
+  await leaveOneOpen(page, "[data-tutor=drafts]", "ir-003");
+  await frameQuestion(page, "[data-tutor=drafts]");
+  await layout(page, tag + " review question results");
+  await shot(page, "review-question-results-" + tag);
+
+  await page.locator('[data-tutor="review-quiz"]').click();
+  await page.waitForFunction(function () { return location.hash.indexOf("#/tutor") === 0; });
+  await page.locator(".tutor-thread .tutor-miss-toggle").nth(2).waitFor({ timeout: 15000 });
+  const tutorCount = await page.locator(".tutor-thread .tutor-miss-toggle").count();
+  if (tutorCount !== 3) fail(tag + " tutor toggles " + tutorCount);
+  await assertOpenedQuestions(page, ".tutor-thread", questions, tag + " tutor");
+  await leaveOneOpen(page, ".tutor-thread", "ir-003");
+  await frameQuestion(page, ".tutor-thread");
+  await layout(page, tag + " review question");
+  await shot(page, "review-question-" + tag);
+
+  await page.evaluate(function () {
+    localStorage.setItem("neta_tutor_chat_v1:angelo", JSON.stringify({
+      v: 1,
+      messages: [{
+        role: "assistant",
+        content: "No matching question.",
+        summary: "Nothing matched this id.",
+        breakdown: [{
+          qid: "no-such-qid",
+          title: "Unknown question",
+          where: "Nowhere",
+          why: "No row.",
+          wrongFrom: "Guess",
+          memoryHook: "Skip",
+          eli5: "Plain."
+        }],
+        at: Date.now()
+      }]
+    }));
+    location.hash = "#/drills";
+  });
+  await page.locator("text=Practice").first().waitFor();
+  await page.evaluate(function () { location.hash = "#/tutor"; });
+  await page.locator(".tutor-miss-toggle", { hasText: "Unknown question" }).click();
+  const unknown = await page.locator(".tutor-miss-panel").evaluate(function (el) {
+    return {
+      blocks: el.querySelectorAll(".tutor-q").length,
+      text: el.textContent || "",
+      tabs: el.querySelectorAll("[role=tab]").length
+    };
+  });
+  if (unknown.blocks !== 0) fail(tag + " unknown qid rendered a question");
+  if (unknown.tabs < 1) fail(tag + " unknown qid hid the tabs");
+  if (/not found|could not|lookup failed/i.test(unknown.text)) fail(tag + " unknown qid error " + unknown.text);
+  await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
+}
+
 async function shotTutorLayouts(page, tag) {
   await page.evaluate(function () {
     var line = "Set up an insulation-resistance test by isolating the feeder and discharging stored energy before the leads go on. ";
@@ -687,6 +881,7 @@ async function shotTutorLayouts(page, tag) {
   await page.locator("[data-tutor=drafts]").scrollIntoViewIfNeeded();
   await shot(page, "tutor-results-drafts-" + tag);
   await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
+  await reviewThreeMisses(page, tag);
 }
 
 async function finishThreeMissQuiz(page) {

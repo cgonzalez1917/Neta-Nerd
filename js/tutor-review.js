@@ -9,6 +9,7 @@
     { id: "memoryHook", label: "Memory hook" },
     { id: "eli5", label: "ELI5" }
   ];
+  var panelSerial = 0;
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -61,7 +62,41 @@
     return parts.join(" · ");
   }
 
-  function renderAnswerHtml(message, renderMd) {
+  function originalQuestionHtml(item, lookup) {
+    if (!item || !item.qid || typeof lookup !== "function") return "";
+    var q = null;
+    try { q = lookup(item.qid); }
+    catch (e) { return ""; }
+    if (!q || typeof q !== "object") return "";
+    var stem = typeof q.stem === "string" ? q.stem : "";
+    var choices = Array.isArray(q.choices) ? q.choices : [];
+    if (!stem && !choices.length) return "";
+    var answer = Number.isInteger(q.answer) && q.answer >= 0 && q.answer < choices.length ? q.answer : null;
+    var picked = Number.isInteger(q.picked) && q.picked >= 0 && q.picked < choices.length ? q.picked : null;
+    var html = '<div class="tutor-q">';
+    if (stem) html += '<p class="tutor-q-stem">' + esc(stem) + "</p>";
+    if (choices.length) {
+      html += '<ol class="tutor-q-choices">';
+      choices.forEach(function (choice, i) {
+        var cls = "tutor-q-choice";
+        var marks = "";
+        if (picked != null && i === picked && picked !== answer) {
+          cls += " is-yours";
+          marks += '<span class="tutor-q-mark is-wrong">✗ Your answer</span>';
+        }
+        if (answer != null && i === answer) {
+          cls += " is-correct";
+          marks += '<span class="tutor-q-mark is-right">✓ Correct</span>';
+        }
+        html += '<li class="' + cls + '"><span class="tutor-q-text">' + esc(choice) + "</span>" + marks + "</li>";
+      });
+      html += "</ol>";
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function renderAnswerHtml(message, renderMd, lookup) {
     var row = message || {};
     var items = Array.isArray(row.breakdown) ? row.breakdown : [];
     if (!items.length) return md(renderMd, row.content || "");
@@ -80,12 +115,13 @@
     }
     html += "</section>";
     html += '<div class="tutor-breakdown">';
-    items.forEach(function (item, index) {
+    items.forEach(function (item) {
       var title = item && item.title ? item.title : "Missed question";
-      var panelId = "tutor-miss-" + index;
+      var panelId = "tutor-miss-" + (panelSerial++);
       html += '<div class="tutor-miss">';
       html += '<button type="button" class="tutor-miss-toggle" aria-expanded="false" aria-controls="' + panelId + '">' + esc(title) + "</button>";
       html += '<div id="' + panelId + '" class="tutor-miss-panel" hidden>';
+      html += originalQuestionHtml(item, lookup);
       html += '<div role="tablist" class="tutor-tabs" aria-label="' + esc(title) + '">';
       TABS.forEach(function (tab, tabIndex) {
         var tabId = panelId + "-" + tab.id;

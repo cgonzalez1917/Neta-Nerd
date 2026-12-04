@@ -805,3 +805,94 @@ test("breakdown rendering escapes html and falls back to answer markdown", () =>
   assert.equal(review.acceptPrefire("angelo"), true);
   assert.equal(review.acceptPrefire("cristian"), true);
 });
+
+test("miss review shows the bank question above the tabs", () => {
+  const sandbox = { URL: URL, console: console };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(root, "js/tutor-md.js"), "utf8"), sandbox, { filename: "tutor-md.js" });
+  vm.runInContext(fs.readFileSync(path.join(root, "js/tutor-review.js"), "utf8"), sandbox, { filename: "tutor-review.js" });
+  const review = sandbox.NetaTutorReview;
+  const md = sandbox.NetaTutorMd.render;
+  const bank = {
+    "ir-001": { stem: "PI floor for a motor", choices: ["1.0", "1.4", "2.0", "5.0"], answer: 2, picked: 0 },
+    "ir-002": { stem: "DAR floor for a motor", choices: ["1.0", "1.4", "2.0", "4.0"], answer: 1, picked: 3 },
+    "ir-003": { stem: "Machines above 200 hp", choices: ["One minute", "Ten minute PI", "Spot only", "DC hipot"], answer: 1, picked: 2 },
+    "ir-004": { stem: "Correct the reading first", choices: ["Skip it", "Correct to 20 C", "Correct to 40 C"], answer: 1, picked: null },
+    "xss-001": {
+      stem: "<script>alert(1)</script>",
+      choices: ["<img src=x onerror=alert(1)>", "safe & sound", "\"><script>alert(1)</script>"],
+      answer: 1,
+      picked: 0
+    }
+  };
+  function lookup(qid) {
+    if (qid === "boom") throw new Error("lookup failed");
+    return Object.prototype.hasOwnProperty.call(bank, qid) ? bank[qid] : null;
+  }
+  const html = review.renderAnswerHtml({
+    who: "Field tech",
+    summary: "Three misses.",
+    breakdown: [
+      { qid: "ir-001", title: "One", stem: "BOT-STEM-SHOULD-NOT-BE-REQUIRED", choices: ["from the bot"], where: "Table", why: "Because", wrongFrom: "Guess", memoryHook: "Hook", eli5: "Plain" },
+      { qid: "ir-002", title: "Two", where: "Table", why: "Because", wrongFrom: "Guess", memoryHook: "Hook", eli5: "Plain" },
+      { qid: "ir-003", title: "Three", where: "Table", why: "Because", wrongFrom: "Guess", memoryHook: "Hook", eli5: "Plain" },
+      { qid: "ir-004", title: "No pick stored", where: "Table", why: "Because", wrongFrom: "Guess", memoryHook: "Hook", eli5: "Plain" },
+      { qid: "missing-999", title: "Still listed", where: "Nowhere", why: "No row", wrongFrom: "Guess", memoryHook: "Skip", eli5: "Plain" },
+      { qid: "xss-001", title: "Hostile", where: "Table", why: "Because", wrongFrom: "Guess", memoryHook: "Hook", eli5: "Plain" },
+      { qid: "boom", title: "Lookup threw", where: "Table", why: "Because", wrongFrom: "Guess", memoryHook: "Hook", eli5: "Plain" }
+    ]
+  }, md, lookup);
+  assert.equal(/<script/i.test(html), false);
+  assert.equal(/<img/i.test(html), false);
+  assert.equal(html.includes("lookup failed"), false);
+  assert.equal(html.includes("BOT-STEM-SHOULD-NOT-BE-REQUIRED"), false);
+  assert.equal(html.includes("from the bot"), false);
+  assert.equal(/not found|could not|unknown qid/i.test(html), false);
+  const panels = html.split('<div class="tutor-miss">').slice(1);
+  assert.equal(panels.length, 7);
+  ["ir-001", "ir-002", "ir-003"].forEach(function (qid, n) {
+    const panel = panels[n];
+    const q = bank[qid];
+    const qAt = panel.indexOf('class="tutor-q"');
+    const tabAt = panel.indexOf('role="tablist"');
+    assert.ok(qAt >= 0 && qAt < tabAt, qid + " question is above the tabs");
+    assert.ok(panel.includes(q.stem));
+    let pos = qAt;
+    q.choices.forEach(function (choice) {
+      const at = panel.indexOf(">" + choice + "<", pos);
+      assert.ok(at > pos, qid + " missing choice " + choice);
+      pos = at + 1;
+    });
+    assert.ok(panel.includes('class="tutor-q-choice is-yours"><span class="tutor-q-text">' + q.choices[q.picked] + '</span><span class="tutor-q-mark is-wrong">✗ Your answer</span>'));
+    assert.ok(panel.includes('class="tutor-q-choice is-correct"><span class="tutor-q-text">' + q.choices[q.answer] + '</span><span class="tutor-q-mark is-right">✓ Correct</span>'));
+    assert.equal(panel.split("is-yours").length - 1, 1);
+    assert.equal(panel.split("is-correct").length - 1, 1);
+  });
+  const unpicked = panels[3];
+  assert.match(unpicked, /Correct the reading first/);
+  assert.equal(unpicked.includes("Your answer"), false);
+  assert.match(unpicked, /✓ Correct/);
+  assert.match(unpicked, /Correct to 20 C/);
+  const unknown = panels[4];
+  assert.equal(unknown.includes("tutor-q"), false);
+  assert.match(unknown, /Still listed/);
+  assert.match(unknown, /role="tablist"/);
+  const hostile = panels[5];
+  assert.match(hostile, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(hostile, /&lt;img src=x onerror=alert\(1\)&gt;/);
+  assert.match(hostile, /safe &amp; sound/);
+  assert.match(hostile, /&quot;&gt;&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(hostile, /✗ Your answer/);
+  assert.match(hostile, /✓ Correct/);
+  const thrown = panels[6];
+  assert.equal(thrown.includes("tutor-q"), false);
+  assert.match(thrown, /Lookup threw/);
+  assert.match(thrown, /role="tab"/);
+  const again = review.renderAnswerHtml({
+    breakdown: [{ qid: "ir-001", title: "Again", where: "Table" }]
+  }, md, lookup);
+  const firstId = /id="(tutor-miss-\d+)"/.exec(panels[0])[1];
+  const secondId = /id="(tutor-miss-\d+)"/.exec(again)[1];
+  assert.notEqual(firstId, secondId);
+});
