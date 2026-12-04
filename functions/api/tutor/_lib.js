@@ -24,7 +24,19 @@ const TURN_MAX = 2000;
 const ANSWER_MAX = 20000;
 const ERROR_MAX = 300;
 const BODY_MAX = 120000;
-const CALLBACK_BODY_MAX = 100000;
+const CALLBACK_BODY_MAX = 220000;
+export const DRAFT_TYPE = "neta_tutor_miss_draft";
+export const DRAFTS_PER_QUIZ = 10;
+export const DRAFT_BATCH = 3;
+export const REVIEW_LIMITS = {
+  summary: 2500,
+  studyNext: 2500,
+  quickDrill: 2500,
+  breakdown: 10,
+  qid: 40,
+  title: 180,
+  field: 2000
+};
 export const EXCERPT_MAX = 600;
 export const LIBRARY_BYTE_CAP = 8 * 1024 * 1024;
 export const WEBHOOK_MAX_BYTES = 16 * 1024;
@@ -713,10 +725,31 @@ function longestPrefix(text, fits) {
   return best;
 }
 
+function capDraftMisses(raw) {
+  if (!Array.isArray(raw) || !raw.length) return null;
+  const out = [];
+  for (let i = 0; i < raw.length && out.length < DRAFT_BATCH; i++) {
+    const item = raw[i];
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const qid = clip(item.qid, REVIEW_LIMITS.qid);
+    const stem = clipWithEllipsis(item.stem, PROGRESS_QUESTION_MAX);
+    const picked = clipWithEllipsis(item.picked, PROGRESS_ANSWER_MAX);
+    const correct = clipWithEllipsis(item.correct, PROGRESS_ANSWER_MAX);
+    const topic = clipWithEllipsis(item.topic, PROGRESS_TOPIC_MAX);
+    if (!qid || !stem) continue;
+    out.push({ qid: qid, stem: stem, picked: picked, correct: correct, topic: topic });
+  }
+  return out.length ? out : null;
+}
+
 function fitWebhookBudget(body) {
   if (payloadBytes(body) <= WEBHOOK_MAX_BYTES) return body;
   while (body.excerpts.length && payloadBytes(body) > WEBHOOK_MAX_BYTES) body.excerpts.pop();
   while (body.history.length && payloadBytes(body) > WEBHOOK_MAX_BYTES) body.history.shift();
+  if (Array.isArray(body.misses)) {
+    while (body.misses.length && payloadBytes(body) > WEBHOOK_MAX_BYTES) body.misses.pop();
+    if (!body.misses.length) delete body.misses;
+  }
   if (payloadBytes(body) > WEBHOOK_MAX_BYTES) {
     body.question = longestPrefix(body.question, function (next) {
       body.question = next;
@@ -752,7 +785,312 @@ export function buildWebhookPayload(input) {
     history: capHistory(src.history),
     excerpts: capExcerpts(src.excerpts)
   };
+  const misses = capDraftMisses(src.misses);
+  if (misses) body.misses = misses;
   return fitWebhookBudget(body);
+}
+
+function mdField(value, max) {
+  if (typeof value !== "string") return "";
+  const text = value.trim();
+  if (!text) return "";
+  return text.slice(0, max);
+}
+
+export function normalizeBreakdown(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  const limits = REVIEW_LIMITS;
+  for (let i = 0; i < raw.length && out.length < limits.breakdown; i++) {
+    const item = raw[i];
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const qid = mdField(item.qid, limits.qid);
+    const title = mdField(item.title, limits.title);
+    const where = mdField(item.where, limits.field);
+    const why = mdField(item.why, limits.field);
+    const wrongFrom = mdField(item.wrongFrom, limits.field);
+    const memoryHook = mdField(item.memoryHook, limits.field);
+    const eli5 = mdField(item.eli5, limits.field);
+    if (!title && !where && !why && !wrongFrom && !memoryHook && !eli5) continue;
+    const row = { title: title || qid || "Missed question" };
+    if (qid) row.qid = qid;
+    if (where) row.where = where;
+    if (why) row.why = why;
+    if (wrongFrom) row.wrongFrom = wrongFrom;
+    if (memoryHook) row.memoryHook = memoryHook;
+    if (eli5) row.eli5 = eli5;
+    out.push(row);
+  }
+  return out;
+}
+
+export function normalizeReview(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  const summary = mdField(data.summary, REVIEW_LIMITS.summary);
+  const studyNext = mdField(data.studyNext, REVIEW_LIMITS.studyNext);
+  const quickDrill = mdField(data.quickDrill, REVIEW_LIMITS.quickDrill);
+  const breakdown = normalizeBreakdown(data.breakdown);
+  if (!summary && !studyNext && !quickDrill && !breakdown.length) return null;
+  const out = {};
+  if (summary) out.summary = summary;
+  if (breakdown.length) out.breakdown = breakdown;
+  if (studyNext) out.studyNext = studyNext;
+  if (quickDrill) out.quickDrill = quickDrill;
+  return out;
+}
+
+const SESSION_RE = /^[a-z0-9][a-z0-9-]{7,63}$/;
+const QID_RE = /^[a-z0-9][a-z0-9-]{0,39}$/;
+
+export function parseDraftSession(value) {
+  if (typeof value !== "string") return "";
+  const id = value.trim().toLowerCase();
+  return SESSION_RE.test(id) ? id : "";
+}
+
+export function sanitizeDraftMisses(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  const seen = new Set();
+  for (let i = 0; i < raw.length && out.length < DRAFT_BATCH; i++) {
+    const item = raw[i];
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const qid = clip(item.qid, REVIEW_LIMITS.qid).toLowerCase();
+    if (!QID_RE.test(qid) || seen.has(qid)) continue;
+    const stem = clip(item.stem, 500);
+    const picked = clip(item.picked, 200);
+    const correct = clip(item.correct, 200);
+    const topic = clip(item.topic, 80);
+    if (!stem || !picked || !correct) continue;
+    seen.add(qid);
+    out.push({ qid: qid, stem: stem, picked: picked, correct: correct, topic: topic });
+  }
+  return out;
+}
+
+function draftKey(user, session) {
+  return "draft:" + user + ":" + session;
+}
+
+function busyKey(user) {
+  return "draftbusy:" + user;
+}
+
+function blankBook(user, session) {
+  return { user: user, session: session, items: {} };
+}
+
+function bookItems(book) {
+  if (!book || !book.items || typeof book.items !== "object" || Array.isArray(book.items)) return {};
+  return book.items;
+}
+
+function countedDrafts(book) {
+  const items = bookItems(book);
+  let n = 0;
+  Object.keys(items).forEach(function (qid) {
+    const row = items[qid];
+    if (row && (row.status === "pending" || row.status === "done")) n += 1;
+  });
+  return n;
+}
+
+function draftRows(book) {
+  const items = bookItems(book);
+  return Object.keys(items).map(function (qid) {
+    const row = items[qid] || {};
+    return { qid: qid, jobId: typeof row.jobId === "string" ? row.jobId : "", status: row.status || "pending" };
+  });
+}
+
+function draftQuestionText(misses) {
+  const lines = misses.map(function (miss, index) {
+    return (index + 1) + ". (" + miss.qid + ") " + miss.stem + " I answered \"" + miss.picked + "\" and the correct answer was \"" + miss.correct + "\" (" + (miss.topic || "general") + ").";
+  });
+  const text = "Draft a breakdown for these missed questions.\n\n" + lines.join("\n");
+  return text.length > QUESTION_MAX ? text.slice(0, QUESTION_MAX) : text;
+}
+
+function carryDraft(existing, next) {
+  if (!existing) return next;
+  if (existing.kind) next.kind = existing.kind;
+  if (existing.session) next.session = existing.session;
+  if (Array.isArray(existing.qids)) next.qids = existing.qids.slice();
+  if (existing.jobId) next.jobId = existing.jobId;
+  return next;
+}
+
+function applyReview(next, data) {
+  const review = normalizeReview(data);
+  if (!review) return next;
+  if (review.summary) next.summary = review.summary;
+  if (review.breakdown) next.breakdown = review.breakdown;
+  if (review.studyNext) next.studyNext = review.studyNext;
+  if (review.quickDrill) next.quickDrill = review.quickDrill;
+  return next;
+}
+
+async function postWebhook(hook, fields) {
+  const res = await fetch(hook.url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + hook.key,
+      "X-Automation-Key": hook.key
+    },
+    body: JSON.stringify(buildWebhookPayload(fields)),
+    redirect: "manual",
+    signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS)
+  });
+  if (res.body && typeof res.body.cancel === "function") {
+    try { await res.body.cancel(); }
+    catch (e) { /* the status is what matters */ }
+  }
+  return !!res.ok;
+}
+
+async function readBook(kv, user, session) {
+  const book = await readJob(kv, draftKey(user, session));
+  if (!book || typeof book !== "object" || Array.isArray(book)) return blankBook(user, session);
+  if (!book.items || typeof book.items !== "object" || Array.isArray(book.items)) book.items = {};
+  book.user = user;
+  book.session = session;
+  return book;
+}
+
+async function busyJob(kv, user) {
+  const busy = await readJob(kv, busyKey(user));
+  if (!busy || !busy.jobId) return null;
+  const job = await readJob(kv, busy.jobId);
+  if (job && job.status === "pending") return busy;
+  return null;
+}
+
+async function settleDraft(env, jobId, existing, status) {
+  if (!existing || existing.kind !== "draft" || !existing.user || !existing.session) return;
+  const kv = env.TUTOR_JOBS;
+  try {
+    const book = await readBook(kv, existing.user, existing.session);
+    const qids = Array.isArray(existing.qids) ? existing.qids : [];
+    for (let i = 0; i < qids.length; i++) {
+      const row = book.items[qids[i]];
+      if (row && row.jobId === jobId) row.status = status;
+    }
+    await writeJob(kv, draftKey(existing.user, existing.session), book);
+    const busy = await readJob(kv, busyKey(existing.user));
+    if (busy && busy.jobId === jobId) await writeJob(kv, busyKey(existing.user), { jobId: "" });
+  } catch (e) { /* the job row is already stored */ }
+}
+
+async function handleMissDraft(context, data, user) {
+  const env = (context && context.env) || {};
+  const request = context && context.request;
+  const session = parseDraftSession(data && data.session);
+  const misses = sanitizeDraftMisses(data && data.misses);
+  if (!session || !misses.length) return json(400, { error: "invalid_request" });
+  const kv = env.TUTOR_JOBS;
+  let book;
+  try { book = await readBook(kv, user, session); }
+  catch (e) { return json(503, { error: "tutor_not_configured" }); }
+  let inflight;
+  try { inflight = await busyJob(kv, user); }
+  catch (e) { return json(503, { error: "tutor_not_configured" }); }
+  if (inflight) return json(429, { error: "draft_inflight", drafts: draftRows(book) });
+  const accepted = [];
+  const skipped = [];
+  let used = countedDrafts(book);
+  for (let i = 0; i < misses.length; i++) {
+    const miss = misses[i];
+    const prev = book.items[miss.qid];
+    if (prev && (prev.status === "pending" || prev.status === "done")) {
+      skipped.push({ qid: miss.qid, reason: "exists" });
+      continue;
+    }
+    if (used >= DRAFTS_PER_QUIZ) {
+      skipped.push({ qid: miss.qid, reason: "rate" });
+      continue;
+    }
+    accepted.push(miss);
+    used += 1;
+  }
+  if (!accepted.length) {
+    return json(200, { jobId: "", status: "skipped", accepted: [], skipped: skipped, drafts: draftRows(book) });
+  }
+  const question = draftQuestionText(accepted);
+  const hook = webhookFor(env, user);
+  let excerpts = [];
+  try { excerpts = await searchLibrary(env.NETA_LIBRARY, question); }
+  catch (e) { excerpts = []; }
+  const supplied = data && data.progress && typeof data.progress === "object" && !Array.isArray(data.progress)
+    ? data.progress
+    : null;
+  let progress = { recentMisses: [], recentQuizzes: [], weakTopics: [] };
+  try { progress = await progressForAsk(env, user, supplied); }
+  catch (e) { progress = { recentMisses: [], recentQuizzes: [], weakTopics: [] }; }
+  const jobId = crypto.randomUUID();
+  const createdAt = new Date().toISOString();
+  const qids = accepted.map(function (miss) { return miss.qid; });
+  const pending = {
+    status: "pending",
+    user: user,
+    question: question,
+    createdAt: createdAt,
+    jobId: jobId,
+    kind: "draft",
+    session: session,
+    qids: qids
+  };
+  for (let i = 0; i < accepted.length; i++) {
+    book.items[accepted[i].qid] = { jobId: jobId, status: "pending" };
+  }
+  try {
+    await writeJob(kv, jobId, pending);
+    await writeJob(kv, draftKey(user, session), book);
+    await writeJob(kv, busyKey(user), { jobId: jobId, session: session });
+  } catch (e) {
+    return json(503, { error: "tutor_not_configured" });
+  }
+  const callbackUrl = new URL("/api/tutor/callback", request.url).toString();
+  let posted = false;
+  try {
+    posted = await postWebhook(hook, {
+      type: DRAFT_TYPE,
+      jobId: jobId,
+      user: user,
+      callbackUrl: callbackUrl,
+      question: question,
+      progress: progress,
+      history: [],
+      excerpts: excerpts,
+      misses: accepted
+    });
+  } catch (e) {
+    posted = false;
+  }
+  if (!posted) {
+    try {
+      const current = await readJob(kv, jobId);
+      if (!current || current.status === "pending") {
+        const failed = carryDraft(pending, {
+          status: "error",
+          user: user,
+          question: question,
+          createdAt: createdAt,
+          error: "webhook_failed"
+        });
+        await writeJob(kv, jobId, failed);
+      }
+      await settleDraft(env, jobId, pending, "error");
+    } catch (e) { /* the 502 still reports the failure */ }
+    return json(502, { error: "webhook_failed" });
+  }
+  return json(200, {
+    jobId: jobId,
+    status: "pending",
+    accepted: qids,
+    skipped: skipped,
+    drafts: draftRows(book)
+  });
 }
 
 async function readBody(request, limit) {
@@ -771,6 +1109,7 @@ export async function handleAsk(context) {
   let data;
   try { data = await readBody(request, BODY_MAX); }
   catch (e) { return json(400, { error: "invalid_request" }); }
+  if (data && data.type === DRAFT_TYPE) return handleMissDraft(context, data, user);
   const question = sanitizeQuestion(data && data.question);
   if (!question) return json(400, { error: "invalid_request" });
   const history = sanitizeHistory(data && data.history);
@@ -790,34 +1129,18 @@ export async function handleAsk(context) {
   try { await writeJob(env.TUTOR_JOBS, jobId, pending); }
   catch (e) { return json(503, { error: "tutor_not_configured" }); }
   const callbackUrl = new URL("/api/tutor/callback", request.url).toString();
-  const payload = buildWebhookPayload({
-    type: "neta_tutor_question",
-    jobId: jobId,
-    user: user,
-    callbackUrl: callbackUrl,
-    question: question,
-    progress: progress,
-    history: history,
-    excerpts: excerpts
-  });
   let posted = false;
   try {
-    const res = await fetch(hook.url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + hook.key,
-        "X-Automation-Key": hook.key
-      },
-      body: JSON.stringify(payload),
-      redirect: "manual",
-      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS)
+    posted = await postWebhook(hook, {
+      type: "neta_tutor_question",
+      jobId: jobId,
+      user: user,
+      callbackUrl: callbackUrl,
+      question: question,
+      progress: progress,
+      history: history,
+      excerpts: excerpts
     });
-    posted = !!res.ok;
-    if (res.body && typeof res.body.cancel === "function") {
-      try { await res.body.cancel(); }
-      catch (e) { /* the status is what matters */ }
-    }
   } catch (e) {
     posted = false;
   }
@@ -856,27 +1179,32 @@ export async function handleCallback(context) {
   const errorText = data && typeof data.error === "string" ? data.error.trim().slice(0, ERROR_MAX) : "";
   let next;
   if (errorText) {
-    next = {
+    next = carryDraft(existing, {
       status: "error",
       user: existing.user,
       question: existing.question,
       createdAt: existing.createdAt,
       error: errorText
-    };
+    });
   } else if (data && typeof data.answer === "string") {
-    next = {
+    next = carryDraft(existing, {
       status: "done",
       user: existing.user,
       question: existing.question,
       createdAt: existing.createdAt,
       answer: data.answer.slice(0, ANSWER_MAX),
       citations: normalizeCitations(data.citations)
-    };
+    });
+    applyReview(next, data);
   } else {
     return json(400, { error: "invalid_request" });
   }
   try { await writeJob(env.TUTOR_JOBS, jobId, next); }
   catch (e) { return json(503, { error: "tutor_not_configured" }); }
+  if (existing.kind === "draft") {
+    try { await settleDraft(env, jobId, existing, next.status); }
+    catch (e) { /* the answer is already stored */ }
+  }
   return json(200, { ok: true });
 }
 
@@ -899,8 +1227,47 @@ export async function handleStatus(context) {
   if (job.status === "done") {
     body.answer = typeof job.answer === "string" ? job.answer : "";
     body.citations = Array.isArray(job.citations) ? job.citations : [];
+    if (typeof job.summary === "string") body.summary = job.summary;
+    if (Array.isArray(job.breakdown)) body.breakdown = job.breakdown;
+    if (typeof job.studyNext === "string") body.studyNext = job.studyNext;
+    if (typeof job.quickDrill === "string") body.quickDrill = job.quickDrill;
+    if (job.kind === "draft") {
+      body.kind = "draft";
+      body.qids = Array.isArray(job.qids) ? job.qids : [];
+    }
   } else if (job.status === "error") {
     body.error = typeof job.error === "string" && job.error ? job.error : "error";
   }
   return json(200, body);
+}
+
+export async function handleDraftList(context) {
+  const env = (context && context.env) || {};
+  const request = context && context.request;
+  const auth = await requireUser(context);
+  if (auth.error) return auth.error;
+  if (!jobsConfigured(env)) return json(503, { error: "tutor_not_configured" });
+  let session = "";
+  try { session = parseDraftSession(new URL(request.url).searchParams.get("session")); }
+  catch (e) { session = ""; }
+  if (!session) return json(400, { error: "invalid_request" });
+  let book;
+  try { book = await readBook(env.TUTOR_JOBS, auth.user, session); }
+  catch (e) { return json(503, { error: "tutor_not_configured" }); }
+  const drafts = draftRows(book);
+  for (let i = 0; i < drafts.length; i++) {
+    const row = drafts[i];
+    if (row.status !== "done" || !parseJobId(row.jobId)) continue;
+    let job = null;
+    try { job = await readJob(env.TUTOR_JOBS, row.jobId); }
+    catch (e) { job = null; }
+    if (!job || job.user !== auth.user || job.status !== "done") continue;
+    row.answer = typeof job.answer === "string" ? job.answer : "";
+    row.citations = Array.isArray(job.citations) ? job.citations : [];
+    if (typeof job.summary === "string") row.summary = job.summary;
+    if (Array.isArray(job.breakdown)) row.breakdown = job.breakdown;
+    if (typeof job.studyNext === "string") row.studyNext = job.studyNext;
+    if (typeof job.quickDrill === "string") row.quickDrill = job.quickDrill;
+  }
+  return json(200, { session: session, drafts: drafts });
 }

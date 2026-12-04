@@ -104,7 +104,9 @@ async function layout(page, label) {
       footerOk: footerOk,
       short: short,
       headerSticky: header ? getComputedStyle(header).position === "sticky" : false,
-      scrollers: scrollers.filter(function (name) { return name.indexOf("td-") !== 0; })
+      scrollers: scrollers.filter(function (name) {
+        return name.indexOf("td-") !== 0 && name.indexOf("tutor-thread") === -1;
+      })
     };
   });
   if (info.overflowX > 1) fail(label + " horizontal overflow " + info.overflowX);
@@ -396,7 +398,8 @@ async function runViewport(browser, base, pins, spec) {
   if (spec.width === 1280) await shot(page, "signed-in-manuals-1280x720");
 
   await gotoHash(page, "#/tutor", "Part 2");
-  if (!(await page.locator("text=NEC 2023").count())) fail(tag + " tutor disclaimer missing");
+  if (await page.locator("text=Check the book").count()) fail(tag + " disclaimer card still present");
+  if (!(await page.locator(".tutor-thread").count())) fail(tag + " tutor thread missing");
   await layout(page, tag + " tutor");
   await shot(page, "tutor-" + tag);
 
