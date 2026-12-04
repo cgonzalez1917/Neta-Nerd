@@ -11,7 +11,7 @@ In the Pages project → Settings → Functions, add these bindings. The names h
 | Binding name | Type | Suggested resource |
 | --- | --- | --- |
 | `TUTOR_JOBS` | KV namespace | `NETA_TUTOR_JOBS` |
-| `NETA_LIBRARY` | R2 bucket | `neta-library` |
+| `NETA_LIBRARY` | R2 bucket | `neta-nerd-library` |
 
 `TUTOR_JOBS` holds one record per question for 86400 seconds (24 hours). `NETA_LIBRARY` is optional. When it is missing or empty, Tutor still asks the bot and sends `excerpts: []`.
 
@@ -103,32 +103,63 @@ When the bot has an answer, it POSTs to `callbackUrl` (the JSON field, not a URL
 
 `/api/tutor/callback` does not accept the session cookie. A missing or wrong bearer token is `401`. The browser then polls `GET /api/tutor/status?jobId=<id>` with the session cookie. One person cannot read the other's job (`403`).
 
-## Library, two steps
+## Library
 
-Build the index on your own machine with `scripts/build-library-index.mjs`. It uses Node only. A PDF also needs the `pdftotext` binary from poppler. The script writes JSON under `library-out/` (gitignored) and prints `wrangler r2 object put` commands. It does not upload, and it does not print the chunk text.
+Nothing in this repository is a standards PDF or a text extract. Build the index on the machine that already has the files, then upload it to the private R2 bucket `neta-nerd-library`. The Pages binding name is still `NETA_LIBRARY`. The script uses Node only. It writes JSON under `library-out/` (gitignored) and does not print chunk text.
 
-**First**, index free public guides you already have locally:
+A library of about 22,000 pages does not fit in one `index/chunks.json`. The sharded layout is:
 
-- NETA Study Guide
-- Formulae Sheet
-- Exam Content Outlines
-- USBR FIST manuals
-- Megger test guides
+| Object | What it holds |
+| --- | --- |
+| `index/catalog.json` | Small catalog, kept under about 1 MB. `v`, `builtAt`, one book row per shard (`id`, `title`, `edition`, `publisher`, `topics`, `shard`, `chunkCount`), and a short term list per shard. |
+| `index/shards/<slug>.json` | Chunks for one book. A book that would pass 2.5 MB is split into `<slug>-01`, `<slug>-02`, and so on. |
 
-**Later**, add the paid books you own. Keep those files on disk and in the private R2 bucket only:
+Each chunk stays `{ "id", "book", "edition", "section", "page", "text" }`. On each question the function loads the catalog (cached per isolate), picks the shards whose titles, topics, or terms match, and reads only those shards. It stops at 8 MB of shard JSON per request (`LIBRARY_BYTE_CAP` in `functions/api/tutor/_lib.js`). Each excerpt sent to the bot is at most 600 characters. If `index/catalog.json` is missing, it reads legacy `index/chunks.json`, and if that is missing too, `index/manifest.json` plus each book file. If the bucket is unbound or empty, `excerpts` is `[]`. Upload shards first and the catalog last so a request never sees a new catalog pointing at shards that are not there yet.
 
-- ANSI/NETA ATS-2025
-- ANSI/NETA MTS-2023
-- NFPA 70E-2024, plus the 2027 deltas when you have them
-- NEC 2023, plus the 2026 deltas when you have them
+### Build and upload the sharded library
 
-Example for one public text file. `@@page 12` on its own line sets the page. A Markdown heading sets the section.
+The manifest on the operator's machine is `/workspace/fieldtech/references/manifest.json`. The script reads `guides` and `cristian_guides`. It ignores `not_downloaded` and `cristian_duplicates_skipped`. Each entry's text is `text_path` (`pdftotext -layout` output, pages split on form feed). Entries with no extractable text are skipped. The same `id` or `sha256` is indexed once.
+
+Run this from the repo. It builds `library-out/` and uploads every shard, then the catalog last:
+
+```bash
+node scripts/build-library-index.mjs \
+  --manifest /workspace/fieldtech/references/manifest.json \
+  --dir ./library-out \
+  --bucket neta-nerd-library \
+  --upload
+```
+
+`--manifest` defaults to that path and `--bucket` defaults to `neta-nerd-library`, so this is the same command:
+
+```bash
+node scripts/build-library-index.mjs --dir ./library-out --upload
+```
+
+Without `--upload` the script only writes files and prints one command per object. Upload those yourself, catalog last:
+
+```bash
+npx wrangler r2 object put neta-nerd-library/index/shards/<slug>.json \
+  --file library-out/index/shards/<slug>.json \
+  --remote
+npx wrangler r2 object put neta-nerd-library/index/catalog.json \
+  --file library-out/index/catalog.json \
+  --remote
+```
+
+The summary line is `books`, `skipped`, `chunks`, `shards`, `largest` (bytes of the biggest shard), and `catalog` (bytes). Do not commit `library-out/` or `reference-out/`.
+
+`wrangler` here is only the upload tool. The Pages project still has an empty build command.
+
+### Small one-file index
+
+A single public text can still build the legacy `index/chunks.json`. The function uses that object only when `index/catalog.json` is absent. A PDF in this mode needs `pdftotext` from poppler. `@@page 12` on its own line sets the page. A Markdown heading, a numbered heading, or a short all-caps line sets the section.
 
 ```bash
 node scripts/build-library-index.mjs \
   --book "NETA Study Guide" --edition "public" --section "General" \
   --input ./private/neta-study-guide.txt \
-  --dir ./library-out --bucket neta-library
+  --dir ./library-out --bucket neta-nerd-library
 ```
 
 Several files can share a manifest. Paths are relative to the manifest file:
@@ -143,10 +174,10 @@ Several files can share a manifest. Paths are relative to the manifest file:
 ```
 
 ```bash
-node scripts/build-library-index.mjs --manifest ./private/library.json --dir ./library-out --bucket neta-library
+node scripts/build-library-index.mjs --manifest ./private/library.json --dir ./library-out --bucket neta-nerd-library
 ```
 
-A PDF uses the same flags. `pdftotext -layout` splits pages on form feeds:
+A PDF uses the same flags:
 
 ```bash
 node scripts/build-library-index.mjs \
@@ -157,22 +188,13 @@ node scripts/build-library-index.mjs \
 
 Already-chunked JSON is accepted too: `{ "book", "edition", "chunks": [{ "section", "page", "text" }] }`.
 
-The script writes both layouts:
+The legacy script writes:
 
-- `library-out/index/chunks.json` — one object, `{ "v": 1, "chunks": [ ... ] }`
+- `library-out/index/chunks.json` — `{ "v": 1, "chunks": [ ... ] }`
 - `library-out/index/manifest.json` plus `library-out/books/<slug>.json`
 
-Each chunk is `{ "id", "book", "edition", "section", "page", "text" }`.
+Leave those out of the bucket once `index/catalog.json` is uploaded. The catalog wins when both exist. Do not leave a multi-megabyte `index/chunks.json` in the bucket for the large library. The script prints the exact `wrangler` commands.
 
-Upload **either** the combined index **or** the manifest plus each book. The worker reads `index/chunks.json` when that object has chunks. Otherwise it reads `index/manifest.json` and the book keys. Do not leave a stale `index/chunks.json` in the bucket if you meant to use the manifest. The script prints the exact `wrangler` commands, using the bucket name from `--bucket` (default `neta-library`). Example:
+Tutor searches the chunks it loaded and sends the top excerpts, with citations, to the webhook. The chat shows the citations the bot returns as chips: `book · edition · section · p. page`.
 
-```bash
-wrangler r2 object put 'neta-library/index/chunks.json' \
-  --file 'library-out/index/chunks.json' \
-  --content-type application/json \
-  --remote
-```
-
-`wrangler` here is only the upload tool. The Pages project still has an empty build command. The binding name on Pages is `NETA_LIBRARY`, which can point at the bucket you just filled.
-
-Tutor searches that index with a small keyword / term-frequency score and sends the top excerpts, with citations, to the webhook. The chat shows the citations the bot returns as chips: `book · edition · section · p. page`.
+Public guides already on disk (NETA Study Guide, Formulae Sheet, Exam Content Outlines, USBR FIST manuals, Megger test guides) and the paid books you own belong in that private bucket only. Paid copies include ANSI/NETA ATS-2025, ANSI/NETA MTS-2023, NFPA 70E-2024 and the 2027 deltas, and NEC 2023 and the 2026 deltas. Do not commit them.
