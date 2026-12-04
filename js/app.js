@@ -2030,7 +2030,18 @@
       picked = found;
       break;
     }
-    return { stem: q.question, choices: q.choices, answer: q.answer, picked: picked };
+    var image = null;
+    var src = questionImageSrc(q);
+    if (src) {
+      image = {
+        src: src,
+        alt: typeof q.image_alt === "string" ? q.image_alt : "",
+        credit: typeof q.image_credit === "string" ? q.image_credit : "",
+        width: q.image_width,
+        height: q.image_height
+      };
+    }
+    return { stem: q.question, choices: q.choices, answer: q.answer, picked: picked, image: image };
   }
   function fillReviewNode(node, message, rows) {
     if (!node || !window.NetaTutorReview) return;

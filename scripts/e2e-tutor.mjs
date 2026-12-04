@@ -614,9 +614,9 @@ async function assertOpenedQuestions(page, root, questions, label) {
       const yours = info.choices.filter(function (row) { return row.yours; });
       const right = info.choices.filter(function (row) { return row.correct; });
       if (yours.length !== 1 || yours[0].text !== q.choices[q.picked]) fail(label + " " + q.id + " picked " + JSON.stringify(yours));
-      else if (yours[0].wrongMark.indexOf("✗") < 0 || yours[0].wrongMark.indexOf("Your answer") < 0) fail(label + " " + q.id + " wrong mark " + yours[0].wrongMark);
+      else if (yours[0].wrongMark.indexOf("✗") < 0 || yours[0].wrongMark.toUpperCase().indexOf("YOUR ANSWER") < 0) fail(label + " " + q.id + " wrong mark " + yours[0].wrongMark);
       if (right.length !== 1 || right[0].text !== q.choices[q.answer]) fail(label + " " + q.id + " correct " + JSON.stringify(right));
-      else if (right[0].rightMark.indexOf("✓") < 0 || right[0].rightMark.indexOf("Correct") < 0) fail(label + " " + q.id + " right mark " + right[0].rightMark);
+      else if (right[0].rightMark.indexOf("✓") < 0 || right[0].rightMark.toUpperCase().indexOf("CORRECT") < 0) fail(label + " " + q.id + " right mark " + right[0].rightMark);
       if (!info.colors.wrong || info.colors.wrong === info.colors.right) fail(label + " " + q.id + " marks are not distinct " + JSON.stringify(info.colors));
     }
   }
@@ -756,6 +756,161 @@ async function reviewThreeMisses(page, tag) {
   if (unknown.blocks !== 0) fail(tag + " unknown qid rendered a question");
   if (unknown.tabs < 1) fail(tag + " unknown qid hid the tabs");
   if (/not found|could not|lookup failed/i.test(unknown.text)) fail(tag + " unknown qid error " + unknown.text);
+  await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
+  await reviewLongAndPhoto(page, tag);
+}
+
+async function frameEl(page, locator) {
+  await locator.evaluate(function (el) {
+    var thread = el.closest(".tutor-thread");
+    if (thread) {
+      var top = el.getBoundingClientRect().top - thread.getBoundingClientRect().top + thread.scrollTop;
+      thread.scrollTop = Math.max(0, top - 12);
+      thread.classList.remove("is-pinned");
+      return;
+    }
+    var header = document.querySelector(".site-header");
+    var bar = header ? header.getBoundingClientRect().height : 0;
+    var y = el.getBoundingClientRect().top + window.scrollY - bar - 8;
+    window.scrollTo(0, Math.max(0, y));
+  });
+}
+
+async function reviewLongAndPhoto(page, tag) {
+  const relays = JSON.parse(fs.readFileSync(path.join(root, "questions/relays.json"), "utf8"));
+  const arresters = JSON.parse(fs.readFileSync(path.join(root, "questions/arresters.json"), "utf8"));
+  const relay = relays.find(function (row) { return row.id === "relay-161"; });
+  const photo = arresters.find(function (row) { return row.id === "arr-015"; });
+  const pack = [
+    { id: relay.id, picked: 0 },
+    { id: photo.id, picked: 1 }
+  ];
+  await page.evaluate(function (rows) {
+    sessionStorage.setItem("netanerd-result-v1", JSON.stringify({
+      mode: "practice",
+      reason: "complete",
+      tutorSession: "",
+      rows: rows.map(function (row) {
+        return { id: row.id, choice: row.picked, correct: false, answered: true };
+      }),
+      correct: 0,
+      total: rows.length,
+      seconds: 30,
+      at: Date.now()
+    }));
+    localStorage.setItem("neta_tutor_chat_v1:angelo", JSON.stringify({
+      v: 1,
+      messages: [{
+        role: "assistant",
+        content: "Review these two misses.",
+        summary: "A long stem and a photo.",
+        breakdown: rows.map(function (row) {
+          return {
+            qid: row.id,
+            title: row.id,
+            where: "The book.",
+            why: "Because.",
+            wrongFrom: "The other row.",
+            memoryHook: "Read the row.",
+            eli5: "Plain words."
+          };
+        }),
+        at: Date.now()
+      }]
+    }));
+    location.hash = "#/drills";
+  }, pack);
+  await page.locator("text=Practice").first().waitFor();
+  await page.evaluate(function () { location.hash = "#/tutor"; });
+  await page.locator(".tutor-miss-toggle", { hasText: "relay-161" }).waitFor();
+  await leaveOneOpen(page, ".tutor-thread", "relay-161");
+  const relayPanelId = await page.locator(".tutor-miss-toggle", { hasText: "relay-161" }).getAttribute("aria-controls");
+  const relayPanel = page.locator("#" + relayPanelId);
+  const layout = await relayPanel.evaluate(function (panel) {
+    function problem(li) {
+      var mark = li.querySelector(".tutor-q-mark");
+      var text = li.querySelector(".tutor-q-text");
+      if (!mark || !text) return "missing";
+      if (text.querySelector(".tutor-q-mark")) return "mark inside text";
+      var m = mark.getBoundingClientRect();
+      var range = document.createRange();
+      range.selectNodeContents(text);
+      var lines = Array.prototype.slice.call(range.getClientRects());
+      if (m.height < 1 || !lines.length) return "empty";
+      var textTop = lines[0].top;
+      lines.forEach(function (line) { if (line.top < textTop) textTop = line.top; });
+      if (m.bottom > textTop + 1) return "label is not above the text";
+      var before = false;
+      var after = false;
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i];
+        if (line.bottom <= m.top + 1) before = true;
+        if (line.top >= m.bottom - 1) after = true;
+        if (line.top < m.bottom - 1 && line.bottom > m.top + 1) return "label overlaps a text line";
+      }
+      if (before && after) return "label sits between text lines";
+      return "";
+    }
+    var marked = panel.querySelectorAll(".tutor-q-choice.is-yours, .tutor-q-choice.is-correct");
+    var problems = [];
+    Array.prototype.forEach.call(marked, function (li) {
+      var why = problem(li);
+      if (why) problems.push(((li.querySelector(".tutor-q-text") || {}).textContent || "") + " — " + why);
+    });
+    var stem = (panel.querySelector(".tutor-q-stem") || {}).textContent || "";
+    return { count: marked.length, problems: problems, stem: stem };
+  });
+  if (layout.stem !== relay.question) fail(tag + " relay-161 stem");
+  if (layout.count !== 2) fail(tag + " relay-161 marks " + layout.count);
+  if (layout.problems.length) fail(tag + " relay-161 layout " + layout.problems.join(" | "));
+  const yoursText = await relayPanel.locator(".tutor-q-choice.is-yours .tutor-q-text").evaluate(function (el) { return el.textContent; });
+  if (yoursText !== relay.choices[0]) fail(tag + " relay-161 picked text split " + yoursText);
+  if (tag === "390x844" || tag === "1280x720") {
+    const lines = await relayPanel.locator(".tutor-q-choice.is-yours .tutor-q-text").evaluate(function (el) {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getClientRects().length;
+    });
+    if (lines < 2 && tag === "390x844") fail(tag + " relay-161 choice did not wrap");
+  }
+  await frameEl(page, relayPanel.locator(".tutor-q-choice.is-yours"));
+  await shot(page, "review-question-long-" + tag);
+
+  await leaveOneOpen(page, ".tutor-thread", "arr-015");
+  const photoPanelId = await page.locator(".tutor-miss-toggle", { hasText: "arr-015" }).getAttribute("aria-controls");
+  const photoPanel = page.locator("#" + photoPanelId);
+  const img = photoPanel.locator(".tutor-q-figure img");
+  await img.waitFor();
+  const loaded = await img.evaluate(function (el) {
+    return new Promise(function (resolve) {
+      function done() {
+        resolve({
+          width: el.naturalWidth,
+          alt: el.alt,
+          loading: el.getAttribute("loading"),
+          src: el.getAttribute("src") || ""
+        });
+      }
+      el.addEventListener("load", done);
+      el.addEventListener("error", done);
+      if (el.complete) done();
+    });
+  });
+  if (!(loaded.width > 0)) fail(tag + " arr-015 image did not load " + JSON.stringify(loaded));
+  if (loaded.alt !== photo.image_alt) fail(tag + " arr-015 alt " + loaded.alt);
+  if (loaded.loading !== "lazy") fail(tag + " arr-015 loading " + loaded.loading);
+  if (loaded.src.indexOf("eaton-ultrasil-arrester.webp") < 0) fail(tag + " arr-015 src " + loaded.src);
+  const order = await photoPanel.evaluate(function (panel) {
+    var figure = panel.querySelector(".tutor-q-figure");
+    var stem = panel.querySelector(".tutor-q-stem");
+    var tabs = panel.querySelector("[role=tablist]");
+    if (!figure || !stem || !tabs) return false;
+    return (figure.compareDocumentPosition(stem) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      (stem.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  if (!order) fail(tag + " arr-015 image is not above the stem and tabs");
+  await frameEl(page, photoPanel.locator(".tutor-q-figure"));
+  await shot(page, "review-question-photo-" + tag);
   await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
 }
 

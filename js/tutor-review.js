@@ -62,6 +62,25 @@
     return parts.join(" · ");
   }
 
+  function safeReviewSrc(src) {
+    if (typeof src !== "string" || !src || src.indexOf("..") >= 0) return "";
+    if (!/^[\w./-]+$/.test(src) || src.charAt(0) === "/" || src.charAt(0) === ".") return "";
+    return src;
+  }
+
+  function reviewFigureHtml(image) {
+    if (!image || typeof image !== "object") return "";
+    var src = safeReviewSrc(image.src);
+    if (!src) return "";
+    var html = '<figure class="tutor-q-figure"><img src="' + esc(src) + '" alt="' + esc(image.alt || "") + '" loading="lazy" decoding="async"';
+    if (Number.isInteger(image.width) && image.width > 0 && image.width < 10000) html += ' width="' + image.width + '"';
+    if (Number.isInteger(image.height) && image.height > 0 && image.height < 10000) html += ' height="' + image.height + '"';
+    html += ">";
+    if (image.credit) html += "<figcaption>" + esc(image.credit) + "</figcaption>";
+    html += "</figure>";
+    return html;
+  }
+
   function originalQuestionHtml(item, lookup) {
     if (!item || !item.qid || typeof lookup !== "function") return "";
     var q = null;
@@ -70,10 +89,12 @@
     if (!q || typeof q !== "object") return "";
     var stem = typeof q.stem === "string" ? q.stem : "";
     var choices = Array.isArray(q.choices) ? q.choices : [];
-    if (!stem && !choices.length) return "";
+    var figure = reviewFigureHtml(q.image);
+    if (!stem && !choices.length && !figure) return "";
     var answer = Number.isInteger(q.answer) && q.answer >= 0 && q.answer < choices.length ? q.answer : null;
     var picked = Number.isInteger(q.picked) && q.picked >= 0 && q.picked < choices.length ? q.picked : null;
     var html = '<div class="tutor-q">';
+    html += figure;
     if (stem) html += '<p class="tutor-q-stem">' + esc(stem) + "</p>";
     if (choices.length) {
       html += '<ol class="tutor-q-choices">';
@@ -82,13 +103,13 @@
         var marks = "";
         if (picked != null && i === picked && picked !== answer) {
           cls += " is-yours";
-          marks += '<span class="tutor-q-mark is-wrong">✗ Your answer</span>';
+          marks += '<span class="tutor-q-mark is-wrong">✗ YOUR ANSWER</span>';
         }
         if (answer != null && i === answer) {
           cls += " is-correct";
-          marks += '<span class="tutor-q-mark is-right">✓ Correct</span>';
+          marks += '<span class="tutor-q-mark is-right">✓ CORRECT</span>';
         }
-        html += '<li class="' + cls + '"><span class="tutor-q-text">' + esc(choice) + "</span>" + marks + "</li>";
+        html += '<li class="' + cls + '">' + marks + '<span class="tutor-q-text">' + esc(choice) + "</span></li>";
       });
       html += "</ol>";
     }

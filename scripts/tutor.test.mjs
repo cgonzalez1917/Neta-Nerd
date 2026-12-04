@@ -864,15 +864,18 @@ test("miss review shows the bank question above the tabs", () => {
       assert.ok(at > pos, qid + " missing choice " + choice);
       pos = at + 1;
     });
-    assert.ok(panel.includes('class="tutor-q-choice is-yours"><span class="tutor-q-text">' + q.choices[q.picked] + '</span><span class="tutor-q-mark is-wrong">✗ Your answer</span>'));
-    assert.ok(panel.includes('class="tutor-q-choice is-correct"><span class="tutor-q-text">' + q.choices[q.answer] + '</span><span class="tutor-q-mark is-right">✓ Correct</span>'));
+    assert.ok(panel.includes('class="tutor-q-choice is-yours"><span class="tutor-q-mark is-wrong">✗ YOUR ANSWER</span><span class="tutor-q-text">' + q.choices[q.picked] + "</span>"));
+    assert.ok(panel.includes('class="tutor-q-choice is-correct"><span class="tutor-q-mark is-right">✓ CORRECT</span><span class="tutor-q-text">' + q.choices[q.answer] + "</span>"));
+    const yoursAt = panel.indexOf("✗ YOUR ANSWER");
+    const yoursText = panel.indexOf(q.choices[q.picked], yoursAt);
+    assert.ok(yoursAt >= 0 && yoursText > yoursAt, qid + " mark is not above its choice");
     assert.equal(panel.split("is-yours").length - 1, 1);
     assert.equal(panel.split("is-correct").length - 1, 1);
   });
   const unpicked = panels[3];
   assert.match(unpicked, /Correct the reading first/);
-  assert.equal(unpicked.includes("Your answer"), false);
-  assert.match(unpicked, /✓ Correct/);
+  assert.equal(unpicked.includes("YOUR ANSWER"), false);
+  assert.match(unpicked, /✓ CORRECT/);
   assert.match(unpicked, /Correct to 20 C/);
   const unknown = panels[4];
   assert.equal(unknown.includes("tutor-q"), false);
@@ -883,8 +886,8 @@ test("miss review shows the bank question above the tabs", () => {
   assert.match(hostile, /&lt;img src=x onerror=alert\(1\)&gt;/);
   assert.match(hostile, /safe &amp; sound/);
   assert.match(hostile, /&quot;&gt;&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
-  assert.match(hostile, /✗ Your answer/);
-  assert.match(hostile, /✓ Correct/);
+  assert.match(hostile, /✗ YOUR ANSWER/);
+  assert.match(hostile, /✓ CORRECT/);
   const thrown = panels[6];
   assert.equal(thrown.includes("tutor-q"), false);
   assert.match(thrown, /Lookup threw/);
@@ -895,4 +898,42 @@ test("miss review shows the bank question above the tabs", () => {
   const firstId = /id="(tutor-miss-\d+)"/.exec(panels[0])[1];
   const secondId = /id="(tutor-miss-\d+)"/.exec(again)[1];
   assert.notEqual(firstId, secondId);
+  const photo = review.renderAnswerHtml({
+    breakdown: [{ qid: "arr-015", title: "Photo", where: "The device.", why: "The housing.", wrongFrom: "A post.", memoryHook: "Line to ground.", eli5: "It dumps a surge." }]
+  }, md, function () {
+    return {
+      stem: "Identify the device in the photo.",
+      choices: ["Distribution-class surge arrester", "Post insulator"],
+      answer: 0,
+      picked: 1,
+      image: {
+        src: "img/questions/eaton-ultrasil-arrester.webp",
+        alt: "Gray polymer housing with stacked sheds, a cap on top and a metal stud at the bottom.",
+        credit: "Photo: Eaton",
+        width: 267,
+        height: 600
+      }
+    };
+  });
+  const figureAt = photo.indexOf('class="tutor-q-figure"');
+  const stemAt = photo.indexOf("Identify the device in the photo.");
+  const tabAt = photo.indexOf('role="tablist"');
+  assert.ok(figureAt >= 0 && figureAt < stemAt && stemAt < tabAt);
+  assert.match(photo, /<img src="img\/questions\/eaton-ultrasil-arrester\.webp" alt="Gray polymer housing with stacked sheds, a cap on top and a metal stud at the bottom\." loading="lazy" decoding="async" width="267" height="600">/);
+  assert.match(photo, /Photo: Eaton/);
+  const bad = review.renderAnswerHtml({
+    breakdown: [{ qid: "xss-img", title: "Bad photo", where: "Table" }]
+  }, md, function () {
+    return {
+      stem: "Stem",
+      choices: ["A", "B"],
+      answer: 1,
+      picked: 0,
+      image: { src: "javascript:alert(1)", alt: "<script>alert(1)</script>", credit: "<img src=x onerror=alert(1)>" }
+    };
+  });
+  assert.equal(bad.includes("<img"), false);
+  assert.equal(/<script/i.test(bad), false);
+  assert.match(bad, />Stem</);
+  assert.match(bad, /✗ YOUR ANSWER/);
 });
