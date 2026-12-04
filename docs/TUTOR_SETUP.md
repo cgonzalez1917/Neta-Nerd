@@ -45,16 +45,15 @@ Sign-in still uses `PIN_HASH_ANGELO`, `PIN_HASH_CRISTIAN`, and `SESSION_SECRET`.
 - `Authorization: Bearer <that person's webhook key>`
 - `X-Automation-Key: <the same key>`
 
-Body:
+Body fields are ordered `type`, `jobId`, `user`, `callbackUrl`, `question`, `progress`, `history`, `excerpts`:
 
 ```json
 {
   "type": "neta_tutor_question",
   "jobId": "uuid",
   "user": "angelo",
+  "callbackUrl": "https://<pages-host>/api/tutor/callback",
   "question": "the question",
-  "history": [{ "role": "user", "content": "earlier turn" }],
-  "excerpts": [{ "book": "NETA Study Guide", "edition": "public", "section": "Insulation", "page": 4, "excerpt": "short quote from the private index" }],
   "progress": {
     "recentMisses": [{
       "questionId": "ir-001",
@@ -69,13 +68,26 @@ Body:
     "recentQuizzes": [{ "date": "2026-01-02T03:04:05.000Z", "score": 7, "total": 10, "mode": "practice" }],
     "weakTopics": [{ "topic": "Insulation Resistance", "correct": 1, "total": 4, "accuracy": 0.25 }]
   },
-  "callbackUrl": "https://<pages-host>/api/tutor/callback"
+  "history": [{ "role": "user", "content": "earlier turn" }],
+  "excerpts": [{ "book": "NETA Study Guide", "edition": "public", "section": "Insulation", "page": 4, "excerpt": "short quote from the private index" }]
 }
 ```
 
-`history` is the last 10 turns. `excerpts` is empty when the library is not loaded.
+`excerpts` is empty when the library is not loaded.
 
-`progress` is that person's study record, compacted for the bot. `recentMisses` is the newest 20 missed questions. `recentQuizzes` is the last 5 quiz summaries. `weakTopics` is the lowest-accuracy topics (`accuracy` is `correct / total`, from 0 to 1). All three arrays are empty when nothing is saved yet. The route reads `progress:<user>` from KV and merges a sanitized `progress` object when the signed-in page sends one.
+`progress` is that person's study record, compacted for the bot. On the webhook, `recentMisses` is the newest misses, `recentQuizzes` is the last 5 quiz summaries, and `weakTopics` is the lowest-accuracy topics (`accuracy` is `correct / total`, from 0 to 1). All three arrays are empty when nothing is saved yet. The route reads `progress:<user>` from KV and merges a sanitized `progress` object when the signed-in page sends one. The size cap below is what the bot actually receives.
+
+## Webhook body size
+
+The POST body is always valid JSON and at most 16,384 UTF-8 bytes (`WEBHOOK_MAX_BYTES` in `functions/api/tutor/_lib.js`). The length is `new TextEncoder().encode(JSON.stringify(body)).length`. The JSON text is never sliced, so a short delivery cannot cut `callbackUrl` in half.
+
+`buildWebhookPayload` applies these caps first. The ask route still accepts the last 10 browser turns; only the webhook body is tightened.
+
+- `history` keeps the last 6 turns (`HISTORY_MAX_TURNS`). Each message is at most 1,200 characters (`HISTORY_MSG_MAX`). A longer message ends with an ellipsis.
+- `excerpts` keeps the best-ranked rows, at most 6 (`WEBHOOK_EXCERPTS_MAX`) and at most 6,000 excerpt characters in total (`WEBHOOK_EXCERPT_CHARS_MAX`). Each excerpt stays at most 600 characters. Book, edition, section, and page are not shortened.
+- `progress` sends at most 4 `recentMisses`, 5 `recentQuizzes`, and 6 `weakTopics`. Miss stems are at most 180 characters and each answer is at most 80. The other text fields are clipped the same way, with an ellipsis when they are cut.
+
+If the capped body is still over 16,384 bytes, the lowest-ranked excerpts are dropped, then the oldest history turns, then the question is shortened, until it fits. The bot should still reject a body that is not valid JSON.
 
 ## Progress sync
 
