@@ -72,6 +72,8 @@ The table numbers for silicone and LFH are swapped between the books. Read the t
 
 For mineral oil, the maintenance limits are looser than the acceptance limits for every test. The ATS interfacial-tension minimum for new oil is 38 mN/m. The MTS minimum for aged oil in the 69 kV and below class is 25 mN/m. New oil's acid number has to be very low, and aged oil is allowed several times more. The same pattern holds for water, power factor, color, and dielectric breakdown. The visual check stays strict in both books: bright and clear, and in MTS also free of particles.
 
+MTS Table 100.4.1 also lists D877 for service-aged mineral oil, at 26 kV in every voltage class. Only D1816 changes with class. ATS Table 100.4.1 has no D877 row, only D1816. IEEE C57.106-2015, the source of most of the other MTS mineral-oil values (note 1), marks its own D877 row as not for transformers and, in 5.2.1, prefers D1816 for transformer oil. MTS note 2 points the 26 kV D877 figure to IEEE 637-1985 Table 1.
+
 How to read a fluid question:
 
 1. Which fluid? Mineral oil, silicone, LFH, or ester each have their own table.

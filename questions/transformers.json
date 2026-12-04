@@ -2998,5 +2998,41 @@
     "reference": "ANSI/NETA MTS-2023 7.2.2.D.2; ANSI/NETA ATS-2025 7.2.2.D.2",
     "verified": true,
     "kb": "neta-wording.md#trending"
+  },
+  {
+    "id": "xfmr-166",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A lab reports ASTM D877 dielectric breakdown on service-aged mineral oil from a 138 kV transformer. Under MTS-2023 Table 100.4.1, the minimum is:",
+    "choices": [
+      "28 kV, the D1816 1 mm minimum for this class",
+      "23 kV, the D1816 1 mm minimum for 69 kV and below",
+      "26 kV, the same value in every voltage class",
+      "24 kV, the D877 minimum from the less-flammable hydrocarbon table"
+    ],
+    "answer": 2,
+    "explanation": "MTS Table 100.4.1 sets the D877 minimum at 26 kV in all three voltage classes. Note 2 sources that row to IEEE 637-1985 Table 1. D1816 is the method that changes with class: 23, 28, and 30 kV at a 1 mm gap, and 40, 47, and 50 kV at a 2 mm gap. 28 kV is the 1 mm D1816 figure for this 138 kV unit, and 24 kV is the D877 figure in the LFH table, not the mineral-oil table. IEEE C57.106-2015 Table 3, cited in MTS note 1 for most of the other mineral-oil values, lists 25 kV for D877 and marks that row as not for transformers. Clause 5.2.1 prefers D1816 for transformer oil. For a NETA maintenance question, use the MTS number.\nSource: ANSI/NETA MTS-2023 Table 100.4.1 notes 1 and 2; ref. IEEE C57.106-2015, Table 3 and 5.2.1.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1 notes 1 and 2; ref. IEEE C57.106-2015, Table 3 and 5.2.1",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-fluid"
+  },
+  {
+    "id": "xfmr-167",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A 13.8 kV mineral-oil transformer is tested at acceptance and again years later in service, both times with ASTM D1816 at a 1 mm gap. Which pair of minima matches ATS-2025 Table 100.4.1 and MTS-2023 Table 100.4.1?",
+    "choices": [
+      "ATS 23 kV; MTS 25 kV",
+      "ATS 45 kV; MTS 40 kV",
+      "ATS 30 kV; MTS 28 kV",
+      "ATS 25 kV; MTS 23 kV"
+    ],
+    "answer": 3,
+    "explanation": "For 69 kV and below, the 1 mm D1816 minimum is 25 kV for new oil in new equipment (ATS) and 23 kV for service-aged oil (MTS). 45 kV and 40 kV are the 2 mm pair for the same class. 30 kV and 28 kV are the 1 mm figures for the next class up. ATS Table 100.4.1 has no D877 row; only D1816 appears there.\nSource: ANSI/NETA ATS-2025 Table 100.4.1; ANSI/NETA MTS-2023 Table 100.4.1.",
+    "reference": "ANSI/NETA ATS-2025 Table 100.4.1; ANSI/NETA MTS-2023 Table 100.4.1",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-fluid"
   }
 ]
