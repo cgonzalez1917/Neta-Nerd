@@ -2,7 +2,7 @@
 
 *Level: IV*
 
-NETA publishes no official per-level formula sheet. The Level II, III, and IV formula pages are a study grouping, not a NETA outline. Level IV assumes both the [Level II](#/study/formulas-level-2.md) and [Level III](#/study/formulas-level-3.md) formulas, including per-unit values, symmetrical components, and relay slope. This page adds converting a per-unit fault into amperes, sequence-network fault current, coordination time-dial math, X/R offset, and the ideas behind arc-flash incident energy, with a worked example for each and drills in the question bank.
+NETA publishes no official per-level formula sheet. The Level II, III, and IV formula pages are a study grouping, not a NETA outline. Level IV assumes both the [Level II](#/study/formulas-level-2.md) and [Level III](#/study/formulas-level-3.md) formulas, including per-unit values, symmetrical components, and relay slope. This page adds converting a per-unit fault into amperes, sequence-network fault current, coordination time-dial math, X/R offset, and the ideas behind arc-flash incident energy, with a worked example for each and drills in the question bank. Memory aids for these formulas, and the field limits that go with them, are on the [Level IV quick reference](#/study/quick-reference-level-4.md).
 
 Where a standard defines something, this page names the standard and the section and does not quote it. No arc-flash equation appears here.
 

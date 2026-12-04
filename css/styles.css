@@ -256,3 +256,21 @@ h2 { font-size: 1.25rem; margin: 0 0 8px; }
 /* Weak formulas panel. */
 .weak-list .progress { margin: 6px 0 2px; }
 .weak-list a, .weak-list strong { overflow-wrap: anywhere; }
+
+/* Quick-reference cards. */
+.qref { display: grid; gap: 12px; }
+.qref-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+}
+.qref-card h2 {
+  margin: 0 0 0.4em;
+  padding-top: 0;
+  border-top: none;
+  color: var(--amber);
+}
+.qref-card .trick,
+.qref-card .trick strong { color: var(--cyan); }
+.qref-card .src { color: var(--text-faint); font-size: 0.85rem; }
+.qref-card table { width: auto; max-width: 100%; margin: 8px 0; }

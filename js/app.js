@@ -2984,6 +2984,32 @@
     );
   }
 
+  function wrapQrefCards(article) {
+    var nodes = Array.prototype.slice.call(article.childNodes);
+    var card = null;
+    var i, node, cards, c, ps, p, t;
+    for (i = 0; i < nodes.length; i++) {
+      node = nodes[i];
+      if (node.nodeType === 1 && node.tagName === "H2") {
+        card = document.createElement("section");
+        card.className = "qref-card";
+        article.insertBefore(card, node);
+        card.appendChild(node);
+      } else if (card) {
+        card.appendChild(node);
+      }
+    }
+    cards = article.querySelectorAll(".qref-card");
+    for (c = 0; c < cards.length; c++) {
+      ps = cards[c].querySelectorAll("p");
+      for (p = 0; p < ps.length; p++) {
+        t = (ps[p].textContent || "").trim();
+        if (/^Memory\./.test(t)) ps[p].classList.add("trick");
+        if (/^Source\./.test(t)) ps[p].classList.add("src");
+      }
+    }
+  }
+
   function renderStudyDoc(file, anchor) {
     var doc = state.docs.find(function (d) { return d.file === file; });
     app.append(h("p", {}, h("a", { href: "#/study" }, "All study pages"), doc ? " · " + doc.title : ""));
@@ -2994,6 +3020,10 @@
     }).then(function (text) {
       var article = h("article", { class: "study panel" });
       article.innerHTML = window.NetaMd.render(text);
+      if (/^quick-reference-level-/.test(file)) {
+        article.className = "study panel qref";
+        wrapQrefCards(article);
+      }
       app.append(article);
       if (/^formulas-level-/.test(file) && state.bank) app.append(weakFormulasPanel(5));
       if (anchor) {

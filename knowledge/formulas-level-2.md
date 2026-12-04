@@ -2,7 +2,7 @@
 
 *Level: II*
 
-NETA publishes no official per-level formula sheet. The Level II, III, and IV formula pages are a study grouping, not a NETA outline. On the exam the on-screen sheet is the official NETA Electrical Formulae Sheet, which the [math page](#/study/math.md) lists. This page adds the relationships a Level II technician is expected to rebuild without being handed the rearranged formula, with a worked example for each and a drill in the question bank.
+NETA publishes no official per-level formula sheet. The Level II, III, and IV formula pages are a study grouping, not a NETA outline. On the exam the on-screen sheet is the official NETA Electrical Formulae Sheet, which the [math page](#/study/math.md) lists. This page adds the relationships a Level II technician is expected to rebuild without being handed the rearranged formula, with a worked example for each and a drill in the question bank. Memory aids for these formulas, and the field limits that go with them, are on the [Level II quick reference](#/study/quick-reference-level-2.md).
 
 Where a standard defines something, this page names the standard and the section and does not quote it. Check every limit and table in the edition that applies to the job.
 
