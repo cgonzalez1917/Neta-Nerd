@@ -27,6 +27,11 @@ const BODY_MAX = 120000;
 const CALLBACK_BODY_MAX = 100000;
 export const EXCERPT_MAX = 600;
 export const LIBRARY_BYTE_CAP = 8 * 1024 * 1024;
+export const WEBHOOK_MAX_BYTES = 16 * 1024;
+export const HISTORY_MAX_TURNS = 6;
+export const HISTORY_MSG_MAX = 1200;
+export const WEBHOOK_EXCERPTS_MAX = 6;
+export const WEBHOOK_EXCERPT_CHARS_MAX = 6000;
 const TOP_EXCERPTS = 5;
 const MAX_CHUNKS = 2500;
 const MAX_BOOKS = 30;
@@ -565,6 +570,191 @@ export async function readJob(kv, jobId) {
   return typeof value === "object" ? value : null;
 }
 
+const PROGRESS_MISSES_MAX = 4;
+const PROGRESS_QUIZZES_MAX = 5;
+const PROGRESS_TOPICS_MAX = 6;
+const PROGRESS_ID_MAX = 80;
+const PROGRESS_QUESTION_MAX = 180;
+const PROGRESS_ANSWER_MAX = 80;
+const PROGRESS_TOPIC_MAX = 80;
+const PROGRESS_TABLE_MAX = 80;
+const PROGRESS_MODE_MAX = 40;
+const PROGRESS_DATE_MAX = 40;
+const ELLIPSIS = "…";
+
+function payloadBytes(body) {
+  return enc.encode(JSON.stringify(body)).length;
+}
+
+function codePoints(text) {
+  return Array.from(text);
+}
+
+function clipWithEllipsis(value, max) {
+  const text = typeof value === "string" ? value : "";
+  if (max < 1) return "";
+  const chars = codePoints(text);
+  if (chars.length <= max) return text;
+  if (max === 1) return ELLIPSIS;
+  return chars.slice(0, max - 1).join("") + ELLIPSIS;
+}
+
+function finiteNum(value) {
+  return typeof value === "number" && Number.isFinite(value) ? value : 0;
+}
+
+function capHistory(raw) {
+  const rows = Array.isArray(raw) ? raw : [];
+  const turns = [];
+  for (let i = 0; i < rows.length; i++) {
+    const item = rows[i];
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const role = item.role === "assistant" || item.role === "user" ? item.role : "";
+    if (!role || typeof item.content !== "string" || !item.content) continue;
+    turns.push({ role: role, content: item.content });
+  }
+  const recent = turns.slice(-HISTORY_MAX_TURNS);
+  const out = [];
+  for (let i = 0; i < recent.length; i++) {
+    out.push({ role: recent[i].role, content: clipWithEllipsis(recent[i].content, HISTORY_MSG_MAX) });
+  }
+  return out;
+}
+
+function capExcerpts(raw) {
+  const rows = Array.isArray(raw) ? raw : [];
+  const out = [];
+  let used = 0;
+  for (let i = 0; i < rows.length && out.length < WEBHOOK_EXCERPTS_MAX; i++) {
+    const item = rows[i];
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    const excerpt = clipWithEllipsis(item.excerpt, EXCERPT_MAX);
+    const chars = codePoints(excerpt).length;
+    if (used + chars > WEBHOOK_EXCERPT_CHARS_MAX) break;
+    used += chars;
+    const row = {};
+    if (typeof item.book === "string") row.book = item.book;
+    if (typeof item.edition === "string") row.edition = item.edition;
+    if (typeof item.section === "string") row.section = item.section;
+    if (typeof item.page === "number" && Number.isFinite(item.page)) row.page = item.page;
+    else if (typeof item.page === "string") row.page = item.page;
+    row.excerpt = excerpt;
+    out.push(row);
+  }
+  return out;
+}
+
+function shapeMiss(row) {
+  return {
+    questionId: clipWithEllipsis(row.questionId, PROGRESS_ID_MAX),
+    question: clipWithEllipsis(row.question, PROGRESS_QUESTION_MAX),
+    userAnswer: clipWithEllipsis(row.userAnswer, PROGRESS_ANSWER_MAX),
+    correctAnswer: clipWithEllipsis(row.correctAnswer, PROGRESS_ANSWER_MAX),
+    topic: clipWithEllipsis(row.topic, PROGRESS_TOPIC_MAX),
+    table: clipWithEllipsis(row.table, PROGRESS_TABLE_MAX),
+    timestamp: finiteNum(row.timestamp),
+    mode: clipWithEllipsis(row.mode, PROGRESS_MODE_MAX)
+  };
+}
+
+function shapeQuiz(row) {
+  return {
+    date: clipWithEllipsis(row.date, PROGRESS_DATE_MAX),
+    score: finiteNum(row.score),
+    total: finiteNum(row.total),
+    mode: clipWithEllipsis(row.mode, PROGRESS_MODE_MAX)
+  };
+}
+
+function shapeTopic(row) {
+  return {
+    topic: clipWithEllipsis(row.topic, PROGRESS_TOPIC_MAX),
+    correct: finiteNum(row.correct),
+    total: finiteNum(row.total),
+    accuracy: finiteNum(row.accuracy)
+  };
+}
+
+function firstObjects(raw, max, shape) {
+  const rows = Array.isArray(raw) ? raw : [];
+  const out = [];
+  for (let i = 0; i < rows.length && out.length < max; i++) {
+    const item = rows[i];
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    out.push(shape(item));
+  }
+  return out;
+}
+
+function capProgress(raw) {
+  const src = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  return {
+    recentMisses: firstObjects(src.recentMisses, PROGRESS_MISSES_MAX, shapeMiss),
+    recentQuizzes: firstObjects(src.recentQuizzes, PROGRESS_QUIZZES_MAX, shapeQuiz),
+    weakTopics: firstObjects(src.weakTopics, PROGRESS_TOPICS_MAX, shapeTopic)
+  };
+}
+
+function longestPrefix(text, fits) {
+  const chars = codePoints(typeof text === "string" ? text : "");
+  let lo = 0;
+  let hi = chars.length;
+  let best = "";
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const next = chars.slice(0, mid).join("");
+    if (fits(next)) {
+      best = next;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return best;
+}
+
+function fitWebhookBudget(body) {
+  if (payloadBytes(body) <= WEBHOOK_MAX_BYTES) return body;
+  while (body.excerpts.length && payloadBytes(body) > WEBHOOK_MAX_BYTES) body.excerpts.pop();
+  while (body.history.length && payloadBytes(body) > WEBHOOK_MAX_BYTES) body.history.shift();
+  if (payloadBytes(body) > WEBHOOK_MAX_BYTES) {
+    body.question = longestPrefix(body.question, function (next) {
+      body.question = next;
+      return payloadBytes(body) <= WEBHOOK_MAX_BYTES;
+    });
+  }
+  const lists = ["recentMisses", "weakTopics", "recentQuizzes"];
+  for (let i = 0; i < lists.length; i++) {
+    const list = body.progress[lists[i]];
+    while (list.length && payloadBytes(body) > WEBHOOK_MAX_BYTES) list.pop();
+  }
+  const tail = ["callbackUrl", "user", "jobId", "type"];
+  for (let i = 0; i < tail.length; i++) {
+    const key = tail[i];
+    if (payloadBytes(body) <= WEBHOOK_MAX_BYTES) break;
+    body[key] = longestPrefix(body[key], function (next) {
+      body[key] = next;
+      return payloadBytes(body) <= WEBHOOK_MAX_BYTES;
+    });
+  }
+  return body;
+}
+
+export function buildWebhookPayload(input) {
+  const src = input && typeof input === "object" && !Array.isArray(input) ? input : {};
+  const body = {
+    type: typeof src.type === "string" && src.type ? src.type : "neta_tutor_question",
+    jobId: typeof src.jobId === "string" ? src.jobId : "",
+    user: typeof src.user === "string" ? src.user : "",
+    callbackUrl: typeof src.callbackUrl === "string" ? src.callbackUrl : "",
+    question: typeof src.question === "string" ? src.question : "",
+    progress: capProgress(src.progress),
+    history: capHistory(src.history),
+    excerpts: capExcerpts(src.excerpts)
+  };
+  return fitWebhookBudget(body);
+}
+
 async function readBody(request, limit) {
   const text = await request.text();
   if (!text || text.length > limit) throw new Error("body");
@@ -600,16 +790,16 @@ export async function handleAsk(context) {
   try { await writeJob(env.TUTOR_JOBS, jobId, pending); }
   catch (e) { return json(503, { error: "tutor_not_configured" }); }
   const callbackUrl = new URL("/api/tutor/callback", request.url).toString();
-  const payload = {
+  const payload = buildWebhookPayload({
     type: "neta_tutor_question",
     jobId: jobId,
     user: user,
+    callbackUrl: callbackUrl,
     question: question,
-    history: history,
-    excerpts: excerpts,
     progress: progress,
-    callbackUrl: callbackUrl
-  };
+    history: history,
+    excerpts: excerpts
+  });
   let posted = false;
   try {
     const res = await fetch(hook.url, {

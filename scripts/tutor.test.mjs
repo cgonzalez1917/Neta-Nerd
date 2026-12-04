@@ -12,7 +12,7 @@ import { mintSession } from "../functions/api/auth/_lib.js";
 import { onRequestPost as askRoute } from "../functions/api/tutor/ask.js";
 import { onRequestPost as callbackRoute } from "../functions/api/tutor/callback.js";
 import { onRequestGet as statusRoute } from "../functions/api/tutor/status.js";
-import { JOB_TTL, WEBHOOK_TIMEOUT_MS, scoreChunks } from "../functions/api/tutor/_lib.js";
+import { JOB_TTL, WEBHOOK_MAX_BYTES, WEBHOOK_TIMEOUT_MS, scoreChunks } from "../functions/api/tutor/_lib.js";
 import { buildLibrary, chunkPlainText } from "./build-library-index.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -266,9 +266,12 @@ test("ask posts one webhook with excerpts and a pending job", async () => {
   assert.equal(hit.body.type, "neta_tutor_question");
   assert.equal(hit.body.user, "angelo");
   assert.equal(hit.body.question, "How should I set up an insulation-resistance test on a feeder?");
-  assert.equal(hit.body.history.length, 10);
-  assert.equal(hit.body.history[0].content, "turn 2");
-  assert.equal(hit.body.history[9].content, "turn 11");
+  assert.deepEqual(Object.keys(hit.body), [
+    "type", "jobId", "user", "callbackUrl", "question", "progress", "history", "excerpts"
+  ]);
+  assert.equal(hit.body.history.length, 6);
+  assert.equal(hit.body.history[0].content, "turn 6");
+  assert.equal(hit.body.history[5].content, "turn 11");
   assert.equal(JSON.stringify(hit.body).includes(angeloKey), false);
   assert.equal(JSON.stringify(hit.body).includes(callbackSecret), false);
   assert.equal(hit.body.callbackUrl, "https://neta-nerd.test/api/tutor/callback");
@@ -402,6 +405,56 @@ test("callback bearer, missing job, and status validation", async () => {
   assert.deepEqual(await row.json(), { status: "error", error: "bot failed" });
   const neither = await callback({ jobId: jobId }, "Bearer " + callbackSecret);
   assert.equal(neither.status, 400);
+});
+
+test("ask posts a webhook body inside the byte budget", async () => {
+  const jobs = memoryKv();
+  const useEnv = Object.assign({}, env, { TUTOR_JOBS: jobs });
+  const original = globalThis.fetch;
+  let posted = "";
+  globalThis.fetch = async function (_url, init) {
+    posted = typeof init.body === "string" ? init.body : String(init.body || "");
+    return new Response("{}", { status: 200, headers: { "content-type": "application/json" } });
+  };
+  try {
+    const history = [];
+    for (let i = 0; i < 12; i++) {
+      history.push({
+        role: i % 2 ? "assistant" : "user",
+        content: "turn " + i + " µΩ😀 " + "y".repeat(4000)
+      });
+    }
+    const missed = [];
+    for (let i = 0; i < 15; i++) {
+      missed.push({
+        questionId: "ir-" + i,
+        question: "Q".repeat(500),
+        topic: "Insulation Resistance",
+        table: "ATS 7.15.1",
+        userAnswer: "A".repeat(300),
+        correctAnswer: "B".repeat(300),
+        timestamp: 1_710_000_000_000 + i,
+        mode: "practice"
+      });
+    }
+    const question = ("How should I set up an insulation-resistance test on a feeder µΩ😀? " + "x".repeat(2000)).slice(0, 2000);
+    const res = await ask({ question: question, history: history, progress: { missed: missed } }, "angelo", useEnv);
+    assert.equal(res.status, 200);
+    const bytes = new TextEncoder().encode(posted).length;
+    assert.ok(bytes <= WEBHOOK_MAX_BYTES, String(bytes));
+    const body = JSON.parse(posted);
+    assert.deepEqual(Object.keys(body).slice(0, 5), ["type", "jobId", "user", "callbackUrl", "question"]);
+    assert.equal(body.callbackUrl, "https://neta-nerd.test/api/tutor/callback");
+    assert.equal(body.user, "angelo");
+    assert.equal(body.history.length, 6);
+    body.history.forEach(function (turn) {
+      assert.ok(Array.from(turn.content).length <= 1200);
+    });
+    assert.equal(body.progress.recentMisses.length, 4);
+    assert.equal(JSON.stringify(body).includes(angeloKey), false);
+  } finally {
+    globalThis.fetch = original;
+  }
 });
 
 test("keyword score prefers the chunk that shares the question terms", () => {
