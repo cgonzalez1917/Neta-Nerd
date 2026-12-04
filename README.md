@@ -80,7 +80,7 @@ Pages secrets (encrypt them; never commit a URL, key, or secret):
 | `TUTOR_WEBHOOK_KEY_CRISTIAN` |
 | `TUTOR_CALLBACK_SECRET` |
 
-The library is built on your machine with `node scripts/build-library-index.mjs`, then uploaded with the `wrangler r2 object put` commands the script prints. Do not commit the output.
+The library is built on your machine with `node scripts/build-library-index.mjs`, then uploaded with the `npx wrangler r2 object put` commands the script prints. A large library is sharded (`index/catalog.json` plus `index/shards/`). Do not commit the output.
 
 1. First, free public guides: NETA Study Guide, Formulae Sheet, Exam Content Outlines, USBR FIST manuals, and Megger test guides.
 2. Later, paid books you own, kept only in R2: ANSI/NETA ATS-2025, ANSI/NETA MTS-2023, NFPA 70E-2024 and the 2027 deltas, NEC 2023 and the 2026 deltas.

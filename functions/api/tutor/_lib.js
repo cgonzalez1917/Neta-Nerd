@@ -2,6 +2,7 @@
    Bindings (dashboard, not secrets):
      TUTOR_JOBS      KV namespace. Job records expire after 86400 seconds.
      NETA_LIBRARY    R2 bucket. Private study chunks. Optional.
+                   index/catalog.json plus index/shards/<id>.json, or legacy index/chunks.json.
    Secrets (encrypt them; never commit the values):
      TUTOR_WEBHOOK_URL_ANGELO
      TUTOR_WEBHOOK_KEY_ANGELO
@@ -24,12 +25,17 @@ const ANSWER_MAX = 20000;
 const ERROR_MAX = 300;
 const BODY_MAX = 120000;
 const CALLBACK_BODY_MAX = 100000;
-const EXCERPT_MAX = 600;
+export const EXCERPT_MAX = 600;
+export const LIBRARY_BYTE_CAP = 8 * 1024 * 1024;
 const TOP_EXCERPTS = 5;
 const MAX_CHUNKS = 2500;
 const MAX_BOOKS = 30;
+const MAX_SHARDS_PER_ASK = 6;
+const SHARD_CANDIDATES = 16;
 const INDEX_KEY = "index/chunks.json";
 const MANIFEST_KEY = "index/manifest.json";
+const CATALOG_KEY = "index/catalog.json";
+const SHARD_PREFIX = "index/shards/";
 const COOKIE = "neta_session";
 const JOB_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const enc = new TextEncoder();
@@ -273,6 +279,7 @@ function toExcerpt(chunk, terms) {
     excerpt = text.slice(start, end).trim();
     if (start > 0) excerpt = "…" + excerpt;
     if (end < text.length) excerpt = excerpt + "…";
+    if (excerpt.length > EXCERPT_MAX) excerpt = excerpt.slice(0, EXCERPT_MAX);
   }
   return {
     book: clip(chunk.book, 160),
@@ -325,8 +332,214 @@ export function scoreChunks(chunks, question, limit) {
   return ranked.slice(0, limit || TOP_EXCERPTS).map(function (row) { return toExcerpt(row.chunk, qTokens); });
 }
 
+let catalogCache = null;
+
+export function clearLibraryCache() {
+  catalogCache = null;
+}
+
+function byteLength(text) {
+  return enc.encode(String(text || "")).length;
+}
+
+function safeSlug(value) {
+  const text = String(value || "").trim().toLowerCase();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(text) || text.length > 80) return "";
+  return text;
+}
+
+function queryTerms(question) {
+  const seen = new Set();
+  const out = [];
+  const parts = tokens(question);
+  for (let i = 0; i < parts.length; i++) {
+    const term = parts[i];
+    if (term.length < 2 || STOP.has(term) || seen.has(term)) continue;
+    seen.add(term);
+    out.push(term);
+  }
+  return out;
+}
+
+function asTerms(raw) {
+  const out = [];
+  const seen = new Set();
+  const rows = Array.isArray(raw) ? raw : [];
+  for (let i = 0; i < rows.length && out.length < 64; i++) {
+    const parts = String(rows[i] || "").toLowerCase().match(/[a-z0-9]+/g) || [];
+    for (let j = 0; j < parts.length && out.length < 64; j++) {
+      const term = parts[j];
+      if (term.length < 2 || seen.has(term)) continue;
+      seen.add(term);
+      out.push(term);
+    }
+  }
+  return out;
+}
+
+function asTopics(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (let i = 0; i < raw.length && out.length < 24; i++) {
+    const topic = clip(raw[i], 80);
+    if (topic) out.push(topic);
+  }
+  return out;
+}
+
+export function parseCatalog(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  const shardRows = Array.isArray(data.shards) ? data.shards : [];
+  const shards = [];
+  const seen = new Set();
+  for (let i = 0; i < shardRows.length; i++) {
+    const row = shardRows[i];
+    if (!row || typeof row !== "object") continue;
+    const id = safeSlug(row.id);
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    const bytes = typeof row.bytes === "number" && Number.isFinite(row.bytes) && row.bytes > 0 ? Math.floor(row.bytes) : 0;
+    shards.push({ id: id, bytes: bytes, terms: asTerms(row.terms) });
+  }
+  const bookRows = [];
+  const books = Array.isArray(data.books) ? data.books : [];
+  for (let i = 0; i < books.length; i++) {
+    const row = books[i];
+    if (!row || typeof row !== "object") continue;
+    const shard = safeSlug(row.shard);
+    const id = clip(row.id, 80);
+    const title = clip(row.title || row.book || "", 160);
+    if (!shard || (!id && !title)) continue;
+    bookRows.push({
+      id: id,
+      title: title,
+      edition: clip(row.edition, 80),
+      publisher: clip(row.publisher, 120),
+      topics: asTopics(row.topics),
+      shard: shard,
+      chunkCount: typeof row.chunkCount === "number" && Number.isFinite(row.chunkCount) ? Math.max(0, Math.floor(row.chunkCount)) : 0
+    });
+  }
+  if (!shards.length && !bookRows.length) return null;
+  return {
+    v: typeof data.v === "number" ? data.v : 2,
+    builtAt: clip(data.builtAt, 40),
+    books: bookRows,
+    shards: shards
+  };
+}
+
+export function selectShards(catalog, question, limit) {
+  const parsed = parseCatalog(catalog);
+  const qTokens = queryTerms(question);
+  if (!parsed || !qTokens.length) return [];
+  const byShard = new Map();
+  function rowFor(id, bytes) {
+    let row = byShard.get(id);
+    if (!row) {
+      row = { id: id, bytes: bytes || 0, score: 0 };
+      byShard.set(id, row);
+    } else if (bytes && !row.bytes) row.bytes = bytes;
+    return row;
+  }
+  for (let i = 0; i < parsed.shards.length; i++) {
+    const shard = parsed.shards[i];
+    const row = rowFor(shard.id, shard.bytes);
+    const terms = new Set(shard.terms);
+    for (let q = 0; q < qTokens.length; q++) {
+      if (terms.has(qTokens[q])) row.score += 3;
+    }
+  }
+  const credited = new Set();
+  for (let i = 0; i < parsed.books.length; i++) {
+    const book = parsed.books[i];
+    const credit = book.shard + "\0" + book.id;
+    if (credited.has(credit)) continue;
+    credited.add(credit);
+    const hay = new Set(queryTerms([book.title, book.id, book.edition, book.publisher].concat(book.topics).join(" ")));
+    let hits = 0;
+    for (let q = 0; q < qTokens.length; q++) {
+      if (hay.has(qTokens[q])) hits += 1;
+    }
+    if (!hits) continue;
+    const row = rowFor(book.shard, 0);
+    row.score += 10 * hits;
+    if (hits >= 2) row.score += 6;
+  }
+  const ranked = [];
+  byShard.forEach(function (row) {
+    if (row.score > 0) ranked.push(row);
+  });
+  ranked.sort(function (a, b) {
+    return b.score - a.score || a.id.localeCompare(b.id);
+  });
+  return ranked.slice(0, limit || SHARD_CANDIDATES);
+}
+
+async function readJsonSized(bucket, key) {
+  const safe = safeKey(key);
+  if (!safe) return null;
+  let obj = null;
+  try { obj = await bucket.get(safe); }
+  catch (e) { return null; }
+  if (!obj) return null;
+  let text = "";
+  try {
+    if (typeof obj.text === "function") text = await obj.text();
+  } catch (e) { text = ""; }
+  let data = null;
+  if (text) {
+    try { data = JSON.parse(text); }
+    catch (e) { data = null; }
+  }
+  if (data == null && typeof obj.json === "function") {
+    try { data = await obj.json(); }
+    catch (e) { data = null; }
+  }
+  if (data == null) return null;
+  const sized = typeof obj.size === "number" && Number.isFinite(obj.size) && obj.size >= 0
+    ? obj.size
+    : byteLength(text || JSON.stringify(data));
+  return { data: data, bytes: sized };
+}
+
+async function loadCatalog(bucket) {
+  if (catalogCache && catalogCache.bucket === bucket) return catalogCache.catalog;
+  const loaded = await readJsonSized(bucket, CATALOG_KEY);
+  const catalog = loaded ? parseCatalog(loaded.data) : null;
+  if (catalog) catalogCache = { bucket: bucket, catalog: catalog };
+  return catalog;
+}
+
+async function loadRankedChunks(bucket, catalog, question) {
+  const picked = selectShards(catalog, question, SHARD_CANDIDATES);
+  const chunks = [];
+  let readBytes = 0;
+  let opened = 0;
+  for (let i = 0; i < picked.length; i++) {
+    if (opened >= MAX_SHARDS_PER_ASK) break;
+    const shard = picked[i];
+    const planned = shard.bytes > 0 ? shard.bytes : 0;
+    if (planned > LIBRARY_BYTE_CAP) continue;
+    if (planned && readBytes + planned > LIBRARY_BYTE_CAP) continue;
+    const loaded = await readJsonSized(bucket, SHARD_PREFIX + shard.id + ".json");
+    if (!loaded) continue;
+    const size = planned || loaded.bytes || 0;
+    if (size > LIBRARY_BYTE_CAP) continue;
+    if (readBytes + size > LIBRARY_BYTE_CAP) break;
+    readBytes += size;
+    opened += 1;
+    const rows = chunksFrom(loaded.data, {});
+    for (let j = 0; j < rows.length; j++) chunks.push(rows[j]);
+  }
+  return chunks;
+}
+
 export async function searchLibrary(bucket, question) {
   try {
+    if (!bucket || typeof bucket.get !== "function") return [];
+    const catalog = await loadCatalog(bucket);
+    if (catalog) return scoreChunks(await loadRankedChunks(bucket, catalog, question), question, TOP_EXCERPTS);
     const chunks = await loadChunks(bucket);
     return scoreChunks(chunks, question, TOP_EXCERPTS);
   } catch (e) {

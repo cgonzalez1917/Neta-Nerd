@@ -2,7 +2,9 @@
 # That includes IEEE, NETA, NFPA, OSHA extracts, and manufacturer manuals.
 *.pdf
 uploads/
+# Generated private library indexes. Shard files and extracts stay out of git.
 library-out/
+reference-out/
 IEEE_*
 ANSI_NETA*
 **/NFPA_70E*
