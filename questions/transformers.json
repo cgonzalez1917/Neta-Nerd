@@ -2638,5 +2638,365 @@
     "reference": "IEEE C57.152-2025, 7.2.14.1.1 (PF, DF, and tan delta)",
     "verified": true,
     "kb": "formulas-level-3.md#f3-pf"
+  },
+  {
+    "id": "xfmr-146",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "Maintenance testing a 13.8 kV mineral-oil transformer that has been in service for years. Using MTS-2023 Table 100.4.1, the lowest acceptable interfacial tension for its voltage class is:",
+    "choices": [
+      "25 mN/m",
+      "38 mN/m",
+      "30 mN/m",
+      "45 mN/m"
+    ],
+    "answer": 0,
+    "explanation": "13.8 kV falls in the 69 kV and below column of the MTS service-aged mineral-oil table, which sets the interfacial tension floor (ASTM D971) at 25 mN/m. 38 mN/m is the ATS-2025 Table 100.4.1 value for new oil in new equipment, and 30 mN/m belongs to the next MTS voltage class up. Aged oil collects oxidation products, so it is judged on a lower floor than oil fresh from the refinery.\nSource: ANSI/NETA MTS-2023 Table 100.4.1.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1; ANSI/NETA ATS-2025 Table 100.4.1",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-fluid"
+  },
+  {
+    "id": "xfmr-147",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "An in-service mineral-oil transformer rated 69 kV and below is sampled under MTS. Its neutralization (acid) number is judged against which maximum in MTS-2023 Table 100.4.1?",
+    "choices": [
+      "0.20 mg KOH/g",
+      "0.03 mg KOH/g",
+      "0.10 mg KOH/g",
+      "0.50 mg KOH/g"
+    ],
+    "answer": 0,
+    "explanation": "For service-aged mineral oil in the 69 kV and below class, MTS allows an acid number (ASTM D974) up to 0.20 mg KOH/g. 0.03 mg KOH/g is the ATS limit for new oil in new equipment. 0.10 mg KOH/g is the MTS value for the 230 kV and above class. Acids build up as oil oxidizes in service, which is why the maintenance number is higher than the acceptance number.\nSource: ANSI/NETA MTS-2023 Table 100.4.1; ANSI/NETA ATS-2025 Table 100.4.1.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1; ANSI/NETA ATS-2025 Table 100.4.1",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-fluid"
+  },
+  {
+    "id": "xfmr-148",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "Water content on a service-aged mineral-oil sample from a 12.47 kV transformer reads 30 ppm (ASTM D1533). Under MTS-2023 Table 100.4.1, that result is:",
+    "choices": [
+      "Within the limit, since the maximum for this class is 35 ppm",
+      "A fail, since the maximum is 20 ppm",
+      "A fail, since the maximum is 10 ppm",
+      "Not judged, because MTS does not list water"
+    ],
+    "answer": 0,
+    "explanation": "The MTS service-aged mineral-oil table lets oil in the 69 kV and below class carry up to 35 ppm water. 20 ppm is the ATS acceptance maximum for new oil in that class (and also the MTS value for 230 kV and above). Applying the new-oil number to a maintenance sample is the classic book mix-up.\nSource: ANSI/NETA MTS-2023 Table 100.4.1; ANSI/NETA ATS-2025 Table 100.4.1.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1; ANSI/NETA ATS-2025 Table 100.4.1",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-fluid"
+  },
+  {
+    "id": "xfmr-149",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "Dielectric breakdown by ASTM D1816 with a 2 mm gap, service-aged mineral oil, 69 kV and below. The MTS-2023 Table 100.4.1 minimum is:",
+    "choices": [
+      "45 kV",
+      "47 kV",
+      "40 kV",
+      "23 kV"
+    ],
+    "answer": 2,
+    "explanation": "MTS sets the 2 mm D1816 minimum for in-service oil in the 69 kV and below class at 40 kV. 45 kV is the ATS figure for new oil in that class, 47 kV is the next MTS class up, and 23 kV is the MTS minimum for the 1 mm gap, not the 2 mm gap. Check both the gap and the voltage column before you read the number.\nSource: ANSI/NETA MTS-2023 Table 100.4.1.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-fluid"
+  },
+  {
+    "id": "xfmr-150",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A maintenance oil sample reports liquid power factor at 25 °C (ASTM D924). For service-aged mineral oil, MTS-2023 Table 100.4.1 allows a maximum of:",
+    "choices": [
+      "0.05%",
+      "5.0%",
+      "1.0%",
+      "0.5%"
+    ],
+    "answer": 3,
+    "explanation": "The MTS service-aged mineral-oil table caps power factor at 25 °C at 0.5% in every voltage class. 0.05% is the ATS limit for new oil, ten times tighter. 5.0% is the MTS limit at 100 °C, not 25 °C, so read the test temperature on the lab report.\nSource: ANSI/NETA MTS-2023 Table 100.4.1; ANSI/NETA ATS-2025 Table 100.4.1.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1; ANSI/NETA ATS-2025 Table 100.4.1",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-fluid"
+  },
+  {
+    "id": "xfmr-151",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A lab reports an ASTM D1500 color number for in-service mineral oil. Which maximum color number does MTS-2023 Table 100.4.1 suggest?",
+    "choices": [
+      "0.5",
+      "3.5",
+      "1.5",
+      "There is no color limit for in-service oil"
+    ],
+    "answer": 2,
+    "explanation": "MTS lists a maximum color number of 1.5 for service-aged mineral oil in all voltage classes. A table note says the NETA Standards Review Council suggests it, because no consensus standard sets one. ATS uses 0.5 for new oil. Oil darkens as it ages and oxidizes, so a rising color number is an early sign of aging.\nSource: ANSI/NETA MTS-2023 Table 100.4.1 and note 3; ANSI/NETA ATS-2025 Table 100.4.1.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1 note 3; ANSI/NETA ATS-2025 Table 100.4.1",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-fluid"
+  },
+  {
+    "id": "xfmr-152",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "The ASTM D1524 visual check on an in-service mineral-oil sample shows cloudy oil with suspended particles. How does MTS-2023 Table 100.4.1 treat that?",
+    "choices": [
+      "It meets the table, because only color is judged for aged oil",
+      "It meets the table if the dielectric breakdown passes",
+      "It does not meet the table, which expects aged oil to still be bright and clear with no particles",
+      "Visual condition applies only to new oil in ATS"
+    ],
+    "answer": 2,
+    "explanation": "Both books list a visual condition. ATS expects new oil to be bright and clear. MTS asks the same of service-aged oil and adds that it should be free of particles. Cloudiness can mean free water, and particles mean contamination. A passing breakdown number does not excuse a failed visual.\nSource: ANSI/NETA MTS-2023 Table 100.4.1; ANSI/NETA ATS-2025 Table 100.4.1.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1; ANSI/NETA ATS-2025 Table 100.4.1",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-fluid"
+  },
+  {
+    "id": "xfmr-153",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "Comparing the oil-sample lists in ATS 7.2.2.B.14 and MTS 7.2.2.B.14 for a liquid-filled transformer, which test is marked optional (asterisk) in MTS but is a regular item in ATS?",
+    "choices": [
+      "Dielectric breakdown, ASTM D1816",
+      "Interfacial tension, ASTM D971",
+      "Liquid power factor or dissipation factor, ASTM D924",
+      "Water content, ASTM D1533"
+    ],
+    "answer": 2,
+    "explanation": "Both books list breakdown, acid number, interfacial tension, color, visual condition, and water. In MTS the liquid power-factor test (D924) carries an asterisk, which marks it optional. In ATS it is a regular item. Specific gravity is also optional in MTS. An asterisk in either book means optional.\nSource: ANSI/NETA MTS-2023 7.2.2.B.14 and Preface; ANSI/NETA ATS-2025 7.2.2.B.14.",
+    "reference": "ANSI/NETA MTS-2023 7.2.2.B.14; ANSI/NETA ATS-2025 7.2.2.B.14",
+    "verified": true,
+    "kb": "neta-wording.md#acceptance-vs-maintenance"
+  },
+  {
+    "id": "xfmr-154",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A silicone-filled transformer has been in service for ten years. Its water content is judged against which maximum in MTS-2023 Table 100.4.3?",
+    "choices": [
+      "35 ppm",
+      "50 ppm",
+      "25 ppm",
+      "100 ppm"
+    ],
+    "answer": 3,
+    "explanation": "MTS Table 100.4.3, service-aged silicone, allows up to 100 ppm water (ASTM D1533). ATS Table 100.4.2 holds new silicone in new transformers to 50 ppm. 35 ppm is the MTS mineral-oil number for the lowest voltage class. Each fluid has its own table, so find the right fluid before the right number.\nSource: ANSI/NETA MTS-2023 Table 100.4.3; ANSI/NETA ATS-2025 Table 100.4.2.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.3; ANSI/NETA ATS-2025 Table 100.4.2",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-fluid"
+  },
+  {
+    "id": "xfmr-155",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A less-flammable hydrocarbon (HMWH) transformer was installed to meet NEC 450.23. Its in-service fluid is tested to MTS-2023 Table 100.4.2. The minimum fire point is:",
+    "choices": [
+      "300 °C",
+      "340 °C",
+      "275 °C",
+      "145 °C"
+    ],
+    "answer": 0,
+    "explanation": "MTS lists a 300 °C minimum fire point (ASTM D92) for service-aged less-flammable hydrocarbon fluid. A note ties that value to NEC 450.23 compliance. 340 °C is the silicone fire-point minimum. 275 °C is the ATS flash-point minimum for new HMWH fluid, a different property.\nSource: ANSI/NETA MTS-2023 Table 100.4.2 and note 3; ANSI/NETA ATS-2025 Table 100.4.3.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.2 note 3; ANSI/NETA ATS-2025 Table 100.4.3",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-fluid"
+  },
+  {
+    "id": "xfmr-156",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "During acceptance testing, ATS has turns ratio checked at every tap position. During maintenance testing of the same liquid-filled transformer, MTS 7.2.2.B.3 has turns ratio checked:",
+    "choices": [
+      "At every tap position again",
+      "Only after a through-fault",
+      "Only on the high-voltage winding",
+      "At the designated tap position"
+    ],
+    "answer": 3,
+    "explanation": "MTS asks for turns ratio at the designated tap, the one the unit is meant to run on. The full sweep of every tap is the acceptance job in ATS. The 0.5% limit, compared against adjacent coils or the calculated ratio, is the same in both books. MTS also has you confirm the de-energized tap changer is left where it was specified.\nSource: ANSI/NETA MTS-2023 7.2.2.B.3, 7.2.2.A.15, and 7.2.2.D.3; ANSI/NETA ATS-2025 7.2.2.B.3.",
+    "reference": "ANSI/NETA MTS-2023 7.2.2.B.3 and D.3; ANSI/NETA ATS-2025 7.2.2.B.3",
+    "verified": true,
+    "kb": "neta-wording.md#acceptance-vs-maintenance"
+  },
+  {
+    "id": "xfmr-157",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "Oil from an in-service 138 kV transformer reads 28 mN/m interfacial tension. How does that compare with MTS-2023 Table 100.4.1?",
+    "choices": [
+      "It passes, because the MTS floor is 25 mN/m for every class",
+      "It is below the MTS floor of 30 mN/m for the above 69 kV and below 230 kV class",
+      "It fails only because ATS wants 38 mN/m",
+      "Interfacial tension is not listed for service-aged oil"
+    ],
+    "answer": 1,
+    "explanation": "MTS raises the interfacial tension floor with voltage class: 25 mN/m at 69 kV and below, 30 mN/m above 69 kV and below 230 kV, and 32 mN/m at 230 kV and above. 138 kV sits in the middle class, so 28 mN/m is short. It would have passed in the lowest column, which is the trap. The 38 mN/m ATS figure applies to new oil, not to a maintenance sample.\nSource: ANSI/NETA MTS-2023 Table 100.4.1.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-why"
+  },
+  {
+    "id": "xfmr-158",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "Why are the MTS-2023 Table 100.4.1 limits for service-aged mineral oil looser than the ATS-2025 Table 100.4.1 limits for new oil?",
+    "choices": [
+      "Oil in service oxidizes and picks up acids, polar compounds, and moisture, so the maintenance limits are reference points for continued use, not a spec for new product",
+      "Field test sets are less accurate than refinery labs",
+      "Maintenance tests are done at a lower test voltage",
+      "MTS assumes the oil is replaced at every maintenance interval"
+    ],
+    "answer": 0,
+    "explanation": "The ATS table checks that new oil in new equipment is as delivered. The MTS table comes from the IEEE C57.106 limits for oil to stay in service. Heat, oxygen, and moisture age oil, which raises the acid number and water and lowers interfacial tension. C57.106 calls those limits reference points for continued evaluation, not hard failure lines. Each case is judged individually.\nSource: ANSI/NETA MTS-2023 Table 100.4.1 note 1; ANSI/NETA ATS-2025 Table 100.4.1; ref. IEEE C57.106-2015, 4.2 and 4.2.2.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1; ANSI/NETA ATS-2025 Table 100.4.1; ref. IEEE C57.106-2015, 4.2.2",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-why"
+  },
+  {
+    "id": "xfmr-159",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "Across the voltage classes in MTS-2023 Table 100.4.1, moving from 69 kV and below up to 230 kV and above, the water, acid-number, interfacial-tension, and D1816 breakdown limits:",
+    "choices": [
+      "Get looser, since bigger units hold more oil",
+      "Stay the same in every class",
+      "Get tighter: maximum water and acid drop, and minimum interfacial tension and breakdown rise",
+      "Change only for dielectric breakdown"
+    ],
+    "answer": 2,
+    "explanation": "Higher-voltage insulation is stressed harder, so it is held to cleaner, drier oil. In the MTS mineral-oil table, the water maximum falls from 35 to 25 to 20 ppm and the acid maximum from 0.20 to 0.15 to 0.10 mg KOH/g. The interfacial tension minimum rises from 25 to 30 to 32 mN/m, and the D1816 minimums rise too. Power factor at 25 °C is the exception, at 0.5% in every class.\nSource: ANSI/NETA MTS-2023 Table 100.4.1.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-why"
+  },
+  {
+    "id": "xfmr-160",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "Service-aged oil from a 69 kV-and-below transformer meets every MTS-2023 Table 100.4.1 value except the acid number, which reads 0.22 mg KOH/g. What is the best reading?",
+    "choices": [
+      "It passes, since 0.22 is close enough to the limit",
+      "Replace the oil at once, since any single exceedance condemns it",
+      "It is outside the suggested 0.20 maximum, so flag it, compare with earlier samples, and judge the whole oil profile before deciding on reconditioning, reclaiming, or replacement",
+      "Ignore it, since acid number only applies to new oil"
+    ],
+    "answer": 2,
+    "explanation": "0.22 is above the 0.20 mg KOH/g MTS maximum for this class, so the report flags it. IEEE C57.106, the source of the MTS table, says oil is not meant to be pulled from service the moment a single property crosses its limit. It is also not meant to stay in service until every property has failed. Look at the trend and the full set of results. Acid number is the usual guide for when to reclaim or replace oil.\nSource: ANSI/NETA MTS-2023 Table 100.4.1; ref. IEEE C57.106-2015, 4.2.1.1 and 5.3.4.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1; ref. IEEE C57.106-2015, 4.2.1.1 and 5.3.4",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-why"
+  },
+  {
+    "id": "xfmr-161",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "Three yearly samples from a 69 kV-and-below transformer: interfacial tension 33, 29, then 26 mN/m, and acid number 0.05, 0.10, then 0.16 mg KOH/g. How should the trend be read?",
+    "choices": [
+      "Both are still inside the MTS limits, but together they show the oil oxidizing toward the limits, so plan treatment before they cross",
+      "Both have already failed MTS",
+      "Interfacial tension is rising, so the oil is getting cleaner",
+      "Two properties moving together are lab error and can be ignored"
+    ],
+    "answer": 0,
+    "explanation": "The MTS floor for interfacial tension in this class is 25 mN/m and the acid ceiling is 0.20 mg KOH/g, so 26 and 0.16 still pass. Interfacial tension picks up polar oxidation products, and acid number measures the acids oxidation produces. Falling interfacial tension with a rising acid number is the classic aging pattern. The trend tells you more than one pass on the latest sample.\nSource: ANSI/NETA MTS-2023 Table 100.4.1; ref. IEEE C57.106-2015, 5.1.4 and 5.3.4.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.1; ref. IEEE C57.106-2015, 5.1.4 and 5.3.4",
+    "verified": true,
+    "kb": "neta-wording.md#trending"
+  },
+  {
+    "id": "xfmr-162",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "An in-service natural-ester transformer rated 69 kV and below has 300 mg/kg of water (ASTM D1533). Judged on MTS-2023 Table 100.4.5, the result is:",
+    "choices": [
+      "A fail, since the mineral-oil limit is 35 ppm",
+      "A fail, since the ester limit is 200 mg/kg",
+      "Within the 450 mg/kg ester maximum for this class",
+      "Not judged, because MTS has no ester table"
+    ],
+    "answer": 2,
+    "explanation": "MTS gives in-service natural ester its own table, grouped by voltage class. The water maximum is 450 mg/kg at 69 kV and below, 350 above 69 kV and below 230 kV, and 200 at 230 kV and above. Esters hold far more dissolved water than mineral oil, and a table note warns that some ester values differ sharply from mineral-oil limits. IEEE C57.147 adds that esters saturate at roughly 15 to 20 times the water content of mineral oil at room temperature. Applying the 35 ppm mineral-oil figure would condemn good fluid.\nSource: ANSI/NETA MTS-2023 Table 100.4.5 and note 1; ref. IEEE C57.147-2018, 4.16.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.5 note 1; ref. IEEE C57.147-2018, 4.16",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-why"
+  },
+  {
+    "id": "xfmr-163",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A silicone-filled transformer's fluid reads 0.15% power factor at 25 °C during maintenance. The ATS-2025 Table 100.4.2 value for new silicone is 0.01%. Under MTS-2023 Table 100.4.3, the result is:",
+    "choices": [
+      "A fail, because it is fifteen times the ATS limit",
+      "A fail, because the MTS limit is 0.1%",
+      "Not judged, because power factor is not listed for silicone",
+      "Within the service-aged silicone maximum of 0.2%"
+    ],
+    "answer": 3,
+    "explanation": "MTS lets service-aged silicone run up to 0.2% power factor at 25 °C. The 0.01% figure is the acceptance limit for new silicone in a new transformer. A maintenance sample is judged on the maintenance table. Trend the value, because a steady climb still means something is changing.\nSource: ANSI/NETA MTS-2023 Table 100.4.3; ANSI/NETA ATS-2025 Table 100.4.2.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.3; ANSI/NETA ATS-2025 Table 100.4.2",
+    "verified": true,
+    "kb": "neta-wording.md#service-aged-why"
+  },
+  {
+    "id": "xfmr-164",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "In-service less-flammable hydrocarbon fluid reads 25 mN/m interfacial tension, just above the 24 mN/m value in MTS-2023 Table 100.4.2. What does the table's guidance suggest?",
+    "choices": [
+      "Nothing; any value above 24 is a clean pass",
+      "Results near the table values call for asking the fluid manufacturer for specific recommendations, since the values are typical for the fluid class",
+      "Fail it, since ATS needs 38 mN/m",
+      "Switch to the mineral-oil table, which is stricter"
+    ],
+    "answer": 1,
+    "explanation": "A note to the MTS LFH table says its values are typical of acceptable aged fluid as a class. When results approach them, the note says to consult the fluid maker. 25 mN/m passes on paper but sits right at the edge, so it is time for brand-specific limits and closer trending. The 38 mN/m figure is the ATS value for new LFH fluid.\nSource: ANSI/NETA MTS-2023 Table 100.4.2 note 2; ANSI/NETA ATS-2025 Table 100.4.3.",
+    "reference": "ANSI/NETA MTS-2023 Table 100.4.2 note 2; ANSI/NETA ATS-2025 Table 100.4.3",
+    "verified": true,
+    "kb": "neta-wording.md#trending"
+  },
+  {
+    "id": "xfmr-165",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A liquid-filled transformer's polarization index during maintenance is 1.3. It was 2.1 at acceptance and 1.9 at the last maintenance. How does MTS 7.2.2.D.2 have you judge it, compared with ATS 7.2.2.D.2?",
+    "choices": [
+      "MTS adds a comparison with earlier results, so the drop matters even though 1.3 is above the 1.0 floor",
+      "Both books only check that PI is at least 1.0, so it is a clean pass",
+      "MTS requires PI of at least 2.0",
+      "PI is not evaluated during maintenance"
+    ],
+    "answer": 0,
+    "explanation": "ATS sets a 1.0 floor on PI for liquid-filled units. MTS keeps the 1.0 floor and also has you compare PI with results you already have. A fall from about 2 to 1.3 is a trend worth chasing, such as moisture or contamination, even though no floor has been crossed. Maintenance testing is about change over time, not just a single threshold.\nSource: ANSI/NETA MTS-2023 7.2.2.D.2; ANSI/NETA ATS-2025 7.2.2.D.2.",
+    "reference": "ANSI/NETA MTS-2023 7.2.2.D.2; ANSI/NETA ATS-2025 7.2.2.D.2",
+    "verified": true,
+    "kb": "neta-wording.md#trending"
   }
 ]
