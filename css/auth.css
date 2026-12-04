@@ -313,16 +313,17 @@ body.is-tutor main#app {
   transform: translateX(-50%);
   z-index: 2;
   max-width: calc(100% - 24px);
-  border: 1px solid var(--line-strong);
-  background: var(--panel);
+  border: 1px solid var(--cyan);
+  background: #0b0d0f;
   color: var(--cyan);
   border-radius: 999px;
-  padding: 6px 12px;
+  padding: 8px 14px;
   font-size: 0.82rem;
+  font-weight: 700;
   line-height: 1.2;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72);
 }
 .tutor-jump[hidden] { display: none !important; }
 .tutor-thread.is-overflow.is-pinned {

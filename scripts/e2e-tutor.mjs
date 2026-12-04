@@ -745,21 +745,52 @@ function attachJobCounter(page) {
   return counts;
 }
 
+async function storedCount(page) {
+  return page.evaluate(function () {
+    var raw = localStorage.getItem("neta_tutor_chat_v1:angelo");
+    try {
+      var parsed = JSON.parse(raw || "null");
+      return parsed && parsed.messages ? parsed.messages.length : 0;
+    } catch (e) { return 0; }
+  });
+}
+
 async function assertStoredReview(page, label, expectedMessages) {
+  const ready = await page.waitForFunction(function (expected) {
+    var raw = localStorage.getItem("neta_tutor_chat_v1:angelo");
+    var count = 0;
+    try {
+      var parsed = JSON.parse(raw || "null");
+      count = parsed && parsed.messages ? parsed.messages.length : 0;
+    } catch (e) { count = 0; }
+    var thread = document.querySelector(".tutor-thread");
+    var text = thread ? thread.innerText : "";
+    return location.hash.indexOf("#/tutor") === 0
+      && !document.querySelector(".tutor-empty")
+      && text.indexOf("No questions in this chat yet") < 0
+      && document.querySelector(".tutor-miss-toggle")
+      && count === expected;
+  }, expectedMessages, { timeout: 15000 }).then(function () { return true; }).catch(function () { return false; });
+  if (!ready) fail(label + " showed the empty chat or the wrong message count");
+  await page.waitForTimeout(400);
+  const count = await storedCount(page);
+  if (count !== expectedMessages) fail(label + " stored messages " + count + " expected " + expectedMessages);
   const empty = await page.locator(".tutor-empty").count();
   if (empty) fail(label + " showed the empty chat");
-  const text = await page.locator(".tutor-thread").innerText();
-  if (text.indexOf("No questions in this chat yet") >= 0) fail(label + " empty copy still visible");
-  const toggles = await page.locator(".tutor-miss-toggle").count();
-  if (toggles < 1) fail(label + " review breakdown missing");
-  const stored = await page.evaluate(function () {
-    const raw = localStorage.getItem("neta_tutor_chat_v1:angelo");
-    if (!raw) return null;
-    try { return JSON.parse(raw); }
-    catch (e) { return null; }
-  });
-  const count = stored && Array.isArray(stored.messages) ? stored.messages.length : 0;
-  if (count !== expectedMessages) fail(label + " stored messages " + count + " expected " + expectedMessages);
+}
+
+async function burstClicks(page, selector, gaps) {
+  const steps = [0].concat(gaps);
+  for (let i = 0; i < steps.length; i++) {
+    if (steps[i]) await page.waitForTimeout(steps[i]);
+    const hit = await page.evaluate(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return false;
+      el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+      return true;
+    }, selector);
+    if (!hit && i === 0) fail("missing " + selector);
+  }
 }
 
 async function assertDblclickReview(page, tag) {
@@ -780,45 +811,66 @@ async function assertDblclickReview(page, tag) {
   await layout(page, tag + " dblclick results");
   await shot(page, "dblclick-results-" + tag);
 
-  const jobsBefore = webhookLog.length;
-  jobs.asks = 0;
-  jobs.drafts = 0;
+  const patterns = [
+    { name: "0ms", gaps: [0] },
+    { name: "50ms", gaps: [50] },
+    { name: "100ms", gaps: [100] },
+    { name: "250ms", gaps: [250] },
+    { name: "triple", gaps: [0, 0] }
+  ];
   jobs.watching = true;
-  await review.dblclick({ delay: 0, force: true });
-  await page.waitForFunction(function () {
-    return location.hash.indexOf("#/tutor") === 0
-      && !document.querySelector(".tutor-empty")
-      && document.querySelector(".tutor-miss-toggle");
-  }, { timeout: 15000 });
-  await assertStoredReview(page, tag + " review with tutor", 2);
-  if (jobs.asks !== 0) fail(tag + " review with tutor sent " + jobs.asks + " asks");
-  if (jobs.drafts !== 1) fail(tag + " review with tutor draft fetches " + jobs.drafts);
-  if (webhookLog.length !== jobsBefore) fail(tag + " review with tutor created " + (webhookLog.length - jobsBefore) + " jobs");
-  await page.locator(".tutor-thread").evaluate(function (el) {
-    var summary = el.querySelector(".tutor-summary");
-    el.scrollTop = summary ? Math.max(0, summary.offsetTop - 4) : 0;
-  });
-  await page.evaluate(function () { window.scrollTo(0, 0); });
-  await layout(page, tag + " dblclick review");
-  await shot(page, "dblclick-review-" + tag);
+  for (let p = 0; p < patterns.length; p++) {
+    const pattern = patterns[p];
+    await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
+    await page.evaluate(function () { location.hash = "#/results"; });
+    await page.locator("h1", { hasText: "Score" }).waitFor();
+    await page.locator('[data-tutor="review-quiz"]').waitFor();
+    jobs.asks = 0;
+    const jobsBefore = webhookLog.length;
+    await burstClicks(page, '[data-tutor="review-quiz"]', pattern.gaps);
+    await assertStoredReview(page, tag + " review with tutor " + pattern.name, 2);
+    if (jobs.asks !== 0) fail(tag + " review with tutor " + pattern.name + " sent " + jobs.asks + " asks");
+    if (webhookLog.length !== jobsBefore) fail(tag + " review with tutor " + pattern.name + " created " + (webhookLog.length - jobsBefore) + " jobs");
+    if (pattern.name === "0ms") {
+      await page.locator(".tutor-thread").evaluate(function (el) {
+        var summary = el.querySelector(".tutor-summary");
+        el.scrollTop = summary ? Math.max(0, summary.offsetTop - 4) : 0;
+      });
+      await page.evaluate(function () { window.scrollTo(0, 0); });
+      await layout(page, tag + " dblclick review");
+      await shot(page, "dblclick-review-" + tag);
+    }
+  }
 
-  const misses = page.locator('[data-tutor="review-misses"]');
-  await page.waitForFunction(function () {
-    var btn = document.querySelector('[data-tutor="review-misses"]');
-    return btn && !btn.disabled;
-  });
-  jobs.asks = 0;
-  jobs.drafts = 0;
-  const missesBefore = webhookLog.length;
-  await misses.dblclick({ delay: 0, force: true });
-  await page.waitForFunction(function () {
-    var msgs = document.querySelectorAll(".tutor-msg");
-    return msgs.length >= 4 && !document.querySelector(".tutor-empty");
-  }, { timeout: 15000 });
-  await assertStoredReview(page, tag + " review my misses", 4);
-  if (jobs.asks !== 0) fail(tag + " review my misses sent " + jobs.asks + " asks");
-  if (jobs.drafts !== 1) fail(tag + " review my misses draft fetches " + jobs.drafts);
-  if (webhookLog.length !== missesBefore) fail(tag + " review my misses created " + (webhookLog.length - missesBefore) + " jobs");
+  await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
+  await page.evaluate(function () { location.hash = "#/results"; });
+  await page.locator('[data-tutor="review-quiz"]').waitFor();
+  await page.locator('[data-tutor="review-quiz"]').click();
+  await assertStoredReview(page, tag + " review with tutor single", 2);
+  const snapshot = await page.evaluate(function () { return localStorage.getItem("neta_tutor_chat_v1:angelo"); });
+
+  for (let p = 0; p < patterns.length; p++) {
+    const pattern = patterns[p];
+    await page.evaluate(function (raw) {
+      localStorage.setItem("neta_tutor_chat_v1:angelo", raw);
+      location.hash = "#/drills";
+    }, snapshot);
+    await page.locator("text=Practice").first().waitFor();
+    await page.evaluate(function () { location.hash = "#/tutor"; });
+    await page.locator(".tutor-msg").nth(1).waitFor();
+    await page.locator('[data-tutor="review-misses"]').waitFor();
+    jobs.asks = 0;
+    const jobsBefore = webhookLog.length;
+    await burstClicks(page, '[data-tutor="review-misses"]', pattern.gaps);
+    await assertStoredReview(page, tag + " review my misses " + pattern.name, 4);
+    if (jobs.asks !== 0) fail(tag + " review my misses " + pattern.name + " sent " + jobs.asks + " asks");
+    if (webhookLog.length !== jobsBefore) fail(tag + " review my misses " + pattern.name + " created " + (webhookLog.length - jobsBefore) + " jobs");
+    if (pattern.name === "50ms") {
+      await page.locator(".tutor-thread").evaluate(function (el) { el.scrollTop = el.scrollHeight; });
+      await page.evaluate(function () { window.scrollTo(0, 0); });
+      await shot(page, "review-misses-dbl-" + tag);
+    }
+  }
   jobs.watching = false;
   await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
 }

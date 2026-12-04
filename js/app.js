@@ -334,6 +334,23 @@
       };
     });
   }
+  function reviewKey(user, session, misses, lead) {
+    var ids = [];
+    (misses || []).forEach(function (miss) {
+      var id = miss && (miss.qid || miss.questionId);
+      if (id) ids.push(String(id));
+    });
+    ids.sort();
+    return String(user || "") + "\n" + String(session || "") + "\n" + ids.join(",") + "\n" + String(lead || "");
+  }
+  function heldReview(user, key) {
+    if (!key) return false;
+    var rows = loadTutorChat(user);
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i] && rows[i].reviewKey === key) return true;
+    }
+    return false;
+  }
   function claimReview(button) {
     if (state.reviewFlight) return false;
     var resolve;
@@ -2210,7 +2227,7 @@
     }
 
     function answerRow(body) {
-      return {
+      var row = {
         role: "assistant",
         content: String((body && body.answer) || ""),
         citations: ((body && body.citations) || []).map(citeForStore).filter(Boolean),
@@ -2220,6 +2237,8 @@
         quickDrill: (body && body.quickDrill) || "",
         at: Date.now()
       };
+      if (state.reviewStamp) row.reviewKey = state.reviewStamp;
+      return row;
     }
 
     function watchDrafted(session, misses, index) {
@@ -2271,6 +2290,7 @@
 
     function finishAnswer(gen, body, reviewAsk) {
       var row = answerRow(body);
+      state.reviewStamp = "";
       if (gen !== state.tutorGen || !live()) {
         if (reviewAsk) {
           var stored = loadTutorChat(user);
@@ -2291,6 +2311,7 @@
     }
 
     function releaseAsk(reviewAsk) {
+      state.reviewStamp = "";
       busy = false;
       if (live()) {
         askBtn.disabled = false;
@@ -2350,7 +2371,11 @@
       });
     }
 
-    function sendQuestion(text, fromReview) {
+    function sendQuestion(text, fromReview, key) {
+      if (fromReview && key && heldReview(user, key)) {
+        focusReview(key);
+        return;
+      }
       if (state.reviewFlight && !fromReview) return;
       if (!live() && !fromReview) return;
       if (busy && live()) return;
@@ -2364,6 +2389,7 @@
       var gen = mountGen;
       var reviewAsk = !!fromReview;
       state.tutorRetry = question;
+      state.reviewStamp = reviewAsk && key ? key : "";
       if (live()) {
         busy = true;
         askBtn.disabled = true; reviewMisses.disabled = true;
@@ -2395,7 +2421,9 @@
           return;
         }
         var stored = current ? messages : loadTutorChat(user);
-        stored.push({ role: "user", content: question, at: Date.now() });
+        var mine = { role: "user", content: question, at: Date.now() };
+        if (state.reviewStamp) mine.reviewKey = state.reviewStamp;
+        stored.push(mine);
         saveTutorChat(user, stored);
         if (current) {
           state.tutorDraft = "";
@@ -2437,11 +2465,36 @@
       }).join("\n");
     }
 
-    function showReuse(userText, misses, session, drafts) {
+    function focusReview(key) {
+      messages = loadTutorChat(user);
+      var idx = -1;
+      for (var i = 0; i < messages.length; i++) {
+        if (messages[i] && messages[i].reviewKey === key) idx = i;
+      }
+      paintLog("hold");
+      var node = idx >= 0 ? log.querySelectorAll(".tutor-msg")[idx] : null;
+      if (node) {
+        var rel = node.getBoundingClientRect().top - log.getBoundingClientRect().top;
+        log.scrollTop += rel - 12;
+        node.setAttribute("tabindex", "-1");
+        try { node.focus({ preventScroll: true }); }
+        catch (e) { node.focus(); }
+      }
+      busy = false;
+      askBtn.disabled = false;
+      reviewMisses.disabled = false;
+      settleReview();
+    }
+
+    function showReuse(userText, misses, session, drafts, key) {
+      if (key && heldReview(user, key)) {
+        focusReview(key);
+        return;
+      }
       var plan = window.NetaTutorReview.planReview(misses, drafts);
       var merged = mergeShown(plan.show);
       var stored = loadTutorChat(user);
-      stored.push({ role: "user", content: userText, at: Date.now() });
+      stored.push({ role: "user", content: userText, reviewKey: key || "", at: Date.now() });
       stored.push({
         role: "assistant",
         content: merged.content || (merged.drafting.length ? "drafting…" : ""),
@@ -2451,6 +2504,7 @@
         quickDrill: merged.quickDrill,
         citations: merged.citations,
         drafting: merged.drafting,
+        reviewKey: key || "",
         at: Date.now()
       });
       saveTutorChat(user, stored);
@@ -2462,23 +2516,29 @@
     function beginReview(review) {
       var misses = review.misses || [];
       var epoch = state.reviewEpoch || 0;
+      var lead = review.lead || ("Review the questions I missed on this " + (review.mode || "quiz") + ".");
+      var key = review.reviewKey || reviewKey(user, review.session || "", misses, lead);
       function go(serverDrafts) {
         if ((state.reviewEpoch || 0) !== epoch) {
           settleReview();
           return;
         }
+        if (heldReview(user, key)) {
+          focusReview(key);
+          return;
+        }
         var drafts = mergeDraftLists(serverDrafts, localDraftRows(review.session, misses));
         var plan = window.NetaTutorReview.planReview(misses, drafts);
         if (plan.show.length && !plan.ask.length) {
-          showReuse(review.lead || ("Review the questions I missed on this " + (review.mode || "quiz") + "."), misses, review.session, drafts);
+          showReuse(lead, misses, review.session, drafts, key);
           return;
         }
         if (!plan.ask.length) {
-          sendQuestion("I just finished a " + (review.mode || "quiz") + " and did not miss a question. Look at my recent quizzes and weak topics and tell me what to study next.", true);
+          sendQuestion("I just finished a " + (review.mode || "quiz") + " and did not miss a question. Look at my recent quizzes and weak topics and tell me what to study next.", true, key);
           return;
         }
         var text = "Review the questions I missed on this " + (review.mode || "quiz") + " that are not already drafted and spot patterns. What should I study next?\n\n" + promptLines(plan.ask);
-        sendQuestion(text.length > 2000 ? text.slice(0, 2000) : text, true);
+        sendQuestion(text.length > 2000 ? text.slice(0, 2000) : text, true, key);
       }
       if (!review.session) { go([]); return; }
       fetch("/api/tutor/drafts?session=" + encodeURIComponent(review.session), {
@@ -2510,7 +2570,13 @@
       }
       rows = rows.slice(0, 6);
       if (!rows.length) {
-        sendQuestion(missesReviewPrompt(), true);
+        var emptyLead = missesReviewPrompt();
+        var emptyKey = reviewKey(user, "", [], emptyLead);
+        if (heldReview(user, emptyKey)) {
+          focusReview(emptyKey);
+          return;
+        }
+        sendQuestion(emptyLead, true, emptyKey);
         return;
       }
       var index = readDraftIndex();
@@ -2528,30 +2594,36 @@
         if (known && (known.status === "pending" || known.status === "done" || known.status === "queued")) drafted.push(miss);
         else fresh.push(miss);
       });
-      if (drafted.length && !fresh.length) {
-        var session = "";
-        drafted.forEach(function (miss) {
-          var known = index.qids[miss.qid];
-          if (known && known.session) session = known.session;
-        });
-        if (!session) {
-          sendQuestion(missesReviewPrompt(), true);
-          return;
-        }
+      var session = "";
+      drafted.forEach(function (miss) {
+        var known = index.qids[miss.qid];
+        if (known && known.session) session = known.session;
+      });
+      var lead = drafted.length
+        ? "Review my newest missed questions and spot patterns. What should I study next?"
+        : "Review my newest missed questions and spot patterns. What should I study next?\n\n" + promptLines(fresh);
+      var misses = drafted.concat(fresh);
+      var key = reviewKey(user, session, drafted.length ? misses : fresh, lead);
+      if (heldReview(user, key)) {
+        focusReview(key);
+        return;
+      }
+      if (drafted.length) {
         beginReview({
           session: session,
-          misses: drafted,
+          misses: misses,
           mode: "practice",
-          lead: "Review my newest missed questions and spot patterns. What should I study next?"
+          lead: "Review my newest missed questions and spot patterns. What should I study next?",
+          reviewKey: reviewKey(user, session, misses, "Review my newest missed questions and spot patterns. What should I study next?")
         });
         return;
       }
       if (fresh.length) {
-        var text = "Review my newest missed questions and spot patterns. What should I study next?\n\n" + promptLines(fresh);
-        sendQuestion(text.length > 2000 ? text.slice(0, 2000) : text, true);
+        var text = lead.length > 2000 ? lead.slice(0, 2000) : lead;
+        sendQuestion(text, true, key);
         return;
       }
-      sendQuestion(missesReviewPrompt(), true);
+      sendQuestion(missesReviewPrompt(), true, reviewKey(user, "", [], missesReviewPrompt()));
     }
 
     log.addEventListener("wheel", armGesture, { passive: true });
