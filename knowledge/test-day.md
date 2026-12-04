@@ -10,7 +10,7 @@ What actually happens on exam day, and how to keep the on-screen calculator from
 
 - Computer-based, multiple choice, closed book, taken onsite at a Pearson VUE test center. No hands-on or practical section at any level.
 - Level II: 100 questions in 2 hours. Level III: 100 questions in 2 hours. Level IV: 65 questions in 2 hours.
-- Domain weights (December 2022 outline): Level II safety 15%, theory 25%, component 55%, systems 5%. Level III \(\frac{\frac{\frac{13}{23}}{47}}{17}\). Level IV \(\frac{\frac{\frac{10}{15}}{55}}{20}\).
+- Domain weights (December 2022 outline): Level II safety 15%, theory 25%, component 55%, systems 5%. Level III 13 / 23 / 47 / 17. Level IV 10 / 15 / 55 / 20.
 - Scored on a scale of 200 to 500. A scaled 410 or higher passes. NETA does not publish a raw percent cutoff, so don't trust anyone quoting one.
 - If you fail, there is a 60-day wait before you can be reauthorized. That goes through your company's accredited representative or branch manager, not through Pearson.
 - Pearson has an OnVUE (remote) page for NETA, but NETA's own pages still describe onsite testing. Treat taking it from home as unconfirmed until NETA says otherwise.

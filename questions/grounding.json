@@ -630,7 +630,7 @@
       "About 271 V"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(E_{\\mathrm{touch50}} = \\frac{(1000 + 1.5 \\times C_{s} \\times \\rho_{s}) \\times 0.116}{\\sqrt{t}}\\).\n1. No surface layer, so \\(C_{s} = 1\\) and \\(\\rho_{s} = 100\\ \\Omega\\cdot\\mathrm{m}\\).\n2. \\(1000 + 1.5 \\times 1 \\times 100 = 1{,}150\\ \\Omega\\).\n3. \\(1{,}150 \\times 0.116 = 133.4\\ \\mathrm{V} \\cdot \\sqrt{s}\\).\n4. \\(\\sqrt{0.5\\ \\mathrm{s}} = 0.707\\).\n5. \\(\\frac{133.4}{0.707} = 189\\ \\mathrm{V}\\).\nAnswer: About 189 V.\nSource: IEEE 80-2013, 8.4, Equation (32).",
+    "explanation": "Formula: \\(E_{\\mathrm{touch50}} = \\frac{(1000 + 1.5 \\times C_{s} \\times \\rho_{s}) \\times 0.116}{\\sqrt{t}}\\).\n1. No surface layer, so \\(C_{s} = 1\\) and \\(\\rho_{s} = 100\\ \\Omega\\cdot\\mathrm{m}\\).\n2. \\(1000 + 1.5 \\times 1 \\times 100 = 1{,}150\\ \\Omega\\).\n3. \\(1{,}150 \\times 0.116 = 133.4\\ \\mathrm{V} \\cdot \\sqrt{\\mathrm{s}}\\).\n4. \\(\\sqrt{0.5\\ \\mathrm{s}} = 0.707\\).\n5. \\(\\frac{133.4}{0.707} = 189\\ \\mathrm{V}\\).\nAnswer: About 189 V.\nSource: IEEE 80-2013, 8.4, Equation (32).",
     "formula": "ground-testing",
     "reference": "IEEE 80-2013, 8.4, Equation (32)",
     "verified": true,
@@ -649,7 +649,7 @@
       "It is ignored"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(E_{\\mathrm{touch50}} = \\frac{(1000 + 1.5 \\times C_{s} \\times \\rho_{s}) \\times 0.116}{\\sqrt{t}}\\), with \\(\\rho_{s} = 0\\) for metal-to-metal contact.\n1. Only the 1000 Ω body resistance remains.\n2. \\(1000 \\times 0.116 = 116\\ \\mathrm{V} \\cdot \\sqrt{s}\\).\n3. \\(\\sqrt{0.5\\ \\mathrm{s}} = 0.707\\).\n4. \\(\\frac{116}{0.707} = 164\\ \\mathrm{V}\\), the lowest of the touch limits.\nSource: IEEE 80-2013, 7.1 and 8.4.",
+    "explanation": "Formula: \\(E_{\\mathrm{touch50}} = \\frac{(1000 + 1.5 \\times C_{s} \\times \\rho_{s}) \\times 0.116}{\\sqrt{t}}\\), with \\(\\rho_{s} = 0\\) for metal-to-metal contact.\n1. Only the 1000 Ω body resistance remains.\n2. \\(1000 \\times 0.116 = 116\\ \\mathrm{V} \\cdot \\sqrt{\\mathrm{s}}\\).\n3. \\(\\sqrt{0.5\\ \\mathrm{s}} = 0.707\\).\n4. \\(\\frac{116}{0.707} = 164\\ \\mathrm{V}\\), the lowest of the touch limits.\nSource: IEEE 80-2013, 7.1 and 8.4.",
     "formula": "ground-testing",
     "reference": "IEEE 80-2013, 7.1 and 8.4",
     "verified": true,
@@ -976,7 +976,7 @@
       "240,000 ohms"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{resistor} = 200\\ \\Omega\\) \\(\\text{per volt} \\times \\text{measured line voltage}\\).\n1. \\(200\\ \\Omega/V \\times 120\\ \\mathrm{V} = 24{,}000\\ \\Omega\\).\nAnswer: 24,000 ohms (200 × the measured line voltage).\nSource: NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4.",
+    "explanation": "Formula: \\(\\text{resistor} = 200\\ \\Omega\\ \\text{per volt} \\times \\text{measured line voltage}\\).\n1. \\(200\\ \\Omega/\\mathrm{V} \\times 120\\ \\mathrm{V} = 24{,}000\\ \\Omega\\).\nAnswer: 24,000 ohms (200 × the measured line voltage).\nSource: NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4.",
     "formula": "unit-conversion",
     "reference": "NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4 (background: not on the ETT reference list)",
     "verified": true,

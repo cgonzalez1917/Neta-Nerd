@@ -106,7 +106,7 @@
       "24 A"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(I_{\\mathrm{secondary}} = \\frac{I_{\\mathrm{primary}}}{\\text{CT ratio}}\\).\n1. CT ratio = \\(\\frac{600}{5} = 120\\).\n2. \\(\\frac{240\\ \\mathrm{A}}{120} = 2.0\\ \\mathrm{A}\\).\nAnswer: 2.0 A.\nWatch out: 5 A would be full primary current. 24 A divides by 10.",
+    "explanation": "Formula: \\(I_{\\mathrm{secondary}} = \\frac{I_{\\mathrm{primary}}}{\\text{CT ratio}}\\).\n1. \\(\\text{CT ratio} = \\frac{600}{5} = 120\\).\n2. \\(\\frac{240\\ \\mathrm{A}}{120} = 2.0\\ \\mathrm{A}\\).\nAnswer: 2.0 A.\nWatch out: 5 A would be full primary current. 24 A divides by 10.",
     "formula": "ct-ratio",
     "reference": "Engineering fundamentals (CT ratio)",
     "verified": true,
@@ -118,7 +118,7 @@
     "level": "II",
     "topic": "meters-math",
     "domain": "theory",
-    "question": "Calculated ratio is 28.75. The TTR reads 28.95. Percent accuracy, (actual \u2212 specified) / \\(\\text{specified} \\times 100\\), is about:",
+    "question": "Calculated ratio is 28.75. The TTR reads 28.95. Percent accuracy, \\((\\text{actual} - \\text{specified}) / \\text{specified} \\times 100\\), is about:",
     "choices": [
       "0.20%",
       "0.70%",
@@ -126,7 +126,7 @@
       "7.0%"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{percent error} = \\frac{\\text{actual} - \\text{specified}}{\\text{specified}} \\times 100\\).\n1. \\(28.95 - 28.75 = 0.20\\).\n2. \\(\\frac{0.20}{28.75} = 0.00696\\).\n3. × \\(100 = 0.70\\%\\).\nAnswer: 0.70%.\nWatch out: Whether 0.70% passes is a separate limit question. This item is only the arithmetic.",
+    "explanation": "Formula: \\(\\text{percent error} = \\frac{\\text{actual} - \\text{specified}}{\\text{specified}} \\times 100\\).\n1. \\(28.95 - 28.75 = 0.20\\).\n2. \\(\\frac{0.20}{28.75} = 0.00696\\).\n3. \\(\\times 100 = 0.70\\%\\).\nAnswer: 0.70%.\nWatch out: Whether 0.70% passes is a separate limit question. This item is only the arithmetic.",
     "formula": "percent-error",
     "reference": "NETA Electrical Formulae Sheet (updated June 29, 2017), percent accuracy; ANSI/NETA ATS-2025 7.2.2.D.3",
     "verified": true,
@@ -581,7 +581,7 @@
       "0.2 A"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(I_{\\mathrm{secondary}} = \\frac{I_{\\mathrm{primary}}}{\\text{CT ratio}}\\).\n1. CT ratio = \\(\\frac{400}{5} = 80\\).\n2. \\(\\frac{80\\ \\mathrm{A}}{80} = 1.0\\ \\mathrm{A}\\).\nAnswer: 1.0 A.\nWatch out: 5 A would mean the full 400 A on the primary.",
+    "explanation": "Formula: \\(I_{\\mathrm{secondary}} = \\frac{I_{\\mathrm{primary}}}{\\text{CT ratio}}\\).\n1. \\(\\text{CT ratio} = \\frac{400}{5} = 80\\).\n2. \\(\\frac{80\\ \\mathrm{A}}{80} = 1.0\\ \\mathrm{A}\\).\nAnswer: 1.0 A.\nWatch out: 5 A would mean the full 400 A on the primary.",
     "formula": "ct-ratio",
     "reference": "Engineering fundamentals (CT ratio)",
     "verified": true,
@@ -752,7 +752,7 @@
       "+5%"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{percent error} = \\frac{\\text{measured} - \\text{nameplate}}{\\text{nameplate}} \\times 100\\).\n1. \\(241.2 - 240 = 1.2\\).\n2. \\(\\frac{1.2}{240} = 0.005\\).\n3. × \\(100 = +0.5\\%\\).\nAnswer: +0.5%.\nWatch out: Measured high is positive. A 0.5% miss is not automatically a failure. The limit comes from the job.",
+    "explanation": "Formula: \\(\\text{percent error} = \\frac{\\text{measured} - \\text{nameplate}}{\\text{nameplate}} \\times 100\\).\n1. \\(241.2 - 240 = 1.2\\).\n2. \\(\\frac{1.2}{240} = 0.005\\).\n3. \\(\\times 100 = +0.5\\%\\).\nAnswer: +0.5%.\nWatch out: Measured high is positive. A 0.5% miss is not automatically a failure. The limit comes from the job.",
     "formula": "percent-error",
     "reference": "Engineering fundamentals (ratio error); ANSI/NETA ATS-2025 7.10.1.D.3",
     "verified": true,
@@ -923,7 +923,7 @@
     "answer": 2,
     "explanation": "Formula: \\(\\mathrm{PF} = \\frac{\\text{watts}}{V \\times I}\\).\n1. Volt-amperes: \\(10{,}000\\ \\mathrm{V} \\times 0.002\\ \\mathrm{A} = 20\\ \\mathrm{VA}\\).\n2. \\(\\mathrm{PF} = \\frac{4.0\\ \\mathrm{W}}{20\\ \\mathrm{VA}} = 0.20 = 20\\%\\).\nAnswer: 20%.\nWatch out: A real insulation specimen at 20% power factor would be in very bad shape. This item is just the arithmetic.",
     "formula": "tan-delta-power-factor",
-    "reference": "NETA Electrical Formulae Sheet (updated June 29, 2017) (insulation power factor = \\(\\frac{W}{V \\times I}\\))",
+    "reference": "NETA Electrical Formulae Sheet (updated June 29, 2017) (\\(\\text{insulation power factor} = \\frac{W}{V \\times I}\\))",
     "verified": true,
     "kb": "field-methods.md#pf-method"
   },
@@ -959,7 +959,7 @@
       "12.5 A"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(I_{\\mathrm{secondary}} = \\frac{I_{\\mathrm{primary}}}{\\text{CT ratio}}\\).\n1. CT ratio = \\(\\frac{2{,}000}{5} = 400\\).\n2. \\(\\frac{500\\ \\mathrm{A}}{400} = 1.25\\ \\mathrm{A}\\).\nAnswer: 1.25 A.\nWatch out: 5 A would be 2,000 A on the primary.",
+    "explanation": "Formula: \\(I_{\\mathrm{secondary}} = \\frac{I_{\\mathrm{primary}}}{\\text{CT ratio}}\\).\n1. \\(\\text{CT ratio} = \\frac{2{,}000}{5} = 400\\).\n2. \\(\\frac{500\\ \\mathrm{A}}{400} = 1.25\\ \\mathrm{A}\\).\nAnswer: 1.25 A.\nWatch out: 5 A would be 2,000 A on the primary.",
     "formula": "ct-ratio",
     "reference": "Engineering fundamentals (CT ratio)",
     "verified": true,
@@ -1214,7 +1214,7 @@
       "A VLF failure"
     ],
     "answer": 0,
-    "explanation": "Formula: resistance per 1,000 ft = measured ohms ÷ length in thousands of feet.\n1. \\(2{,}000\\ \\mathrm{ft} = 2.0\\) thousand feet.\n2. \\(\\frac{30\\ \\Omega}{2.0} = 15\\ \\Omega\\) per 1,000 ft.\n3. 15 Ω per 1,000 ft is above the 10 Ω per 1,000 ft investigate line.",
+    "explanation": "Formula: \\(\\text{resistance per 1{,}000 ft} = \\frac{\\text{measured ohms}}{\\text{length in thousands of feet}}\\).\n1. \\(2{,}000\\ \\mathrm{ft} = 2.0\\) thousand feet.\n2. \\(\\frac{30\\ \\Omega}{2.0} = 15\\ \\Omega\\) per 1,000 ft.\n3. 15 Ω per 1,000 ft is above the 10 Ω per 1,000 ft investigate line.",
     "formula": "per-length-normalization",
     "reference": "ANSI/NETA ATS-2025 7.3.3.D.2",
     "verified": true,
@@ -1543,9 +1543,9 @@
       "625 A"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(I_{\\mathrm{primary}} = I_{\\mathrm{secondary}} \\times \\text{CT ratio}\\).\n1. CT ratio = \\(\\frac{500}{5} = 100\\).\n2. \\(1.25\\ \\mathrm{A} \\times 100 = 125\\ \\mathrm{A}\\).\nAnswer: 125 A.\nWatch out: Read the setting as secondary amperes unless the sheet says otherwise.",
+    "explanation": "Formula: \\(I_{\\mathrm{primary}} = I_{\\mathrm{secondary}} \\times \\text{CT ratio}\\).\n1. \\(\\text{CT ratio} = \\frac{500}{5} = 100\\).\n2. \\(1.25\\ \\mathrm{A} \\times 100 = 125\\ \\mathrm{A}\\).\nAnswer: 125 A.\nWatch out: Read the setting as secondary amperes unless the sheet says otherwise.",
     "formula": "ct-ratio",
-    "reference": "Engineering fundamentals (CT ratio Ip = Is \u00d7 (primary / secondary))",
+    "reference": "Engineering fundamentals (CT ratio \\(I_{p} = I_{s} \\times (\\text{primary} / \\text{secondary})\\))",
     "verified": true,
     "kb": "math.md#ct-ratio"
   },
@@ -1609,7 +1609,7 @@
     "level": "IV",
     "topic": "meters-math",
     "domain": "theory",
-    "question": "At a 13.8 kV PCC with \\(\\mathrm{ISC}/I_{L}\\) of 35, what TDD limit does IEEE 519-2022 Table 2 set?",
+    "question": "At a 13.8 kV PCC with \\(I_{\\mathrm{SC}}/I_{L}\\) of 35, what TDD limit does IEEE 519-2022 Table 2 set?",
     "choices": [
       "5.0%",
       "8.0%",
@@ -1617,7 +1617,7 @@
       "15.0%"
     ],
     "answer": 1,
-    "explanation": "For systems 120 V through 69 kV, Table 2 sets TDD at 5.0% for \\(\\mathrm{ISC}/I_{L}\\) under 20, 8.0% for 20 to 50, 12.0% for 50 to 100, 15.0% for 100 to 1000, and 20.0% above 1000. Source: IEEE 519-2022, 5.3 and Table 2.",
+    "explanation": "For systems 120 V through 69 kV, Table 2 sets TDD at 5.0% for \\(I_{\\mathrm{SC}}/I_{L}\\) under 20, 8.0% for 20 to 50, 12.0% for 50 to 100, 15.0% for 100 to 1000, and 20.0% above 1000. Source: IEEE 519-2022, 5.3 and Table 2.",
     "reference": "IEEE 519-2022, 5.3 and Table 2",
     "verified": true,
     "kb": "math.md#harmonics"
@@ -1898,7 +1898,7 @@
       "\\(\\pm 10\\%\\)"
     ],
     "answer": 2,
-    "explanation": "Formula: error as percent of reading = (accuracy % × full scale) ÷ reading.\n1. \\(0.5\\% \\times 2{,}000\\ \\mathrm{A} = \\pm 10\\ \\mathrm{A}\\).\n2. \\(\\frac{10\\ \\mathrm{A}}{200\\ \\mathrm{A}} = 0.05 = \\pm 5\\%\\).\nAnswer: \\(\\pm 5\\%\\).\nWatch out: Accuracy is usually stated against full scale, so low readings carry much larger percent errors.\nSource: IEEE C37.1-2007, 3.1.1 note.",
+    "explanation": "Formula: \\(\\text{error as percent of reading} = \\frac{\\text{accuracy}\\ \\% \\times \\text{full scale}}{\\text{reading}}\\).\n1. \\(0.5\\% \\times 2{,}000\\ \\mathrm{A} = \\pm 10\\ \\mathrm{A}\\).\n2. \\(\\frac{10\\ \\mathrm{A}}{200\\ \\mathrm{A}} = 0.05 = \\pm 5\\%\\).\nAnswer: \\(\\pm 5\\%\\).\nWatch out: Accuracy is usually stated against full scale, so low readings carry much larger percent errors.\nSource: IEEE C37.1-2007, 3.1.1 note.",
     "formula": "percent-error",
     "reference": "IEEE C37.1-2007, 3.1.1 note",
     "verified": true,
@@ -2392,7 +2392,7 @@
       "288 Wh/rev"
     ],
     "answer": 3,
-    "explanation": "Formula: primary \\(K_{h} = \\text{secondary}\\) \\(K_{h} \\times \\text{CT ratio} \\times \\text{VT ratio}\\).\n1. CT ratio: \\(\\frac{400}{5} = 80\\).\n2. VT ratio: \\(\\frac{240}{120} = 2\\).\n3. Primary \\(K_{h} = 1.8\\ \\mathrm{Wh}/\\mathrm{rev} \\times 80 \\times 2 = 288\\ \\mathrm{Wh}/\\mathrm{rev}\\).\nAnswer: 288 Wh/rev.\nWatch out: 144 uses the CT ratio only.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (primary watthour constant); EEI Handbook for Electricity Metering, 11th ed., Ch. 3 (\\(\\mathrm{PK}_{h} = K_{h} \\times \\mathrm{TR}\\)).",
+    "explanation": "Formula: \\(\\text{primary } K_{h} = \\text{secondary } K_{h} \\times \\text{CT ratio} \\times \\text{VT ratio}\\).\n1. CT ratio: \\(\\frac{400}{5} = 80\\).\n2. VT ratio: \\(\\frac{240}{120} = 2\\).\n3. Primary \\(K_{h} = 1.8\\ \\mathrm{Wh}/\\mathrm{rev} \\times 80 \\times 2 = 288\\ \\mathrm{Wh}/\\mathrm{rev}\\).\nAnswer: 288 Wh/rev.\nWatch out: 144 uses the CT ratio only.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (primary watthour constant); EEI Handbook for Electricity Metering, 11th ed., Ch. 3 (\\(\\mathrm{PK}_{h} = K_{h} \\times \\mathrm{TR}\\)).",
     "formula": "meter-multiplier",
     "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (primary watthour constant); EEI Handbook for Electricity Metering, 11th ed., Ch. 3 (\\(\\mathrm{PK}_{h} = K_{h} \\times \\mathrm{TR}\\))",
     "verified": true,
@@ -2430,7 +2430,7 @@
       "943 lb-ft"
     ],
     "answer": 2,
-    "explanation": "Formula: torque (lb-ft) = \\(\\frac{33{,}000 \\times \\mathrm{hp}}{2 \\pi \\times \\mathrm{rpm}}\\).\n1. Numerator: \\(33{,}000 \\times 50 = 1{,}650{,}000\\).\n2. Denominator: \\(6.28 \\times 1{,}750 = 10{,}990\\).\n3. \\(\\frac{1{,}650{,}000}{10{,}990} = 150\\ \\text{lb-ft}\\).\nAnswer: 150 lb-ft.\nWatch out: Forgetting \\(2 \\pi\\) gives about 943 lb-ft.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (torque).",
+    "explanation": "Formula: \\(\\text{torque (lb-ft)} = \\frac{33{,}000 \\times \\mathrm{hp}}{2 \\pi \\times \\mathrm{rpm}}\\).\n1. Numerator: \\(33{,}000 \\times 50 = 1{,}650{,}000\\).\n2. Denominator: \\(6.28 \\times 1{,}750 = 10{,}990\\).\n3. \\(\\frac{1{,}650{,}000}{10{,}990} = 150\\ \\text{lb-ft}\\).\nAnswer: 150 lb-ft.\nWatch out: Forgetting \\(2 \\pi\\) gives about 943 lb-ft.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (torque).",
     "formula": "motor-speed",
     "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (torque)",
     "verified": true,
@@ -2487,7 +2487,7 @@
       "+5.3%"
     ],
     "answer": 2,
-    "explanation": "Formula: % \\(\\text{accuracy} = \\frac{\\text{actual} - \\text{specified}}{\\text{specified}} \\times 100\\).\n1. \\(0.475\\ \\mathrm{s} - 0.500\\ \\mathrm{s} = -0.025\\ \\mathrm{s}\\).\n2. \\(\\frac{-0.025}{0.500} = -0.05\\).\n3. × \\(100 = -5.0\\%\\), so the element is fast.\nAnswer: −5.0%.\nWatch out: Dividing by the actual value gives −5.3%.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (% accuracy).",
+    "explanation": "Formula: % \\(\\text{accuracy} = \\frac{\\text{actual} - \\text{specified}}{\\text{specified}} \\times 100\\).\n1. \\(0.475\\ \\mathrm{s} - 0.500\\ \\mathrm{s} = -0.025\\ \\mathrm{s}\\).\n2. \\(\\frac{-0.025}{0.500} = -0.05\\).\n3. \\(\\times 100 = -5.0\\%\\), so the element is fast.\nAnswer: −5.0%.\nWatch out: Dividing by the actual value gives −5.3%.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (% accuracy).",
     "formula": "percent-error",
     "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (% accuracy)",
     "verified": true,
@@ -2824,7 +2824,7 @@
       "About 6.9 times pickup, multiplying by the square root of 3"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(M = \\frac{I_{\\mathrm{fault}}}{I_{\\mathrm{pickup}}}\\), with \\(I_{\\text{L-L}} = 0.87 \\times I_{3\\phi}\\) at the same spot.\n1. \\(I_{\\text{L-L}} = 0.87 \\times 2{,}400\\ \\mathrm{A} = 2{,}088\\ \\mathrm{A}\\).\n2. \\(M = \\frac{2{,}088\\ \\mathrm{A}}{600\\ \\mathrm{A}} = 3.48\\), about 3.5 times pickup.\nAnswer: About 3.5 times pickup (\\(0.87 \\times 2400 = 2088\\ \\mathrm{A}\\)).\nWatch out: Check phase-to-phase reach using the maximum source impedance.\nSource: IEEE C37.230-2020, 6.1.1; ANSI/NETA ETT-2026, 8.4.2.B and 8.4.2.H.6.",
+    "explanation": "Formula: \\(M = \\frac{I_{\\mathrm{fault}}}{I_{\\mathrm{pickup}}}\\), with \\(I_{\\mathrm{LL}} = 0.87 \\times I_{3\\phi}\\) at the same spot.\n1. \\(I_{\\mathrm{LL}} = 0.87 \\times 2{,}400\\ \\mathrm{A} = 2{,}088\\ \\mathrm{A}\\).\n2. \\(M = \\frac{2{,}088\\ \\mathrm{A}}{600\\ \\mathrm{A}} = 3.48\\), about 3.5 times pickup.\nAnswer: About 3.5 times pickup (\\(0.87 \\times 2400 = 2088\\ \\mathrm{A}\\)).\nWatch out: Check phase-to-phase reach using the maximum source impedance.\nSource: IEEE C37.230-2020, 6.1.1; ANSI/NETA ETT-2026, 8.4.2.B and 8.4.2.H.6.",
     "formula": "multiple-of-pickup",
     "reference": "IEEE C37.230-2020, 6.1.1; ANSI/NETA ETT-2026, 8.4.2.B and 8.4.2.H.6",
     "verified": true,
@@ -2901,7 +2901,7 @@
     "answer": 0,
     "explanation": "Formula: \\(Z = \\sqrt{R^{2} + (X_{L} - X_{C})^{2}}\\), \\(I = \\frac{V}{Z}\\), \\(\\mathrm{PF} = \\frac{R}{Z}\\).\n1. \\(X_{L} - X_{C} = 15\\ \\Omega - 15\\ \\Omega = 0\\).\n2. \\(Z = \\sqrt{8^{2} + 0^{2}} = 8\\ \\Omega\\).\n3. \\(I = \\frac{120\\ \\mathrm{V}}{8\\ \\Omega} = 15\\ \\mathrm{A}\\).\n4. \\(\\mathrm{PF} = \\frac{8}{8} = 1.0\\).\nAnswer: 15 A at unity power factor.\nWatch out: Resonance does not mean zero current. Only the resistance is left to limit it.\nSource: EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Impedance); NETA Official Electrical Formulae Sheet (updated June 29, 2017).",
     "formula": "ac-reactance-impedance",
-    "reference": "EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Impedance); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (Z, \\(\\cos \\Theta = R/Z\\))",
+    "reference": "EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Impedance); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (Z, \\(\\cos \\theta = R/Z\\))",
     "verified": true,
     "kb": "math.md#ac-behavior"
   },
@@ -2918,9 +2918,9 @@
       "1,039 W"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(P = V \\times I \\times \\cos \\theta\\).\n1. In a pure inductance \\(\\theta = 90^{\\circ}\\), so \\(\\cos 90^{\\circ} = 0\\).\n2. \\(P = 120\\ \\mathrm{V} \\times 5\\ \\mathrm{A} \\times 0 = 0\\ \\mathrm{W}\\).\n3. \\(S = 120\\ \\mathrm{V} \\times 5\\ \\mathrm{A} = 600\\ \\mathrm{VA}\\), all of it reactive (600 var).\nAnswer: 0 W; the 600 VA is all reactive.\nWatch out: The reactive power swaps with the magnetic field every quarter cycle. It still loads the wiring and causes \\(I^{2} R\\) loss there.\nSource: EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Power and energy in single-phase AC circuits); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(P = V I \\cos \\Theta\\)).",
+    "explanation": "Formula: \\(P = V \\times I \\times \\cos \\theta\\).\n1. In a pure inductance \\(\\theta = 90^{\\circ}\\), so \\(\\cos 90^{\\circ} = 0\\).\n2. \\(P = 120\\ \\mathrm{V} \\times 5\\ \\mathrm{A} \\times 0 = 0\\ \\mathrm{W}\\).\n3. \\(S = 120\\ \\mathrm{V} \\times 5\\ \\mathrm{A} = 600\\ \\mathrm{VA}\\), all of it reactive (600 var).\nAnswer: 0 W; the 600 VA is all reactive.\nWatch out: The reactive power swaps with the magnetic field every quarter cycle. It still loads the wiring and causes \\(I^{2} R\\) loss there.\nSource: EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Power and energy in single-phase AC circuits); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(P = V I \\cos \\theta\\)).",
     "formula": "power-triangle",
-    "reference": "EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Power and energy in single-phase AC circuits); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(P = V I \\cos \\Theta\\))",
+    "reference": "EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Power and energy in single-phase AC circuits); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(P = V I \\cos \\theta\\))",
     "verified": true,
     "kb": "math.md#ac-behavior"
   },
@@ -2994,8 +2994,8 @@
       "Twice as large, 120° from \\(V_{\\mathrm{AN}}\\)"
     ],
     "answer": 1,
-    "explanation": "\\(V_{\\mathrm{AB}} = V_{\\mathrm{AN}} - V_{\\mathrm{BN}}\\). For a balanced ABC set that difference is \\(\\sqrt{3}\\) times \\(V_{\\mathrm{AN}}\\) and sits 30° ahead of it. With ACB (negative) sequence it lags by 30° instead. That \\(\\sqrt{3}\\) is why 480 V line to line is 277 V line to neutral. Source: EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Balanced three-phase loads); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(V_{\\text{L-L}} = \\sqrt{3} \\times V_{\\text{L-N}}\\)).",
-    "reference": "EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Balanced three-phase loads); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(V_{\\text{L-L}} = \\sqrt{3} \\times V_{\\text{L-N}}\\))",
+    "explanation": "\\(V_{\\mathrm{AB}} = V_{\\mathrm{AN}} - V_{\\mathrm{BN}}\\). For a balanced ABC set that difference is \\(\\sqrt{3}\\) times \\(V_{\\mathrm{AN}}\\) and sits 30° ahead of it. With ACB (negative) sequence it lags by 30° instead. That \\(\\sqrt{3}\\) is why 480 V line to line is 277 V line to neutral. Source: EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Balanced three-phase loads); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(V_{\\mathrm{LL}} = \\sqrt{3} \\times V_{\\mathrm{LN}}\\)).",
+    "reference": "EEI Handbook for Electricity Metering, 11th ed., ch. 4 (Balanced three-phase loads); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(V_{\\mathrm{LL}} = \\sqrt{3} \\times V_{\\mathrm{LN}}\\))",
     "verified": true,
     "kb": "math.md#three-phase"
   },
@@ -3104,9 +3104,9 @@
       "41.6 kW"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(P_{3\\phi} = 3 \\times V_{\\mathrm{phase}} \\times I_{\\mathrm{phase}} \\times \\mathrm{PF}\\).\n1. Per phase: \\(277\\ \\mathrm{V} \\times 50\\ \\mathrm{A} \\times 0.90 = 12{,}465\\ \\mathrm{W} = 12.5\\ \\mathrm{kW}\\).\n2. Three phases: \\(3 \\times 12.5\\ \\mathrm{kW} = 37.4\\ \\mathrm{kW}\\).\n3. Check: \\(1.732 \\times 480\\ \\mathrm{V} \\times 50\\ \\mathrm{A} \\times 0.90 = 37.4\\ \\mathrm{kW}\\).\nAnswer: 37.4 kW.\nWatch out: 41.6 kW leaves out the power factor. 12.5 kW is one phase.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(P = V I \\cos \\Theta\\); three-phase \\(\\mathrm{VA} = \\sqrt{3} V I\\); balanced wye).",
+    "explanation": "Formula: \\(P_{3\\phi} = 3 \\times V_{\\mathrm{phase}} \\times I_{\\mathrm{phase}} \\times \\mathrm{PF}\\).\n1. Per phase: \\(277\\ \\mathrm{V} \\times 50\\ \\mathrm{A} \\times 0.90 = 12{,}465\\ \\mathrm{W} = 12.5\\ \\mathrm{kW}\\).\n2. Three phases: \\(3 \\times 12.5\\ \\mathrm{kW} = 37.4\\ \\mathrm{kW}\\).\n3. Check: \\(1.732 \\times 480\\ \\mathrm{V} \\times 50\\ \\mathrm{A} \\times 0.90 = 37.4\\ \\mathrm{kW}\\).\nAnswer: 37.4 kW.\nWatch out: 41.6 kW leaves out the power factor. 12.5 kW is one phase.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(P = V I \\cos \\theta\\); three-phase \\(\\mathrm{VA} = \\sqrt{3} V I\\); balanced wye).",
     "formula": "three-phase-power",
-    "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(P = V I \\cos \\Theta\\); three-phase \\(\\mathrm{VA} = \\sqrt{3} V I\\); balanced wye)",
+    "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(P = V I \\cos \\theta\\); three-phase \\(\\mathrm{VA} = \\sqrt{3} V I\\); balanced wye)",
     "verified": true,
     "kb": "math.md#three-phase"
   },
@@ -3162,7 +3162,7 @@
     "answer": 1,
     "explanation": "Formula: \\(S = V \\times I\\), \\(P = S \\times \\mathrm{PF}\\), \\(Q = \\sqrt{S^{2} - P^{2}}\\).\n1. \\(S = 240\\ \\mathrm{V} \\times 15\\ \\mathrm{A} = 3{,}600\\ \\mathrm{VA}\\).\n2. \\(P = 3{,}600\\ \\mathrm{VA} \\times 0.80 = 2{,}880\\ \\mathrm{W}\\).\n3. \\(Q = \\sqrt{3{,}600^{2} - 2{,}880^{2}} = \\sqrt{12{,}960{,}000 - 8{,}294{,}400} = 2{,}160\\ \\mathrm{var}\\), lagging.\n4. Check: PF 0.80 is a 3-4-5 triangle, \\(\\sin \\theta = 0.60\\), and \\(3{,}600 \\times 0.60 = 2{,}160\\ \\mathrm{var}\\).\nAnswer: 2,160 VAR.\nWatch out: 2,880 is the real power, 3,600 is the apparent power, and 1,728 multiplies by PF again instead of by \\(\\sin \\theta\\).",
     "formula": "power-triangle",
-    "reference": "Engineering fundamentals (power triangle); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (VA, kW = kVA \u00d7 power factor)",
+    "reference": "Engineering fundamentals (power triangle); NETA Official Electrical Formulae Sheet (updated June 29, 2017) (VA, \\(\\mathrm{kW} = \\mathrm{kVA} \\times \\text{power factor}\\))",
     "verified": true,
     "kb": "formulas-level-2.md#f2-power-triangle"
   },
@@ -3236,7 +3236,7 @@
       "\u22120.40%"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{percent error} = \\frac{\\text{measured} - \\text{expected}}{\\text{expected}} \\times 100\\).\n1. \\(10.04 - 10.00 = 0.04\\).\n2. \\(\\frac{0.04}{10.00} = 0.004\\).\n3. × \\(100 = +0.40\\%\\). The sign is positive because measured is higher.\nAnswer: +0.40%.\nWatch out: As a percent difference the denominator would be the average, 10.02, giving 0.399%. 4.0% and 0.040% are decimal-point slips.",
+    "explanation": "Formula: \\(\\text{percent error} = \\frac{\\text{measured} - \\text{expected}}{\\text{expected}} \\times 100\\).\n1. \\(10.04 - 10.00 = 0.04\\).\n2. \\(\\frac{0.04}{10.00} = 0.004\\).\n3. \\(\\times 100 = +0.40\\%\\). The sign is positive because measured is higher.\nAnswer: +0.40%.\nWatch out: As a percent difference the denominator would be the average, 10.02, giving 0.399%. 4.0% and 0.040% are decimal-point slips.",
     "formula": "percent-error",
     "reference": "Engineering fundamentals (percent error); ANSI/NETA ATS-2025 7.2.2.D.3",
     "verified": true,

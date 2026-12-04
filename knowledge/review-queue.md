@@ -150,7 +150,7 @@ Reviewer: VERIFIED or FIX
 
 **Bank verified flag:** true
 
-Table 100.6.6's worked note: Uo for a new 15 kV cable is:
+Table 100.6.6's worked note: \(U_{o}\) for a new 15 kV cable is:
 
 - 0. 15 kV
 - 1. 8.7 kV **← answer**
@@ -174,7 +174,7 @@ Charging current of a cable is proportional to frequency. Moving a withstand fro
 - 2. 600 times **← answer**
 - 3. It does not change
 
-**Citation:** Engineering fundamentals (I = 2πfCV); ANSI/NETA ATS-2025 Table 100.6.3
+**Citation:** Engineering fundamentals (\(I = 2 \pi f C V\)); ANSI/NETA ATS-2025 Table 100.6.3
 
 Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
@@ -407,7 +407,7 @@ Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
 Table 100.11, one minute at 40 °C: the recommended minimum for AC form-wound windings built after 1970 is:
 
-- 0. kV + 1 MΩ
+- 0. \(\mathrm{kV} + 1\ \mathrm{M}\Omega\)
 - 1. 5 MΩ
 - 2. 100 MΩ **← answer**
 - 3. 1000 MΩ
@@ -813,14 +813,14 @@ Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
 **Bank verified flag:** true
 
-XL = 2πfL is on the formula sheet. L for a 10 mH coil must be entered in henries. At 60 Hz, XL is about:
+\(X_{L} = 2 \pi f L\) is on the formula sheet. L for a 10 mH coil must be entered in henries. At 60 Hz, \(X_{L}\) is about:
 
 - 0. 3.77 Ω **← answer**
 - 1. 37.7 Ω
 - 2. 377 Ω
 - 3. 3770 Ω
 
-**Citation:** Engineering fundamentals (XL = 2πfL)
+**Citation:** Engineering fundamentals (\(X_{L} = 2 \pi f L\))
 
 Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
@@ -881,7 +881,7 @@ Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
 **Bank verified flag:** true
 
-Calculated ratio is 28.75. The TTR reads 28.95. Percent accuracy, (actual − specified) / specified × 100, is about:
+Calculated ratio is 28.75. The TTR reads 28.95. Percent accuracy, \((\text{actual} - \text{specified}) / \text{specified} \times 100\), is about:
 
 - 0. 0.20%
 - 1. 0.70% **← answer**
@@ -932,7 +932,7 @@ Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
 **Bank verified flag:** true
 
-The exam calculator is a TI-30XS. You need cos of 60 degrees. Which setup makes cos(60) equal 0.5?
+The exam calculator is a TI-30XS. You need cos of 60 degrees. Which setup makes \(\cos(60)\) equal 0.5?
 
 - 0. Radian mode
 - 1. Degree mode **← answer**
@@ -949,14 +949,14 @@ Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
 **Bank verified flag:** true
 
-XC = 1/(2πfC) is on the formula sheet. C must be in farads. A 10 µF capacitor at 60 Hz has XC about:
+\(X_{C} = \frac{1}{2 \pi f C}\) is on the formula sheet. C must be in farads. A 10 µF capacitor at 60 Hz has \(X_{C}\) about:
 
 - 0. 2.65 Ω
 - 1. 26.5 Ω
 - 2. 265 Ω **← answer**
 - 3. 2650 Ω
 
-**Citation:** Engineering fundamentals (XC = 1/(2πfC))
+**Citation:** Engineering fundamentals (\(X_{C} = \frac{1}{2 \pi f C}\))
 
 Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
@@ -966,7 +966,7 @@ Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
 **Bank verified flag:** true
 
-The sheet writes Z with (XL − XC), not (XL + XC). R = 3 Ω, XL = 10 Ω, XC = 4 Ω. Z is about:
+The sheet writes Z with (\(X_{L} - X_{C}\)), not (\(X_{L} + X_{C}\)). \(R = 3\ \Omega\), \(X_{L} = 10\ \Omega\), \(X_{C} = 4\ \Omega\). Z is about:
 
 - 0. 6.7 Ω **← answer**
 - 1. 9 Ω
@@ -1000,14 +1000,14 @@ Reviewer: VERIFIED or FIX
 
 **Bank verified flag:** true
 
-A balanced 480 V three-phase load draws 100 A at unity power factor. Using √3 × V × I, power is about:
+A balanced 480 V three-phase load draws 100 A at unity power factor. Using \(\sqrt{3} \times V \times I\), power is about:
 
 - 0. 48 kW
 - 1. 83.1 kW **← answer**
 - 2. 144 kW
 - 3. 28.8 kW
 
-**Citation:** Engineering fundamentals (three-phase power, S = √3 × V × I)
+**Citation:** Engineering fundamentals (three-phase power, \(S = \sqrt{3} \times V \times I\))
 
 Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
@@ -1102,11 +1102,11 @@ Reviewer: VERIFIED or FIX
 
 **Bank verified flag:** true
 
-PE-insulated cable, VLF tan delta, sinusoidal 0.1 Hz. Table 100.6.7.1 says tip-up (1.5 Uo minus 0.5 Uo) requires action when it is:
+PE-insulated cable, VLF tan delta, sinusoidal 0.1 Hz. Table 100.6.7.1 says tip-up (\(1.5 U_{o}\) minus \(0.5 U_{o}\)) requires action when it is:
 
-- 0. Above 5 × 10⁻³
-- 1. Above 80 × 10⁻³ **← answer**
-- 2. Above 0.1 × 10⁻³
+- 0. Above \(5 \times 10^{-3}\)
+- 1. Above \(80 \times 10^{-3}\) **← answer**
+- 2. Above \(0.1 \times 10^{-3}\)
 - 3. Any positive number
 
 **Citation:** ANSI/NETA ATS-2025 Table 100.6.7.1
@@ -1121,9 +1121,9 @@ Reviewer: VERIFIED or FIX
 
 ATS 7.10.2.D.3 ratio-error limits for voltage transformers are:
 
-- 0. ±0.1% for revenue metering; the other-applications sentence states +1.2% ratio and ±17.5 mrad phase angle **← answer**
-- 1. ±3% for every VT, revenue included
-- 2. ±0.5%, the power-transformer TTR rule
+- 0. \(\pm 0.1\%\) for revenue metering; the other-applications sentence states +1.2% ratio and \(\pm 17.5\) mrad phase angle **← answer**
+- 1. \(\pm 3\%\) for every VT, revenue included
+- 2. \(\pm 0.5\%\), the power-transformer TTR rule
 - 3. No numeric limit; only polarity is checked
 
 **Citation:** ANSI/NETA ATS-2025 7.10.2.D.3
@@ -1510,7 +1510,7 @@ Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
 **Bank verified flag:** true
 
-ATS Table 100.6.6 defines Uo as nominal rms phase-to-ground voltage. For a cable operating at 13.8 kV phase-to-phase, Uo is about:
+ATS Table 100.6.6 defines \(U_{o}\) as nominal rms phase-to-ground voltage. For a cable operating at 13.8 kV phase-to-phase, \(U_{o}\) is about:
 
 - 0. 13.8 kV
 - 1. 8.0 kV **← answer**
@@ -1704,7 +1704,7 @@ A CT secondary carries 5 A through 0.20 Ω of leads and devices. The burden is:
 - 2. 25 VA
 - 3. 0.04 VA
 
-**Citation:** Engineering fundamentals (CT burden, S = I²R)
+**Citation:** Engineering fundamentals (CT burden, \(S = I^{2} R\))
 
 Reviewer: neta field ref, Nov 12 2026 — FIX
 
@@ -1714,14 +1714,14 @@ Reviewer: neta field ref, Nov 12 2026 — FIX
 
 **Bank verified flag:** true
 
-XL of a 50 mH coil at 60 Hz is about:
+\(X_{L}\) of a 50 mH coil at 60 Hz is about:
 
 - 0. 3.0 Ω
 - 1. 18.8 Ω **← answer**
 - 2. 188 Ω
 - 3. 0.19 Ω
 
-**Citation:** Engineering fundamentals (XL = 2πfL)
+**Citation:** Engineering fundamentals (\(X_{L} = 2 \pi f L\))
 
 Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
@@ -1731,14 +1731,14 @@ Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
 **Bank verified flag:** true
 
-XC of a 2 µF capacitor at 60 Hz is about:
+\(X_{C}\) of a 2 µF capacitor at 60 Hz is about:
 
 - 0. 133 Ω
 - 1. 1330 Ω **← answer**
 - 2. 13.3 Ω
 - 3. 5310 Ω
 
-**Citation:** Engineering fundamentals (XC = 1/(2πfC))
+**Citation:** Engineering fundamentals (\(X_{C} = \frac{1}{2 \pi f C}\))
 
 Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
@@ -1891,7 +1891,7 @@ Three-phase current for a 75 kVA load at 208 V is about:
 - 2. 125 A
 - 3. 75 A
 
-**Citation:** NETA Electrical Formulae Sheet (updated June 29, 2017) (three-phase VA = √3 × V × I)
+**Citation:** NETA Electrical Formulae Sheet (updated June 29, 2017) (three-phase \(\mathrm{VA} = \sqrt{3} \times V \times I\))
 
 Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
@@ -2125,7 +2125,7 @@ Reviewer: VERIFIED or FIX
 For a cosine-rectangular VLF set, ATS Table 100.6.3 says to take the sinusoidal rms value and:
 
 - 0. Leave it unchanged
-- 1. Multiply by √2 **← answer**
+- 1. Multiply by \(\sqrt{2}\) **← answer**
 - 2. Divide by 600
 - 3. Use the maintenance column instead
 
@@ -2139,7 +2139,7 @@ Reviewer: VERIFIED or FIX
 
 **Bank verified flag:** true
 
-PE-insulated cable, tan delta in units of 10⁻³. A mean value that requires action under Table 100.6.7.1 is:
+PE-insulated cable, tan delta in units of \(10^{-3}\). A mean value that requires action under Table 100.6.7.1 is:
 
 - 0. Above 4
 - 1. Above 50 **← answer**
@@ -2229,7 +2229,7 @@ With no manufacturer contact-resistance band, a medium-voltage vacuum breaker po
 - 0. 2%
 - 1. 10% of nameplate
 - 2. 50% of the lowest value **← answer**
-- 3. 1×10⁻² Pa
+- 3. \(1 \times 10^{-2}\) Pa
 
 **Citation:** ANSI/NETA ATS-2025 7.6.3.D.3
 
@@ -2632,7 +2632,7 @@ Reviewer: VERIFIED or FIX
 
 **Bank verified flag:** true
 
-A trip unit defines long-time delay at 6×Ir with a published tolerance of +0/−30%. The dial is 4 s. At 6×Ir, which measured time is inside the window?
+A trip unit defines long-time delay at \(6 \times I_{r}\) with a published tolerance of +0/−30%. The dial is 4 s. At \(6 \times I_{r}\), which measured time is inside the window?
 
 - 0. 2.1 s
 - 1. 3.2 s **← answer**
@@ -2649,7 +2649,7 @@ Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
 **Bank verified flag:** true
 
-A manual says long-time pickup is 110% of Ir, ±5%. Ir is 500 A. Which pickup current fails?
+A manual says long-time pickup is 110% of \(I_{r}\), \(\pm 5\%\). \(I_{r}\) is 500 A. Which pickup current fails?
 
 - 0. 540 A
 - 1. 560 A
@@ -2717,12 +2717,12 @@ Reviewer: VERIFIED or FIX
 
 **Bank verified flag:** true
 
-Long-time delay is defined at 6×Ir. Someone scales tr to 12×Ir with (6/12)² and fails the breaker on that number. What is wrong?
+Long-time delay is defined at \(6 \times I_{r}\). Someone scales \(t_{r}\) to \(12 \times I_{r}\) with \((6/12)^{2}\) and fails the breaker on that number. What is wrong?
 
 - 0. Nothing; the square law is always the acceptance limit
 - 1. A time off the defined multiple is calculated. Confirm it on the manufacturer’s curve before you call a failure **← answer**
 - 2. Table 100.8 already is that scaled time
-- 3. Short-time delay uses the same tr dial
+- 3. Short-time delay uses the same \(t_{r}\) dial
 
 **Citation:** Engineering fundamentals; manufacturer's published curve. ANSI/NETA ATS-2025 7.6.1.2
 
@@ -2804,7 +2804,7 @@ Reviewer: VERIFIED or FIX
 
 With no manufacturer vacuum number, interrupter pressure shall not exceed:
 
-- 0. 1×10⁻² Pa, and adjacent poles within two orders of magnitude **← answer**
+- 0. \(1 \times 10^{-2}\) Pa, and adjacent poles within two orders of magnitude **← answer**
 - 1. 1 Pa, with poles matched within 1%
 - 2. 500 MΩ
 - 3. 0.5 Ω
@@ -2938,7 +2938,7 @@ Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
 **Bank verified flag:** true
 
-An EPR cable’s tan-delta mean is 40 × 10⁻³. Using Table 100.6.7.2, that result is:
+An EPR cable’s tan-delta mean is \(40 \times 10^{-3}\). Using Table 100.6.7.2, that result is:
 
 - 0. Acceptable, because PE’s action line is 50
 - 1. Further study (35 to 120), not yet action-required **← answer**
@@ -3352,7 +3352,7 @@ A CT secondary of 5 A drives 0.3 Ω of leads and relay. Burden in volt-amperes i
 - 2. 15 VA
 - 3. 0.06 VA
 
-**Citation:** Engineering fundamentals (CT burden, S = I²R)
+**Citation:** Engineering fundamentals (CT burden, \(S = I^{2} R\))
 
 Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
@@ -3369,7 +3369,7 @@ An insulation specimen at 10 kV draws 2.0 mA and 4.0 W. Power factor is:
 - 2. 20% **← answer**
 - 3. 40%
 
-**Citation:** Engineering fundamentals (insulation power factor = W / (V × I))
+**Citation:** Engineering fundamentals (\(\text{insulation power factor} = \frac{W}{V \times I}\))
 
 Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
@@ -3413,14 +3413,14 @@ Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
 **Bank verified flag:** true
 
-XL of a 25 mH reactor at 60 Hz is about:
+\(X_{L}\) of a 25 mH reactor at 60 Hz is about:
 
 - 0. 1.5 Ω
 - 1. 9.4 Ω **← answer**
 - 2. 94 Ω
 - 3. 0.94 Ω
 
-**Citation:** Engineering fundamentals (XL = 2πfL)
+**Citation:** Engineering fundamentals (\(X_{L} = 2 \pi f L\))
 
 Reviewer: neta field ref, Nov 12 2026 — VERIFIED
 
@@ -3653,10 +3653,10 @@ Reviewer: VERIFIED or FIX
 
 On an Eaton PXR 20/25, the long-delay time dial is defined at:
 
-- 0. 1×Ir
-- 1. 6×Ir **← answer**
+- 0. \(1 \times I_{r}\)
+- 1. \(6 \times I_{r}\) **← answer**
 - 2. The instantaneous pickup
-- 3. 0.625×In
+- 3. \(0.625 \times I_{n}\)
 
 **Citation:** Eaton PXR 20/25 user manual, per manufacturer instructions
 
@@ -3772,7 +3772,7 @@ Reviewer: final verification, Nov 13 2026 — FIXED
 
 Instantaneous pickup on a PXR is a multiple of:
 
-- 0. Ir, the long-time pickup
+- 0. \(I_{r}\), the long-time pickup
 - 1. In, the sensor or rating plug **← answer**
 - 2. The frame’s interrupting rating
 - 3. 6× the short-time delay
@@ -3939,7 +3939,7 @@ Reviewer: VERIFIED or FIX
 
 **Bank verified flag:** true
 
-A long-time dial defined at 6×Ir is 10 s, with a published +0/−30% band. At 6×Ir, the low end of the window is:
+A long-time dial defined at \(6 \times I_{r}\) is 10 s, with a published +0/−30% band. At \(6 \times I_{r}\), the low end of the window is:
 
 - 0. 3 s
 - 1. 7 s **← answer**
@@ -4074,7 +4074,7 @@ Reviewer: VERIFIED or FIX
 
 **Bank verified flag:** true
 
-Short-time pickup on a PXR is a multiple of Ir, while instantaneous is a multiple of In. If the plug is 800 A in a 1600 A frame and Ir is 1.0, a 6× short-time pickup is:
+Short-time pickup on a PXR is a multiple of \(I_{r}\), while instantaneous is a multiple of In. If the plug is 800 A in a 1600 A frame and \(I_{r}\) is 1.0, a 6× short-time pickup is:
 
 - 0. 9600 A
 - 1. 4800 A **← answer**
@@ -4091,10 +4091,10 @@ Reviewer: VERIFIED or FIX
 
 **Bank verified flag:** true
 
-Ground-fault delay on a PXR that is labeled at 0.625 × In means the time dial is defined:
+Ground-fault delay on a PXR that is labeled at \(0.625 \times I_{n}\) means the time dial is defined:
 
 - 0. At 0.625 times sensor rating, not at an arbitrary current you happened to inject **← answer**
-- 1. At 6 × Ir
+- 1. At \(6 \times I_{r}\)
 - 2. At the instantaneous setting
 - 3. Only when zone interlock is on
 
@@ -4110,7 +4110,7 @@ Reviewer: VERIFIED or FIX
 
 SEL-751-class feeder relays publish pickup and timing bands in the data sheet. ATS 7.9.2 tells you to:
 
-- 0. Ignore those bands and use ±10% for every element
+- 0. Ignore those bands and use \(\pm 10\%\) for every element
 - 1. Test to the manufacturer’s tolerances for the element you enabled **← answer**
 - 2. Use Table 100.8
 - 3. Skip timing if the metering screen matches
@@ -5048,7 +5048,7 @@ ATS Table 100.6.3 is sinusoidal rms. For a cosine-rectangular waveform the notes
 - 0. Use the rms number unchanged
 - 1. Multiply the table voltage by the square root of 2 **← answer**
 - 2. Divide the table voltage by 2
-- 3. Use Uo and ignore the table
+- 3. Use \(U_{o}\) and ignore the table
 
 **Citation:** ANSI/NETA ATS-2025 Table 100.6.3 notes; ref. IEEE 400.2-2024
 
@@ -5706,7 +5706,7 @@ Reviewer: VERIFIED or FIX
 
 **Bank verified flag:** true
 
-For tan-delta steps on a new 4.16 kV shielded cable, Uo is about:
+For tan-delta steps on a new 4.16 kV shielded cable, \(U_{o}\) is about:
 
 - 0. 4.16 kV
 - 1. 2.4 kV **← answer**
@@ -6048,7 +6048,7 @@ Reviewer: VERIFIED or FIX
 
 For rotating-machine windings built before 1970, ATS Table 100.11’s recommended minimum insulation resistance is:
 
-- 0. kV + 1 megohms, not the flat 100 megohm column used for later form-wound windings **← answer**
+- 0. \(\mathrm{kV} + 1\) megohms, not the flat 100 megohm column used for later form-wound windings **← answer**
 - 1. Always 100 megohms
 - 2. Always 5 ohms
 - 3. The control-wiring floor of 2 megohms
@@ -6084,7 +6084,7 @@ In ATS Table 100.11, random-wound stator coils and form-wound coils below 1 kV h
 
 - 0. 5 megohms **← answer**
 - 1. 100 megohms
-- 2. kV + 1, with no other column
+- 2. \(\mathrm{kV} + 1\), with no other column
 - 3. 2 megohms, the control-wire floor
 
 **Citation:** ANSI/NETA ATS-2025 Table 100.11
@@ -6954,7 +6954,7 @@ A 150 kVA three-phase capacitor bank at 480 V draws about:
 - 2. 54 A
 - 3. 150 A
 
-**Citation:** Three-phase I = S / (√3 × V)
+**Citation:** Three-phase \(I = \frac{S}{\sqrt{3} \times V}\)
 
 Reviewer: VERIFIED or FIX
 
@@ -6971,7 +6971,7 @@ A single-phase load of 5120 VA is a 5 ohm resistor. The voltage across that resi
 - 2. 1024 V
 - 3. 5120 V
 
-**Citation:** Single-phase S = V² / R
+**Citation:** Single-phase \(S = \frac{V^{2}}{R}\)
 
 Reviewer: VERIFIED or FIX
 
@@ -6988,7 +6988,7 @@ A 1 mH inductor is in series with 250 ohms on 120 V, 60 Hz. Nearly all of the vo
 - 2. A 1:1 split
 - 3. The source impedance only
 
-**Citation:** XL = 2πfL; series voltage division
+**Citation:** \(X_{L} = 2 \pi f L\); series voltage division
 
 Reviewer: VERIFIED or FIX
 
@@ -7022,7 +7022,7 @@ A 500:5 CT feeds a relay set at 1.25 A secondary. The primary current at that se
 - 2. 125 A **← answer**
 - 3. 625 A
 
-**Citation:** CT ratio Ip = Is × (primary / secondary)
+**Citation:** CT ratio \(I_{p} = I_{s} \times (\text{primary} / \text{secondary})\)
 
 Reviewer: VERIFIED or FIX
 
@@ -7039,7 +7039,7 @@ A 30 kW three-phase load at 208 V and 0.90 power factor draws about:
 - 2. 80 A
 - 3. 30 A
 
-**Citation:** Three-phase P = √3 × V × I × PF
+**Citation:** Three-phase \(P = \sqrt{3} \times V \times I \times \mathrm{PF}\)
 
 Reviewer: VERIFIED or FIX
 

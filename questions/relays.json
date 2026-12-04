@@ -861,7 +861,7 @@
       "Volts per hertz"
     ],
     "answer": 0,
-    "explanation": "46N is negative-sequence current, with an alarm, a trip, and an I2-squared-t curve. 47 is the voltage phase-sequence relay. 64 is the ground detector and 24 is volts per hertz.",
+    "explanation": "46N is negative-sequence current, with an alarm, a trip, and an \\(I_{2}^{2} t\\) curve. 47 is the voltage phase-sequence relay. 64 is the ground detector and 24 is volts per hertz.",
     "reference": "ANSI/NETA ATS-2025 7.9.1, device 46N",
     "verified": true,
     "kb": "relays.md#numbers"
@@ -2100,7 +2100,7 @@
     "choices": [
       "AND",
       "NOT",
-      "\\(R_{\\mathrm{TRIG}}\\)",
+      "R_TRIG",
       "OR"
     ],
     "answer": 3,
@@ -2132,7 +2132,7 @@
     "level": "II",
     "topic": "protective-relays",
     "domain": "theory",
-    "question": "How long is the output of \\(R_{\\mathrm{TRIG}}\\) IN101 asserted when IN101 goes from 0 to 1?",
+    "question": "How long is the output of R_TRIG IN101 asserted when IN101 goes from 0 to 1?",
     "choices": [
       "As long as IN101 stays at 1",
       "One processing interval",
@@ -2140,7 +2140,7 @@
       "One second"
     ],
     "answer": 1,
-    "explanation": "\\(R_{\\mathrm{TRIG}}\\) produces a one-interval pulse on a rising edge, which is why it's used to start event reports and counters without retriggering while the input stays on. Source: SEL-751 Instruction Manual (date code 20240329), 4.195 (rising-edge operator).",
+    "explanation": "R_TRIG produces a one-interval pulse on a rising edge, which is why it's used to start event reports and counters without retriggering while the input stays on. Source: SEL-751 Instruction Manual (date code 20240329), 4.195 (rising-edge operator).",
     "reference": "SEL-751 Instruction Manual (date code 20240329), 4.195 (rising-edge operator)",
     "verified": true,
     "kb": "relays.md#logic"
@@ -2500,7 +2500,7 @@
       "About 400 A to 960 A secondary, forgetting the CT ratio"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\text{primary pickup} = \\text{multiplier} \\times \\text{maximum load}\\), and \\(I_{\\mathrm{secondary}} = \\frac{I_{\\mathrm{primary}}}{\\text{CT ratio}}\\).\n1. Low end: \\(1.25 \\times 320\\ \\mathrm{A} = 400\\ \\mathrm{A}\\) primary.\n2. High end: \\(3.00 \\times 320\\ \\mathrm{A} = 960\\ \\mathrm{A}\\) primary.\n3. CT ratio = \\(\\frac{600}{5} = 120\\).\n4. Secondary: \\(\\frac{400}{120} = 3.33\\ \\mathrm{A}\\), and \\(\\frac{960}{120} = 8.0\\ \\mathrm{A}\\).\nWatch out: Then confirm the pickup still sees the minimum end-of-line phase-to-phase fault.\nSource: IEEE C37.230-2020, 6.1.1; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
+    "explanation": "Formula: \\(\\text{primary pickup} = \\text{multiplier} \\times \\text{maximum load}\\), and \\(I_{\\mathrm{secondary}} = \\frac{I_{\\mathrm{primary}}}{\\text{CT ratio}}\\).\n1. Low end: \\(1.25 \\times 320\\ \\mathrm{A} = 400\\ \\mathrm{A}\\) primary.\n2. High end: \\(3.00 \\times 320\\ \\mathrm{A} = 960\\ \\mathrm{A}\\) primary.\n3. \\(\\text{CT ratio} = \\frac{600}{5} = 120\\).\n4. Secondary: \\(\\frac{400}{120} = 3.33\\ \\mathrm{A}\\), and \\(\\frac{960}{120} = 8.0\\ \\mathrm{A}\\).\nWatch out: Then confirm the pickup still sees the minimum end-of-line phase-to-phase fault.\nSource: IEEE C37.230-2020, 6.1.1; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6.",
     "formula": "multiple-of-pickup",
     "reference": "IEEE C37.230-2020, 6.1.1; ANSI/NETA ETT-2026, 8.4.2.H.4 and 8.4.2.H.6",
     "verified": true,
@@ -2595,7 +2595,7 @@
       "About 0.49 s"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{p} - 1} + B\\right)\\), \\(\\text{very inverse A} = 19.61\\), \\(B = 0.491\\), \\(p = 2\\), \\(\\mathrm{TD} = 1.0\\).\n1. \\(M^{2} - 1 = 5^{2} - 1 = 24\\).\n2. \\(\\frac{A}{24} = \\frac{19.61}{24} = 0.817\\ \\mathrm{s}\\).\n3. \\(t = 0.817\\ \\mathrm{s} + 0.491\\ \\mathrm{s} = 1.308\\ \\mathrm{s}\\).\nAnswer: About 1.31 s.\nWatch out: Leaving off B gives 0.82 s. Using M instead of \\(M^{2}\\) gives about 5.39 s.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{p} - 1} + B\\right)\\), \\(\\text{very inverse } A = 19.61\\), \\(B = 0.491\\), \\(p = 2\\), \\(\\mathrm{TD} = 1.0\\).\n1. \\(M^{2} - 1 = 5^{2} - 1 = 24\\).\n2. \\(\\frac{A}{24} = \\frac{19.61}{24} = 0.817\\ \\mathrm{s}\\).\n3. \\(t = 0.817\\ \\mathrm{s} + 0.491\\ \\mathrm{s} = 1.308\\ \\mathrm{s}\\).\nAnswer: About 1.31 s.\nWatch out: Leaving off B gives 0.82 s. Using M instead of \\(M^{2}\\) gives about 5.39 s.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
     "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
@@ -2614,7 +2614,7 @@
       "About 0.65 s"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{p} - 1} + B\\right)\\), \\(\\text{extremely inverse A} = 28.2\\), \\(B = 0.1217\\), \\(p = 2\\).\n1. \\(M = \\frac{20.0\\ \\mathrm{A}}{4.0\\ \\mathrm{A}} = 5\\).\n2. \\(M^{2} - 1 = 25 - 1 = 24\\).\n3. \\(\\frac{A}{24} = \\frac{28.2}{24} = 1.175\\ \\mathrm{s}\\).\n4. Bracket: \\(1.175 + 0.1217 = 1.297\\ \\mathrm{s}\\).\n5. \\(t = 0.5 \\times 1.297\\ \\mathrm{s} = 0.65\\ \\mathrm{s}\\).\nAnswer: About 0.65 s.\nWatch out: 1.30 s forgets the dial factor. 0.59 s is only the scaled A term (\\(0.5 \\times 1.175\\)) with B dropped. 0.06 s is only the scaled B term.\nSource: IEEE C37.112-2018, 3.2 Equation (2), 3.3, and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{p} - 1} + B\\right)\\), \\(\\text{extremely inverse } A = 28.2\\), \\(B = 0.1217\\), \\(p = 2\\).\n1. \\(M = \\frac{20.0\\ \\mathrm{A}}{4.0\\ \\mathrm{A}} = 5\\).\n2. \\(M^{2} - 1 = 25 - 1 = 24\\).\n3. \\(\\frac{A}{24} = \\frac{28.2}{24} = 1.175\\ \\mathrm{s}\\).\n4. Bracket: \\(1.175 + 0.1217 = 1.297\\ \\mathrm{s}\\).\n5. \\(t = 0.5 \\times 1.297\\ \\mathrm{s} = 0.65\\ \\mathrm{s}\\).\nAnswer: About 0.65 s.\nWatch out: 1.30 s forgets the dial factor. 0.59 s is only the scaled A term (\\(0.5 \\times 1.175\\)) with B dropped. 0.06 s is only the scaled B term.\nSource: IEEE C37.112-2018, 3.2 Equation (2), 3.3, and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
     "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2), 3.3, and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
@@ -2633,7 +2633,7 @@
       "About 1.09 s, leaving out B"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{p} - 1} + B\\right)\\), \\(\\text{moderately inverse A} = 0.0515\\), \\(B = 0.114\\), \\(p = 0.02\\), \\(\\mathrm{TD} = 1.0\\).\n1. \\(M^{p} = 10^{0.02} = 1.0471\\), so \\(M^{p} - 1 = 0.0471\\).\n2. \\(\\frac{A}{0.0471} = \\frac{0.0515}{0.0471} = 1.093\\ \\mathrm{s}\\).\n3. \\(t = 1.093\\ \\mathrm{s} + 0.114\\ \\mathrm{s} = 1.207\\ \\mathrm{s}\\), about 1.21 s.\nWatch out: With \\(p = 2\\) the denominator would be 99, giving about 0.11 s, which is far too fast.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{p} - 1} + B\\right)\\), \\(\\text{moderately inverse } A = 0.0515\\), \\(B = 0.114\\), \\(p = 0.02\\), \\(\\mathrm{TD} = 1.0\\).\n1. \\(M^{p} = 10^{0.02} = 1.0471\\), so \\(M^{p} - 1 = 0.0471\\).\n2. \\(\\frac{A}{0.0471} = \\frac{0.0515}{0.0471} = 1.093\\ \\mathrm{s}\\).\n3. \\(t = 1.093\\ \\mathrm{s} + 0.114\\ \\mathrm{s} = 1.207\\ \\mathrm{s}\\), about 1.21 s.\nWatch out: With \\(p = 2\\) the denominator would be 99, giving about 0.11 s, which is far too fast.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
     "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
@@ -2652,7 +2652,7 @@
       "About 0.49 s, from using B only"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(M = \\frac{I}{I_{\\mathrm{pickup}}}\\) on one side of the CT, then \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{2} - 1} + B\\right)\\), \\(\\text{very inverse A} = 19.61\\), \\(B = 0.491\\).\n1. CT ratio: \\(\\frac{600}{5} = 120\\).\n2. \\(I_{\\mathrm{secondary}} = \\frac{4{,}800\\ \\mathrm{A}}{120} = 40\\ \\mathrm{A}\\).\n3. \\(M = \\frac{40\\ \\mathrm{A}}{5.0\\ \\mathrm{A}} = 8\\). (Same on the primary: \\(\\frac{4{,}800}{5.0 \\times 120} = 8\\).)\n4. \\(M^{2} - 1 = 63\\), and \\(\\frac{19.61}{63} = 0.311\\).\n5. \\(t = 1.0 \\times (0.311 + 0.491) = 0.80\\ \\mathrm{s}\\).\nAnswer: About 0.80 s at 8 times pickup.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: \\(M = \\frac{I}{I_{\\mathrm{pickup}}}\\) on one side of the CT, then \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{2} - 1} + B\\right)\\), \\(\\text{very inverse } A = 19.61\\), \\(B = 0.491\\).\n1. CT ratio: \\(\\frac{600}{5} = 120\\).\n2. \\(I_{\\mathrm{secondary}} = \\frac{4{,}800\\ \\mathrm{A}}{120} = 40\\ \\mathrm{A}\\).\n3. \\(M = \\frac{40\\ \\mathrm{A}}{5.0\\ \\mathrm{A}} = 8\\). (Same on the primary: \\(\\frac{4{,}800}{5.0 \\times 120} = 8\\).)\n4. \\(M^{2} - 1 = 63\\), and \\(\\frac{19.61}{63} = 0.311\\).\n5. \\(t = 1.0 \\times (0.311 + 0.491) = 0.80\\ \\mathrm{s}\\).\nAnswer: About 0.80 s at 8 times pickup.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
     "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
@@ -2690,7 +2690,7 @@
       "About 0.52 s, which is the main relay time and is the margin by itself"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{2} - 1} + B\\right)\\), very inverse. \\(\\text{Margin} = t_{\\mathrm{upstream}} - t_{\\mathrm{downstream}}\\).\n1. Feeder, \\(M = 15\\): \\(15^{2} - 1 = 224\\), \\(\\frac{A}{224} = 0.0875\\), bracket = \\(0.0875 + 0.491 = 0.5785\\ \\mathrm{s}\\), \\(t = 0.5 \\times 0.5785 = 0.289\\ \\mathrm{s}\\).\n2. Main, \\(M = 5\\): \\(5^{2} - 1 = 24\\), \\(\\frac{A}{24} = 0.817\\), bracket = \\(0.817 + 0.491 = 1.308\\ \\mathrm{s}\\), \\(t = 0.4 \\times 1.308 = 0.523\\ \\mathrm{s}\\).\n3. Margin = \\(0.523\\ \\mathrm{s} - 0.289\\ \\mathrm{s} = 0.234\\ \\mathrm{s}\\), about 0.23 s.\n4. 0.23 s is above the 0.20 s interval for field-calibrated static relays and below the 0.30 s interval for field-tested electromechanical relays.\nWatch out: Using factor 1.0 on the main relay by mistake would give a margin near 1.02 s.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; IEEE 242-2001, 15.5 and Tables 15-1 and 15-2; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{2} - 1} + B\\right)\\), very inverse. \\(\\text{Margin} = t_{\\mathrm{upstream}} - t_{\\mathrm{downstream}}\\).\n1. Feeder, \\(M = 15\\): \\(15^{2} - 1 = 224\\), \\(\\frac{A}{224} = 0.0875\\), bracket = \\(0.0875 + 0.491 = 0.5785\\ \\mathrm{s}\\), \\(t = 0.5 \\times 0.5785 = 0.289\\ \\mathrm{s}\\).\n2. Main, \\(M = 5\\): \\(5^{2} - 1 = 24\\), \\(\\frac{A}{24} = 0.817\\), bracket = \\(0.817 + 0.491 = 1.308\\ \\mathrm{s}\\), \\(t = 0.4 \\times 1.308 = 0.523\\ \\mathrm{s}\\).\n3. \\(\\text{Margin} = 0.523\\ \\mathrm{s} - 0.289\\ \\mathrm{s} = 0.234\\ \\mathrm{s}\\), about 0.23 s.\n4. 0.23 s is above the 0.20 s interval for field-calibrated static relays and below the 0.30 s interval for field-tested electromechanical relays.\nWatch out: Using factor 1.0 on the main relay by mistake would give a margin near 1.02 s.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Table 1; IEEE 242-2001, 15.5 and Tables 15-1 and 15-2; ANSI/NETA ETT-2026, 8.4.2.H.4.",
     "formula": "coordination-time-dial",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; IEEE 242-2001, 15.5 and Tables 15-1 and 15-2; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
@@ -2728,7 +2728,7 @@
       "About 58.2 s"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\text{reset time} = \\frac{t_{r}}{\\lvert M^{2} - 1 \\rvert}\\), for M below 1.\n1. \\(M^{2} - 1 = 0.5^{2} - 1 = -0.75\\). The sign only shows the disk running backward.\n2. Magnitude: 0.75.\n3. Reset time = \\(\\frac{29.1\\ \\mathrm{s}}{0.75} = 38.8\\ \\mathrm{s}\\).\nAnswer: About 38.8 s.\nWatch out: 29.1 s is the reset time at zero current. Multiplying by 0.25 or dividing by 0.5 are the usual slips.\nSource: IEEE C37.112-2018, 3.2 Equation (1), Table 1, and A.2; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: \\(\\text{reset time} = \\frac{t_{r}}{\\lvert M^{2} - 1 \\rvert}\\), for M below 1.\n1. \\(M^{2} - 1 = 0.5^{2} - 1 = -0.75\\). The sign only shows the disk running backward.\n2. Magnitude: 0.75.\n3. \\(\\text{Reset time} = \\frac{29.1\\ \\mathrm{s}}{0.75} = 38.8\\ \\mathrm{s}\\).\nAnswer: About 38.8 s.\nWatch out: 29.1 s is the reset time at zero current. Multiplying by 0.25 or dividing by 0.5 are the usual slips.\nSource: IEEE C37.112-2018, 3.2 Equation (1), Table 1, and A.2; ANSI/NETA ETT-2026, 8.4.2.H.4.",
     "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (1), Table 1, and A.2; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
@@ -2766,7 +2766,7 @@
       "About 0.93 s after fault start"
     ],
     "answer": 3,
-    "explanation": "Formula: add the fraction of trip travel used at each current until the total reaches 1.\n1. At 5 times pickup the full time is \\(\\frac{19.61}{24} + 0.491 = 1.308\\ \\mathrm{s}\\).\n2. Fraction used in 0.5 s: \\(\\frac{0.5}{1.308} = 0.382\\).\n3. At 10 times pickup the full time is \\(\\frac{19.61}{99} + 0.491 = 0.689\\ \\mathrm{s}\\).\n4. Remaining travel: \\(1 - 0.382 = 0.618\\), which takes \\(0.618 \\times 0.689\\ \\mathrm{s} = 0.426\\ \\mathrm{s}\\).\n5. Trip time = \\(0.5\\ \\mathrm{s} + 0.426\\ \\mathrm{s} = 0.93\\ \\mathrm{s}\\) after fault start.\nAnswer: About 0.93 s after fault start.\nWatch out: Using only the 10-times time gives 0.69 s. Ignoring the step gives 1.31 s.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Equation (3), Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
+    "explanation": "Formula: add the fraction of trip travel used at each current until the total reaches 1.\n1. At 5 times pickup the full time is \\(\\frac{19.61}{24} + 0.491 = 1.308\\ \\mathrm{s}\\).\n2. Fraction used in 0.5 s: \\(\\frac{0.5}{1.308} = 0.382\\).\n3. At 10 times pickup the full time is \\(\\frac{19.61}{99} + 0.491 = 0.689\\ \\mathrm{s}\\).\n4. Remaining travel: \\(1 - 0.382 = 0.618\\), which takes \\(0.618 \\times 0.689\\ \\mathrm{s} = 0.426\\ \\mathrm{s}\\).\n5. \\(\\text{Trip time} = 0.5\\ \\mathrm{s} + 0.426\\ \\mathrm{s} = 0.93\\ \\mathrm{s}\\) after fault start.\nAnswer: About 0.93 s after fault start.\nWatch out: Using only the 10-times time gives 0.69 s. Ignoring the step gives 1.31 s.\nSource: IEEE C37.112-2018, 3.2 Equation (2) and Equation (3), Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4.",
     "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Equation (3), Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
@@ -2859,7 +2859,7 @@
       "Diameter about 15.9 ohms (1.0 pu) and offset about 1.98 ohms (\\(X'_{d}/2\\))"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(Z_{\\mathrm{base}} = \\frac{\\mathrm{kV}^{2}}{\\mathrm{MVA}}\\), \\(\\text{secondary ohms} = \\frac{\\text{primary ohms} \\times \\mathrm{CTR}}{\\mathrm{VTR}}\\).\n1. \\(Z_{\\mathrm{base}} = \\frac{13.8^{2}}{120} = 1.587\\ \\Omega\\) primary.\n2. \\(\\mathrm{CTR} = \\frac{6{,}000}{5} = 1{,}200\\). \\(\\mathrm{VTR} = \\frac{14{,}400}{120} = 120\\). \\(\\frac{\\mathrm{CTR}}{\\mathrm{VTR}} = 10\\).\n3. \\(1.0\\ \\mathrm{pu} = 1.587\\ \\Omega \\times 10 = 15.87\\ \\Omega\\) secondary.\n4. Zone 1 diameter = \\(1.0\\ \\mathrm{pu} = 15.87\\ \\Omega\\).\n5. Offset = \\(\\frac{X'_{d}}{2} = 0.125\\ \\mathrm{pu} \\times 15.87\\ \\Omega = 1.98\\ \\Omega\\).\nWatch out: It suggests a short delay of about 0.1 s.\nSource: IEEE C37.102-2023, 4.5.2.4.2 (scheme 1); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: \\(Z_{\\mathrm{base}} = \\frac{\\mathrm{kV}^{2}}{\\mathrm{MVA}}\\), \\(\\text{secondary ohms} = \\frac{\\text{primary ohms} \\times \\mathrm{CTR}}{\\mathrm{VTR}}\\).\n1. \\(Z_{\\mathrm{base}} = \\frac{13.8^{2}}{120} = 1.587\\ \\Omega\\) primary.\n2. \\(\\mathrm{CTR} = \\frac{6{,}000}{5} = 1{,}200\\). \\(\\mathrm{VTR} = \\frac{14{,}400}{120} = 120\\). \\(\\frac{\\mathrm{CTR}}{\\mathrm{VTR}} = 10\\).\n3. \\(1.0\\ \\mathrm{pu} = 1.587\\ \\Omega \\times 10 = 15.87\\ \\Omega\\) secondary.\n4. Zone 1 diameter = \\(1.0\\ \\mathrm{pu} = 15.87\\ \\Omega\\).\n5. \\(\\text{Offset} = \\frac{X'_{d}}{2} = 0.125\\ \\mathrm{pu} \\times 15.87\\ \\Omega = 1.98\\ \\Omega\\).\nWatch out: It suggests a short delay of about 0.1 s.\nSource: IEEE C37.102-2023, 4.5.2.4.2 (scheme 1); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
     "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.5.2.4.2 (scheme 1); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
@@ -2897,7 +2897,7 @@
       "About 3.05 ohms, left in primary ohms"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{secondary ohms} = \\frac{\\mathrm{pu} \\times Z_{\\mathrm{base}} \\times \\mathrm{CTR}}{\\mathrm{VTR}}\\).\n1. \\(1.0\\ \\mathrm{pu} = 15.87\\ \\Omega\\) secondary (\\(1.587\\ \\Omega \\times 10\\)).\n2. Offset = \\(\\frac{X'_{d}}{2} = 0.125\\ \\mathrm{pu} \\times 15.87\\ \\Omega = 1.98\\ \\Omega\\) below the origin.\n3. Diameter = \\(X_{d} = 1.80 \\times 15.87\\ \\Omega = 28.57\\ \\Omega\\).\n4. Far edge = \\(1.98\\ \\Omega + 28.57\\ \\Omega = 30.55\\ \\Omega\\) down the −X axis.\nSource: IEEE C37.102-2023, 4.5.2.4.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: \\(\\text{secondary ohms} = \\frac{\\mathrm{pu} \\times Z_{\\mathrm{base}} \\times \\mathrm{CTR}}{\\mathrm{VTR}}\\).\n1. \\(1.0\\ \\mathrm{pu} = 15.87\\ \\Omega\\) secondary (\\(1.587\\ \\Omega \\times 10\\)).\n2. \\(\\text{Offset} = \\frac{X'_{d}}{2} = 0.125\\ \\mathrm{pu} \\times 15.87\\ \\Omega = 1.98\\ \\Omega\\) below the origin.\n3. \\(\\text{Diameter} = X_{d} = 1.80 \\times 15.87\\ \\Omega = 28.57\\ \\Omega\\).\n4. \\(\\text{Far edge} = 1.98\\ \\Omega + 28.57\\ \\Omega = 30.55\\ \\Omega\\) down the −X axis.\nSource: IEEE C37.102-2023, 4.5.2.4.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
     "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.5.2.4.3; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
@@ -2916,7 +2916,7 @@
       "Reach about 34.6 ohms (\\(1.1 X_{d} + X_{s}\\)) and offset about 3.17 ohms (\\(X_{s}\\))"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{reach} = 1.1 \\times X_{d} + X_{s}\\), and \\(\\text{offset} = X_{s}\\), in secondary ohms.\n1. \\(1.0\\ \\mathrm{pu} = 15.87\\ \\Omega\\) secondary (\\(1.587\\ \\Omega \\times 10\\)).\n2. \\(X_{d} = 1.80 \\times 15.87\\ \\Omega = 28.57\\ \\Omega\\). \\(X_{s} = 0.20 \\times 15.87\\ \\Omega = 3.17\\ \\Omega\\).\n3. Reach = \\(1.1 \\times 28.57\\ \\Omega + 3.17\\ \\Omega = 31.42\\ \\Omega + 3.17\\ \\Omega = 34.6\\ \\Omega\\).\n4. Offset = \\(X_{s} = 3.17\\ \\Omega\\).\nWatch out: The \\(1.1 \\times X_{d}\\) reach with an \\(\\frac{X'_{d}}{2}\\) offset is the separate Zone 1 of that scheme.\nSource: IEEE C37.102-2023, 4.5.2.4.2 (scheme 2) and Equations (3) and (4); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: \\(\\text{reach} = 1.1 \\times X_{d} + X_{s}\\), and \\(\\text{offset} = X_{s}\\), in secondary ohms.\n1. \\(1.0\\ \\mathrm{pu} = 15.87\\ \\Omega\\) secondary (\\(1.587\\ \\Omega \\times 10\\)).\n2. \\(X_{d} = 1.80 \\times 15.87\\ \\Omega = 28.57\\ \\Omega\\). \\(X_{s} = 0.20 \\times 15.87\\ \\Omega = 3.17\\ \\Omega\\).\n3. \\(\\text{Reach} = 1.1 \\times 28.57\\ \\Omega + 3.17\\ \\Omega = 31.42\\ \\Omega + 3.17\\ \\Omega = 34.6\\ \\Omega\\).\n4. \\(\\text{Offset} = X_{s} = 3.17\\ \\Omega\\).\nWatch out: The \\(1.1 \\times X_{d}\\) reach with an \\(\\frac{X'_{d}}{2}\\) offset is the separate Zone 1 of that scheme.\nSource: IEEE C37.102-2023, 4.5.2.4.2 (scheme 2) and Equations (3) and (4); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
     "formula": "generator-protection-settings",
     "reference": "IEEE C37.102-2023, 4.5.2.4.2 (scheme 2) and Equations (3) and (4); ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
@@ -3060,9 +3060,9 @@
     "level": "IV",
     "topic": "protective-relays",
     "domain": "component",
-    "question": "A directly cooled 300 MVA cylindrical-rotor generator has I2 squared \\(t = K\\) capability with \\(K = 10\\). An uncleared unbalanced fault holds negative-sequence current at 0.5 pu. How long can the machine tolerate it?",
+    "question": "A directly cooled 300 MVA cylindrical-rotor generator has \\(I_{2}^{2} t = K\\) capability with \\(K = 10\\). An uncleared unbalanced fault holds negative-sequence current at 0.5 pu. How long can the machine tolerate it?",
     "choices": [
-      "About 20 s, dividing K by I2 instead of I2 squared",
+      "About 20 s, dividing \\(K\\) by \\(I_{2}\\) instead of \\(I_{2}^{2}\\)",
       "About 5 s, multiplying K by I2",
       "About 10 s, which is K itself",
       "About 40 s"
@@ -3125,7 +3125,7 @@
       "About 33 V, dividing by 240 instead of using the 60:1 ratio, so coverage is about 85%"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(V_{\\mathrm{secondary}} = \\frac{V_{\\mathrm{LN}}}{\\text{transformer ratio}}\\), and \\(\\text{coverage} = 1 - \\frac{V_{\\mathrm{pickup}}}{V_{\\mathrm{secondary}}}\\).\n1. \\(V_{\\mathrm{LN}} = \\frac{13{,}800\\ \\mathrm{V}}{1.732} = 7{,}967\\ \\mathrm{V}\\).\n2. Ratio = \\(\\frac{14{,}400}{240} = 60\\).\n3. 59G voltage at a terminal fault: \\(\\frac{7{,}967\\ \\mathrm{V}}{60} = 132.8\\ \\mathrm{V}\\).\n4. \\(\\frac{5\\ \\mathrm{V}}{132.8\\ \\mathrm{V}} = 3.8\\%\\) of the winding from the neutral is not covered.\n5. Coverage = 100% − 3.8% = about 96%.\nSource: IEEE C37.102-2023, 4.3.3.2.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
+    "explanation": "Formula: \\(V_{\\mathrm{secondary}} = \\frac{V_{\\mathrm{LN}}}{\\text{transformer ratio}}\\), and \\(\\text{coverage} = 1 - \\frac{V_{\\mathrm{pickup}}}{V_{\\mathrm{secondary}}}\\).\n1. \\(V_{\\mathrm{LN}} = \\frac{13{,}800\\ \\mathrm{V}}{1.732} = 7{,}967\\ \\mathrm{V}\\).\n2. \\(\\text{Ratio} = \\frac{14{,}400}{240} = 60\\).\n3. 59G voltage at a terminal fault: \\(\\frac{7{,}967\\ \\mathrm{V}}{60} = 132.8\\ \\mathrm{V}\\).\n4. \\(\\frac{5\\ \\mathrm{V}}{132.8\\ \\mathrm{V}} = 3.8\\%\\) of the winding from the neutral is not covered.\n5. \\(\\text{Coverage} = 100\\% - 3.8\\% \\approx 96\\%\\).\nSource: IEEE C37.102-2023, 4.3.3.2.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J.",
     "formula": "ground-fault-current",
     "reference": "IEEE C37.102-2023, 4.3.3.2.2; ANSI/NETA ETT-2026, 8.4.3.E and 8.4.3.J",
     "verified": true,
@@ -3144,7 +3144,7 @@
       "6.67"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(M = \\frac{I_{\\mathrm{fault}}}{I_{\\mathrm{pickup}}}\\), both on the same side of the CT.\n1. CT ratio = \\(\\frac{600}{5} = 120\\).\n2. \\(I_{\\mathrm{secondary}} = \\frac{3{,}600\\ \\mathrm{A}}{120} = 30\\ \\mathrm{A}\\).\n3. \\(M = \\frac{30\\ \\mathrm{A}}{4.5\\ \\mathrm{A}} = 6.67\\).\n4. Check on the primary: \\(4.5\\ \\mathrm{A} \\times 120 = 540\\ \\mathrm{A}\\), and \\(\\frac{3{,}600\\ \\mathrm{A}}{540\\ \\mathrm{A}} = 6.67\\).\nAnswer: 6.67.\nWatch out: 800 divides a primary current by a secondary setting. 0.15 has the two currents upside down.",
+    "explanation": "Formula: \\(M = \\frac{I_{\\mathrm{fault}}}{I_{\\mathrm{pickup}}}\\), both on the same side of the CT.\n1. \\(\\text{CT ratio} = \\frac{600}{5} = 120\\).\n2. \\(I_{\\mathrm{secondary}} = \\frac{3{,}600\\ \\mathrm{A}}{120} = 30\\ \\mathrm{A}\\).\n3. \\(M = \\frac{30\\ \\mathrm{A}}{4.5\\ \\mathrm{A}} = 6.67\\).\n4. Check on the primary: \\(4.5\\ \\mathrm{A} \\times 120 = 540\\ \\mathrm{A}\\), and \\(\\frac{3{,}600\\ \\mathrm{A}}{540\\ \\mathrm{A}} = 6.67\\).\nAnswer: 6.67.\nWatch out: 800 divides a primary current by a secondary setting. 0.15 has the two currents upside down.",
     "formula": "multiple-of-pickup",
     "reference": "Engineering fundamentals (multiple of pickup, CT referral)",
     "verified": true,
@@ -3182,7 +3182,7 @@
       "About 0.59 s"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{p} - 1} + B\\right)\\), \\(\\text{moderately inverse A} = 0.0515\\), \\(B = 0.114\\), \\(p = 0.02\\).\n1. \\(M^{p} = 4^{0.02} = 1.0281\\), so \\(M^{p} - 1 = 0.02811\\).\n2. \\(\\frac{A}{0.02811} = \\frac{0.0515}{0.02811} = 1.832\\).\n3. Bracket: \\(1.832 + 0.114 = 1.946\\ \\mathrm{s}\\).\n4. \\(t = 5.0 \\times 1.946\\ \\mathrm{s} = 9.73\\ \\mathrm{s}\\).\nAnswer: About 9.73 s.\nWatch out: 1.95 s leaves out the dial. 9.16 s drops B. 0.59 s uses an exponent of 2, which belongs to the other two curves.",
+    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{p} - 1} + B\\right)\\), \\(\\text{moderately inverse } A = 0.0515\\), \\(B = 0.114\\), \\(p = 0.02\\).\n1. \\(M^{p} = 4^{0.02} = 1.0281\\), so \\(M^{p} - 1 = 0.02811\\).\n2. \\(\\frac{A}{0.02811} = \\frac{0.0515}{0.02811} = 1.832\\).\n3. Bracket: \\(1.832 + 0.114 = 1.946\\ \\mathrm{s}\\).\n4. \\(t = 5.0 \\times 1.946\\ \\mathrm{s} = 9.73\\ \\mathrm{s}\\).\nAnswer: About 9.73 s.\nWatch out: 1.95 s leaves out the dial. 9.16 s drops B. 0.59 s uses an exponent of 2, which belongs to the other two curves.",
     "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
@@ -3201,7 +3201,7 @@
       "About 16.2 s"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{2} - 1} + B\\right)\\), \\(\\text{very inverse A} = 19.61\\), \\(B = 0.491\\).\n1. \\(M = \\frac{12\\ \\mathrm{A}}{3.0\\ \\mathrm{A}} = 4\\).\n2. \\(M^{2} - 1 = 15\\), and \\(\\frac{19.61}{15} = 1.3073\\ \\mathrm{s}\\).\n3. Bracket: \\(1.3073 + 0.491 = 1.7983\\ \\mathrm{s}\\).\n4. \\(t = 3.0 \\times 1.7983\\ \\mathrm{s} = 5.40\\ \\mathrm{s}\\).\nAnswer: About 5.40 s.\nWatch out: 1.80 s leaves out the dial. 3.92 s drops B. 16.2 s divides A by M instead of \\(M^{2} - 1\\).",
+    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{2} - 1} + B\\right)\\), \\(\\text{very inverse } A = 19.61\\), \\(B = 0.491\\).\n1. \\(M = \\frac{12\\ \\mathrm{A}}{3.0\\ \\mathrm{A}} = 4\\).\n2. \\(M^{2} - 1 = 15\\), and \\(\\frac{19.61}{15} = 1.3073\\ \\mathrm{s}\\).\n3. Bracket: \\(1.3073 + 0.491 = 1.7983\\ \\mathrm{s}\\).\n4. \\(t = 3.0 \\times 1.7983\\ \\mathrm{s} = 5.40\\ \\mathrm{s}\\).\nAnswer: About 5.40 s.\nWatch out: 1.80 s leaves out the dial. 3.92 s drops B. 16.2 s divides A by M instead of \\(M^{2} - 1\\).",
     "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,
@@ -3220,7 +3220,7 @@
       "About 2.59 s"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{2} - 1} + B\\right)\\), \\(\\text{extremely inverse A} = 28.2\\), \\(B = 0.1217\\).\n1. \\(M^{2} - 1 = 5^{2} - 1 = 24\\).\n2. \\(\\frac{A}{24} = \\frac{28.2}{24} = 1.175\\ \\mathrm{s}\\).\n3. Bracket: \\(1.175 + 0.1217 = 1.2967\\ \\mathrm{s}\\).\n4. \\(t = 2.0 \\times 1.2967\\ \\mathrm{s} = 2.59\\ \\mathrm{s}\\).\nAnswer: About 2.59 s.\nWatch out: 1.30 s leaves out the dial. 0.24 s is \\(2.0 \\times B\\) alone. 14.3 s divides A by \\(M - 1\\) instead of \\(M^{2} - 1\\).",
+    "explanation": "Formula: \\(t = \\mathrm{TD} \\times \\left(\\frac{A}{M^{2} - 1} + B\\right)\\), \\(\\text{extremely inverse } A = 28.2\\), \\(B = 0.1217\\).\n1. \\(M^{2} - 1 = 5^{2} - 1 = 24\\).\n2. \\(\\frac{A}{24} = \\frac{28.2}{24} = 1.175\\ \\mathrm{s}\\).\n3. Bracket: \\(1.175 + 0.1217 = 1.2967\\ \\mathrm{s}\\).\n4. \\(t = 2.0 \\times 1.2967\\ \\mathrm{s} = 2.59\\ \\mathrm{s}\\).\nAnswer: About 2.59 s.\nWatch out: 1.30 s leaves out the dial. 0.24 s is \\(2.0 \\times B\\) alone. 14.3 s divides A by \\(M - 1\\) instead of \\(M^{2} - 1\\).",
     "formula": "c37112-inverse-time",
     "reference": "IEEE C37.112-2018, 3.2 Equation (2) and Table 1; ANSI/NETA ETT-2026, 8.4.2.H.4",
     "verified": true,

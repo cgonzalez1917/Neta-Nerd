@@ -11,7 +11,7 @@ Printed on that official sheet:
 - DC: \(V = I R\), \(P = I V\)
 - Percent accuracy: \(\frac{\text{actual} - \text{specified}}{\text{specified}} \times 100\%\)
 - Sine wave: \(V_{\mathrm{peak}} = \sqrt{2} \times V_{\mathrm{rms}}\)
-- \(V_{\text{L-L}} = \sqrt{3} \times V_{\text{L-N}}\)
+- \(V_{\mathrm{LL}} = \sqrt{3} \times V_{\mathrm{LN}}\)
 - \(V = I Z\)
 - \(X_{L} = 2 \pi f L\)
 - \(X_{C} = \frac{1}{2 \pi f C}\)
@@ -36,7 +36,7 @@ Not on the sheet, so memorize them. Each of these was checked against the June 2
 - Sine, cosine, and tangent of ordinary angles. The sheet uses \(\cos \theta\) inside the power and power-factor lines. It does not print a value for 30°, 45°, or 60°, and it does not print \(\tan \theta\).
 - ELI and ICE: current lags voltage in an inductor and leads in a capacitor.
 - Copper temperature correction with the constant 234.5. Aluminum uses 225. Neither constant is printed.
-- Polarization index (\(\frac{10\ \mathrm{min}}{1\ \mathrm{min}}\)) and dielectric absorption (\(\frac{60\ \mathrm{s}}{30\ \mathrm{s}}\)).
+- Polarization index (10 min / 1 min) and dielectric absorption (60 s / 30 s).
 - The kvar triangle identity \(\mathrm{kvar} = \sqrt{\mathrm{kVA}^{2} - \mathrm{kW}^{2}}\).
 - Parallel-resistor shortcuts, including product over sum.
 - Unit prefixes (milli, micro, and the rest). The reactance lines want henries and farads.
@@ -73,7 +73,7 @@ Worked: 480 V, 100 A, unity PF. \(P = 1.732 \times 480 \times 100 = 83.1\ \mathr
 
 Balanced delta: line current is 1.732 times phase current, and line voltage equals phase voltage. A delta phase current of 10 A is a line current of 17.32 A. The voltage you read line to line is the phase voltage.
 
-Balanced wye: line current equals phase current, and line voltage is 1.732 times phase voltage. 277 V from line to neutral is \(1.732 \times 277 \approx 480\ \mathrm{V}\) line to line. That is the same relationship as \(V_{\text{L-L}} = \sqrt{3} \times V_{\text{L-N}}\). The sheet writes 1.732 on the delta and wye lines and a radical on the line-to-neutral line.
+Balanced wye: line current equals phase current, and line voltage is 1.732 times phase voltage. 277 V from line to neutral is \(1.732 \times 277 \approx 480\ \mathrm{V}\) line to line. That is the same relationship as \(V_{\mathrm{LL}} = \sqrt{3} \times V_{\mathrm{LN}}\). The sheet writes 1.732 on the delta and wye lines and a radical on the line-to-neutral line.
 
 \(1\ \mathrm{hp} = 746\ \mathrm{W}\) is printed. Shaft horsepower is output. A 25 hp shaft is \(25 \times 746 = 18{,}650\ \mathrm{W}\) out of the shaft. Line current that also folds in efficiency is not printed as one formula. Build it from this line, three-phase VA, and the efficiency you were given.
 
@@ -165,13 +165,13 @@ Insulation resistance moves the other way: hotter insulation reads lower megohms
 
 Percent impedance on a transformer nameplate is the percent of rated voltage that, applied to one winding with the other shorted, circulates rated current.
 
-\(I_{\mathrm{sc}} \approx \frac{I_{\mathrm{FL}}}{Z_{\mathrm{pu}}}\) when the source is stiff and you ignore cable. \(Z_{\mathrm{pu}} = \frac{\text{percent}}{100}\).
+\(I_{\mathrm{SC}} \approx \frac{I_{\mathrm{FL}}}{Z_{\mathrm{pu}}}\) when the source is stiff and you ignore cable. \(Z_{\mathrm{pu}} = \frac{\text{percent}}{100}\).
 
 1500 kVA at 480 V:
 
 \(I_{\mathrm{FL}} = \frac{1{,}500{,}000}{\sqrt{3} \times 480} \approx 1804\ \mathrm{A}\).
 
-At 5.75% Z, \(Z_{\mathrm{pu}} = 0.0575\), \(I_{\mathrm{sc}} \approx \frac{1804}{0.0575} \approx 31.4\ \mathrm{kA}\).
+At 5.75% Z, \(Z_{\mathrm{pu}} = 0.0575\), \(I_{\mathrm{SC}} \approx \frac{1804}{0.0575} \approx 31.4\ \mathrm{kA}\).
 
 Multiplying by 5.75 instead of dividing by 0.0575 is the usual miss (you land near 10 kA).
 
@@ -254,7 +254,7 @@ Worked: 480 V rms peaks at 679 V. A scope trace of 340 V peak-to-peak is 170 V p
 - **kvar from reactance.** \(\mathrm{kVAR} = \frac{\mathrm{kV}^{2} \times 1000}{X_{C}}\). At 0.48 kV and 4.608 Ω: 50 kvar. Enter kilovolts, not volts.
 - **Resonance.** 10 mH and 100 µF: \(f = \frac{1}{2 \pi \sqrt{0.010 \times 100 \times 10^{-6}}} = 159\ \mathrm{Hz}\). At resonance \(Z = R\).
 - **Machine speed.** \(n_{s} = \frac{120 \times f}{P}\). Six poles at 60 Hz is 1200 rpm. Four poles at 50 Hz is 1500 rpm.
-- **Watthour meters.** \(K_{h}\) is watthours per disk revolution. \(\mathrm{kW} = \frac{3.6 \times \text{revolutions} \times K_{h}}{\text{seconds}}\), where 3.6 is 3600 seconds per hour divided by 1000 W per kW. Primary \(K_{h}\) = \(K_{h}\) × CT ratio × VT ratio.
+- **Watthour meters.** \(K_{h}\) is watthours per disk revolution. \(\mathrm{kW} = \frac{3.6 \times \text{revolutions} \times K_{h}}{\text{seconds}}\), where 3.6 is 3600 seconds per hour divided by 1000 W per kW. \(\text{Primary } K_{h} = K_{h} \times \text{CT ratio} \times \text{VT ratio}\).
 - **Torque.** 50 hp at 1750 rpm: \(\frac{33{,}000 \times 50}{6.28 \times 1750} = 150\ \text{lb-ft}\).
 - **Motor current.** Build it: hp × 746 = output watts, divide by efficiency for input watts, divide by PF for VA, then \(I = \frac{\mathrm{VA}}{1.732 \times V}\).
 - **Percent accuracy.** Divide by the specified value, not the measured one. Keep the sign.
@@ -265,8 +265,8 @@ Worked: 480 V rms peaks at 679 V. A scope trace of 340 V peak-to-peak is 170 V p
 
 Conductor resistance is proportional to length. Check the units every time you use the resistance-and-length line: a longer run must read more ohms.
 
-- From a per-1000-ft value to a run: \(R_{\mathrm{run}} = R_{\mathrm{per\ 1000ft}} \times \left(\frac{\text{length}}{1000}\right)\). 0.20 Ω per 1000 ft over 2,500 ft is 0.50 Ω. The sheet's right-hand side has this form, even though its label says per 1000 ft.
-- From a measured run to a per-1000-ft value: \(R_{\mathrm{per\ 1000ft}} = R_{\mathrm{measured}} \times \left(\frac{1000}{\text{length}}\right)\). A 2,000 ft shield that measures 30 Ω is 15 Ω per 1000 ft.
+- From a per-1000-ft value to a run: \(R_{\mathrm{run}} = R_{\text{per 1000 ft}} \times \left(\frac{\text{length}}{1000}\right)\). 0.20 Ω per 1000 ft over 2,500 ft is 0.50 Ω. The sheet's right-hand side has this form, even though its label says per 1000 ft.
+- From a measured run to a per-1000-ft value: \(R_{\text{per 1000 ft}} = R_{\mathrm{measured}} \times \left(\frac{1000}{\text{length}}\right)\). A 2,000 ft shield that measures 30 Ω is 15 Ω per 1000 ft.
 
 If an answer says a long run reads less than its per-1000-ft value, the fraction is upside down.
 
@@ -288,7 +288,7 @@ Sources: EEI Handbook for Electricity Metering, 11th ed., ch. 4; the NETA formul
 
 Sources: EEI Handbook for Electricity Metering, 11th ed., ch. 4; the NETA formula sheet.
 
-- **Wye voltages.** \(V_{\text{L-L}} = \sqrt{3} \times V_{\text{L-N}}\). With ABC (positive) sequence, \(V_{\mathrm{AB}}\) leads \(V_{\mathrm{AN}}\) by 30°. With ACB it lags by 30°.
+- **Wye voltages.** \(V_{\mathrm{LL}} = \sqrt{3} \times V_{\mathrm{LN}}\). With ABC (positive) sequence, \(V_{\mathrm{AB}}\) leads \(V_{\mathrm{AN}}\) by 30°. With ACB it lags by 30°.
 - **Same answer two ways.** A balanced wye load at 277 V, 50 A, and 0.90 PF per phase is \(3 \times 277 \times 50 \times 0.90 \approx 37.4\ \mathrm{kW}\). \(\sqrt{3} \times 480 \times 50 \times 0.90\) gives the same 37.4 kW. Leaving out the power factor gives kVA (41.6 kVA), not kW.
 - **Wye versus delta on the same supply.** Three 10 Ω resistors in wye on 480 V each see 277 V: about 23 kW total. In delta each sees 480 V: about 69 kW. Voltage per element rises by \(\sqrt{3}\), power by 3.
 - **Three-wire (120/240 V) neutral.** With balanced legs the neutral carries nothing. With resistive loads it carries the difference: 40 A and 25 A legs leave 15 A on the neutral.
@@ -324,9 +324,9 @@ Three equal capacitors in wye: a measurement from phase A to phase B sees two un
 
 Sources: Blackburn and Domin, Protective Relaying, 4th ed., 2.5 through 2.8 and 2.10; IEEE 242-2001, Clause 2; ANSI/NETA ETT-2026, 8.4.2.B and 8.4.2.H.6.
 
-**Changing the MVA base.** Per-unit impedance grows in proportion to the base MVA: \(\text{Znew} = \text{Zold} \times \left(\frac{\text{MVAnew}}{\text{MVAold}}\right)\). An 8% impedance on a 15 MVA base is \(\frac{0.08 \times 100}{15} \approx 0.533\ \mathrm{pu}\) (53.3%) on a 100 MVA base.
+**Changing the MVA base.** Per-unit impedance grows in proportion to the base MVA: \(Z_{\mathrm{new}} = Z_{\mathrm{old}} \times \left(\frac{\mathrm{MVA}_{\mathrm{new}}}{\mathrm{MVA}_{\mathrm{old}}}\right)\). An 8% impedance on a 15 MVA base is \(\frac{0.08 \times 100}{15} \approx 0.533\ \mathrm{pu}\) (53.3%) on a 100 MVA base.
 
-**Changing the voltage base.** If the rated voltage of the equipment differs from the study base at the same point, also multiply by \(\left(\frac{\text{kVold}}{\text{kVnew}}\right)^{2}\). A 25 MVA, 13.2 kV generator with \(X''_{d} = 0.18\) on a 100 MVA, 13.8 kV base:
+**Changing the voltage base.** If the rated voltage of the equipment differs from the study base at the same point, also multiply by \(\left(\frac{\mathrm{kV}_{\mathrm{old}}}{\mathrm{kV}_{\mathrm{new}}}\right)^{2}\). A 25 MVA, 13.2 kV generator with \(X''_{d} = 0.18\) on a 100 MVA, 13.8 kV base:
 
 1. MVA change: \(\frac{0.18 \times 100}{25} = 0.72\).
 2. Voltage change: \(\left(\frac{13.2}{13.8}\right)^{2} \approx 0.915\).
@@ -340,7 +340,7 @@ Apply the voltage term only when the two kV values belong to the same voltage le
 
 **Generator contribution.** Use saturated subtransient reactance for the first few cycles. A 50 MVA, 13.8 kV machine with \(X''_{d} = 0.15\) has rated current near 2092 A and a terminal fault near \(\frac{2092}{0.15} \approx 13.9\ \mathrm{kA}\).
 
-**Base current.** \(\text{Ibase} = \frac{\mathrm{MVA}}{1.732 \times \mathrm{kV}}\). At 100 MVA and 138 kV this is about 418 A, so a 0.30 pu impedance to the fault gives about 1395 A.
+**Base current.** \(I_{\mathrm{base}} = \frac{\mathrm{MVA}}{1.732 \times \mathrm{kV}}\). At 100 MVA and 138 kV this is about 418 A, so a 0.30 pu impedance to the fault gives about 1395 A.
 
 ## Symmetrical components and asymmetry {#sequence}
 
@@ -355,6 +355,6 @@ Sources: IEEE 242-2001, 2.4 Equation (2-3), 2.7, and 8.3.2; Blackburn and Domin,
 
 **Phase-to-phase faults.** A bolted line-to-line fault is about 0.87 of the three-phase value. If the three-phase fault is 2400 A and pickup is 600 A, the phase-to-phase multiple is \(\frac{0.87 \times 2400}{600} \approx 3.48\).
 
-**Single line-to-ground fault.** \(\text{IF} = \frac{3 \times V_{\mathrm{LN}}}{Z_{1} + Z_{2} + Z_{0} + 3 \times \text{ZG}}\). On a 13.8 kV system, \(3 \times 7967 \approx 23{,}900\ \mathrm{V}\). With \(Z_{1} = Z_{2} = 0.5\), \(Z_{0} = 0.6\), and an 8 ohm ground impedance, the bottom is \(0.5 + 0.5 + 0.6 + 24 = 25.6\ \mathrm{ohms}\), so IF is about 934 A. Forgetting the 3 on ZG overstates the current by more than double.
+**Single line-to-ground fault.** \(I_{F} = \frac{3 \times V_{\mathrm{LN}}}{Z_{1} + Z_{2} + Z_{0} + 3 \times Z_{G}}\). On a 13.8 kV system, \(3 \times 7967 \approx 23{,}900\ \mathrm{V}\). With \(Z_{1} = Z_{2} = 0.5\), \(Z_{0} = 0.6\), and an 8 ohm ground impedance, the bottom is \(0.5 + 0.5 + 0.6 + 24 = 25.6\ \mathrm{ohms}\), so IF is about 934 A. Forgetting the 3 on ZG overstates the current by more than double.
 
 **Sequence currents in a ground fault.** With one phase faulted to ground, I0 = I1 = I2 = IF / 3. A 600 A fault has 200 A in each sequence, and the residual (\(3 \times I_{0}\)) a ground relay sees is 600 A.

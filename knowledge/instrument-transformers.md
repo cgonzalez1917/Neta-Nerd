@@ -160,7 +160,7 @@ If the angle of the system is given instead of \(X/R\), \(X/R\) is the tangent o
 
 **Remanence.** Flux left in the core from a prior offset fault eats into the margin. If a CT may be left with half its saturation flux, the required voltage roughly doubles: 400 V becomes 800 V. Demagnetizing the CT after dc winding tests or a heavy offset fault reduces the problem.
 
-**Time to saturate.** The dc offset decays with the primary time constant \(T = \frac{X}{\text{omega} \times R}\). For \(X/R = 12\) at 60 Hz, \(\frac{12}{377} \approx 0.0318\ \mathrm{s}\), or 31.8 ms. A longer time constant means a longer stretch of offset to ride through.
+**Time to saturate.** The dc offset decays with the primary time constant \(T = \frac{X}{\omega \times R}\). For \(X/R = 12\) at 60 Hz, \(\frac{12}{377} \approx 0.0318\ \mathrm{s}\), or 31.8 ms. A longer time constant means a longer stretch of offset to ride through.
 
 **Relay burden in ohms.** Burden in VA at 5 A converts to ohms by dividing by 25. A 14 VA electromechanical relay is about 0.56 ohm; a 0.3 VA microprocessor relay is about 0.012 ohm.
 

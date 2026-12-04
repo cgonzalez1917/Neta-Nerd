@@ -131,3 +131,7 @@
 .katex-display > .katex { white-space: nowrap; }
 .katex .mathnormal, .katex .mathit { color: inherit; }
 button .katex, .choice .katex { pointer-events: none; }
+/* Cheat sheet (#/math): formula lines and variable names render as math too. */
+.eq .katex { font-size: 1.18em; }
+.eq { overflow-wrap: normal; }
+.vars b .katex { font-weight: normal; }

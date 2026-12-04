@@ -281,7 +281,7 @@
       "\\(1 \\times I_{r}\\)",
       "\\(6 \\times I_{r}\\)",
       "The instantaneous pickup",
-      "0.625\u00d7In"
+      "\\(0.625 \\times I_{n}\\)"
     ],
     "answer": 1,
     "explanation": "The protection table in the PXR 20/25 user manual labels long delay time at 6 times \\(I_{r}\\). A shot at some other multiple is not that dial unless you are on the published curve. Do not treat a hand-scaled time as the acceptance window.",
@@ -338,7 +338,7 @@
       "6 A"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{short-time pickup} = \\text{multiple} \\times I_{r}\\), and \\(I_{r} = \\text{setting} \\times \\text{plug}\\).\n1. \\(I_{r} = 1.0 \\times 800\\ \\mathrm{A} = 800\\ \\mathrm{A}\\).\n2. Short-time pickup = \\(6 \\times 800\\ \\mathrm{A} = 4{,}800\\ \\mathrm{A}\\).\nAnswer: 4800 A.\nWatch out: Instantaneous multiples use In (the plug, 800 A), not the 1,600 A frame. 9,600 A would multiply by the frame ratio.",
+    "explanation": "Formula: \\(\\text{short-time pickup} = \\text{multiple} \\times I_{r}\\), and \\(I_{r} = \\text{setting} \\times \\text{plug}\\).\n1. \\(I_{r} = 1.0 \\times 800\\ \\mathrm{A} = 800\\ \\mathrm{A}\\).\n2. \\(\\text{Short-time pickup} = 6 \\times 800\\ \\mathrm{A} = 4{,}800\\ \\mathrm{A}\\).\nAnswer: 4800 A.\nWatch out: Instantaneous multiples use In (the plug, 800 A), not the 1,600 A frame. 9,600 A would multiply by the frame ratio.",
     "formula": "i2t-trip-timing",
     "reference": "Eaton PXR 20/25 user manual, per manufacturer instructions",
     "verified": true,
@@ -349,7 +349,7 @@
     "level": "III",
     "topic": "lv-breakers",
     "domain": "component",
-    "question": "Ground-fault delay on a PXR that is labeled at 0.625 \u00d7 In means the time dial is defined:",
+    "question": "Ground-fault delay on a PXR that is labeled at \\(0.625 \\times I_{n}\\) means the time dial is defined:",
     "choices": [
       "At 0.625 times sensor rating, not at an arbitrary current you happened to inject",
       "At \\(6 \\times I_{r}\\)",
@@ -357,7 +357,7 @@
       "Only when zone interlock is on"
     ],
     "answer": 0,
-    "explanation": "The manual\u2019s ground \\(I^{2} t\\) times are at 0.625 \u00d7 In. A shot at some other current is a different point on the curve. Confirm that point in the manufacturer\u2019s curve before you fail the trip unit.",
+    "explanation": "The manual\u2019s ground \\(I^{2} t\\) times are at \\(0.625 \\times I_{n}\\). A shot at some other current is a different point on the curve. Confirm that point in the manufacturer\u2019s curve before you fail the trip unit.",
     "reference": "Eaton PXR 20/25 user manual, per manufacturer instructions",
     "verified": true,
     "kb": "field-methods.md#trip-window"
@@ -719,7 +719,7 @@
       "Replace all three"
     ],
     "answer": 1,
-    "explanation": "Formula: spread % = \\(\\frac{\\text{highest} - \\text{lowest}}{\\text{lowest}} \\times 100\\).\n1. \\(128\\ \\mu\\Omega - 110\\ \\mu\\Omega = 18\\ \\mu\\Omega\\).\n2. \\(\\frac{18\\ \\mu\\Omega}{110\\ \\mu\\Omega} = 0.164\\), about 16%.\n3. 16% is more than the 15% allowed between peer fuses, so investigate.\nWatch out: The 50% figure is for bolted connections, not fuses.\nSource: ANSI/NETA ATS-2025 7.8.B.6 and D.6.",
+    "explanation": "Formula: \\(\\text{spread \\%} = \\frac{\\text{highest} - \\text{lowest}}{\\text{lowest}} \\times 100\\).\n1. \\(128\\ \\mu\\Omega - 110\\ \\mu\\Omega = 18\\ \\mu\\Omega\\).\n2. \\(\\frac{18\\ \\mu\\Omega}{110\\ \\mu\\Omega} = 0.164\\), about 16%.\n3. 16% is more than the 15% allowed between peer fuses, so investigate.\nWatch out: The 50% figure is for bolted connections, not fuses.\nSource: ANSI/NETA ATS-2025 7.8.B.6 and D.6.",
     "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025 7.8.B.6 and 7.8.D.6",
     "verified": true,

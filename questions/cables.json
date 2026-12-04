@@ -484,7 +484,7 @@
       "280 k\u03a9"
     ],
     "answer": 3,
-    "explanation": "Formula: minimum discharge resistor = \\(5{,}000\\ \\Omega\\) per kV \\(\\times\\) test kV.\n1. \\(5{,}000\\ \\Omega/\\mathrm{kV} \\times 56\\ \\mathrm{kV} = 280{,}000\\ \\Omega\\).\n2. \\(280{,}000\\ \\Omega = 280\\ \\mathrm{k}\\Omega\\).\nAnswer: 280 kΩ.\nWatch out: The resistor must also withstand the full test voltage and the stored energy (½ C \\(V^{2}\\)).\nSource: IEEE 400.1-2018, 3.2.3.",
+    "explanation": "Formula: \\(\\text{minimum discharge resistor} = 5{,}000\\ \\Omega\\ \\text{per kV} \\times \\text{test kV}\\).\n1. \\(5{,}000\\ \\Omega/\\mathrm{kV} \\times 56\\ \\mathrm{kV} = 280{,}000\\ \\Omega\\).\n2. \\(280{,}000\\ \\Omega = 280\\ \\mathrm{k}\\Omega\\).\nAnswer: 280 kΩ.\nWatch out: The resistor must also withstand the full test voltage and the stored energy (½ C \\(V^{2}\\)).\nSource: IEEE 400.1-2018, 3.2.3.",
     "formula": "unit-conversion",
     "reference": "IEEE 400.1-2018, 3.2.3",
     "verified": true,
@@ -829,7 +829,7 @@
       "Investigated, because shields must read under 1 ohm"
     ],
     "answer": 2,
-    "explanation": "Formula: resistance per 1,000 ft = measured ohms ÷ length in thousands of feet.\n1. \\(2{,}500\\ \\mathrm{ft} = 2.5\\) thousand feet.\n2. \\(\\frac{31\\ \\Omega}{2.5} = 12.4\\ \\Omega\\) per 1,000 ft.\n3. 12.4 Ω per 1,000 ft is above the 10 Ω per 1,000 ft investigate level.\nAnswer: Investigated; about 12.4 ohms per 1000 ft.\nWatch out: Always normalize to length before judging.\nSource: ANSI/NETA ATS-2025 7.3.3.B.2 and D.2.",
+    "explanation": "Formula: \\(\\text{resistance per 1{,}000 ft} = \\frac{\\text{measured ohms}}{\\text{length in thousands of feet}}\\).\n1. \\(2{,}500\\ \\mathrm{ft} = 2.5\\) thousand feet.\n2. \\(\\frac{31\\ \\Omega}{2.5} = 12.4\\ \\Omega\\) per 1,000 ft.\n3. 12.4 Ω per 1,000 ft is above the 10 Ω per 1,000 ft investigate level.\nAnswer: Investigated; about 12.4 ohms per 1000 ft.\nWatch out: Always normalize to length before judging.\nSource: ANSI/NETA ATS-2025 7.3.3.B.2 and D.2.",
     "formula": "per-length-normalization",
     "reference": "ANSI/NETA ATS-2025 7.3.3.B.2 and D.2",
     "verified": true,

@@ -405,14 +405,14 @@
     "domain": "component",
     "question": "A current-limiting fuse is being applied to cut let-through energy on a high available-fault bus. How quickly does the Littelfuse paper say a current-limiting fuse opens and clears a short circuit, and what energy measure is being reduced?",
     "choices": [
-      "It opens and clears in less than 180 electrical degrees, that is, in the first half cycle, and it greatly reduces the destructive heat energy expressed as I-squared-t",
+      "It opens and clears in less than 180 electrical degrees, that is, in the first half cycle, and it greatly reduces the destructive heat energy expressed as \\(I^{2} t\\)",
       "It is allowed three to five cycles to clear, which is still called current-limiting in the paper",
-      "Current-limiting means only that the fuse rating is less than the load current, not that clearing time or I-squared-t is reduced",
+      "Current-limiting means only that the fuse rating is less than the load current, not that clearing time or \\(I^{2} t\\) is reduced",
       "A current-limiting fuse waits for the first current zero after two full cycles, then reduces voltage, not current"
     ],
     "answer": 0,
-    "explanation": "Current-limiting fuses cut the I-squared-t energy that reaches the circuit. They clear a short circuit in under 180 electrical degrees, meaning within the first half-cycle. Supplemental and Class K fuses are the usual exceptions; most other everyday classes used in modern systems are treated as current-limiting under that description. Peak let-through curves show how far a given fuse limits current. Because I-squared-t scales with the square of current, a tenfold current rise is a hundredfold energy rise, which is why reducing let-through current pays such a large energy dividend. Source: Littelfuse, Fuse Fundamentals, 2025, Current Limitation, and the earlier I-squared-t discussion.",
-    "reference": "Littelfuse, Fuse Fundamentals, 2025, Current Limitation, and the earlier I-squared-t discussion",
+    "explanation": "Current-limiting fuses cut the \\(I^{2} t\\) energy that reaches the circuit. They clear a short circuit in under 180 electrical degrees, meaning within the first half-cycle. Supplemental and Class K fuses are the usual exceptions; most other everyday classes used in modern systems are treated as current-limiting under that description. Peak let-through curves show how far a given fuse limits current. Because \\(I^{2} t\\) scales with the square of current, a tenfold current rise is a hundredfold energy rise, which is why reducing let-through current pays such a large energy dividend. Source: Littelfuse, Fuse Fundamentals, 2025, Current Limitation, and the earlier \\(I^{2} t\\) discussion.",
+    "reference": "Littelfuse, Fuse Fundamentals, 2025, Current Limitation, and the earlier \\(I^{2} t\\) discussion",
     "verified": true,
     "kb": "apparatus.md#fuse-ratings"
   },
@@ -475,15 +475,15 @@
     "level": "III",
     "topic": "switches-fuses",
     "domain": "component",
-    "question": "A selectively coordinated fused service uses Littelfuse POWR-PRO and POWR-GARD fuses. A 400 A time-delay RK1 feeder will supply a 50 A time-delay RK5 branch. Using only the paper's coordination table for those series, is that pair coordinated, and what I-squared-t rule is the table built on?",
+    "question": "A selectively coordinated fused service uses Littelfuse POWR-PRO and POWR-GARD fuses. A 400 A time-delay RK1 feeder will supply a 50 A time-delay RK5 branch. Using only the paper's coordination table for those series, is that pair coordinated, and what \\(I^{2} t\\) rule is the table built on?",
     "choices": [
       "Any 2:1 ratio is enough for every fuse pair, including RK1 over RK5, regardless of class or manufacturer",
       "RK1 and RK5 cannot be coordinated with each other at any ratio",
-      "Selective coordination is determined only by current rating, and I-squared-t is not used",
-      "The table lists an 8:1 line-to-load ratio for a time-delay RK1 supplying a time-delay RK5, so 400 A to 50 A (8:1) meets that row. The underlying rule is that the smaller fuse's total-clearing I-squared-t must be less than the larger fuse's melting I-squared-t. This table is for the listed Littelfuse series, not a universal ratio for every manufacturer's fuses"
+      "Selective coordination is determined only by current rating, and \\(I^{2} t\\) is not used",
+      "The table lists an 8:1 line-to-load ratio for a time-delay RK1 supplying a time-delay RK5, so 400 A to 50 A (8:1) meets that row. The underlying rule is that the smaller fuse's total-clearing \\(I^{2} t\\) must be less than the larger fuse's melting \\(I^{2} t\\). This table is for the listed Littelfuse series, not a universal ratio for every manufacturer's fuses"
     ],
     "answer": 3,
-    "explanation": "For a system to be coordinated, the smaller fuse's total-clearing I-squared-t must be less than the larger fuse's melting I-squared-t, so the downstream fuse opens before the upstream element is damaged. Melting and total-clearing curves can be compared, but the simplest method in the paper is its fuse coordination table, which applies only to the listed Littelfuse POWR-PRO and POWR-GARD series. That table gives an 8:1 line-to-load ratio for time-delay RK1 (LLNRK / \\(\\mathrm{LLSRK}_{\\mathrm{ID}}\\)) over time-delay RK5 (\\(\\frac{\\mathrm{FLNR}_{\\mathrm{ID}}}{\\mathrm{FLSR}_{\\mathrm{ID}}}\\) / IDSR). A 400 A RK1 over a 50 A RK5 is exactly 8:1. By contrast, Class L to Class L, and Class L to RK1 or Class J, are shown at 2:1 for those same series. Do not treat those ratios as a generic rule for every brand. Source: Littelfuse, Fuse Fundamentals, 2025, Fuse Selectivity and Table 2.",
+    "explanation": "For a system to be coordinated, the smaller fuse's total-clearing \\(I^{2} t\\) must be less than the larger fuse's melting \\(I^{2} t\\), so the downstream fuse opens before the upstream element is damaged. Melting and total-clearing curves can be compared, but the simplest method in the paper is its fuse coordination table, which applies only to the listed Littelfuse POWR-PRO and POWR-GARD series. That table gives an 8:1 line-to-load ratio for time-delay RK1 (LLNRK / LLSRK_ID) over time-delay RK5 (FLNR_ID / FLSR_ID / IDSR). A 400 A RK1 over a 50 A RK5 is exactly 8:1. By contrast, Class L to Class L, and Class L to RK1 or Class J, are shown at 2:1 for those same series. Do not treat those ratios as a generic rule for every brand. Source: Littelfuse, Fuse Fundamentals, 2025, Fuse Selectivity and Table 2.",
     "reference": "Littelfuse, Fuse Fundamentals, 2025, Fuse Selectivity and Table 2",
     "verified": true,
     "kb": "apparatus.md#fuse-ratings"

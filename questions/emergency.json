@@ -1282,7 +1282,7 @@
       "455 V to 465 V"
     ],
     "answer": 0,
-    "explanation": "Formula: band = \\((1 - 0.05) \\times \\text{nameplate}\\) to \\((1 + 0.10) \\times \\text{nameplate}\\).\n1. Low end: \\(0.95 \\times 460\\ \\mathrm{V} = 437\\ \\mathrm{V}\\).\n2. High end: \\(1.10 \\times 460\\ \\mathrm{V} = 506\\ \\mathrm{V}\\).\nSource: NFPA 20-2025, 14.2.6.7.1 to 14.2.6.7.3.",
+    "explanation": "Formula: \\(\\text{band} = (1 - 0.05) \\times \\text{nameplate}\\) to \\((1 + 0.10) \\times \\text{nameplate}\\).\n1. Low end: \\(0.95 \\times 460\\ \\mathrm{V} = 437\\ \\mathrm{V}\\).\n2. High end: \\(1.10 \\times 460\\ \\mathrm{V} = 506\\ \\mathrm{V}\\).\nSource: NFPA 20-2025, 14.2.6.7.1 to 14.2.6.7.3.",
     "formula": "percent-of-limit",
     "reference": "NFPA 20-2025, 14.2.6.7.1 to 14.2.6.7.3 (background: not on the ETT reference list)",
     "verified": true,

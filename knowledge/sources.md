@@ -60,7 +60,7 @@ Articles used as optional “Learn more” links, not as copied text:
 
 
 - https://www.netaworld.org
-- Exam format (100 questions / 2 hours for Levels II and III, \(\frac{65}{2}\) hours for Level IV, Pearson VUE, scaled 410): https://www.netaworld.org/certification-exam/technician-certification671 and https://www.netaworld.org/certification-exam/exam-preparation686 — InterNational Electrical Testing Association
+- Exam format (100 questions / 2 hours for Levels II and III, 65 / 2 hours for Level IV, Pearson VUE, scaled 410): https://www.netaworld.org/certification-exam/technician-certification671 and https://www.netaworld.org/certification-exam/exam-preparation686 — InterNational Electrical Testing Association
 - Official NETA Electrical Formulae Sheet, updated June 29, 2017, one page, shown on screen during the exam. Linked from https://www.netaworld.org/certification-exam/exam-preparation686. An older website PDF is an incomplete excerpt of that sheet. What the official sheet prints, and what it leaves out, is in `math.md`. Do not commit the PDF.
 - Manufacturer breaker and relay manuals. They outrank a NETA table when ATS says “in the absence of manufacturer’s data.”
 

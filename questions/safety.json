@@ -49,7 +49,7 @@
       "Limited approach 3 ft 6 in, restricted approach avoid contact"
     ],
     "answer": 2,
-    "explanation": "480 V phase-to-phase sits in the 151 V\u2013750 V row. For fixed circuit parts the limited approach boundary is 3 ft 6 in and the restricted approach boundary is 1 ft 0 in. Avoid contact is the restricted boundary on the 50 V\u2013150 V row. The \\(\\frac{5\\ \\mathrm{ft}}{2\\ \\mathrm{ft}}\\) 2 in pair is the 5.1\u201315 kV fixed-part row.",
+    "explanation": "480 V phase-to-phase sits in the 151 V\u2013750 V row. For fixed circuit parts the limited approach boundary is 3 ft 6 in and the restricted approach boundary is 1 ft 0 in. Avoid contact is the restricted boundary on the 50 V\u2013150 V row. The 5 ft / 2 ft 2 in pair is the 5.1\u201315 kV fixed-part row.",
     "reference": "NFPA 70E-2024 Table 130.4(E)(a)",
     "verified": true,
     "kb": "safety.md#boundaries",
@@ -1708,7 +1708,7 @@
       "It replaces the need for a short-circuit study"
     ],
     "answer": 2,
-    "explanation": "Arcing current varies. The variation factor gives a lower bound, \\(\\mathrm{Iarc}_{\\mathrm{min}}\\), and that lower current may trip the device later. Check both and keep the worse result. The guide says the effect is largest from 208 V to 600 V.",
+    "explanation": "Arcing current varies. The variation factor gives a lower bound, \\(I_{\\mathrm{arc,min}}\\), and that lower current may trip the device later. Check both and keep the worse result. The guide says the effect is largest from 208 V to 600 V.",
     "reference": "ANSI/NETA ATS-2025 6.3 items 5 and 6; ref. IEEE 1584-2018, 4.5",
     "verified": true,
     "kb": "safety.md#arc-flash"
@@ -1918,13 +1918,13 @@
     "domain": "theory",
     "question": "In IEEE 1584-2018, how is the reduced arcing current found, and which incident energy is reported?",
     "choices": [
-      "\\(\\mathrm{Iarc}_{\\mathrm{min}} = \\mathrm{Iarc} \\times (1 - 0.5 \\times \\mathrm{VarCf})\\); report the higher of the two results",
-      "\\(\\mathrm{Iarc}_{\\mathrm{min}} = 0.85 \\times \\mathrm{Iarc}\\); report the average",
-      "\\(\\mathrm{Iarc}_{\\mathrm{min}} = \\mathrm{Iarc} \\times \\mathrm{VarCf}\\); report the lower result",
+      "\\(I_{\\mathrm{arc,min}} = I_{\\mathrm{arc}} \\times (1 - 0.5 \\times \\mathrm{VarCf})\\); report the higher of the two results",
+      "\\(I_{\\mathrm{arc,min}} = 0.85 \\times I_{\\mathrm{arc}}\\); report the average",
+      "\\(I_{\\mathrm{arc,min}} = I_{\\mathrm{arc}} \\times \\mathrm{VarCf}\\); report the lower result",
       "It is only used above 600 V"
     ],
     "answer": 0,
-    "explanation": "\\(\\mathrm{Iarc}_{\\mathrm{min}} = \\mathrm{Iarc} \\times (1 - 0.5 \\times \\mathrm{VarCf})\\), with the correction factor from Table 2. Repeat the arc-duration, energy, and boundary steps at \\(\\mathrm{Iarc}_{\\mathrm{min}}\\) and use the higher result. The effect is largest from 208 V to 600 V. Source: IEEE 1584-2018, 4.3 and 4.5, Equation (2).",
+    "explanation": "\\(I_{\\mathrm{arc,min}} = I_{\\mathrm{arc}} \\times (1 - 0.5 \\times \\mathrm{VarCf})\\), with the correction factor from Table 2. Repeat the arc-duration, energy, and boundary steps at \\(I_{\\mathrm{arc,min}}\\) and use the higher result. The effect is largest from 208 V to 600 V. Source: IEEE 1584-2018, 4.3 and 4.5, Equation (2).",
     "reference": "IEEE 1584-2018, 4.5, Equation (2); 4.3",
     "verified": true,
     "kb": "safety.md#arc-flash"

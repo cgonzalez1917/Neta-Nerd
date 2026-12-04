@@ -1044,7 +1044,7 @@
       "Any impedance is fine if the taps match"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{acceptable \\%Z} = 92.5\\%\\) to 107.5% of the other unit's \\(\\%Z\\).\n1. Low end: \\(0.925 \\times 5.75\\% = 5.32\\%\\).\n2. High end: \\(1.075 \\times 5.75\\% = 6.18\\%\\).\n3. \\(\\frac{6.25\\%}{5.75\\%} = 1.087\\), or about 108.7%, which is above 107.5%, so 6.25% is outside.\nWatch out: The lower-%Z unit holds its voltage better under load and takes more of the load.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "explanation": "Formula: \\(\\text{acceptable } \\%Z = 92.5\\%\\) to 107.5% of the other unit's \\(\\%Z\\).\n1. Low end: \\(0.925 \\times 5.75\\% = 5.32\\%\\).\n2. High end: \\(1.075 \\times 5.75\\% = 6.18\\%\\).\n3. \\(\\frac{6.25\\%}{5.75\\%} = 1.087\\), or about 108.7%, which is above 107.5%, so 6.25% is outside.\nWatch out: The lower-%Z unit holds its voltage better under load and takes more of the load.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; ANSI/NETA ETT-2026, 8.4.2.A.4.",
     "formula": "percent-of-limit",
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,

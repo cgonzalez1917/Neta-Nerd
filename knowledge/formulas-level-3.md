@@ -11,7 +11,7 @@ Where a standard defines something, this page names the standard and the section
 *Level: III*
 
 - Multiple of pickup: \(M = \frac{I}{I_{\mathrm{pickup}}}\), both currents on the same side of the CT.
-- For \(M > 1\): \(t = \mathrm{TD} \times \left(\frac{A}{M^{p} - 1} + B\right)\). The time dial `TD` scales the whole bracket. It is a multiplier, not a time in seconds.
+- For \(M > 1\): \(t = \mathrm{TD} \times \left(\frac{A}{M^{p} - 1} + B\right)\). The time dial \(\mathrm{TD}\) scales the whole bracket. It is a multiplier, not a time in seconds.
 - Constants used in this bank, from IEEE C37.112-2018, Table 1: moderately inverse \(A = 0.0515,\ B = 0.114,\ p = 0.02\); very inverse \(A = 19.61,\ B = 0.491,\ p = 2\); extremely inverse \(A = 28.2,\ B = 0.1217,\ p = 2\).
 - A larger multiple of pickup makes the denominator larger and the time shorter, which is what inverse means.
 - Use the curve family the relay is set to. The IEC constants are a different family, and a manufacturer curve may differ from the IEEE one.
@@ -52,7 +52,7 @@ Where a standard defines something, this page names the standard and the section
 
 *Level: III*
 
-- Many long-time bands are \(I^{2} t\). If the delay at 6 times the long-time pickup is `t6`, then \(t = t_{6} \times {\left(\frac{6 \times I_{\mathrm{LTPU}}}{I}\right)}^{2}\) for any current above pickup.
+- Many long-time bands are \(I^{2} t\). If the delay at 6 times the long-time pickup is \(t_{6}\), then \(t = t_{6} \times {\left(\frac{6 \times I_{\mathrm{LTPU}}}{I}\right)}^{2}\) for any current above pickup.
 - A short-time band may be definite time, where the delay is the same at every current above the short-time pickup, or \(I^{2} t\), depending on the trip unit and the switch setting.
 - Instantaneous has no intentional delay.
 - This is a generic practice model. A real trip unit follows the manufacturer's published curve, so confirm the characteristic and the multiple at which its delay is defined.
@@ -171,7 +171,7 @@ Where a standard defines something, this page names the standard and the section
 
 **Answer.** \(I_{0} = 40\ \mathrm{A}\), \(I_{1} = 80\ \mathrm{A}\), \(I_{2} = 40\ \mathrm{A}\), with the angles above. A residual ground relay sees \(3 \times I_{0} = 120\ \mathrm{A}\).
 
-**Common mistake.** Putting `a` and \(a^{2}\) on the wrong phases in the positive and negative sequence formulas. The recovery check catches that, because the phase currents will not come back.
+**Common mistake.** Putting \(a\) and \(a^{2}\) on the wrong phases in the positive and negative sequence formulas. The recovery check catches that, because the phase currents will not come back.
 
 ## Per-unit system and base change {#f3-per-unit}
 
@@ -243,7 +243,7 @@ Where a standard defines something, this page names the standard and the section
 - Adding phase-current magnitudes to estimate residual current.
 - Using line-to-line voltage in \(\frac{V}{R}\) for a line-to-ground fault.
 - Reading a 0.40% insulation power factor as 0.40, or as 40%.
-- Mixing up the `a` and \(a^{2}\) placements in the sequence formulas.
+- Mixing up the \(a\) and \(a^{2}\) placements in the sequence formulas.
 - Changing the MVA base without scaling the per-unit impedance, or scaling by the voltage ratio instead of its square.
 - Using \(I_{\mathrm{base}} = \frac{S_{\mathrm{base}}}{V_{\mathrm{base}}}\) and leaving out the \(\sqrt{3}\).
 - Summing both winding currents of a through-fault in a differential check without reversing the sign of the outgoing current.

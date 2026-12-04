@@ -12,7 +12,7 @@ Short memory aids for the Level III formulas and field limits that build on the 
 
 This is a percent error against a known ratio, not a percent difference between two peer measurements: \(\frac{\text{measured} - \text{expected}}{\text{expected}} \times 100\%\).
 
-**Example.** A \(\frac{4{,}160}{480\ \mathrm{V}}\) winding has a calculated ratio of 8.667. A measured 8.70 is \(\frac{8.70 - 8.667}{8.667} \times 100\% \approx 0.38\%\), inside the half-percent window. A measured 8.73 would be about 0.73% and would not pass this screen.
+**Example.** A 4,160 / 480 V winding has a calculated ratio of 8.667. A measured 8.70 is \(\frac{8.70 - 8.667}{8.667} \times 100\% \approx 0.38\%\), inside the half-percent window. A measured 8.73 would be about 0.73% and would not pass this screen.
 
 **Source.** ATS-2025 7.2.2.D.3 for liquid-filled, with the same half-percent wording in the dry-type 7.2.1 sections.
 
@@ -58,7 +58,7 @@ ATS 7.2.2.B.8 writes that 10 percent limit and points at IEEE C57.152. Large dry
 
 *Level: III*
 
-**Memory.** Correct winding resistance with \(R_{2} = \frac{R_{1} \times (\text{Tk} + T_{2})}{\text{Tk} + T_{1}}\), temperatures in °C. `Tk` is 234.5 for copper and 225 for aluminum. Neither constant is on the NETA exam formula sheet.
+**Memory.** Correct winding resistance with \(R_{2} = \frac{R_{1} \times (T_{k} + T_{2})}{T_{k} + T_{1}}\), temperatures in °C. \(T_{k}\) is 234.5 for copper and 225 for aluminum. Neither constant is on the NETA exam formula sheet.
 
 Alloyed aluminum can use a slightly higher constant; IEEE C57.12.90 notes it may be as high as 230 °C. Confirm the metal before you correct.
 
@@ -89,7 +89,7 @@ Polarity results have to agree with the marks. A polarity error will make a resi
 - 50 instantaneous overcurrent, 51 time overcurrent, 52 AC circuit breaker
 - 59 overvoltage, 67 directional overcurrent, 79 reclosing, 81 frequency
 - 86 lockout, 87 differential
-- Ground or residual suffix: \(\frac{50 G}{51 G}\), \(\frac{50 N}{51 N}\)
+- Ground or residual suffix: 50G / 51G, 50N / 51N
 
 An `a` contact follows the device; a `b` contact is the opposite. A 51 that drives an 86, which then trips a 52, is the usual lockout path: resetting the breaker does not reset the 86.
 

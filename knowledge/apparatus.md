@@ -335,9 +335,9 @@ The photo questions cite the maker product page each photo came from, and `img/q
 
 Sources: the NETA formula sheet; Gill, 2nd ed., ch. 10.
 
-- Synchronous speed = \(\frac{120 \times f}{\text{poles}}\). A 4-pole motor on 60 Hz: 1,800 rpm. On 50 Hz: 1,500 rpm.
-- Slip (%) = (synchronous rpm − actual rpm) ÷ synchronous \(\mathrm{rpm} \times 100\). 1,750 rpm on a 1,800 rpm field is about 2.8%. An induction rotor has to slip to have current induced in it.
-- Torque (lb-ft) = \(\frac{5{,}252 \times \mathrm{hp}}{\mathrm{rpm}}\), which the formula sheet writes as \(\frac{33{,}000 \times \mathrm{hp}}{6.28 \times \mathrm{rpm}}\). 10 hp at 1,750 rpm is about 30 lb-ft.
+- \(\text{Synchronous speed} = \frac{120 \times f}{\text{poles}}\). A 4-pole motor on 60 Hz: 1,800 rpm. On 50 Hz: 1,500 rpm.
+- \(\text{Slip}\ (\%) = \frac{\text{synchronous rpm} - \text{actual rpm}}{\text{synchronous rpm}} \times 100\). 1,750 rpm on a 1,800 rpm field is about 2.8%. An induction rotor has to slip to have current induced in it.
+- \(\text{Torque (lb-ft)} = \frac{5{,}252 \times \mathrm{hp}}{\mathrm{rpm}}\), which the formula sheet writes as \(\frac{33{,}000 \times \mathrm{hp}}{6.28 \times \mathrm{rpm}}\). 10 hp at 1,750 rpm is about 30 lb-ft.
 
 ## Bus construction types {#bus-types}
 
@@ -573,7 +573,7 @@ Do not energize over open factory or field acceptance deficiencies. ECS includes
 
 Sources: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1 and the pre-phasing checks; ANSI/NETA ETT-2026, 8.4.2.A.4.
 
-**Voltage between like phases.** Two sources with equal phase-to-ground voltage VLG and an angle between them read \(2 \times \text{VLG} \times \sin(\frac{\text{angle}}{2})\) across like phases.
+**Voltage between like phases.** Two sources with equal phase-to-ground voltage \(V_{\mathrm{LG}}\) and an angle between them read \(2 \times V_{\mathrm{LG}} \times \sin\left(\frac{\text{angle}}{2}\right)\) across like phases.
 
 - 0 degrees: 0 V.
 - 30 degrees: about 0.52 x VLG.

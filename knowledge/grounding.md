@@ -56,11 +56,11 @@ A reduced-control-voltage trip check is also required (7.14.B.7 and D.7): 55 per
 
 *Level: II*
 
-IEEE 81-2012 7.2.3. Four probes go in a straight line at equal spacing `a`. Current flows through the outer two, and voltage is read across the inner two. \(R = \frac{V}{I}\).
+IEEE 81-2012 7.2.3. Four probes go in a straight line at equal spacing \(a\). Current flows through the outer two, and voltage is read across the inner two. \(R = \frac{V}{I}\).
 
-With the probes driven no deeper than about a tenth of the spacing, apparent resistivity is \(\rho = 2 \pi a R\), in ohm-meters when `a` is in meters. Example: \(a = 10\ \mathrm{m}\), \(R = 1.5\ \Omega\) gives about 94 Ω·m.
+With the probes driven no deeper than about a tenth of the spacing, apparent resistivity is \(\rho = 2 \pi a R\), in ohm-meters when \(a\) is in meters. Example: \(a = 10\ \mathrm{m}\), \(R = 1.5\ \Omega\) gives about 94 Ω·m.
 
-Each spacing samples to a depth of roughly `a`. Take a series of spacings. If the resistivity changes a lot from one spacing to the next, the soil is layered, and that profile is what the grid designer needs.
+Each spacing samples to a depth of roughly \(a\). Take a series of spacings. If the resistivity changes a lot from one spacing to the next, the soil is layered, and that profile is what the grid designer needs.
 
 Soil moisture and temperature move the numbers. For conservative design data, IEEE 81 8.1.2 suggests measuring under adverse conditions, such as dry weather, and taking resistivity and grid readings under similar weather.
 

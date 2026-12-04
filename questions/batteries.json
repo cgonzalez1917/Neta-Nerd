@@ -355,7 +355,7 @@
       "90%"
     ],
     "answer": 3,
-    "explanation": "Formula: capacity % = \\(\\left(\\frac{\\text{actual time}}{\\text{rated time}}\\right) \\times \\text{temperature factor} \\times 100\\).\n1. Temperature factor at \\(25\\,{}^{\\circ}\\mathrm{C} = 1.000\\).\n2. \\(\\frac{2.7\\ \\mathrm{h}}{3.0\\ \\mathrm{h}} = 0.90\\).\n3. \\(0.90 \\times 1.000 \\times 100 = 90\\%\\).\nAnswer: 90%.\nWatch out: Flipping the ratio gives 111%, which would credit a battery that fell short.",
+    "explanation": "Formula: \\(\\text{capacity \\%} = \\left(\\frac{\\text{actual time}}{\\text{rated time}}\\right) \\times \\text{temperature factor} \\times 100\\).\n1. Temperature factor at \\(25\\,{}^{\\circ}\\mathrm{C} = 1.000\\).\n2. \\(\\frac{2.7\\ \\mathrm{h}}{3.0\\ \\mathrm{h}} = 0.90\\).\n3. \\(0.90 \\times 1.000 \\times 100 = 90\\%\\).\nAnswer: 90%.\nWatch out: Flipping the ratio gives 111%, which would credit a battery that fell short.",
     "formula": "battery-calcs",
     "reference": "ANSI/NETA ATS-2025 7.18.1.1.B.6; ref. IEEE 450-2020, 7.4.2.2 Equation (1) and Table 1",
     "verified": true,
@@ -647,7 +647,7 @@
       "Only note it for trending"
     ],
     "answer": 1,
-    "explanation": "Formula: rise % = \\(\\frac{\\text{now} - \\text{installation}}{\\text{installation}} \\times 100\\).\n1. \\(62\\ \\mu\\Omega - 50\\ \\mu\\Omega = 12\\ \\mu\\Omega\\).\n2. \\(\\frac{12\\ \\mu\\Omega}{50\\ \\mu\\Omega} = 0.24\\), which is a 24% rise.\n3. 24% is above the 20% trigger, so retorque and retest.\nWatch out: Waiting until the reading doubles ignores the trigger.\nSource: IEEE 1188-2005, 5.3.1 a).",
+    "explanation": "Formula: \\(\\text{rise \\%} = \\frac{\\text{now} - \\text{installation}}{\\text{installation}} \\times 100\\).\n1. \\(62\\ \\mu\\Omega - 50\\ \\mu\\Omega = 12\\ \\mu\\Omega\\).\n2. \\(\\frac{12\\ \\mu\\Omega}{50\\ \\mu\\Omega} = 0.24\\), which is a 24% rise.\n3. 24% is above the 20% trigger, so retorque and retest.\nWatch out: Waiting until the reading doubles ignores the trigger.\nSource: IEEE 1188-2005, 5.3.1 a).",
     "formula": "battery-calcs",
     "reference": "IEEE 1188-2005, 5.3.1 item a)",
     "verified": true,
@@ -1176,7 +1176,7 @@
       "Keep it. Ohmic readings are never used"
     ],
     "answer": 1,
-    "explanation": "Formula: rise % = \\(\\frac{\\text{now} - \\text{baseline}}{\\text{baseline}} \\times 100\\).\n1. \\(6.5\\ \\mathrm{m}\\Omega - 5.0\\ \\mathrm{m}\\Omega = 1.5\\ \\mathrm{m}\\Omega\\).\n2. \\(\\frac{1.5\\ \\mathrm{m}\\Omega}{5.0\\ \\mathrm{m}\\Omega} = 0.30\\), which is a 30% rise.\n3. Replacement needs a 40% rise or more in resistance or impedance, so 30% is a keep, with trending.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(4).",
+    "explanation": "Formula: \\(\\text{rise \\%} = \\frac{\\text{now} - \\text{baseline}}{\\text{baseline}} \\times 100\\).\n1. \\(6.5\\ \\mathrm{m}\\Omega - 5.0\\ \\mathrm{m}\\Omega = 1.5\\ \\mathrm{m}\\Omega\\).\n2. \\(\\frac{1.5\\ \\mathrm{m}\\Omega}{5.0\\ \\mathrm{m}\\Omega} = 0.30\\), which is a 30% rise.\n3. Replacement needs a 40% rise or more in resistance or impedance, so 30% is a keep, with trending.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(4).",
     "formula": "percent-of-limit",
     "reference": "NFPA 72-2025, Table 14.4.3.2 item 9(4) (background: not on the ETT reference list)",
     "verified": true,

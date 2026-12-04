@@ -1097,7 +1097,7 @@
       "About 1.0 ohm, derating twice"
     ],
     "answer": 0,
-    "explanation": "Formula: voltage capability scales with the turns in use, and \\(\\text{max burden} = \\frac{\\text{capability}}{20 \\times 5\\ \\mathrm{A}}\\).\n1. Tap voltage: \\(\\frac{400\\ \\mathrm{V} \\times 600}{1200} = 200\\ \\mathrm{V}\\).\n2. Test current: \\(20 \\times 5\\ \\mathrm{A} = 100\\ \\mathrm{A}\\).\n3. Max burden = \\(\\frac{200\\ \\mathrm{V}}{100\\ \\mathrm{A}} = 2.0\\ \\Omega\\).\nAnswer: About 2.0 ohms.\nSource: IEEE C37.110-2023, 4.4.2 Example 2 and 4.5.3; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Formula: voltage capability scales with the turns in use, and \\(\\text{max burden} = \\frac{\\text{capability}}{20 \\times 5\\ \\mathrm{A}}\\).\n1. Tap voltage: \\(\\frac{400\\ \\mathrm{V} \\times 600}{1200} = 200\\ \\mathrm{V}\\).\n2. Test current: \\(20 \\times 5\\ \\mathrm{A} = 100\\ \\mathrm{A}\\).\n3. \\(\\text{Max burden} = \\frac{200\\ \\mathrm{V}}{100\\ \\mathrm{A}} = 2.0\\ \\Omega\\).\nAnswer: About 2.0 ohms.\nSource: IEEE C37.110-2023, 4.4.2 Example 2 and 4.5.3; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C37.110-2023, 4.4.2 Example 2 and 4.5.3; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,
@@ -1135,7 +1135,7 @@
       "It does not change, because remanence decays in service"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{required voltage} = \\frac{\\text{base requirement}}{1 - \\text{per-unit remanence}}\\).\n1. Usable flux swing = \\(1 - 0.5 = 0.5\\).\n2. \\(\\frac{400\\ \\mathrm{V}}{0.5} = 800\\ \\mathrm{V}\\), roughly double.\nAnswer: It roughly doubles, to about 800 V.\nWatch out: At 80% remanence the usable swing is only 20%, and the requirement grows fivefold.\nSource: IEEE C37.110-2023, 4.5.2.3 Equation (13), 4.6, and 4.6.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Formula: \\(\\text{required voltage} = \\frac{\\text{base requirement}}{1 - \\text{per-unit remanence}}\\).\n1. \\(\\text{Usable flux swing} = 1 - 0.5 = 0.5\\).\n2. \\(\\frac{400\\ \\mathrm{V}}{0.5} = 800\\ \\mathrm{V}\\), roughly double.\nAnswer: It roughly doubles, to about 800 V.\nWatch out: At 80% remanence the usable swing is only 20%, and the requirement grows fivefold.\nSource: IEEE C37.110-2023, 4.5.2.3 Equation (13), 4.6, and 4.6.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C37.110-2023, 4.5.2.3 Equation (13), 4.6, and 4.6.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,

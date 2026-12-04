@@ -42,11 +42,11 @@ The companion half-cycle rms, including dc, uses \(2 \pi\): \(I_{\mathrm{rms},\m
 
 *Level: IV*
 
-**Memory.** To stay out of saturation with a full dc offset and a resistive burden, the CT needs a saturation voltage of at least \(\text{Is} \times \text{Zs} \times (1 + X/R)\). The hook is "the AC requirement, times one plus \(X/R\)."
+**Memory.** To stay out of saturation with a full dc offset and a resistive burden, the CT needs a saturation voltage of at least \(I_{s} \times Z_{s} \times (1 + X/R)\). The hook is "the AC requirement, times one plus \(X/R\)."
 
-`Is` is the secondary fault current (primary fault divided by the turns ratio). `Zs` is the total secondary impedance. IEEE C37.110-2023 writes Equation (11) in terms of saturation voltage, not knee-point voltage. Some manufacturer guides substitute the knee or the C-class voltage; the guide's own note says you have to check that the substitute is still conservative. Remanence makes the requirement even larger.
+\(I_{s}\) is the secondary fault current (primary fault divided by the turns ratio). \(Z_{s}\) is the total secondary impedance. IEEE C37.110-2023 writes Equation (11) in terms of saturation voltage, not knee-point voltage. Some manufacturer guides substitute the knee or the C-class voltage; the guide's own note says you have to check that the substitute is still conservative. Remanence makes the requirement even larger.
 
-**Example.** 20 kA primary on a 1200:5 CT is 83.3 A secondary. If \(\text{Zs} = 0.8\ \Omega\) and \(X/R = 12\), the offset requirement is \(83.3 \times 0.8 \times (1 + 12) \approx 866\ \mathrm{V}\) of saturation voltage. A C400 CT is not in that neighborhood.
+**Example.** 20 kA primary on a 1200:5 CT is 83.3 A secondary. If \(Z_{s} = 0.8\ \Omega\) and \(X/R = 12\), the offset requirement is \(83.3 \times 0.8 \times (1 + 12) \approx 866\ \mathrm{V}\) of saturation voltage. A C400 CT is not in that neighborhood.
 
 **Source.** IEEE C37.110-2023 4.5.2.3 Equation (11), with 4.3 on saturation voltage versus knee-point, and note 13 on substituting knee or accuracy-class voltage.
 
@@ -54,7 +54,7 @@ The companion half-cycle rms, including dc, uses \(2 \pi\): \(I_{\mathrm{rms},\m
 
 *Level: IV*
 
-**Memory.** Three-phase: \(I_{1} = \frac{V}{Z_{1}}\), and each phase carries `I1`. Line-to-line: \(I_{1} = \frac{V}{Z_{1} + Z_{2}}\), \(I_{2} = -I_{1}\), and each faulted phase carries \(\sqrt{3} \times I_{1}\) (about 0.87 of the three-phase current when \(Z_{1} = Z_{2}\)). Single line-to-ground: \(I_{1} = I_{2} = I_{0} = \frac{V}{Z_{1} + Z_{2} + Z_{0} + 3 Z_{f}}\), and \(I_{a} = 3 \times I_{1}\).
+**Memory.** Three-phase: \(I_{1} = \frac{V}{Z_{1}}\), and each phase carries \(I_{1}\). Line-to-line: \(I_{1} = \frac{V}{Z_{1} + Z_{2}}\), \(I_{2} = -I_{1}\), and each faulted phase carries \(\sqrt{3} \times I_{1}\) (about 0.87 of the three-phase current when \(Z_{1} = Z_{2}\)). Single line-to-ground: \(I_{1} = I_{2} = I_{0} = \frac{V}{Z_{1} + Z_{2} + Z_{0} + 3 Z_{f}}\), and \(I_{a} = 3 \times I_{1}\).
 
 A ground fault is larger than the three-phase fault only when \(Z_{2} + Z_{0}\) is less than \(2 \times Z_{1}\). Do not report a sequence current as if it were the line current.
 

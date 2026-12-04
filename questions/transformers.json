@@ -177,7 +177,7 @@
       "Neutralization number maximum 0.30 mg KOH/g"
     ],
     "answer": 0,
-    "explanation": "For \u226469 kV the table lists D1816 1 mm minimum 25 kV, 2 mm minimum 45 kV, water 20 ppm, D924 power factor at 25 \u00b0C 0.05%, and neutralization number 0.03 mg KOH/g. The \\(\\frac{35\\ \\mathrm{kV}}{10\\ \\mathrm{ppm}}\\) column is the \u2265230 kV class. Do not slide into the next voltage column.",
+    "explanation": "For \u226469 kV the table lists D1816 1 mm minimum 25 kV, 2 mm minimum 45 kV, water 20 ppm, D924 power factor at 25 \u00b0C 0.05%, and neutralization number 0.03 mg KOH/g. The 35 kV / 10 ppm column is the \u2265230 kV class. Do not slide into the next voltage column.",
     "reference": "ANSI/NETA ATS-2025 Table 100.4.1",
     "verified": true,
     "kb": "transformers.md#oil",
@@ -1240,7 +1240,7 @@
       "45.0"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{expected ratio} = \\frac{V_{H}}{V_{L,\\mathrm{phase}}}\\), with the \\(\\text{wye phase voltage} = \\frac{\\text{line-to-line}}{\\sqrt{3}}\\).\n1. Wye phase voltage: \\(\\frac{480\\ \\mathrm{V}}{1.732} = 277\\ \\mathrm{V}\\).\n2. Ratio = \\(\\frac{12{,}470\\ \\mathrm{V}}{277\\ \\mathrm{V}} = 45.0\\).\nAnswer: 45.0.\nWatch out: Dividing by 480 (26.0) is the common error for delta-wye units.",
+    "explanation": "Formula: \\(\\text{expected ratio} = \\frac{V_{H}}{V_{L,\\mathrm{phase}}}\\), with the \\(\\text{wye phase voltage} = \\frac{\\text{line-to-line}}{\\sqrt{3}}\\).\n1. Wye phase voltage: \\(\\frac{480\\ \\mathrm{V}}{1.732} = 277\\ \\mathrm{V}\\).\n2. \\(\\text{Ratio} = \\frac{12{,}470\\ \\mathrm{V}}{277\\ \\mathrm{V}} = 45.0\\).\nAnswer: 45.0.\nWatch out: Dividing by 480 (26.0) is the common error for delta-wye units.",
     "formula": "xfmr-turns-ratio",
     "reference": "IEEE C57.152-2025, 7.2.10.4",
     "verified": true,
@@ -1259,7 +1259,7 @@
       "About 8.4% off, a shorted turn for certain"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{percent error} = \\frac{\\text{measured} - \\text{calculated}}{\\text{calculated}} \\times 100\\).\n1. \\(45.40 - 45.02 = 0.38\\).\n2. \\(\\frac{0.38}{45.02} = 0.00844\\).\n3. × \\(100 = 0.84\\%\\).\n4. The tolerance is 0.5% of nameplate, and 0.84% is over it, so investigate.",
+    "explanation": "Formula: \\(\\text{percent error} = \\frac{\\text{measured} - \\text{calculated}}{\\text{calculated}} \\times 100\\).\n1. \\(45.40 - 45.02 = 0.38\\).\n2. \\(\\frac{0.38}{45.02} = 0.00844\\).\n3. \\(\\times 100 = 0.84\\%\\).\n4. The tolerance is 0.5% of nameplate, and 0.84% is over it, so investigate.",
     "formula": "percent-error",
     "reference": "ANSI/NETA ATS-2025 7.2.2.D.3; ref. IEEE C57.152-2025, 7.2.10.4",
     "verified": true,
@@ -1314,7 +1314,7 @@
       "About 3.6% above the three-phase average, outside the 3% band, so investigate"
     ],
     "answer": 3,
-    "explanation": "Formula: deviation % = \\(\\frac{\\text{reading} - \\text{average}}{\\text{average}} \\times 100\\).\n1. Average: \\(\\frac{10.0 + 10.1 + 10.6}{3} = 10.23\\%\\).\n2. \\(\\frac{10.6}{10.23} = 1.036\\), which is 3.6% above the average.\n3. 3.6% is outside the 3% band, so investigate. This size can point to winding movement.\nSource: ANSI/NETA ATS-2025 7.2.2.D.10; ref. IEEE C57.152-2025, 7.2.12.1.5.",
+    "explanation": "Formula: \\(\\text{deviation \\%} = \\frac{\\text{reading} - \\text{average}}{\\text{average}} \\times 100\\).\n1. Average: \\(\\frac{10.0 + 10.1 + 10.6}{3} = 10.23\\%\\).\n2. \\(\\frac{10.6}{10.23} = 1.036\\), which is 3.6% above the average.\n3. 3.6% is outside the 3% band, so investigate. This size can point to winding movement.\nSource: ANSI/NETA ATS-2025 7.2.2.D.10; ref. IEEE C57.152-2025, 7.2.12.1.5.",
     "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025 7.2.2.D.10; ref. IEEE C57.152-2025, 7.2.12.1.5",
     "verified": true,
@@ -1640,7 +1640,7 @@
       "10%"
     ],
     "answer": 1,
-    "explanation": "Formula: load reduction = \\(1.5\\%\\) of rating \\(\\times\\) (°C above 30 °C average ambient), for ONAN.\n1. \\(35\\,{}^{\\circ}\\mathrm{C} - 30\\,{}^{\\circ}\\mathrm{C} = 5\\,{}^{\\circ}\\mathrm{C}\\).\n2. \\(5\\,^{\\circ}\\mathrm{C} \\times 1.5\\%\\) per °C = 7.5%.\nAnswer: 7.5%.\nWatch out: The table is a quick approximation, not for actual planning limits.\nSource: IEEE C57.91-2025, 6.4 and Table 2.",
+    "explanation": "Formula: \\(\\text{load reduction} = 1.5\\%\\ \\text{of rating} \\times ({}^{\\circ}\\mathrm{C}\\ \\text{above}\\ 30\\,{}^{\\circ}\\mathrm{C}\\ \\text{average ambient})\\), for ONAN.\n1. \\(35\\,{}^{\\circ}\\mathrm{C} - 30\\,{}^{\\circ}\\mathrm{C} = 5\\,{}^{\\circ}\\mathrm{C}\\).\n2. \\(5\\,^{\\circ}\\mathrm{C} \\times 1.5\\%\\) per °C = 7.5%.\nAnswer: 7.5%.\nWatch out: The table is a quick approximation, not for actual planning limits.\nSource: IEEE C57.91-2025, 6.4 and Table 2.",
     "formula": "percent-of-limit",
     "reference": "IEEE C57.91-2025, 6.4 and Table 2",
     "verified": true,
@@ -2164,7 +2164,7 @@
       "The limit is 450 mg/kg at every voltage class, which is the in-service figure for continued use"
     ],
     "answer": 2,
-    "explanation": "Table 3 gives acceptance limits for unused natural ester received in new equipment, or after filling on site, prior to energization. Dissolved water by ASTM D1533 is limited to 300 mg/kg at 69 kV and below, 150 mg/kg above 69 kV and below 230 kV, and 100 mg/kg at 230 kV and above. The fire point minimum remains 300 C in every class. Those after-fill water numbers are tighter than the 200 mg/kg as-received shipment limit in Table 2, which applies before the mandatory processing of bulk liquid. In-service continued-use water limits in Table 4 are higher still (\\(\\frac{\\frac{450}{350}}{200}\\) mg/kg). Source: IEEE C57.147-2018, Table 3 and Clause 7.",
+    "explanation": "Table 3 gives acceptance limits for unused natural ester received in new equipment, or after filling on site, prior to energization. Dissolved water by ASTM D1533 is limited to 300 mg/kg at 69 kV and below, 150 mg/kg above 69 kV and below 230 kV, and 100 mg/kg at 230 kV and above. The fire point minimum remains 300 C in every class. Those after-fill water numbers are tighter than the 200 mg/kg as-received shipment limit in Table 2, which applies before the mandatory processing of bulk liquid. In-service continued-use water limits in Table 4 are higher still (450 / 350 / 200 mg/kg). Source: IEEE C57.147-2018, Table 3 and Clause 7.",
     "reference": "IEEE C57.147-2018, Table 3 and Clause 7",
     "verified": true,
     "kb": "transformers.md#natural-ester-fluid-ieee-c57-147-2018"
@@ -2182,7 +2182,7 @@
       "There is no voltage-class distinction; a single 35 kV floor applies at 1 mm after filling"
     ],
     "answer": 2,
-    "explanation": "Table 3, for unused liquid in new equipment prior to energization, sets ASTM D1816 1 mm-gap minima of 25 kV, 30 kV, and 35 kV for the three voltage classes, and 2 mm-gap minima of 45 kV, 55 kV, and 60 kV. Those are higher than the as-received shipment minima in Table 2 (20 kV at 1 mm and 35 kV at 2 mm). In-service continued-use minima in Table 4 are lower than the after-fill values (\\(\\frac{\\frac{23}{28}}{30\\ \\mathrm{kV}}\\) at 1 mm). Source: IEEE C57.147-2018, Table 3.",
+    "explanation": "Table 3, for unused liquid in new equipment prior to energization, sets ASTM D1816 1 mm-gap minima of 25 kV, 30 kV, and 35 kV for the three voltage classes, and 2 mm-gap minima of 45 kV, 55 kV, and 60 kV. Those are higher than the as-received shipment minima in Table 2 (20 kV at 1 mm and 35 kV at 2 mm). In-service continued-use minima in Table 4 are lower than the after-fill values (23 / 28 / 30 kV at 1 mm). Source: IEEE C57.147-2018, Table 3.",
     "reference": "IEEE C57.147-2018, Table 3",
     "verified": true,
     "kb": "transformers.md#natural-ester-fluid-ieee-c57-147-2018"
@@ -2466,7 +2466,7 @@
       "7.2 kW"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{total loss} = \\text{no-load loss} + \\text{load loss} \\times (\\text{load fraction})^{2}\\).\n1. No-load loss does not follow load: 1.2 kW.\n2. Load loss at 50%: \\(6.0\\ \\mathrm{kW} \\times 0.5^{2} = 6.0 \\times 0.25 = 1.5\\ \\mathrm{kW}\\).\n3. Total = \\(1.2\\ \\mathrm{kW} + 1.5\\ \\mathrm{kW} = 2.7\\ \\mathrm{kW}\\).\nAnswer: 2.7 kW.\nWatch out: Halving everything (3.6 kW) treats load loss as linear and core loss as load-dependent.\nSource: IEEE C57.12.90-2021, 8.1 and 9.1.",
+    "explanation": "Formula: \\(\\text{total loss} = \\text{no-load loss} + \\text{load loss} \\times (\\text{load fraction})^{2}\\).\n1. No-load loss does not follow load: 1.2 kW.\n2. Load loss at 50%: \\(6.0\\ \\mathrm{kW} \\times 0.5^{2} = 6.0 \\times 0.25 = 1.5\\ \\mathrm{kW}\\).\n3. \\(\\text{Total} = 1.2\\ \\mathrm{kW} + 1.5\\ \\mathrm{kW} = 2.7\\ \\mathrm{kW}\\).\nAnswer: 2.7 kW.\nWatch out: Halving everything (3.6 kW) treats load loss as linear and core loss as load-dependent.\nSource: IEEE C57.12.90-2021, 8.1 and 9.1.",
     "formula": "transformer-load-and-losses",
     "reference": "IEEE C57.12.90-2021, 8.1 and 9.1",
     "verified": true,
@@ -2539,7 +2539,7 @@
       "144%"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(V/\\mathrm{Hz}\\) ratio = \\(\\frac{V / f_{\\mathrm{actual}}}{V / f_{\\mathrm{rated}}}\\).\n1. Same V at 50 Hz instead of 60 Hz: \\(\\frac{60\\ \\mathrm{Hz}}{50\\ \\mathrm{Hz}} = 1.20\\).\n2. \\(1.20 = 120\\%\\) of rated V/Hz.\nAnswer: 120%.\nWatch out: Too many volts per hertz overexcites the core. 83% is the ratio flipped.\nSource: IEEE C37.91-2021, 6.5.4; arithmetic.",
+    "explanation": "Formula: \\(V/\\mathrm{Hz}\\ \\text{ratio} = \\frac{V / f_{\\mathrm{actual}}}{V / f_{\\mathrm{rated}}}\\).\n1. Same V at 50 Hz instead of 60 Hz: \\(\\frac{60\\ \\mathrm{Hz}}{50\\ \\mathrm{Hz}} = 1.20\\).\n2. \\(1.20 = 120\\%\\) of rated V/Hz.\nAnswer: 120%.\nWatch out: Too many volts per hertz overexcites the core. 83% is the ratio flipped.\nSource: IEEE C37.91-2021, 6.5.4; arithmetic.",
     "formula": "volts-per-hertz",
     "reference": "IEEE C37.91-2021, 6.5.4 (overexcitation, V/Hz); arithmetic",
     "verified": true,
@@ -2558,7 +2558,7 @@
       "+0.035%"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{measured ratio} = \\frac{V_{H}}{V_{L}}\\), then \\(\\text{percent error} = \\frac{\\text{measured} - \\text{nameplate}}{\\text{nameplate}} \\times 100\\).\n1. Measured ratio: \\(\\frac{13{,}790\\ \\mathrm{V}}{478\\ \\mathrm{V}} = 28.849\\).\n2. \\(28.849 - 28.75 = 0.099\\).\n3. \\(\\frac{0.099}{28.75} = 0.00346\\).\n4. × \\(100 = +0.35\\%\\). Positive because measured is above nameplate.\n5. The ATS limit is one-half percent, so 0.35% is inside it.\nAnswer: +0.35%.\nWatch out: 3.5% and 0.035% are decimal-point slips. Percent difference (divide by the average, 28.80) gives 0.345%, but nameplate comparisons are percent error.",
+    "explanation": "Formula: \\(\\text{measured ratio} = \\frac{V_{H}}{V_{L}}\\), then \\(\\text{percent error} = \\frac{\\text{measured} - \\text{nameplate}}{\\text{nameplate}} \\times 100\\).\n1. Measured ratio: \\(\\frac{13{,}790\\ \\mathrm{V}}{478\\ \\mathrm{V}} = 28.849\\).\n2. \\(28.849 - 28.75 = 0.099\\).\n3. \\(\\frac{0.099}{28.75} = 0.00346\\).\n4. \\(\\times 100 = +0.35\\%\\). Positive because measured is above nameplate.\n5. The ATS limit is one-half percent, so 0.35% is inside it.\nAnswer: +0.35%.\nWatch out: 3.5% and 0.035% are decimal-point slips. Percent difference (divide by the average, 28.80) gives 0.345%, but nameplate comparisons are percent error.",
     "formula": "percent-error",
     "reference": "Engineering fundamentals (percent error); ANSI/NETA ATS-2025 7.2.2.D.3",
     "verified": true,
@@ -2633,7 +2633,7 @@
       "About 0.40% (0.0040), because for a small loss angle the sine, the tangent, and the angle in radians are nearly the same number"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\mathrm{PF} = \\sin \\delta\\) and \\(\\text{DF} = \\tan \\delta\\). \\(\\text{For small} \\delta\\), \\(\\sin \\delta \\approx \\tan \\delta \\approx \\delta\\) in radians.\n1. \\(\\mathrm{PF} = 0.40\\% = 0.0040\\), so \\(\\delta \\approx 0.0040\\ \\mathrm{rad}\\).\n2. \\(\\tan \\delta = \\frac{0.0040}{\\sqrt{1 - 0.0040^{2}}} = 0.004000032\\).\n3. That is 0.40% to every digit a meter shows, so \\(\\tan \\delta \\approx 0.40\\%\\).\nWatch out: 40%, 0.0040% and 90% are off by a power of ten or more.",
+    "explanation": "Formula: \\(\\mathrm{PF} = \\sin \\delta\\) and \\(\\text{DF} = \\tan \\delta\\). For small \\(\\delta\\), \\(\\sin \\delta \\approx \\tan \\delta \\approx \\delta\\) in radians.\n1. \\(\\mathrm{PF} = 0.40\\% = 0.0040\\), so \\(\\delta \\approx 0.0040\\ \\mathrm{rad}\\).\n2. \\(\\tan \\delta = \\frac{0.0040}{\\sqrt{1 - 0.0040^{2}}} = 0.004000032\\).\n3. That is 0.40% to every digit a meter shows, so \\(\\tan \\delta \\approx 0.40\\%\\).\nWatch out: 40%, 0.0040% and 90% are off by a power of ten or more.",
     "formula": "tan-delta-power-factor",
     "reference": "IEEE C57.152-2025, 7.2.14.1.1 (PF, DF, and tan delta)",
     "verified": true,
