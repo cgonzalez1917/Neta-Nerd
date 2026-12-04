@@ -63,7 +63,7 @@ If any of the three secrets is missing, login returns 503 and does not sign anyo
 
 Signed-in Tutor (`#/tutor`) sends a study question to that person's Grok bot and polls for the answer. Signed-out pages do not mention it. Setup, the webhook contract, and the private library steps are in [`docs/TUTOR_SETUP.md`](docs/TUTOR_SETUP.md).
 
-[Tutor bot setup rulebook for a Grok Bot owner's Tutor webhook (v1.0.1)](docs/tutor-bot-setup.md).
+[Tutor bot setup rulebook for a Grok Bot owner's Tutor webhook (v1.0.2)](docs/tutor-bot-setup.md).
 
 Pages bindings:
 

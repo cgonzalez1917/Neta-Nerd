@@ -289,6 +289,13 @@ body.is-tutor main#app {
   letter-spacing: 0.04em;
 }
 .tutor-btn-short { display: none; }
+.tutor-thread-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
 .tutor-thread {
   flex: 1 1 auto;
   min-height: 0;
@@ -299,6 +306,26 @@ body.is-tutor main#app {
   gap: 14px;
   padding: 8px 2px 12px;
 }
+.tutor-jump {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 2;
+  max-width: calc(100% - 24px);
+  border: 1px solid var(--cyan);
+  background: #0b0d0f;
+  color: var(--cyan);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72);
+}
+.tutor-jump[hidden] { display: none !important; }
 .tutor-thread.is-overflow.is-pinned {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 56px);
   mask-image: linear-gradient(to bottom, transparent 0, #000 56px);

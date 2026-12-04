@@ -21,6 +21,18 @@ const require = createRequire("/tmp/pw/package.json");
 const { chromium } = require("playwright-core");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function loadBank() {
+  const index = JSON.parse(fs.readFileSync(path.join(root, "questions/index.json"), "utf8"));
+  const questions = [];
+  index.topics.forEach(function (topic) {
+    const rows = JSON.parse(fs.readFileSync(path.join(root, "questions", topic.file), "utf8"));
+    rows.forEach(function (row) { questions.push(row); });
+  });
+  return questions;
+}
+
+const bank = loadBank();
 const outDir = process.env.ARTIFACTS || "/opt/cursor/artifacts";
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -102,6 +114,9 @@ const library = {
 
 let tutorOn = true;
 let lastWebhook = null;
+let holdCallbacks = false;
+const heldCallbacks = [];
+const webhookLog = [];
 let port = 0;
 
 const baseEnv = {
@@ -182,7 +197,7 @@ function sendFile(res, full) {
   fs.createReadStream(full).pipe(res);
 }
 
-function postCallback(callbackUrl, jobId, body) {
+function deliverCallback(callbackUrl, jobId, body) {
   const excerpts = body && body.excerpts;
   const citations = (Array.isArray(excerpts) ? excerpts : []).map(function (row) {
     return { book: row.book, edition: row.edition, section: row.section, page: row.page };
@@ -218,14 +233,29 @@ function postCallback(callbackUrl, jobId, body) {
   }).catch(function (err) { console.error("callback " + err.message); });
 }
 
+function postCallback(callbackUrl, jobId, body) {
+  if (holdCallbacks) {
+    heldCallbacks.push({ callbackUrl: callbackUrl, jobId: jobId, body: body });
+    return;
+  }
+  deliverCallback(callbackUrl, jobId, body);
+}
+
+function flushHeldCallbacks() {
+  const batch = heldCallbacks.splice(0, heldCallbacks.length);
+  batch.forEach(function (row) { deliverCallback(row.callbackUrl, row.jobId, row.body); });
+}
+
 const server = http.createServer(async function (req, res) {
   const url = new URL(req.url || "/", "http://127.0.0.1");
   try {
     if (url.pathname === "/__test/config" && req.method === "POST") {
       const body = JSON.parse((await readBody(req)).toString() || "{}");
-      tutorOn = !!body.tutor;
+      if (Object.prototype.hasOwnProperty.call(body, "tutor")) tutorOn = !!body.tutor;
+      if (Object.prototype.hasOwnProperty.call(body, "holdCallbacks")) holdCallbacks = !!body.holdCallbacks;
+      if (body.flushCallbacks) flushHeldCallbacks();
       res.writeHead(200, { "content-type": "application/json" });
-      res.end(JSON.stringify({ tutor: tutorOn }));
+      res.end(JSON.stringify({ tutor: tutorOn, holdCallbacks: holdCallbacks }));
       return;
     }
     if (url.pathname === "/__mock/last" && req.method === "GET") {
@@ -237,6 +267,10 @@ const server = http.createServer(async function (req, res) {
       const raw = await readBody(req);
       const body = JSON.parse(raw.toString() || "{}");
       lastWebhook = { headers: req.headers, body: body };
+      webhookLog.push({
+        type: typeof body.type === "string" ? body.type : "",
+        jobId: typeof body.jobId === "string" ? body.jobId : ""
+      });
       const expected = body.user === "cristian" ? CRISTIAN_KEY : ANGELO_KEY;
       if (req.headers.authorization !== "Bearer " + expected || req.headers["x-automation-key"] !== expected) {
         res.writeHead(401, { "content-type": "text/plain" });
@@ -655,6 +689,192 @@ async function shotTutorLayouts(page, tag) {
   await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
 }
 
+async function finishThreeMissQuiz(page) {
+  await page.evaluate(async function () {
+    localStorage.removeItem("neta_tutor_chat_v1:angelo");
+    sessionStorage.removeItem("neta_tutor_drafts_v1");
+    async function wipe() {
+      var now = Date.now();
+      if (window.NetaAuth && typeof window.NetaAuth.clearMisses === "function") window.NetaAuth.clearMisses();
+      await fetch("/api/progress", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ quizzes: [], missed: [], topicStats: {}, removed: {}, clearedAt: now })
+      });
+    }
+    await wipe();
+    await new Promise(function (resolve) { setTimeout(resolve, 400); });
+    await wipe();
+  });
+  await gotoHash(page, "#/drills", "Start practice");
+  await page.getByRole("button", { name: "10", exact: true }).click();
+  await page.getByRole("button", { name: "Start practice" }).click();
+  for (let n = 0; n < 10; n++) {
+    await page.locator(".stem").waitFor();
+    const stem = (await page.locator(".stem").innerText()).trim();
+    const question = bank.find(function (row) { return String(row.question || "").trim() === stem; });
+    if (!question) throw new Error("stem not in bank");
+    const choiceTexts = await page.locator(".choice").evaluateAll(function (nodes) {
+      return nodes.map(function (node) {
+        const span = node.querySelector("span:last-child");
+        return span ? span.textContent.trim() : "";
+      });
+    });
+    const answer = String(question.choices[question.answer]).trim();
+    const wrong = choiceTexts.findIndex(function (text) { return text !== answer; });
+    const right = choiceTexts.findIndex(function (text) { return text === answer; });
+    if (wrong < 0 || right < 0) throw new Error("choices for " + question.id);
+    await page.locator(".choice").nth(n < 3 ? wrong : right).click();
+    await page.getByRole("button", { name: "Check answer" }).click();
+    await page.locator(".feedback").waitFor();
+    if (n === 9) await page.getByRole("button", { name: "See results" }).click();
+    else await page.getByRole("button", { name: "Next", exact: true }).click();
+  }
+  await page.locator("h1", { hasText: "Score" }).waitFor();
+}
+
+function attachJobCounter(page) {
+  const counts = { asks: 0, drafts: 0, watching: false };
+  page.on("request", function (req) {
+    if (!counts.watching) return;
+    const url = req.url();
+    if (req.method() === "POST" && url.indexOf("/api/tutor/ask") >= 0) counts.asks += 1;
+    if (req.method() === "GET" && url.indexOf("/api/tutor/drafts?") >= 0) counts.drafts += 1;
+  });
+  return counts;
+}
+
+async function storedCount(page) {
+  return page.evaluate(function () {
+    var raw = localStorage.getItem("neta_tutor_chat_v1:angelo");
+    try {
+      var parsed = JSON.parse(raw || "null");
+      return parsed && parsed.messages ? parsed.messages.length : 0;
+    } catch (e) { return 0; }
+  });
+}
+
+async function assertStoredReview(page, label, expectedMessages) {
+  const ready = await page.waitForFunction(function (expected) {
+    var raw = localStorage.getItem("neta_tutor_chat_v1:angelo");
+    var count = 0;
+    try {
+      var parsed = JSON.parse(raw || "null");
+      count = parsed && parsed.messages ? parsed.messages.length : 0;
+    } catch (e) { count = 0; }
+    var thread = document.querySelector(".tutor-thread");
+    var text = thread ? thread.innerText : "";
+    return location.hash.indexOf("#/tutor") === 0
+      && !document.querySelector(".tutor-empty")
+      && text.indexOf("No questions in this chat yet") < 0
+      && document.querySelector(".tutor-miss-toggle")
+      && count === expected;
+  }, expectedMessages, { timeout: 15000 }).then(function () { return true; }).catch(function () { return false; });
+  if (!ready) fail(label + " showed the empty chat or the wrong message count");
+  await page.waitForTimeout(400);
+  const count = await storedCount(page);
+  if (count !== expectedMessages) fail(label + " stored messages " + count + " expected " + expectedMessages);
+  const empty = await page.locator(".tutor-empty").count();
+  if (empty) fail(label + " showed the empty chat");
+}
+
+async function burstClicks(page, selector, gaps) {
+  const steps = [0].concat(gaps);
+  for (let i = 0; i < steps.length; i++) {
+    if (steps[i]) await page.waitForTimeout(steps[i]);
+    const hit = await page.evaluate(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return false;
+      el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+      return true;
+    }, selector);
+    if (!hit && i === 0) fail("missing " + selector);
+  }
+}
+
+async function assertDblclickReview(page, tag) {
+  const jobs = attachJobCounter(page);
+  await finishThreeMissQuiz(page);
+  await page.locator("[data-tutor=drafts] .tutor-miss-toggle").nth(2).waitFor({ timeout: 20000 });
+  const review = page.locator('[data-tutor="review-quiz"]');
+  if ((await review.count()) !== 1) fail(tag + " review button missing");
+  if (await review.isDisabled()) fail(tag + " review button disabled before the click");
+  await review.scrollIntoViewIfNeeded();
+  await page.evaluate(function () {
+    var btn = document.querySelector('[data-tutor="review-quiz"]');
+    var header = document.querySelector(".site-header");
+    var top = header ? header.getBoundingClientRect().height : 0;
+    var y = btn.getBoundingClientRect().top + window.scrollY - top - 16;
+    window.scrollTo(0, Math.max(0, y));
+  });
+  await layout(page, tag + " dblclick results");
+  await shot(page, "dblclick-results-" + tag);
+
+  const patterns = [
+    { name: "0ms", gaps: [0] },
+    { name: "50ms", gaps: [50] },
+    { name: "100ms", gaps: [100] },
+    { name: "250ms", gaps: [250] },
+    { name: "triple", gaps: [0, 0] }
+  ];
+  jobs.watching = true;
+  for (let p = 0; p < patterns.length; p++) {
+    const pattern = patterns[p];
+    await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
+    await page.evaluate(function () { location.hash = "#/results"; });
+    await page.locator("h1", { hasText: "Score" }).waitFor();
+    await page.locator('[data-tutor="review-quiz"]').waitFor();
+    jobs.asks = 0;
+    const jobsBefore = webhookLog.length;
+    await burstClicks(page, '[data-tutor="review-quiz"]', pattern.gaps);
+    await assertStoredReview(page, tag + " review with tutor " + pattern.name, 2);
+    if (jobs.asks !== 0) fail(tag + " review with tutor " + pattern.name + " sent " + jobs.asks + " asks");
+    if (webhookLog.length !== jobsBefore) fail(tag + " review with tutor " + pattern.name + " created " + (webhookLog.length - jobsBefore) + " jobs");
+    if (pattern.name === "0ms") {
+      await page.locator(".tutor-thread").evaluate(function (el) {
+        var summary = el.querySelector(".tutor-summary");
+        el.scrollTop = summary ? Math.max(0, summary.offsetTop - 4) : 0;
+      });
+      await page.evaluate(function () { window.scrollTo(0, 0); });
+      await layout(page, tag + " dblclick review");
+      await shot(page, "dblclick-review-" + tag);
+    }
+  }
+
+  await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
+  await page.evaluate(function () { location.hash = "#/results"; });
+  await page.locator('[data-tutor="review-quiz"]').waitFor();
+  await page.locator('[data-tutor="review-quiz"]').click();
+  await assertStoredReview(page, tag + " review with tutor single", 2);
+  const snapshot = await page.evaluate(function () { return localStorage.getItem("neta_tutor_chat_v1:angelo"); });
+
+  for (let p = 0; p < patterns.length; p++) {
+    const pattern = patterns[p];
+    await page.evaluate(function (raw) {
+      localStorage.setItem("neta_tutor_chat_v1:angelo", raw);
+      location.hash = "#/drills";
+    }, snapshot);
+    await page.locator("text=Practice").first().waitFor();
+    await page.evaluate(function () { location.hash = "#/tutor"; });
+    await page.locator(".tutor-msg").nth(1).waitFor();
+    await page.locator('[data-tutor="review-misses"]').waitFor();
+    jobs.asks = 0;
+    const jobsBefore = webhookLog.length;
+    await burstClicks(page, '[data-tutor="review-misses"]', pattern.gaps);
+    await assertStoredReview(page, tag + " review my misses " + pattern.name, 4);
+    if (jobs.asks !== 0) fail(tag + " review my misses " + pattern.name + " sent " + jobs.asks + " asks");
+    if (webhookLog.length !== jobsBefore) fail(tag + " review my misses " + pattern.name + " created " + (webhookLog.length - jobsBefore) + " jobs");
+    if (pattern.name === "50ms") {
+      await page.locator(".tutor-thread").evaluate(function (el) { el.scrollTop = el.scrollHeight; });
+      await page.evaluate(function () { window.scrollTo(0, 0); });
+      await shot(page, "review-misses-dbl-" + tag);
+    }
+  }
+  jobs.watching = false;
+  await page.evaluate(function () { localStorage.removeItem("neta_tutor_chat_v1:angelo"); });
+}
+
 async function runViewport(browser, spec) {
   const context = await browser.newContext({ viewport: { width: spec.width, height: spec.height }, deviceScaleFactor: 1 });
   const page = await context.newPage();
@@ -696,6 +916,7 @@ async function runViewport(browser, spec) {
   const cleared = await page.evaluate(function () { return localStorage.getItem("neta_tutor_chat_v1:angelo"); });
   if (cleared) fail(tag + " new chat left storage");
   await shotTutorLayouts(page, tag);
+  await assertDblclickReview(page, tag);
   await signOut(page);
   await assertNoHints(page, tag + " after sign-out");
   await assertPrivateRedirect(page, "#/tutor");
@@ -748,6 +969,230 @@ async function runViewport(browser, spec) {
   await context.close();
 }
 
+async function threadGap(page) {
+  return page.locator(".tutor-thread").evaluate(function (el) {
+    return {
+      top: el.scrollTop,
+      gap: el.scrollHeight - el.scrollTop - el.clientHeight
+    };
+  });
+}
+
+async function settleThread(page) {
+  let last = null;
+  for (let i = 0; i < 25; i++) {
+    const now = await threadGap(page);
+    if (last && Math.abs(now.top - last.top) <= 0.5) return now;
+    last = now;
+    await page.waitForTimeout(40);
+  }
+  return last;
+}
+
+async function gestureUp(page, touch) {
+  const thread = page.locator(".tutor-thread");
+  if (touch) {
+    const box = await thread.boundingBox();
+    const client = await page.context().newCDPSession(page);
+    const x = Math.round(box.x + box.width / 2);
+    const y = Math.round(box.y + box.height * 0.72);
+    const before = (await threadGap(page)).top;
+    await client.send("Input.synthesizeScrollGesture", {
+      x: x,
+      y: y,
+      yDistance: -1100,
+      speed: 500,
+      gestureSourceType: "touch"
+    });
+    let after = await settleThread(page);
+    if (after.top >= before - 40) {
+      await client.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ x: x, y: y, id: 0 }]
+      });
+      for (let step = 1; step <= 10; step++) {
+        await client.send("Input.dispatchTouchEvent", {
+          type: "touchMove",
+          touchPoints: [{ x: x, y: y + step * 28, id: 0 }]
+        });
+        await page.waitForTimeout(16);
+      }
+      await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      after = await settleThread(page);
+    }
+    if (after.top >= before - 40) {
+      await client.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ x: x, y: Math.round(box.y + 40), id: 0 }]
+      });
+      for (let step = 1; step <= 10; step++) {
+        await client.send("Input.dispatchTouchEvent", {
+          type: "touchMove",
+          touchPoints: [{ x: x, y: Math.round(box.y + 40) - step * 28, id: 0 }]
+        });
+        await page.waitForTimeout(16);
+      }
+      await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    }
+    await client.detach();
+    return;
+  }
+  await thread.hover();
+  for (let i = 0; i < 10; i++) await page.mouse.wheel(0, -400);
+}
+
+async function scrollThreadUp(page, touch) {
+  const before = await threadGap(page);
+  await gestureUp(page, touch);
+  let settled = await settleThread(page);
+  if (settled.gap <= 80) {
+    await gestureUp(page, touch);
+    settled = await settleThread(page);
+  }
+  if (settled.top >= before.top - 40 || settled.gap <= 80) {
+    fail((touch ? "touch" : "wheel") + " did not scroll the thread up, top " + before.top + " -> " + settled.top + " gap " + settled.gap);
+  }
+  return settled;
+}
+
+async function assertJumpPill(browser, spec) {
+  const context = await browser.newContext({
+    viewport: { width: spec.width, height: spec.height },
+    deviceScaleFactor: 1,
+    hasTouch: !!spec.touch,
+    isMobile: !!spec.touch
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", function (err) { errors.push(String(err)); });
+  try {
+    await fetch(base + "__test/config", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ tutor: true, holdCallbacks: false, flushCallbacks: true })
+    });
+    await new Promise(function (resolve) { setTimeout(resolve, 400); });
+    await fetch(base + "__test/config", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ tutor: true, holdCallbacks: true })
+    });
+    await page.goto(base + "#/", { waitUntil: "domcontentloaded" });
+    await page.locator("h1", { hasText: "Field desk" }).waitFor();
+    await signIn(page, "angelo", spec.width <= 640);
+    const drafted = await page.evaluate(async function (specName) {
+      const session = "s-math-128-" + specName;
+      const res = await fetch("/api/tutor/ask", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          type: "neta_tutor_miss_draft",
+          session: session,
+          misses: [{
+            qid: "math-128",
+            stem: "A feeder insulation reading is compared with what?",
+            picked: "100 MΩ",
+            correct: "5000 MΩ",
+            topic: "Meters and math"
+          }]
+        })
+      });
+      const body = await res.json();
+      const line = "Set up an insulation-resistance test by isolating the feeder and discharging stored energy before the leads go on. ";
+      const messages = [];
+      for (let i = 0; i < 16; i++) {
+        messages.push({
+          role: i % 2 ? "assistant" : "user",
+          content: "Turn " + (i + 1) + ". " + line.repeat(4),
+          at: Date.now() + i
+        });
+      }
+      localStorage.setItem("neta_tutor_chat_v1:angelo", JSON.stringify({ v: 1, messages: messages }));
+      return { status: res.status, jobId: body.jobId || "", error: body.error || "", session: session };
+    }, spec.name);
+    if (drafted.status !== 200 || !drafted.jobId) fail(spec.name + " pending draft " + JSON.stringify(drafted));
+    await page.evaluate(function () { location.hash = "#/tutor"; });
+    await page.locator(".tutor-thread .tutor-msg").nth(12).waitFor();
+    await page.evaluate(function (pack) {
+      var now = Date.now();
+      localStorage.setItem("neta_progress_v1:angelo", JSON.stringify({
+        v: 1,
+        items: {
+          "math-128": { id: "math-128", misses: 1, lastMissed: now, level: "II", domain: "theory", topic: "meters-math", resolved: false }
+        },
+        quizzes: [],
+        missed: [{
+          questionId: "math-128",
+          question: "A feeder insulation reading is compared with what?",
+          topic: "Meters and math",
+          table: "study",
+          userAnswer: "100 MΩ",
+          correctAnswer: "5000 MΩ",
+          timestamp: now,
+          mode: "practice",
+          misses: 1,
+          resolved: false
+        }],
+        topicStats: {},
+        removed: {},
+        clearedAt: 0,
+        updatedAt: null
+      }));
+      var book = {};
+      book[pack.session] = { "math-128": { status: "pending", jobId: pack.jobId } };
+      sessionStorage.setItem("neta_tutor_drafts_v1", JSON.stringify({
+        sessions: book,
+        qids: { "math-128": { session: pack.session, status: "pending", jobId: pack.jobId } }
+      }));
+      document.querySelector('[data-tutor="review-misses"]').click();
+    }, { jobId: drafted.jobId, session: drafted.session });
+    await page.locator(".tutor-drafting", { hasText: "math-128" }).waitFor({ timeout: 10000 });
+    const parked = await scrollThreadUp(page, spec.touch);
+    if (parked.gap <= 80) fail(spec.name + " did not scroll up, gap " + parked.gap);
+    const poll = page.waitForResponse(function (res) {
+      return res.url().indexOf("/api/tutor/drafts?") >= 0 && res.ok();
+    });
+    await poll;
+    await page.waitForTimeout(80);
+    const held = await threadGap(page);
+    if (Math.abs(held.top - parked.top) > 2) {
+      fail(spec.name + " draft poll moved scrollTop " + parked.top + " -> " + held.top);
+    }
+    const pill = page.locator('[data-tutor="jump"]');
+    if (await pill.isHidden()) {
+      fail(spec.name + " jump pill hidden while scrolled up");
+      return;
+    }
+    const pillText = await pill.innerText();
+    if (pillText.indexOf("Jump to latest") < 0) fail(spec.name + " jump pill text " + pillText);
+    await page.evaluate(function () { window.scrollTo(0, 0); });
+    await shot(page, "jump-pill-" + spec.name);
+    await pill.click();
+    await page.waitForFunction(function () {
+      var el = document.querySelector(".tutor-thread");
+      var button = document.querySelector('[data-tutor="jump"]');
+      if (!el || !button) return false;
+      var gap = el.scrollHeight - el.scrollTop - el.clientHeight;
+      return gap <= 2 && button.hidden;
+    }, null, { timeout: 8000 });
+    await shot(page, "jump-bottom-" + spec.name);
+    await page.locator("textarea[aria-label='Study question']").fill("Stay with the latest note.");
+    await page.locator('[data-tutor="ask"]').click();
+    await page.locator(".tutor-msg.is-user", { hasText: "Stay with the latest note." }).waitFor({ timeout: 10000 });
+    const followed = await threadGap(page);
+    if (followed.gap > 2) fail(spec.name + " new message left the bottom, gap " + followed.gap);
+    if (errors.length) fail(spec.name + " jump console/page errors: " + errors.join(" | "));
+  } finally {
+    await fetch(base + "__test/config", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ tutor: true, holdCallbacks: false, flushCallbacks: true })
+    }).catch(function () {});
+    await context.close();
+  }
+}
+
 await preflight();
 const browser = await chromium.launch({
   executablePath: process.env.CHROME || "/usr/local/bin/google-chrome",
@@ -759,6 +1204,15 @@ try {
   for (const spec of viewports) {
     console.log("viewport " + spec.name);
     await runViewport(browser, spec);
+  }
+  const jumpSpecs = [
+    { name: "1280x720", width: 1280, height: 720, touch: false },
+    { name: "390x844", width: 390, height: 844, touch: true },
+    { name: "2560x1440", width: 2560, height: 1440, touch: false }
+  ];
+  for (const spec of jumpSpecs) {
+    console.log("jump pill " + spec.name);
+    await assertJumpPill(browser, spec);
   }
 } finally {
   await browser.close();
