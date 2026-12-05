@@ -36,7 +36,7 @@ The trade-off: low %Z gives good voltage regulation (little drop under load) but
 
 - **Nameplate %Z** feeds short-circuit, coordination, and arc-flash studies.
 - **Short-circuit impedance or leakage reactance tests** in the field check for winding movement after a through-fault: a change from the nameplate or earlier test is a warning.
-- **Paralleled transformers** share load in inverse proportion to their impedance; mismatched %Z means uneven loading.
+- **Paralleled transformers** share load in proportion to kVA rating divided by %Z (with matching ratios and phase shift). Equal-%Z units share by their kVA ratings; if the %Z values differ, the lower-%Z unit takes more than its fair share and can reach full load first.
 - **Breaker interrupting ratings** must be above the available fault current.
 
 ## Worked examples {#examples}

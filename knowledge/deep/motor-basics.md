@@ -32,7 +32,7 @@ where P is the number of poles and N the actual rotor speed in rpm.
 
 If the rotor turned exactly at synchronous speed, the field wouldn't move relative to the bars. No change, no induced voltage, no current, no torque. So the rotor always runs a little slower. That gap is **slip**. More load needs more torque, which needs more rotor current, which needs more slip.
 
-**Why starting current is high:** at standstill the field sweeps past the bars at full speed. The rotor acts like a shorted transformer secondary, so the stator draws several times its normal running current, mostly magnetizing and at a poor power factor. As the rotor speeds up, slip falls and current drops.
+**Why starting current is high:** at standstill the field sweeps past the bars at full speed. The rotor acts like a shorted transformer secondary, so the stator draws several times its normal running current. That current is limited mainly by the windings' leakage reactance, so it is mostly reactive and at a poor power factor. As the rotor speeds up, slip falls and current drops.
 
 **Why light load means poor PF:** the magnetizing current to make the field stays about the same at any load. At light load, the working current is small by comparison.
 

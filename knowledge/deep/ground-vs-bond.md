@@ -50,7 +50,7 @@ $$
 
 Thirty times the breaker rating: it trips quickly.
 
-**Example 2 — the same fault with only earth as a return.** No bond. The enclosure's ground rod is 40 Ω to earth, and the source's ground is 10 Ω.
+**Example 2 — the same fault with only earth as a return.** No bond. Assume (made-up values, not a target or a limit) the enclosure's ground rod is 40 Ω to earth and the source's ground is 10 Ω.
 
 $$
 I = \frac{120}{40 + 10} = 2.4\ \text{A}

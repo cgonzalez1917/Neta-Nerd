@@ -54,16 +54,16 @@ Because it's a ratio, it doesn't depend much on the size of the equipment. That 
 
 *Level: III*
 
-Illustrative numbers.
+Illustrative numbers. (made-up values, not a limit)
 
-**Example 1 — from the two currents.** At 10 kV, a bushing draws 10 mA capacitive and 0.05 mA in phase.
-
-$$
-\tan\delta = \frac{0.05}{10} = 0.005 = 0.5\ \text{percent}
-$$
+**Example 1 — from the two currents.** At 10 kV, a bushing draws 10 mA capacitive and 0.037 mA in phase.
 
 $$
-\text{PF} = \frac{0.05}{\sqrt{10^{2} + 0.05^{2}}} \approx 0.005
+\tan\delta = \frac{0.037}{10} = 0.0037 = 0.37\ \text{percent}
+$$
+
+$$
+\text{PF} = \frac{0.037}{\sqrt{10^{2} + 0.037^{2}}} \approx 0.0037
 $$
 
 Practically the same number.
@@ -71,7 +71,7 @@ Practically the same number.
 **Example 2 — watts loss.** In Example 1, the loss is
 
 $$
-P = V I_R = 10{,}000 \times 0.05 \times 10^{-3} = 0.5\ \text{W}
+P = V I_R = 10{,}000 \times 0.037 \times 10^{-3} = 0.37\ \text{W}
 $$
 
 **Example 3 — capacitance from the current.** At 60 Hz, \( C = I_C / (2\pi f V) \):
@@ -85,7 +85,7 @@ $$
 *Level: III*
 
 - **Insulation PF vs load PF.** For a motor load, close to 1 is good. For insulation, close to 0 is good.
-- **Tan δ and PF are different tests.** Same measurement, two ways of expressing the angle.
+- **Tan δ and PF are two ways to report the same test.** Both come from the same measurement of the loss angle. For good insulation they are nearly equal; they drift apart only when the loss gets large.
 - **One reading tells all.** Trend and compare with similar units and earlier tests.
 
 ## Check yourself {#check}

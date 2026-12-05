@@ -59,7 +59,7 @@ $$
 \frac{10}{102} \times 100 \approx 9.8\ \text{percent}
 $$
 
-Around 2% voltage unbalance became around 10% current unbalance in this example.
+Around 2% voltage unbalance became around 10% current unbalance here, about 4.7 times. That is inside the usual "several times" range, at the low end of the 6-to-10-times rule of thumb. The ratio is roughly the motor's locked-rotor current divided by its full-load current, so real motors land a little below or above this depending on the motor and its load. These readings are made up; this is a rough guide, not a limit.
 
 **Example 3 — what the rotor sees.** At 2% slip, the forward field slips past the rotor at \( 0.02 \times 60 = 1.2\ \text{Hz} \). The backward field slips past at \( (2 - 0.02) \times 60 = 118.8\ \text{Hz} \).
 

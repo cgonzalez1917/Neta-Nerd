@@ -23,7 +23,7 @@ $$
 *Level: II*
 
 - A joint's resistance might rise a little from corrosion or loss of pressure. At light load the extra heat is small. At full load it can be many times bigger.
-- Hotter metal has higher resistance, so a hot joint makes even more heat: a runaway that ends in failure.
+- Hotter metal has higher resistance, so a hot joint makes somewhat more heat. If the joint also oxidizes or loosens as it heats, the heating can outrun the cooling and feed on itself until it fails.
 - Protective devices model this: a breaker's long-time element and a fuse respond to heating, which builds with current squared times time.
 
 ## On test gear and in the field {#field}

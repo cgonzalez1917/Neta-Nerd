@@ -50,21 +50,21 @@ That's the whole idea behind comparing a later reading to an earlier one (PI and
 
 Illustrative numbers.
 
-**Example 1 — good insulation.** 5000 V applied. At 1 minute the current is 2.5 µA; at 10 minutes, 1.0 µA.
+**Example 1 — good insulation.** 5000 V applied. At 1 minute the current is 3.2 µA; at 10 minutes, 1.4 µA.
 
 $$
-R_{1} = \frac{5000}{2.5 \times 10^{-6}} = 2000\ \text{M}\Omega
-$$
-
-$$
-R_{10} = \frac{5000}{1.0 \times 10^{-6}} = 5000\ \text{M}\Omega
+R_{1} = \frac{5000}{3.2 \times 10^{-6}} \approx 1560\ \text{M}\Omega
 $$
 
 $$
-\frac{R_{10}}{R_{1}} = 2.5
+R_{10} = \frac{5000}{1.4 \times 10^{-6}} \approx 3570\ \text{M}\Omega
 $$
 
-The reading more than doubled as absorption faded.
+$$
+\frac{R_{10}}{R_{1}} \approx 2.3
+$$
+
+The reading climbed as absorption faded. (Illustrative numbers only; not a pass or fail value.)
 
 **Example 2 — wet insulation.** At 1 minute, 50 µA (100 MΩ). At 10 minutes, 48 µA (about 104 MΩ). Ratio about 1.04: flat, because steady leakage swamps everything.
 

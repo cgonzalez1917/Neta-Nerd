@@ -16,6 +16,8 @@ A capacitor also stores energy, in an electric field, but on the opposite part o
 
 ![Capacitor correction shrinks the reactive side of the power triangle while real power stays the same](knowledge/img/power-triangle/ex4-pf-correction.svg)
 
+*(The figure shows a different case: 120 kW, 0.80 to 0.96 lagging. The worked examples below use their own numbers.)*
+
 ## Why it lowers the current {#why}
 
 *Level: II*
@@ -83,7 +85,7 @@ $$
 I_{\text{after}} \approx 127\ \text{A}
 $$
 
-**Example 3 — overcorrection.** The load above needs about 88.2 kvar. Someone installs 120 kvar.
+**Example 3 — overcorrection.** The load above draws about 88.2 kvar, so 88.2 kvar of capacitors would bring it to unity. Someone installs 120 kvar.
 
 $$
 Q = 88.2 - 120 = -31.8\ \text{kvar (leading)}

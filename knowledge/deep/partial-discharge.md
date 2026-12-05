@@ -50,7 +50,7 @@ Illustrative numbers.
 - A switching surge pushes it above 9 kV and PD starts.
 - Back at 8 kV, PD continues, because 8 kV is above the 6 kV extinction.
 
-**Example 2 — why the void sees more stress.** In a thin, flat void across the field, the stress in the gas is roughly the solid's relative permittivity times the stress in the solid. If the solid's relative permittivity were 3 (illustrative), the gas would see about three times the stress, and gas breaks down more easily to begin with.
+**Example 2 — why the void sees more stress.** In a thin, flat void whose flat faces point toward the electrodes (so the field crosses its thin dimension), the stress in the gas is roughly the solid's relative permittivity times the stress in the solid. A rounder void sees less: for a sphere the factor is 3εr ÷ (2εr + 1), about 1.3 when εr is near 3. If the solid's relative permittivity were 3 (illustrative), the gas would see about three times the stress, and gas breaks down more easily to begin with.
 
 ## Common mix-ups {#mix-ups}
 

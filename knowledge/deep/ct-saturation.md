@@ -54,7 +54,7 @@ If the CT's knee is well above 40 V, it handles the symmetrical current.
 
 **Example 2 — longer leads.** The relay moves farther away and the burden doubles to 0.8 Ω. Now the CT needs 80 V. Same CT, much closer to the knee.
 
-**Example 3 — DC offset.** A common rough guide is that to avoid saturation with a fully offset fault, the CT needs about \( (1 + X/R) \) times the symmetrical voltage. With X/R = 20:
+**Example 3 — DC offset.** A common rough guide is that to avoid saturation with a fully offset fault, the CT needs about \( (1 + X/R) \) times the symmetrical voltage. That assumes full offset and no leftover magnetism, and it is conservative; remanence would make it worse. With X/R = 20:
 
 $$
 (1 + 20) \times 40 = 840\ \text{V}
