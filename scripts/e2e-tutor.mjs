@@ -34,13 +34,47 @@ function loadBank() {
 
 const bank = loadBank();
 
+function mathSig(text) {
+  const tex = [];
+  const words = String(text || "").replace(/\\\(([\s\S]*?)\\\)|\$\$([\s\S]+?)\$\$/g, function (_, a, b) {
+    tex.push(String(a != null ? a : b).replace(/\s+/g, ""));
+    return " ";
+  }).replace(/\s+/g, " ").trim();
+  return words + "\n" + tex.join("|");
+}
+
+/* KaTeX replaces \\( \\) on screen and keeps the source in an annotation.
+   Compare the words outside the math plus that source, so a rendered choice
+   still matches the bank. */
+function shownSig(el) {
+  if (!el) return "";
+  function fromText(text) {
+    var tex = [];
+    var words = String(text || "").replace(/\\\(([\s\S]*?)\\\)|\$\$([\s\S]+?)\$\$/g, function (_, a, b) {
+      tex.push(String(a != null ? a : b).replace(/\s+/g, ""));
+      return " ";
+    }).replace(/\s+/g, " ").trim();
+    return words + "\n" + tex.join("|");
+  }
+  if (!el.querySelector || !el.querySelector(".katex")) return fromText(el.textContent || "");
+  var clone = el.cloneNode(true);
+  var tex = [];
+  Array.prototype.forEach.call(clone.querySelectorAll(".katex"), function (node) {
+    var ann = node.querySelector("annotation");
+    tex.push(String(ann ? ann.textContent : "").replace(/\s+/g, ""));
+    node.replaceWith(clone.ownerDocument.createTextNode(" "));
+  });
+  var words = String(clone.textContent || "").replace(/\s+/g, " ").trim();
+  return words + "\n" + tex.join("|");
+}
+
 function questionOnScreen(stem, choiceTexts) {
   const matches = bank.filter(function (row) {
-    return String(row.question || "").trim() === String(stem || "").trim();
+    return mathSig(row.question) === String(stem || "");
   });
-  const shown = choiceTexts.map(function (text) { return String(text || "").trim(); }).filter(Boolean).sort();
+  const shown = choiceTexts.map(function (text) { return String(text || ""); }).filter(Boolean).sort();
   const exact = matches.find(function (row) {
-    const texts = (row.choices || []).map(function (choice) { return String(choice).trim(); }).sort();
+    const texts = (row.choices || []).map(mathSig).sort();
     if (texts.length !== shown.length) return false;
     for (let i = 0; i < texts.length; i++) if (texts[i] !== shown[i]) return false;
     return true;
@@ -266,10 +300,15 @@ const server = http.createServer(async function (req, res) {
     if (url.pathname === "/__test/config" && req.method === "POST") {
       const body = JSON.parse((await readBody(req)).toString() || "{}");
       if (Object.prototype.hasOwnProperty.call(body, "tutor")) tutorOn = !!body.tutor;
+      if (body.dropHeld) heldCallbacks.splice(0, heldCallbacks.length);
       if (Object.prototype.hasOwnProperty.call(body, "holdCallbacks")) holdCallbacks = !!body.holdCallbacks;
       if (body.flushCallbacks) flushHeldCallbacks();
+      if (body.releaseOne) {
+        const row = heldCallbacks.shift();
+        if (row) deliverCallback(row.callbackUrl, row.jobId, row.body);
+      }
       res.writeHead(200, { "content-type": "application/json" });
-      res.end(JSON.stringify({ tutor: tutorOn, holdCallbacks: holdCallbacks }));
+      res.end(JSON.stringify({ tutor: tutorOn, holdCallbacks: holdCallbacks, held: heldCallbacks.length }));
       return;
     }
     if (url.pathname === "/__mock/last" && req.method === "GET") {
@@ -581,6 +620,26 @@ async function askAndRead(page, user) {
 
 async function readQuestionBlock(panel) {
   return panel.evaluate(function (el) {
+    function shownSig(node) {
+      if (!node) return "";
+      function fromText(text) {
+        var tex = [];
+        var words = String(text || "").replace(/\\\(([\s\S]*?)\\\)|\$\$([\s\S]+?)\$\$/g, function (_, a, b) {
+          tex.push(String(a != null ? a : b).replace(/\s+/g, ""));
+          return " ";
+        }).replace(/\s+/g, " ").trim();
+        return words + "\n" + tex.join("|");
+      }
+      if (!node.querySelector || !node.querySelector(".katex")) return fromText(node.textContent || "");
+      var clone = node.cloneNode(true);
+      var tex = [];
+      Array.prototype.forEach.call(clone.querySelectorAll(".katex"), function (katex) {
+        var ann = katex.querySelector("annotation");
+        tex.push(String(ann ? ann.textContent : "").replace(/\s+/g, ""));
+        katex.replaceWith(clone.ownerDocument.createTextNode(" "));
+      });
+      return String(clone.textContent || "").replace(/\s+/g, " ").trim() + "\n" + tex.join("|");
+    }
     var block = el.querySelector(".tutor-q");
     var tabs = el.querySelector("[role=tablist]");
     if (!block) return { missing: true, text: el.textContent || "" };
@@ -588,7 +647,7 @@ async function readQuestionBlock(panel) {
     var right = block.querySelector(".tutor-q-mark.is-right");
     return {
       missing: false,
-      stem: (block.querySelector(".tutor-q-stem") || {}).textContent || "",
+      stem: shownSig(block.querySelector(".tutor-q-stem")),
       beforeTabs: !!(tabs && (block.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING)),
       scripts: block.querySelectorAll("script, img").length,
       html: block.innerHTML,
@@ -598,7 +657,7 @@ async function readQuestionBlock(panel) {
       },
       choices: Array.prototype.map.call(block.querySelectorAll(".tutor-q-choice"), function (li) {
         return {
-          text: (li.querySelector(".tutor-q-text") || {}).textContent || "",
+          text: shownSig(li.querySelector(".tutor-q-text")),
           yours: li.classList.contains("is-yours"),
           correct: li.classList.contains("is-correct"),
           wrongMark: (li.querySelector(".is-wrong") || {}).textContent || "",
@@ -617,19 +676,19 @@ async function assertOpenedQuestions(page, root, questions, label) {
     const info = await readQuestionBlock(page.locator("#" + panelId));
     if (info.missing) fail(label + " " + q.id + " has no question block");
     else {
-      if (info.stem !== q.question) fail(label + " " + q.id + " stem " + JSON.stringify(info.stem));
+      if (info.stem !== mathSig(q.question)) fail(label + " " + q.id + " stem " + JSON.stringify(info.stem));
       if (!info.beforeTabs) fail(label + " " + q.id + " question is not above the tabs");
       if (info.scripts) fail(label + " " + q.id + " injected html");
       if (info.html.indexOf("BOT-STEM-SHOULD-NOT-BE-REQUIRED") >= 0) fail(label + " " + q.id + " used bot stem");
       if (info.choices.length !== q.choices.length) fail(label + " " + q.id + " choice count " + info.choices.length);
       q.choices.forEach(function (text, i) {
-        if (!info.choices[i] || info.choices[i].text !== text) fail(label + " " + q.id + " choice " + i + " " + JSON.stringify(info.choices[i]));
+        if (!info.choices[i] || info.choices[i].text !== mathSig(text)) fail(label + " " + q.id + " choice " + i + " " + JSON.stringify(info.choices[i]));
       });
       const yours = info.choices.filter(function (row) { return row.yours; });
       const right = info.choices.filter(function (row) { return row.correct; });
-      if (yours.length !== 1 || yours[0].text !== q.choices[q.picked]) fail(label + " " + q.id + " picked " + JSON.stringify(yours));
+      if (yours.length !== 1 || yours[0].text !== mathSig(q.choices[q.picked])) fail(label + " " + q.id + " picked " + JSON.stringify(yours));
       else if (yours[0].wrongMark.indexOf("✗") < 0 || yours[0].wrongMark.toUpperCase().indexOf("YOUR ANSWER") < 0) fail(label + " " + q.id + " wrong mark " + yours[0].wrongMark);
-      if (right.length !== 1 || right[0].text !== q.choices[q.answer]) fail(label + " " + q.id + " correct " + JSON.stringify(right));
+      if (right.length !== 1 || right[0].text !== mathSig(q.choices[q.answer])) fail(label + " " + q.id + " correct " + JSON.stringify(right));
       else if (right[0].rightMark.indexOf("✓") < 0 || right[0].rightMark.toUpperCase().indexOf("CORRECT") < 0) fail(label + " " + q.id + " right mark " + right[0].rightMark);
       if (!info.colors.wrong || info.colors.wrong === info.colors.right) fail(label + " " + q.id + " marks are not distinct " + JSON.stringify(info.colors));
     }
@@ -871,14 +930,34 @@ async function reviewLongAndPhoto(page, tag) {
       var why = problem(li);
       if (why) problems.push(((li.querySelector(".tutor-q-text") || {}).textContent || "") + " — " + why);
     });
-    var stem = (panel.querySelector(".tutor-q-stem") || {}).textContent || "";
-    return { count: marked.length, problems: problems, stem: stem };
+    function shownSig(el) {
+      if (!el) return "";
+      function fromText(text) {
+        var tex = [];
+        var words = String(text || "").replace(/\\\(([\s\S]*?)\\\)|\$\$([\s\S]+?)\$\$/g, function (_, a, b) {
+          tex.push(String(a != null ? a : b).replace(/\s+/g, ""));
+          return " ";
+        }).replace(/\s+/g, " ").trim();
+        return words + "\n" + tex.join("|");
+      }
+      if (!el.querySelector(".katex")) return fromText(el.textContent || "");
+      var clone = el.cloneNode(true);
+      var tex = [];
+      Array.prototype.forEach.call(clone.querySelectorAll(".katex"), function (node) {
+        var ann = node.querySelector("annotation");
+        tex.push(String(ann ? ann.textContent : "").replace(/\s+/g, ""));
+        node.replaceWith(clone.ownerDocument.createTextNode(" "));
+      });
+      return String(clone.textContent || "").replace(/\s+/g, " ").trim() + "\n" + tex.join("|");
+    }
+    var stemEl = panel.querySelector(".tutor-q-stem");
+    return { count: marked.length, problems: problems, stem: shownSig(stemEl) };
   });
-  if (layout.stem !== relay.question) fail(tag + " relay-161 stem");
+  if (layout.stem !== mathSig(relay.question)) fail(tag + " relay-161 stem " + JSON.stringify(layout.stem));
   if (layout.count !== 2) fail(tag + " relay-161 marks " + layout.count);
   if (layout.problems.length) fail(tag + " relay-161 layout " + layout.problems.join(" | "));
-  const yoursText = await relayPanel.locator(".tutor-q-choice.is-yours .tutor-q-text").evaluate(function (el) { return el.textContent; });
-  if (yoursText !== relay.choices[0]) fail(tag + " relay-161 picked text split " + yoursText);
+  const yoursText = await relayPanel.locator(".tutor-q-choice.is-yours .tutor-q-text").evaluate(shownSig);
+  if (yoursText !== mathSig(relay.choices[0])) fail(tag + " relay-161 picked text split " + yoursText);
   if (tag === "390x844" || tag === "1280x720") {
     const lines = await relayPanel.locator(".tutor-q-choice.is-yours .tutor-q-text").evaluate(function (el) {
       var range = document.createRange();
@@ -1076,19 +1155,52 @@ async function finishThreeMissQuiz(page) {
   await page.getByRole("button", { name: "Start practice" }).click();
   for (let n = 0; n < 10; n++) {
     await page.locator(".stem").waitFor();
-    const stem = (await page.locator(".stem").innerText()).trim();
-    const choiceTexts = await page.locator(".choice").evaluateAll(function (nodes) {
-      return nodes.map(function (node) {
-        const span = node.querySelector("span:last-child");
-        return span ? span.textContent.trim() : "";
-      });
+    await page.waitForFunction(function () {
+      var stem = document.querySelector(".stem");
+      var choices = document.querySelectorAll(".choice");
+      if (!stem || !choices.length) return false;
+      var nodes = [stem].concat(Array.prototype.slice.call(choices));
+      for (var i = 0; i < nodes.length; i++) {
+        var text = nodes[i].textContent || "";
+        if (text.indexOf("\\(") >= 0 && !nodes[i].querySelector(".katex")) return false;
+      }
+      return true;
+    }, null, { timeout: 5000 });
+    const shown = await page.evaluate(function () {
+      function shownSig(el) {
+        if (!el) return "";
+        function fromText(text) {
+          var tex = [];
+          var words = String(text || "").replace(/\\\(([\s\S]*?)\\\)|\$\$([\s\S]+?)\$\$/g, function (_, a, b) {
+            tex.push(String(a != null ? a : b).replace(/\s+/g, ""));
+            return " ";
+          }).replace(/\s+/g, " ").trim();
+          return words + "\n" + tex.join("|");
+        }
+        if (!el.querySelector || !el.querySelector(".katex")) return fromText(el.textContent || "");
+        var clone = el.cloneNode(true);
+        var tex = [];
+        Array.prototype.forEach.call(clone.querySelectorAll(".katex"), function (node) {
+          var ann = node.querySelector("annotation");
+          tex.push(String(ann ? ann.textContent : "").replace(/\s+/g, ""));
+          node.replaceWith(clone.ownerDocument.createTextNode(" "));
+        });
+        return String(clone.textContent || "").replace(/\s+/g, " ").trim() + "\n" + tex.join("|");
+      }
+      return {
+        stem: shownSig(document.querySelector(".stem")),
+        choices: Array.prototype.map.call(document.querySelectorAll(".choice"), function (node) {
+          var span = node.querySelector("span:last-child");
+          return shownSig(span || node);
+        })
+      };
     });
-    const question = questionOnScreen(stem, choiceTexts);
-    if (!question) throw new Error("stem not in bank");
-    const answer = String(question.choices[question.answer]).trim();
-    const wrong = choiceTexts.findIndex(function (text) { return text !== answer; });
-    const right = choiceTexts.findIndex(function (text) { return text === answer; });
-    if (wrong < 0 || right < 0) throw new Error("choices for " + question.id);
+    const question = questionOnScreen(shown.stem, shown.choices);
+    if (!question) throw new Error("stem not in bank " + JSON.stringify(shown.stem).slice(0, 180));
+    const answer = mathSig(question.choices[question.answer]);
+    const wrong = shown.choices.findIndex(function (text) { return text !== answer; });
+    const right = shown.choices.findIndex(function (text) { return text === answer; });
+    if (wrong < 0 || right < 0) throw new Error("choices for " + question.id + " " + JSON.stringify(shown.choices));
     await page.locator(".choice").nth(n < 3 ? wrong : right).click();
     await page.getByRole("button", { name: "Check answer" }).click();
     await page.locator(".feedback").waitFor();
@@ -1557,6 +1669,328 @@ async function assertJumpPill(browser, spec) {
   }
 }
 
+const stayIds = ["ir-001", "ir-002", "ir-003", "ir-004", "ir-005"];
+const stayQuestions = stayIds.map(function (id) {
+  const q = bank.find(function (row) { return row.id === id; });
+  return {
+    id: q.id,
+    question: q.question,
+    choices: q.choices,
+    answer: q.answer,
+    picked: 0
+  };
+});
+
+async function harnessConfig(body) {
+  const res = await fetch(base + "__test/config", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) throw new Error("config " + res.status);
+}
+
+async function completeDraft(jobId, q, long) {
+  const pad = long ? " Read the row, then the column.".repeat(28) : "";
+  const picked = q.choices[q.picked];
+  const correct = q.choices[q.answer];
+  const res = await fetch(base + "api/tutor/callback", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: "Bearer " + CALLBACK_SECRET
+    },
+    body: JSON.stringify({
+      jobId: jobId,
+      answer: "Drafted " + q.id + ".",
+      summary: "Pattern for " + q.id + ".",
+      breakdown: [{
+        qid: q.id,
+        title: q.id + " — you said " + picked + ", answer " + correct,
+        where: "The section named in the question." + pad,
+        why: "The correct value is **" + correct + "**.",
+        wrongFrom: "The picked answer was *" + picked + "*.",
+        memoryHook: "Memory hook for " + q.id + ": read the row, then the column.",
+        eli5: "Plain words for " + q.id + "." + pad
+      }]
+    })
+  });
+  if (!res.ok) fail("draft callback " + q.id + " " + res.status);
+}
+
+async function postMissDraft(page, session, q) {
+  const result = await page.evaluate(async function (pack) {
+    const res = await fetch("/api/tutor/ask", {
+      method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        type: "neta_tutor_miss_draft",
+        session: pack.session,
+        misses: [{
+          qid: pack.q.id,
+          stem: pack.q.question,
+          picked: pack.q.choices[pack.q.picked],
+          correct: pack.q.choices[pack.q.answer],
+          topic: "Insulation Resistance"
+        }]
+      })
+    });
+    const body = await res.json().catch(function () { return {}; });
+    return { status: res.status, jobId: body.jobId || "", error: body.error || "" };
+  }, { session: session, q: q });
+  if (result.status !== 200 || !result.jobId) fail(q.id + " draft ask " + JSON.stringify(result));
+  await harnessConfig({ dropHeld: true });
+  return result.jobId;
+}
+
+async function readStay(page) {
+  return page.evaluate(function () {
+    var panel = document.querySelector("[data-stay=open-1]");
+    var thread = document.querySelector(".tutor-thread");
+    var toggle = null;
+    if (panel) {
+      var buttons = document.querySelectorAll(".tutor-thread .tutor-miss-toggle");
+      for (var i = 0; i < buttons.length; i++) {
+        if (buttons[i].getAttribute("aria-controls") === panel.id) toggle = buttons[i];
+      }
+    }
+    var tab = panel ? panel.querySelector("[role=tab][aria-selected=true]") : null;
+    var titles = [];
+    document.querySelectorAll(".tutor-thread .tutor-miss-toggle").forEach(function (el) {
+      titles.push(el.textContent || "");
+    });
+    return {
+      panelId: panel ? panel.id : "",
+      expanded: toggle ? toggle.getAttribute("aria-expanded") : "",
+      tab: tab ? (tab.textContent || "").replace(/\s+/g, " ").trim() : "",
+      hidden: panel ? !!panel.hidden : true,
+      threadTop: thread ? thread.scrollTop : -1,
+      pageX: window.scrollX,
+      pageY: window.scrollY,
+      titles: titles
+    };
+  });
+}
+
+async function assertStay(page, mark, qids, label) {
+  const now = await readStay(page);
+  if (now.panelId !== mark.panelId || !now.panelId) {
+    fail(label + " rebuilt item 1 " + mark.panelId + " -> " + (now.panelId || "missing"));
+  }
+  if (now.expanded !== "true" || now.hidden) fail(label + " closed item 1");
+  if (now.tab.indexOf("Memory hook") < 0) fail(label + " tab " + now.tab);
+  if (Math.abs(now.threadTop - mark.threadTop) > 2) {
+    fail(label + " thread scroll " + mark.threadTop + " -> " + now.threadTop);
+  }
+  if (Math.abs(now.pageY - mark.pageY) > 2 || Math.abs(now.pageX - mark.pageX) > 2) {
+    fail(label + " page scroll " + mark.pageX + "," + mark.pageY + " -> " + now.pageX + "," + now.pageY);
+  }
+  if (!now.titles.length || now.titles[0].indexOf("ir-001") < 0) fail(label + " reordered " + now.titles.join(" | "));
+  qids.forEach(function (qid) {
+    const hit = now.titles.filter(function (title) { return title.indexOf(qid) >= 0; }).length;
+    if (hit !== 1) fail(label + " " + qid + " count " + hit);
+  });
+  return now;
+}
+
+async function assertStayOpen(browser, spec) {
+  const context = await browser.newContext({ viewport: { width: spec.width, height: spec.height }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", function (err) { errors.push(String(err)); });
+  page.on("console", function (msg) {
+    if (msg.type() !== "error") return;
+    const text = msg.text();
+    if (text.indexOf("Failed to load resource") === 0 && (text.indexOf("401") >= 0 || text.indexOf("503") >= 0)) return;
+    errors.push(text);
+  });
+  const tag = spec.name;
+  try {
+    await harnessConfig({ tutor: true, holdCallbacks: false, dropHeld: true, flushCallbacks: true });
+    await harnessConfig({ tutor: true, holdCallbacks: true });
+    await page.goto(base + "#/", { waitUntil: "domcontentloaded" });
+    await page.locator("h1", { hasText: "Field desk" }).waitFor();
+    await signIn(page, "angelo", spec.width <= 640);
+    await gotoHash(page, "#/tutor", "Part 2");
+    const session = "stay-" + tag.replace(/[^a-z0-9]+/gi, "").toLowerCase() + "-s1";
+    const firstJob = await postMissDraft(page, session, stayQuestions[0]);
+    await completeDraft(firstJob, stayQuestions[0], true);
+    const ready = await page.waitForFunction(async function (id) {
+      const res = await fetch("/api/tutor/drafts?session=" + id, { credentials: "same-origin", cache: "no-store" });
+      const body = await res.json();
+      const row = (body.drafts || []).find(function (item) { return item.qid === "ir-001"; });
+      return !!(row && row.status === "done" && row.breakdown && row.breakdown.length);
+    }, session, { timeout: 10000 }).then(function () { return true; }).catch(function () { return false; });
+    if (!ready) fail(tag + " ir-001 draft did not finish");
+
+    await page.evaluate(function (pack) {
+      var line = "Set up an insulation-resistance test by isolating the feeder and discharging stored energy before the leads go on. ";
+      var messages = [];
+      for (var i = 0; i < 14; i++) {
+        messages.push({
+          role: i % 2 ? "assistant" : "user",
+          content: "Turn " + (i + 1) + ". " + line.repeat(4),
+          at: Date.now() + i
+        });
+      }
+      localStorage.setItem("neta_tutor_chat_v1:angelo", JSON.stringify({ v: 1, messages: messages }));
+      var now = Date.now();
+      var missed = pack.questions.map(function (q, index) {
+        return {
+          questionId: q.id,
+          question: q.question,
+          topic: "Insulation Resistance",
+          table: "study",
+          userAnswer: q.choices[q.picked],
+          correctAnswer: q.choices[q.answer],
+          timestamp: now - index * 1000,
+          mode: "practice",
+          misses: 1,
+          resolved: false
+        };
+      });
+      var items = {};
+      missed.forEach(function (row) {
+        items[row.questionId] = {
+          id: row.questionId,
+          misses: 1,
+          lastMissed: row.timestamp,
+          level: "II",
+          domain: "component",
+          topic: "insulation-resistance",
+          resolved: false
+        };
+      });
+      localStorage.setItem("neta_progress_v1:angelo", JSON.stringify({
+        v: 1,
+        items: items,
+        quizzes: [],
+        missed: missed,
+        topicStats: {},
+        removed: {},
+        clearedAt: 0,
+        updatedAt: null
+      }));
+      var book = {};
+      book[pack.session] = {};
+      var qids = {};
+      pack.questions.forEach(function (q, index) {
+        var row = index === 0
+          ? { status: "done", jobId: pack.jobId }
+          : { status: "queued", jobId: "" };
+        book[pack.session][q.id] = row;
+        qids[q.id] = { session: pack.session, status: row.status, jobId: row.jobId };
+      });
+      sessionStorage.setItem("neta_tutor_drafts_v1", JSON.stringify({ sessions: book, qids: qids }));
+      location.hash = "#/drills";
+    }, { session: session, jobId: firstJob, questions: stayQuestions });
+    await page.locator("text=Practice").first().waitFor();
+    await page.evaluate(function () { location.hash = "#/tutor"; });
+    await page.locator(".tutor-thread .tutor-msg").nth(10).waitFor();
+    await page.locator('[data-tutor="review-misses"]').click();
+    await page.locator(".tutor-thread .tutor-miss-toggle", { hasText: "ir-001" }).waitFor({ timeout: 15000 });
+    await page.locator(".tutor-drafting", { hasText: "ir-005" }).waitFor({ timeout: 10000 });
+    await page.locator("textarea[aria-label='Study question']").fill("Hold this question while the other misses land.");
+    const firstStatus = page.waitForResponse(function (res) {
+      return res.url().indexOf("/api/tutor/status?") >= 0 && res.ok();
+    });
+    await page.locator('[data-tutor="ask"]').click();
+    await page.locator(".tutor-msg.is-user", { hasText: "Hold this question" }).waitFor({ timeout: 10000 });
+    await firstStatus;
+
+    const mark = await page.evaluate(function () {
+      var toggles = document.querySelectorAll(".tutor-thread .tutor-miss-toggle");
+      var toggle = null;
+      for (var i = 0; i < toggles.length; i++) {
+        if ((toggles[i].textContent || "").indexOf("ir-001") >= 0) toggle = toggles[i];
+      }
+      if (!toggle) return null;
+      if (toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+      var panel = document.getElementById(toggle.getAttribute("aria-controls"));
+      if (!panel) return null;
+      var tabs = panel.querySelectorAll("[role=tab]");
+      var hook = null;
+      for (var t = 0; t < tabs.length; t++) {
+        if ((tabs[t].textContent || "").indexOf("Memory hook") >= 0) hook = tabs[t];
+      }
+      if (hook) hook.click();
+      panel.setAttribute("data-stay", "open-1");
+      var thread = document.querySelector(".tutor-thread");
+      var maxThread = Math.max(0, thread.scrollHeight - thread.clientHeight);
+      var top = Math.round(maxThread * 0.45);
+      if (maxThread - top < 100) top = Math.max(0, maxThread - 140);
+      thread.scrollTop = top;
+      var maxPage = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      var pageY = maxPage >= 72 ? 72 : maxPage;
+      window.scrollTo(0, pageY);
+      var selected = panel.querySelector("[role=tab][aria-selected=true]");
+      return {
+        panelId: panel.id,
+        tab: selected ? (selected.textContent || "").replace(/\s+/g, " ").trim() : "",
+        expanded: toggle.getAttribute("aria-expanded"),
+        threadTop: thread.scrollTop,
+        pageX: window.scrollX,
+        pageY: window.scrollY,
+        maxThread: maxThread,
+        maxPage: maxPage,
+        gap: thread.scrollHeight - thread.scrollTop - thread.clientHeight
+      };
+    });
+    if (!mark || mark.expanded !== "true") fail(tag + " could not open item 1");
+    if (!mark || mark.tab.indexOf("Memory hook") < 0) fail(tag + " memory hook not selected " + (mark && mark.tab));
+    if (!mark || mark.maxThread < 80 || mark.gap < 80) fail(tag + " thread was not parked mid-scroll " + JSON.stringify(mark));
+    if (!mark || mark.pageY < 8) fail(tag + " page did not scroll " + JSON.stringify(mark));
+    console.log(tag + " parked " + JSON.stringify(mark));
+
+    await Promise.all([
+      page.waitForResponse(function (res) {
+        return res.url().indexOf("/api/tutor/drafts?") >= 0 && res.ok();
+      }, { timeout: 10000 }),
+      page.waitForResponse(function (res) {
+        return res.url().indexOf("/api/tutor/status?") >= 0 && res.ok();
+      }, { timeout: 10000 })
+    ]);
+    await page.waitForTimeout(150);
+    await assertStay(page, mark, ["ir-001"], tag + " after status and draft polls");
+
+    for (let i = 1; i < stayQuestions.length; i++) {
+      const q = stayQuestions[i];
+      const statusPoll = page.waitForResponse(function (res) {
+        return res.url().indexOf("/api/tutor/status?") >= 0 && res.ok();
+      }, { timeout: 10000 });
+      const jobId = await postMissDraft(page, session, q);
+      await completeDraft(jobId, q, false);
+      await statusPoll;
+      await page.locator(".tutor-thread .tutor-miss-toggle", { hasText: q.id }).waitFor({ timeout: 15000 });
+      await page.waitForTimeout(80);
+      const seen = stayIds.slice(0, i + 1);
+      await assertStay(page, mark, seen, tag + " after " + q.id);
+    }
+
+    await page.evaluate(function () {
+      window.scrollTo(0, 0);
+      var panel = document.querySelector("[data-stay=open-1]");
+      var thread = document.querySelector(".tutor-thread");
+      var tab = panel && panel.querySelector("[role=tab][aria-selected=true]");
+      if (!tab || !thread) return;
+      var top = tab.getBoundingClientRect().top - thread.getBoundingClientRect().top + thread.scrollTop;
+      thread.scrollTop = Math.max(0, top - Math.round(thread.clientHeight * 0.28));
+    });
+    await page.waitForTimeout(50);
+    const framed = await readStay(page);
+    if (framed.expanded !== "true" || framed.tab.indexOf("Memory hook") < 0 || framed.panelId !== mark.panelId) {
+      fail(tag + " lost the open tab before the screenshot");
+    }
+    await shot(page, "stay-open-" + tag);
+    if (errors.length) fail(tag + " stay-open console/page errors: " + errors.join(" | "));
+  } finally {
+    await harnessConfig({ tutor: true, holdCallbacks: false, dropHeld: true, flushCallbacks: true }).catch(function () {});
+    await context.close();
+  }
+}
+
 await preflight();
 const browser = await chromium.launch({
   executablePath: process.env.CHROME || "/usr/local/bin/google-chrome",
@@ -1577,6 +2011,10 @@ try {
   for (const spec of jumpSpecs) {
     console.log("jump pill " + spec.name);
     await assertJumpPill(browser, spec);
+  }
+  for (const spec of viewports) {
+    console.log("stay open " + spec.name);
+    await assertStayOpen(browser, spec);
   }
 } finally {
   await browser.close();

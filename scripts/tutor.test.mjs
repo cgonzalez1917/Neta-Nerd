@@ -873,7 +873,7 @@ test("miss review shows the bank question above the tabs", () => {
   assert.equal(html.includes("BOT-STEM-SHOULD-NOT-BE-REQUIRED"), false);
   assert.equal(html.includes("from the bot"), false);
   assert.equal(/not found|could not|unknown qid/i.test(html), false);
-  const panels = html.split('<div class="tutor-miss">').slice(1);
+  const panels = html.split(/<div class="tutor-miss"[^>]*>/).slice(1);
   assert.equal(panels.length, 7);
   ["ir-001", "ir-002", "ir-003"].forEach(function (qid, n) {
     const panel = panels[n];
@@ -960,4 +960,43 @@ test("miss review shows the bank question above the tabs", () => {
   assert.equal(/<script/i.test(bad), false);
   assert.match(bad, />Stem</);
   assert.match(bad, /✗ YOUR ANSWER/);
+  assert.match(html, /data-qid="ir-001"/);
+  assert.match(html, /data-qid="xss-001"/);
+  assert.match(html, /data-qid="missing-999"/);
+});
+
+test("breakdown patch subtracts gone qids before adding new ones", () => {
+  const sandbox = { URL: URL, console: console };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(root, "js/tutor-review.js"), "utf8"), sandbox, { filename: "tutor-review.js" });
+  const review = sandbox.NetaTutorReview;
+  const grown = review.planBreakdownPatch(["ir-001"], [
+    { qid: "ir-001" },
+    { qid: "ir-002" },
+    { qid: "ir-003" },
+    { qid: "ir-004" },
+    { qid: "ir-005" }
+  ]);
+  assert.equal(JSON.stringify(grown.remove), "[]");
+  assert.equal(grown.add.map(function (row) { return row.key; }).join(","), "ir-002,ir-003,ir-004,ir-005");
+  assert.equal(grown.add.map(function (row) { return row.beforeKey; }).join("|"), "|||");
+  const mid = review.planBreakdownPatch(["ir-001", "ir-005"], [
+    { qid: "ir-001" },
+    { qid: "ir-002" },
+    { qid: "ir-005" }
+  ]);
+  assert.equal(JSON.stringify(mid.remove), "[]");
+  assert.equal(JSON.stringify(mid.add), JSON.stringify([{ key: "ir-002", index: 1, beforeKey: "ir-005" }]));
+  const drop = review.planBreakdownPatch(["ir-001", "ir-009", "ir-001"], [
+    { qid: "ir-001" },
+    { qid: "ir-002" }
+  ]);
+  assert.equal(drop.remove.join(","), "ir-009");
+  assert.equal(drop.add.length, 1);
+  assert.equal(drop.add[0].key, "ir-002");
+  assert.equal(drop.add[0].beforeKey, "");
+  const quiet = review.planBreakdownPatch(["ir-001", "ir-002"], [{ qid: "ir-001" }, { qid: "ir-002" }]);
+  assert.equal(JSON.stringify(quiet.remove), "[]");
+  assert.equal(JSON.stringify(quiet.add), "[]");
 });
