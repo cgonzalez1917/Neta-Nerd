@@ -18,6 +18,8 @@ $$
 
 where \( \theta_1 \) is the present angle and \( \theta_2 \) is the target angle. Real power \( P \) does not change.
 
+Why inductive loads lag, what reactive power physically is, and why capacitors cancel it: [concepts: what & why](#/study/concepts-level-2.md/lag-lead).
+
 Source: NETA Electrical Formulae Sheet (updated June 29, 2017).
 
 ## Example 1 — Find \( Q \) from \( P \) and power factor {#find-q}

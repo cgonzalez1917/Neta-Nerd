@@ -69,6 +69,8 @@ Worked: 480 V, 100 A, unity PF. \(P = 1.732 \times 480 \times 100 = 83.1\ \mathr
 
 See the [power triangle](#/study/power-triangle.md) page for worked examples with drawings: find \( Q \), find PF, three-phase, PF correction, and a leading load.
 
+For what real, reactive, and apparent power mean, and why low PF costs you current, see [concepts: what & why](#/study/concepts-level-2.md/reactive-power).
+
 ## Also on the official sheet {#official-rest}
 
 *Level: II*
@@ -106,6 +108,8 @@ At 60 Hz, \(X_{L} = 2 \times \pi \times 60 \times 0.010 \approx 3.77\ \Omega\). 
 ELI: current lags voltage in an inductor. ICE: current leads voltage in a capacitor. The sheet will build Z for you; it will not tell you which way the phasor points.
 
 Net reactance on the sheet is \(X_{L} - X_{C}\), not the sum. \(R = 3\ \Omega\), \(X_{L} = 10\ \Omega\), \(X_{C} = 4\ \Omega\) gives \(Z = \sqrt{3^{2} + 6^{2}} = \sqrt{45} \approx 6.71\ \Omega\), not 17 Ω.
+
+Why a coil pushes back harder at higher frequency, and why current lags in a coil and leads in a capacitor: [concepts: inductive reactance](#/study/concepts-level-2.md/inductive-reactance) and [lagging vs leading](#/study/concepts-level-2.md/lag-lead).
 
 ## Circuit laws the sheet assumes {#kvl}
 

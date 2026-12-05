@@ -60,6 +60,30 @@
       ]
     },
     {
+      "file": "concepts-level-2.md",
+      "title": "Concepts: what & why \u2014 Level II",
+      "level": "II",
+      "levels": [
+        "II"
+      ]
+    },
+    {
+      "file": "concepts-level-3.md",
+      "title": "Concepts: what & why \u2014 Level III",
+      "level": "III",
+      "levels": [
+        "III"
+      ]
+    },
+    {
+      "file": "concepts-level-4.md",
+      "title": "Concepts: what & why \u2014 Level IV",
+      "level": "IV",
+      "levels": [
+        "IV"
+      ]
+    },
+    {
       "file": "formulas-level-2.md",
       "title": "Level II formula study guide",
       "level": "II",
