@@ -229,6 +229,21 @@ h2 { font-size: 1.25rem; margin: 0 0 8px; }
   margin: 0; border-left: 3px solid var(--amber); padding-left: 12px; color: var(--text-dim);
 }
 
+/* Study-page figures: scale to the column, keep a white drawing card on the dark theme. */
+.study figure.study-fig {
+  margin: 1em 0;
+  max-width: 100%;
+}
+.study figure.study-fig img,
+.study img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
 .site-footer {
   border-top: 1px solid var(--line); background: var(--bg-deep); padding: 22px 0 40px;
 }
