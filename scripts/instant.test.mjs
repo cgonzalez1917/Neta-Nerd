@@ -8,10 +8,12 @@ import {
   INSTANT_RATE_LIMIT,
   INSTANT_RATE_WINDOW_S,
   buildInstantMessages,
+  deltaOf,
   instantProvider,
   resetInstantForTests,
   sseParser,
-  takeInstantSlot
+  takeInstantSlot,
+  thinkFilter
 } from "../functions/api/tutor/_instant.js";
 import { INSTANT_SYSTEM_PROMPT } from "../functions/api/tutor/_instant-prompt.js";
 
@@ -107,7 +109,7 @@ test("provider selection prefers the Workers AI binding, then a complete OpenAI-
   assert.equal(instantProvider({ LLM_API_KEY: "k", LLM_BASE_URL: "ftp://llm.test", LLM_MODEL: "m" }), null);
   assert.equal(instantProvider({ AI: {} }), null);
   assert.equal(instantProvider({}), null);
-  assert.equal(INSTANT_MODEL, "@cf/google/gemma-4-26b-a4b-it");
+  assert.equal(INSTANT_MODEL, "@cf/meta/llama-3.3-70b-instruct-fp8-fast");
 });
 
 test("no provider returns a quiet not-connected reply and does not spend a rate-limit slot", async () => {
@@ -268,4 +270,63 @@ test("the system prompt keeps the content rules", () => {
   assert.match(INSTANT_SYSTEM_PROMPT, /\$\$ \.\.\. \$\$/);
   assert.match(INSTANT_SYSTEM_PROMPT, /Never use a single dollar sign/);
   assert.match(INSTANT_SYSTEM_PROMPT, /120 to 250 words/);
+});
+
+test("Llama 3.3 stream shape: delta.content wins over the lossy top-level response field", async () => {
+  const lossy = [
+    'data: {"object":"chat.completion.chunk","choices":[{"index":0,"delta":{"role":"assistant","content":""}}],"response":""}\n\n',
+    'data: {"choices":[{"index":0,"delta":{"content":"Use \\\\(R = 0.20\\\\) "}}],"usage":{"completion_tokens":3},"response":"Use \\\\(R = \\\\) "}\n\n',
+    'data: {"choices":[{"index":0,"delta":{"content":"then \\u00d7 1000/500."}}],"response":"then 1000."}\n\n',
+    'data: {"response":"","usage":{"completion_tokens":9}}\n\n',
+    "data: [DONE]\n\n"
+  ];
+  const res = await call({ AI: mockAi(lossy) });
+  const list = await events(res);
+  assert.equal(joined(list), "Use \\(R = 0.20\\) then \u00d7 1000/500.");
+  assert.deepEqual(list[list.length - 1], { done: true });
+  assert.equal(deltaOf({ response: "legacy only" }), "legacy only");
+  assert.equal(deltaOf({ choices: [{ message: { content: "full", reasoning: "secret" } }], response: "x" }), "full");
+});
+
+test("a reasoning-only stream never shows reasoning and ends as an empty instant answer", async () => {
+  const thinkingOnly = [
+    'data: {"choices":[{"delta":{"role":"assistant","content":null,"reasoning":"The user asks about IR... 5 MOhm?"}}]}\n\n',
+    'data: {"choices":[{"delta":{"content":null,"reasoning_content":"still thinking"}}]}\n\n',
+    'data: {"choices":[{"delta":{"reasoning":"more"}}],"response":"leaky legacy text"}\n\n',
+    "data: [DONE]\n\n"
+  ];
+  const res = await call({ AI: mockAi(thinkingOnly) });
+  assert.equal(res.status, 200);
+  const text = await res.text();
+  assert.doesNotMatch(text, /MOhm|still thinking|more|leaky/);
+  assert.deepEqual(text.split("\n").filter(Boolean).map(function (l) { return JSON.parse(l.slice(6)); }), [{ error: "empty" }]);
+
+  const closedWithoutDone = await call({ AI: mockAi(thinkingOnly.slice(0, 2)) });
+  assert.deepEqual(await events(closedWithoutDone), [{ error: "empty" }]);
+});
+
+test("a reasoning model that returns content:null in a plain reply fails quietly with 502", async () => {
+  const ai = { async run() { return { choices: [{ message: { content: null, reasoning: "all the text is here" } }] }; } };
+  const res = await call({ AI: ai });
+  assert.equal(res.status, 502);
+  assert.deepEqual(await res.json(), { error: "instant_failed" });
+  const text = { async run() { return { choices: [{ message: { content: "Plain reply." } }] }; } };
+  assert.equal(joined(await events(await call({ AI: text }))), "Plain reply.");
+});
+
+test("inline <think> blocks are dropped, even when the tags are split across chunks", async () => {
+  const parts = [
+    'data: {"choices":[{"delta":{"content":"<thi"}}]}\n\n',
+    'data: {"choices":[{"delta":{"content":"nk>secret plan</th"}}]}\n\n',
+    'data: {"choices":[{"delta":{"content":"ink>Real answer "}}]}\n\n',
+    'data: {"choices":[{"delta":{"content":"1 < 2."}}]}\n\n',
+    "data: [DONE]\n\n"
+  ];
+  const list = await events(await call({ AI: mockAi(parts) }));
+  assert.equal(joined(list), "Real answer 1 < 2.");
+  assert.deepEqual(list[list.length - 1], { done: true });
+  const filter = thinkFilter();
+  assert.equal(filter.feed("a <") + filter.feed("b") + filter.flush(), "a <b");
+  const open = thinkFilter();
+  assert.equal(open.feed("ok <think>never closed") + open.flush(), "ok ");
 });

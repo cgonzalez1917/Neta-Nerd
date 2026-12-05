@@ -43,7 +43,7 @@ When it is turned on, every Tutor question gets a short streamed answer within a
 
 The endpoint checks the same session as `/ask` and uses the same R2 excerpts and progress. It picks the first provider that is set up:
 
-1. **Workers AI (recommended).** In the Pages project, go to Settings → Bindings → Add → Workers AI, and set the variable name to `AI`. Add it to Production (and to Preview if you want it there), then redeploy. The model is `@cf/google/gemma-4-26b-a4b-it`, set by `INSTANT_MODEL` in `functions/api/tutor/_instant.js`. Usage bills to the Cloudflare account that owns the Pages project.
+1. **Workers AI (recommended).** In the Pages project, go to Settings → Bindings → Add → Workers AI, and set the variable name to `AI`. Add it to Production (and to Preview if you want it there), then redeploy. The model is `@cf/meta/llama-3.3-70b-instruct-fp8-fast` (a fast non-reasoning model, about $0.29 / $2.25 per million input / output tokens), set by `INSTANT_MODEL` in `functions/api/tutor/_instant.js`. Do not switch to a reasoning model such as Gemma 4: it spends 7 to 12 seconds thinking and can return no answer text. The endpoint reads only the answer text and drops any reasoning field or `<think>` block. Usage bills to the Cloudflare account that owns the Pages project.
 2. **OpenAI-compatible API.** Add the encrypted secret `LLM_API_KEY` and the variables `LLM_BASE_URL` (for example `https://api.example.com/v1`) and `LLM_MODEL`. This path is used only when there is no `AI` binding.
 3. **Neither.** The endpoint replies `200 { "connected": false, "error": "instant_not_configured" }`. The page skips the instant call for the rest of that visit and shows only the bot answer, as before.
 

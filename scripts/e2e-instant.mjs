@@ -51,7 +51,7 @@ function memoryKv() {
   };
 }
 
-const mode = { ai: true, deeper: "answer", deeperDelayMs: 2500 };
+const mode = { ai: true, aiShape: "answer", deeper: "answer", deeperDelayMs: 2500 };
 const webhookBodies = [];
 const aiCalls = [];
 let port = 0;
@@ -61,6 +61,19 @@ const ai = {
     aiCalls.push({ model: model, input: input });
     const enc = new TextEncoder();
     let i = 0;
+    if (mode.aiShape === "reasoning-only") {
+      return new ReadableStream({
+        async pull(controller) {
+          await new Promise(function (r) { setTimeout(r, 180); });
+          if (i++ < 3) {
+            controller.enqueue(enc.encode("data: " + JSON.stringify({ choices: [{ delta: { content: null, reasoning: "HIDDEN THINKING " + i } }] }) + "\n\n"));
+            return;
+          }
+          controller.enqueue(enc.encode("data: [DONE]\n\n"));
+          controller.close();
+        }
+      });
+    }
     return new ReadableStream({
       async pull(controller) {
         await new Promise(function (r) { setTimeout(r, 180); });
@@ -255,7 +268,7 @@ if (final.wait !== 0) fail("pending line still shown after the deeper answer");
 if (final.katex < 2) fail("math lost after repaint");
 await page.screenshot({ path: path.join(outDir, "instant-deeper.png") });
 
-if (aiCalls.length !== 1 || aiCalls[0].model !== "@cf/google/gemma-4-26b-a4b-it") fail("AI calls " + JSON.stringify(aiCalls.map(function (c) { return c.model; })));
+if (aiCalls.length !== 1 || aiCalls[0].model !== "@cf/meta/llama-3.3-70b-instruct-fp8-fast") fail("AI calls " + JSON.stringify(aiCalls.map(function (c) { return c.model; })));
 if (webhookBodies.length !== 1 || webhookBodies[0].type !== "neta_tutor_question") fail("webhook not fired once in parallel");
 else ok("bot webhook fired in parallel, unchanged type " + webhookBodies[0].type);
 
@@ -321,6 +334,26 @@ if (/is-instant|is-deeper/.test(offState.cls) || offState.text.indexOf("Use the 
   fail("not-connected fallback " + JSON.stringify(offState));
 } else ok("no AI binding: bot answer only, status " + offState.status);
 await page.screenshot({ path: path.join(outDir, "instant-off.png") });
+
+/* 4b. A reasoning-only model: the page never shows the reasoning and falls back to the bot answer. */
+mode.ai = true;
+mode.aiShape = "reasoning-only";
+mode.deeperDelayMs = 800;
+{
+  const botsBefore = await page.locator(".tutor-msg.is-bot").count();
+  await askIt("What is dielectric absorption ratio?");
+  await page.waitForFunction(function (n) { return document.querySelectorAll(".tutor-msg.is-bot").length > n; }, botsBefore, { timeout: 10000 });
+  await page.waitForTimeout(600);
+  const thinkState = await page.evaluate(function () {
+    var bots = document.querySelectorAll(".tutor-msg.is-bot");
+    var last = bots[bots.length - 1];
+    return { cls: last.className, text: last.textContent, page: document.body.textContent.indexOf("HIDDEN THINKING") >= 0, status: document.querySelector('[data-tutor="status"]').textContent };
+  });
+  if (thinkState.page) fail("reasoning text reached the page");
+  else if (/is-instant/.test(thinkState.cls) || thinkState.text.indexOf("Use the ATS table") < 0 || thinkState.status !== "Answer ready.") fail("reasoning-only fallback " + JSON.stringify(thinkState));
+  else ok("reasoning-only stream: nothing shown, bot answer appears, status " + thinkState.status);
+}
+mode.aiShape = "answer";
 
 /* 5. Review my misses with the instant answer on: the composer stays busy until the bot's review lands. */
 mode.ai = true;

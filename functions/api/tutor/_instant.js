@@ -15,9 +15,12 @@ import { emptyProgress, mergeProgress, progressBinding, progressKey, readProgres
 import { json, jobsConfigured, readJob, requireUser, sanitizeHistory, sanitizeQuestion, searchLibrary, writeJob } from "./_lib.js";
 import { INSTANT_SYSTEM_PROMPT } from "./_instant-prompt.js";
 
-/* Google Gemma 4 26B A4B instruct on Workers AI: Cloudflare-recommended current open model,
-   OpenAI-style chat + SSE streaming, 256K context, zero data retention, $0.10 / $0.30 per M tokens. */
-export const INSTANT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
+/* Meta Llama 3.3 70B instruct (fp8, speculative decoding) on Workers AI. It is NOT a reasoning model:
+   answers arrive in choices[0].delta.content with no hidden thinking phase, 2-4 s end to end for a
+   ~120 word answer on Cristian's account (Dec 2026 test). Gemma 4 26B was rejected: it spends 7-12 s
+   thinking and returned content:null with the text in message.reasoning. Pricing on the model page:
+   $0.293 per M input tokens, $2.253 per M output tokens. 24K context, plenty for this prompt. */
+export const INSTANT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 export const INSTANT_MAX_TOKENS = 700;
 export const INSTANT_TEMPERATURE = 0.2;
 export const INSTANT_RATE_LIMIT = 20;
@@ -140,16 +143,67 @@ export function buildInstantMessages(input) {
   return [{ role: "system", content: INSTANT_SYSTEM_PROMPT }].concat(history, [{ role: "user", content: parts.join("\n\n") }]);
 }
 
+/* Text of one upstream chunk or reply. Only visible answer text is read: never `reasoning`,
+   `reasoning_content` or other thinking fields. OpenAI-shaped `choices` win over the legacy top-level
+   `response` field, because on Workers AI streams `response` can drop or garble tokens (seen on
+   Llama 3.3: "\\(R_{per ft}\\)" and a missing "0.20" while delta.content was correct). */
 export function deltaOf(chunk) {
   if (!chunk || typeof chunk !== "object") return "";
-  if (typeof chunk.response === "string") return chunk.response;
-  const choice = Array.isArray(chunk.choices) ? chunk.choices[0] : null;
-  if (choice && typeof choice === "object") {
-    if (choice.delta && typeof choice.delta.content === "string") return choice.delta.content;
-    if (typeof choice.text === "string") return choice.text;
-    if (choice.message && typeof choice.message.content === "string") return choice.message.content;
+  if (Array.isArray(chunk.choices) && chunk.choices.length) {
+    const choice = chunk.choices[0];
+    if (choice && typeof choice === "object") {
+      if (choice.delta && typeof choice.delta.content === "string") return choice.delta.content;
+      if (choice.message && typeof choice.message.content === "string") return choice.message.content;
+      if (typeof choice.text === "string") return choice.text;
+    }
+    return "";
   }
+  if (typeof chunk.response === "string") return chunk.response;
   return "";
+}
+
+/* Drops inline <think>...</think> blocks, including tags split across chunks, so a model that
+   streams its thinking as plain content still shows nothing but the answer. */
+export function thinkFilter() {
+  let inside = false;
+  let carry = "";
+  function partialTagAt(text, tag) {
+    const max = Math.min(tag.length - 1, text.length);
+    for (let n = max; n > 0; n--) {
+      if (tag.startsWith(text.slice(text.length - n))) return text.length - n;
+    }
+    return -1;
+  }
+  return {
+    feed(chunk) {
+      let text = carry + chunk;
+      carry = "";
+      let out = "";
+      for (;;) {
+        const tag = inside ? "</think>" : "<think>";
+        const at = text.indexOf(tag);
+        if (at >= 0) {
+          if (!inside) out += text.slice(0, at);
+          text = text.slice(at + tag.length);
+          inside = !inside;
+          continue;
+        }
+        const part = partialTagAt(text, tag);
+        if (part >= 0) {
+          if (!inside) out += text.slice(0, part);
+          carry = text.slice(part);
+        } else if (!inside) {
+          out += text;
+        }
+        return out;
+      }
+    },
+    flush() {
+      const rest = inside ? "" : carry;
+      carry = "";
+      return rest;
+    }
+  };
 }
 
 /* Incremental parser for upstream SSE. push(text) returns [{ delta } | { done: true }]. */
@@ -196,8 +250,8 @@ async function openUpstream(env, provider, messages) {
       temperature: INSTANT_TEMPERATURE
     });
     if (result && typeof result.getReader === "function") return { stream: result };
-    const text = deltaOf(result);
-    if (text) return { text: text };
+    const text = thinkFilter().feed(deltaOf(result));
+    if (text.trim()) return { text: text };
     throw new Error("empty");
   }
   const res = await fetch(provider.url, {
@@ -243,17 +297,24 @@ export function clientStream(upstream) {
   const reader = upstream.stream.getReader();
   const decoder = new TextDecoder();
   const parser = sseParser();
+  const thinking = thinkFilter();
   let sent = 0;
   let finished = false;
   function emit(controller, events) {
     for (let i = 0; i < events.length && !finished; i++) {
       const ev = events[i];
       if (ev.done) {
+        const tail = thinking.flush();
+        if (tail && sent + tail.length <= INSTANT_ANSWER_MAX) {
+          sent += tail.length;
+          controller.enqueue(enc.encode(sseLine({ delta: tail })));
+        }
         finished = true;
-        controller.enqueue(enc.encode(sseLine({ done: true })));
+        /* A stream that carried only thinking ends as "empty", so the page skips the instant answer. */
+        controller.enqueue(enc.encode(sseLine(sent ? { done: true } : { error: "empty" })));
         return;
       }
-      let delta = ev.delta;
+      let delta = thinking.feed(ev.delta);
       if (sent + delta.length > INSTANT_ANSWER_MAX) delta = delta.slice(0, INSTANT_ANSWER_MAX - sent);
       if (delta) {
         sent += delta.length;
@@ -273,6 +334,8 @@ export function clientStream(upstream) {
           const step = await reader.read();
           if (step.done) {
             emit(controller, parser.flush());
+            const tail = thinking.flush();
+            if (tail && !finished) emit(controller, [{ delta: tail }]);
             if (!finished) {
               finished = true;
               controller.enqueue(enc.encode(sseLine(sent ? { done: true } : { error: "empty" })));
