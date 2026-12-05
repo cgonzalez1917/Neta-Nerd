@@ -42,6 +42,8 @@ What actually happens on exam day, and how to keep the on-screen calculator from
 
 NETA's exam-preparation page shows the on-screen calculator as a TI-30XS MultiView and tells you to use the `mode` key and arrows. The setting marked there is **CLASSIC**, not MathPrint.
 
+The calculator on this site mirrors that one: a TI-30XS MultiView opened in **CLASSIC** and **DEG**. One-line entry, degree mode, from the Calculator button on drills, on the study pages, and on the practice exam. Closing it clears the entry, the history, and Ans, and puts the mode back to CLASSIC and DEG. It is practice for that screen, not the Pearson software.
+
 - CLASSIC is only the display style: one-line entry, like a basic scientific calculator. The angle unit is a separate line in the same menu. Set **DEG** too.
 - Prove degree mode in two seconds: \(\sin(30)\) must read 0.5. In radian mode it reads about −0.988. \(\cos(0)\) reads 1 in both modes, so it proves nothing.
 - Enter prefixes as powers of ten. 40 mH is \(40 \times 10^{-3}\) (or 0.040). 25 µF is \(25 \times 10^{-6}\). Most reactance misses on this exam are a dropped prefix, not bad algebra.
