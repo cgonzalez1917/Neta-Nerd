@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="484.459931pt" height="327.529536pt" viewBox="0 0 484.459931 327.529536" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T09:17:15.563929</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 327.529536
+L 484.459931 327.529536
+L 484.459931 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 58.151111 229.678681
+Q 189.418862 229.678681 316.214477 229.678681
+" clip-path="url(#p747d5b83e7)" style="fill: none; stroke: #1f77b4; stroke-width: 4; stroke-linecap: round"/>
+    <path d="M 307.414477 225.278681
+L 316.214477 229.678681
+L 307.414477 234.078681
+z
+" clip-path="url(#p747d5b83e7)" style="fill: #1f77b4; stroke: #1f77b4; stroke-width: 4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 320.686613 229.678681
+Q 320.686613 174.983785 320.686613 124.761025
+" clip-path="url(#p747d5b83e7)" style="fill: none; stroke: #d62728; stroke-width: 4; stroke-linecap: round"/>
+    <path d="M 316.286613 133.561025
+L 320.686613 124.761025
+L 325.086613 133.561025
+z
+" clip-path="url(#p747d5b83e7)" style="fill: #d62728; stroke: #d62728; stroke-width: 4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 58.151111 229.678681
+Q 189.418862 174.983785 316.558488 122.008941
+" clip-path="url(#p747d5b83e7)" style="fill: none; stroke: #2ca02c; stroke-width: 4; stroke-linecap: round"/>
+    <path d="M 306.743103 121.332018
+L 316.558488 122.008941
+L 310.127719 129.455095
+z
+" clip-path="url(#p747d5b83e7)" style="fill: #2ca02c; stroke: #2ca02c; stroke-width: 4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 307.888008 229.678681
+L 307.888008 216.880076
+L 320.686613 216.880076
+" clip-path="url(#p747d5b83e7)" style="fill: none; stroke: #111111; stroke-width: 1.2"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 109.345534 229.678681
+C 109.345534 226.307432 109.012529 222.944411 108.351373 219.638629
+C 107.690217 216.332847 106.704136 213.100441 105.407502 209.988519
+" clip-path="url(#p747d5b83e7)" style="fill: none; stroke: #111111; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #111111" x="126.410342" y="220.897847" transform="rotate(-0 126.410342 220.897847)">θ = 22.62°</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f77b4" x="189.418862" y="263.069571" transform="rotate(-0 189.418862 263.069571)">P = 120 kW  (real power)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; fill: #d62728" transform="translate(340.595556 170.219137)">Q = 50 kvar</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; fill: #d62728" transform="translate(340.595556 187.022965)">(reactive power)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; fill: #2ca02c" transform="translate(129.202237 154.85804) rotate(-22.619865)">S = 130 kVA</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; fill: #2ca02c" transform="translate(115.841029 178.628172) rotate(-22.619865)">(apparent power)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #111111" x="58.151111" y="37.360694" transform="rotate(-0 58.151111 37.360694)">Power triangle (inductive / lagging load)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #555555" x="58.151111" y="72.4552" transform="rotate(-0 58.151111 72.4552)">Given: P = 120 kW, Q = 50 kvar lagging    Find: S and PF</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p747d5b83e7">
+   <rect x="12.96" y="12.96" width="457.56" height="301.609536"/>
+  </clipPath>
+ </defs>
+</svg>

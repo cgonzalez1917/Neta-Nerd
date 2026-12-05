@@ -108,3 +108,23 @@ test("slash lists and device-number pairs stay text, not fractions", () => {
     }
   }
 });
+
+test("study markdown renders a safe relative image as a figure", () => {
+  const html = NetaMd.render("![Power triangle](knowledge/img/power-triangle/ex1-find-q.svg)");
+  assert.match(html, /<figure class="study-fig"><img src="knowledge\/img\/power-triangle\/ex1-find-q\.svg" alt="Power triangle"><\/figure>/);
+  assert.ok(!html.includes("<p>"));
+});
+
+test("study markdown rejects unsafe image sources", () => {
+  const cases = [
+    "![x](javascript:alert(1))",
+    "![x](https://evil.example/a.svg)",
+    "![x](knowledge/img/../../secret.svg)",
+    "![x](data:image/svg+xml;base64,PHN2Zz4=)",
+    "![x](/etc/passwd)"
+  ];
+  for (const src of cases) {
+    const html = NetaMd.render(src);
+    assert.ok(!html.includes("<img"), src + " -> " + html);
+  }
+});

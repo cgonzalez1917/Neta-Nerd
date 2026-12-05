@@ -21,12 +21,27 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
   }
+  /* Relative study/site images only. No protocols, query strings, or parent paths. */
+  function isSafeStudyImage(src) {
+    return typeof src === "string" && /^(?:knowledge|img)\/[a-zA-Z0-9][a-zA-Z0-9/_-]*\.(?:svg|png|webp|jpe?g)$/.test(src);
+  }
+  function imageTag(alt, src) {
+    if (!isSafeStudyImage(src)) return "";
+    return '<img src="' + src + '" alt="' + esc(alt) + '">';
+  }
+  function figureTag(alt, src) {
+    var img = imageTag(alt, src);
+    return img ? '<figure class="study-fig">' + img + "</figure>" : "";
+  }
   function inline(s) {
     var held = stashMath(s);
     var html = esc(held.text)
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/(^|[\s(])\*([^*]+)\*/g, "$1<em>$2</em>")
+      .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, function (m, alt, src) {
+        return isSafeStudyImage(src) ? '<img src="' + src + '" alt="' + alt + '">' : m;
+      })
       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
       .replace(/\[([^\]]+)\]\(#\/([^)]+)\)/g, '<a href="#/$2">$1</a>');
     return restoreMath(html, held.math, esc);
@@ -144,6 +159,12 @@
         continue;
       }
       if (line.trim() === "") { i++; continue; }
+      var im = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(line.trim());
+      if (im && isSafeStudyImage(im[2])) {
+        out.push(figureTag(im[1], im[2]));
+        i++;
+        continue;
+      }
       var para = [line];
       i++;
       while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|```|\s*[-*]\s|\s*\d+\.\s|\s*>|\s*---)/.test(lines[i]) && !isTableStart(lines, i)) {

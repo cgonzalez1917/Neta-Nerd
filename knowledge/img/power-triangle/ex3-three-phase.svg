@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="459.382871pt" height="386.28pt" viewBox="0 0 459.382871 386.28" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T09:17:15.652173</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 386.28
+L 459.382871 386.28
+L 459.382871 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 54.692206 291.95419
+Q 174.612339 291.95419 290.060337 291.95419
+" clip-path="url(#p838a57eaf0)" style="fill: none; stroke: #1f77b4; stroke-width: 4; stroke-linecap: round"/>
+    <path d="M 281.260337 287.55419
+L 290.060337 291.95419
+L 281.260337 296.35419
+z
+" clip-path="url(#p838a57eaf0)" style="fill: #1f77b4; stroke: #1f77b4; stroke-width: 4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 294.532473 291.95419
+Q 294.532473 202.01409 294.532473 116.546126
+" clip-path="url(#p838a57eaf0)" style="fill: none; stroke: #d62728; stroke-width: 4; stroke-linecap: round"/>
+    <path d="M 290.132473 125.346126
+L 294.532473 116.546126
+L 298.932473 125.346126
+z
+" clip-path="url(#p838a57eaf0)" style="fill: #d62728; stroke: #d62728; stroke-width: 4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 54.692206 291.95419
+Q 174.612339 202.01409 290.954764 114.757272
+" clip-path="url(#p838a57eaf0)" style="fill: none; stroke: #2ca02c; stroke-width: 4; stroke-linecap: round"/>
+    <path d="M 281.274764 116.517272
+L 290.954764 114.757272
+L 286.554764 123.557272
+z
+" clip-path="url(#p838a57eaf0)" style="fill: #2ca02c; stroke: #2ca02c; stroke-width: 4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 281.041458 291.95419
+L 281.041458 278.463175
+L 294.532473 278.463175
+" clip-path="url(#p838a57eaf0)" style="fill: none; stroke: #111111; stroke-width: 1.2"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 108.656266 291.95419
+C 108.656266 286.15408 107.721164 280.391722 105.887009 274.889256
+C 104.052853 269.386789 101.34352 264.215841 97.863454 259.575754
+" clip-path="url(#p838a57eaf0)" style="fill: none; stroke: #111111; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #111111" x="126.644286" y="272.453816" transform="rotate(-0 126.644286 272.453816)">θ = 36.87°</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #1f77b4" x="174.612339" y="326.576029" transform="rotate(-0 174.612339 326.576029)">P = 80.0 kW  (real power)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; fill: #d62728" transform="translate(315.518496 197.249441)">Q = 60.0 kvar</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; fill: #d62728" transform="translate(315.518496 214.05327)">(reactive power)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; fill: #2ca02c" transform="translate(105.86963 202.645945) rotate(-36.869898)">S = 100.0 kVA</text>
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; fill: #2ca02c" transform="translate(104.794145 224.455977) rotate(-36.869898)">(apparent power)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #111111" x="54.692206" y="35.198879" transform="rotate(-0 54.692206 35.198879)">Power triangle (three-phase, lagging)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #555555" x="54.692206" y="67.699206" transform="rotate(-0 54.692206 67.699206)">Given: 480 V, 3φ, 120.3 A, PF = 0.80 lagging    Find: S, P, and Q</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p838a57eaf0">
+   <rect x="12.96" y="12.96" width="422.538589" height="360.36"/>
+  </clipPath>
+ </defs>
+</svg>

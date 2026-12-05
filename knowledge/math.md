@@ -67,6 +67,8 @@ Worked, two loads on one feeder: 100 kW at 0.80 lagging, and 60 kVA at 0.50 lagg
 
 Worked: 480 V, 100 A, unity PF. \(P = 1.732 \times 480 \times 100 = 83.1\ \mathrm{kW}\). Drop the \(\sqrt{3}\) and you report the single-phase product, 48 kW.
 
+See the [power triangle](#/study/power-triangle.md) page for worked examples with drawings: find \( Q \), find PF, three-phase, PF correction, and a leading load.
+
 ## Also on the official sheet {#official-rest}
 
 *Level: II*
