@@ -113,7 +113,7 @@ People sometimes say "inductive resistance." The correct term is **inductive rea
 
 **Why it happens.** AC is always changing, so a coil is always pushing back. The faster the change (higher frequency), the harder it pushes back. That is why \( X_L \) grows with frequency. At DC (no change) an ideal coil has no reactance and looks like a plain wire.
 
-**Why it matters in the field.** Motors, transformers, reactors, and long cable runs are inductive. Inductance limits fault current, delays the rise of current, and is the reason most plant loads run at a lagging power factor.
+**Why it matters in the field.** Motors, transformers, reactors, and overhead lines are inductive. Inductance limits fault current, delays the rise of current, and is the reason most plant loads run at a lagging power factor. Long cables have inductance too, but they also have shunt capacitance; a lightly loaded cable can look capacitive (see [lagging vs leading](#/study/concepts-level-2.md/lag-lead)).
 
 **Analogy.** A heavy flywheel: hard to speed up, hard to slow down. It resists *changes* in motion, not motion itself. A coil resists changes in current.
 
@@ -151,7 +151,7 @@ People sometimes say "inductive resistance." The correct term is **inductive rea
 
 **Why it matters in the field.** Transformer percent impedance sets how much fault current can flow. A relay's distance element measures impedance. Ohm's law for AC uses Z, not R.
 
-**Math.** \( Z = \sqrt{R^{2} + (X_L - X_C)^{2}} \) and \( I = V/Z \). See [single-loop RLC](#/study/math.md/rlc).
+**Math.** For a series circuit, \( Z = \sqrt{R^{2} + (X_L - X_C)^{2}} \) and \( I = V/Z \). See [single-loop RLC](#/study/math.md/rlc).
 
 **Common mix-up.** Adding R + X as plain numbers. A 3 Ω resistor in series with 4 Ω of reactance is 5 Ω, not 7 Ω.
 
@@ -198,7 +198,7 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 **Math.** \( f_r = \dfrac{1}{2\pi\sqrt{LC}} \). See [AC circuit behavior](#/study/math.md/ac-behavior).
 
-**Common mix-up.** At resonance the reactances cancel each other in the *total*, but each one is still there. The coil and capacitor still carry current and can each have a big voltage across them.
+**Common mix-up.** At resonance the reactances cancel each other in the *total*, but each one is still there. In a *series* circuit the coil and capacitor can each have a voltage much higher than the source. In a *parallel* circuit the voltage stays about the source voltage, but a large current can circulate between the coil and the capacitor.
 
 **In the bank.** 5 theory questions use this (Level II: 5), mostly in *Meters and math*. Pick those topics in [Drills](#/drills).
 
@@ -212,7 +212,7 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 **Why it matters in the field.** kW is what the load really uses and what the kWh meter bills. It does not change when you add PF correction capacitors.
 
-**Math.** \( P = V I \cos\theta \). See [power](#/study/math.md/power).
+**Math.** For a single-phase circuit, or for one phase of a wye using phase voltage and phase current, \( P = V I \cos\theta \). For a three-phase circuit with line quantities, \( P = \sqrt{3}\,V_{\text{LL}}\,I_{L}\cos\theta \). See [power](#/study/math.md/power) and [line vs phase](#/study/concepts-level-2.md/line-vs-phase).
 
 **Common mix-up.** Volts times amps is *not* watts on an AC circuit unless the PF is 1. Volts × amps is apparent power (VA).
 
@@ -232,7 +232,7 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 **Convention.** Inductive loads are said to *absorb* vars. Capacitors are said to *supply* vars. That is just a sign convention for lagging vs leading Q.
 
-**Math.** \( Q = V I \sin\theta \). See [power triangle](#/study/power-triangle.md).
+**Math.** For single-phase (or per phase), \( Q = V I \sin\theta \). For three-phase with line quantities, \( Q = \sqrt{3}\,V_{\text{LL}}\,I_{L}\sin\theta \). See [power triangle](#/study/power-triangle.md).
 
 **Common mix-up.** Reactive power is not "lost" power. It costs you current (and so heat and capacity), but the reactive energy itself comes back every cycle.
 
@@ -246,7 +246,7 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 **Why it matters in the field.** Equipment heats up from current, regardless of whether that current does work. So transformers, generators, and UPS units are rated in kVA, not kW. A transformer at full kVA is fully loaded even if most of it is vars.
 
-**Math.** \( S = V I \), and \( S^{2} = P^{2} + Q^{2} \). See the [power triangle](#/study/power-triangle.md).
+**Math.** For single-phase, \( S = V I \). For three-phase with line quantities, \( S = \sqrt{3}\,V_{\text{LL}}\,I_{L} \). In either case \( S^{2} = P^{2} + Q^{2} \). See the [power triangle](#/study/power-triangle.md).
 
 **Common mix-up.** Adding kVA from two loads as plain numbers when their power factors differ. Add the kW together, add the kvar together, then combine. See [power](#/study/math.md/power).
 
@@ -349,7 +349,7 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 **Why it happens.** The core flux is set by voltage divided by frequency. Raise the voltage, or lower the frequency, and the core needs more flux. Iron can only hold so much; near its limit (saturation) the magnetizing current shoots up and the current waveform distorts.
 
-**Why it matters in the field.** An excitation test compares phases: a shorted turn or core problem shows up as an unusual current. Running a 60 Hz transformer on 50 Hz at full voltage raises volts per hertz by 60/50, overexciting the core. Energizing a transformer can also cause a brief, large inrush as the core saturates.
+**Why it matters in the field.** An excitation test compares phases: a shorted turn or core problem shows up as an unusual current. Running a 60 Hz transformer on 50 Hz at full rated voltage raises volts per hertz by a factor of \( 60/50 = 1.2 \), so flux is about 20% high and the core is overexcited. Energizing a transformer can also cause a brief, large inrush as the core saturates.
 
 **Common mix-up.** Excitation current is not load current. It flows at no load and depends on voltage and frequency, not on what is connected to the secondary.
 
