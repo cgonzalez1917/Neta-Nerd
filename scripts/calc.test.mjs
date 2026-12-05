@@ -24,6 +24,8 @@ test("defaults are CLASSIC and DEG", () => {
   const calc = Calc.create();
   assert.equal(calc.classic, true);
   assert.equal(calc.angle, "DEG");
+  assert.equal(calc.notation, "NORM");
+  assert.equal(calc.fix, null);
   assert.equal(calc.ans, null);
 });
 
@@ -169,8 +171,73 @@ test("domain errors for a negative square root", () => {
 test("closing the UI state is a fresh CLASSIC DEG calculator", () => {
   const again = Calc.create();
   assert.equal(again.angle, "DEG");
+  assert.equal(again.notation, "NORM");
+  assert.equal(again.fix, null);
   assert.equal(again.classic, true);
   assert.equal(again.ans, null);
   assert.equal(again.history.length, 0);
   assert.equal(again.text, "");
+});
+
+test("log, ln, 10^x and e^x", () => {
+  const log = run(["log", "1", "0", "0", "0", "enter"]);
+  assert.equal(log.text, "log(1000)");
+  assert.equal(Calc.view(log).result, "3");
+
+  const composed = run(["ln", "2nd", "ln", "1", "enter"]);
+  assert.equal(composed.text, "ln(e^(1))");
+  assert.equal(Calc.view(composed).result, "1");
+
+  const ten = run(["2nd", "log", "2", "enter"]);
+  assert.equal(ten.text, "10^(2)");
+  assert.equal(Calc.view(ten).result, "100");
+
+  const invE = run(["2nd", "ln", "neg", "1", "enter"]);
+  assert.equal(invE.text, "e^((-)1)");
+  assert.equal(Calc.view(invE).result, "0.3678794412");
+
+  const rc = run(["2nd", "ln", "neg", "0", "dot", "0", "0", "5", "div", "lparen", "1", "0", "0", "0", "mul", "1", "0", "ee", "neg", "6", "rparen", "enter"]);
+  assert.equal(rc.text, "e^((-)0.005÷(1000×10E-6))");
+  assert.equal(Calc.view(rc).result, "0.6065306597");
+});
+
+test("log(0) and ln of a negative are DOMAIN", () => {
+  assert.equal(Calc.view(run(["log", "0", "enter"])).error, "DOMAIN");
+  assert.equal(Calc.view(run(["ln", "neg", "1", "enter"])).error, "DOMAIN");
+});
+
+test("GRAD, SCI, ENG, and fixed decimals", () => {
+  const grad = Calc.create();
+  Calc.press(grad, "grad");
+  ["sin", "1", "0", "0", "enter"].forEach(function (key) { Calc.press(grad, key); });
+  assert.equal(grad.angle, "GRAD");
+  assert.equal(Calc.view(grad).result, "1");
+
+  const sci = Calc.create();
+  Calc.press(sci, "sci");
+  ["1", "2", "3", "4", "5", "enter"].forEach(function (key) { Calc.press(sci, key); });
+  assert.equal(Calc.view(sci).result, "1.2345×10^4");
+
+  const eng = Calc.create();
+  Calc.press(eng, "eng");
+  ["1", "2", "3", "4", "5", "enter"].forEach(function (key) { Calc.press(eng, key); });
+  assert.equal(Calc.view(eng).result, "12.345×10^3");
+
+  const fix = Calc.create();
+  Calc.press(fix, "fix2");
+  ["1", "div", "3", "enter"].forEach(function (key) { Calc.press(fix, key); });
+  assert.equal(Calc.view(fix).result, "0.33");
+  Calc.press(fix, "float");
+  assert.equal(Calc.view(fix).result, "0.3333333333");
+});
+
+test("NORM float shows 25E-6 as a decimal and uses scientific only past 10 digits", () => {
+  assert.equal(result(["2", "5", "ee", "neg", "6", "enter"]), "0.000025");
+  assert.equal(result(["1", "div", "3", "enter"]), "0.3333333333");
+  assert.equal(result(["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "1", "enter"]), "1.23456789×10^10");
+  assert.equal(result(["1", "ee", "neg", "1", "2", "enter"]), "1×10^−12");
+  assert.equal(Calc.formatResult(0.000025), "0.000025");
+  assert.equal(Calc.formatResult(1 / 3), "0.3333333333");
+  assert.equal(Calc.formatResult(12345678901), "1.23456789×10^10");
+  assert.equal(Calc.formatResult(1e-12), "1×10^−12");
 });

@@ -22,6 +22,8 @@ var NetaCalc = (function () {
       error: "",
       ans: null,
       angle: "DEG",
+      notation: "NORM",
+      fix: null,
       classic: true,
       second: false,
       mode: false,
@@ -47,6 +49,10 @@ var NetaCalc = (function () {
     makePattern(/^sin⁻¹\(/, function () { return { k: "fn", name: "asin" }; }),
     makePattern(/^cos⁻¹\(/, function () { return { k: "fn", name: "acos" }; }),
     makePattern(/^tan⁻¹\(/, function () { return { k: "fn", name: "atan" }; }),
+    makePattern(/^10\^\(/, function () { return { k: "fn", name: "exp10" }; }),
+    makePattern(/^e\^\(/, function () { return { k: "fn", name: "exp" }; }),
+    makePattern(/^log\(/, function () { return { k: "fn", name: "log" }; }),
+    makePattern(/^ln\(/, function () { return { k: "fn", name: "ln" }; }),
     makePattern(/^sin\(/, function () { return { k: "fn", name: "sin" }; }),
     makePattern(/^cos\(/, function () { return { k: "fn", name: "cos" }; }),
     makePattern(/^tan\(/, function () { return { k: "fn", name: "tan" }; }),
@@ -118,12 +124,23 @@ var NetaCalc = (function () {
   function toRad(state, x) {
     if (Math.abs(x) >= 1e10) calcFail("OVERFLOW");
     if (state.angle === "RAD") return x;
+    if (state.angle === "GRAD") return x * Math.PI / 200;
     return x * Math.PI / 180;
   }
 
   function fromRad(state, x) {
     if (state.angle === "RAD") return x;
+    if (state.angle === "GRAD") return x * 200 / Math.PI;
     return x * 180 / Math.PI;
+  }
+
+  function evalLog(name, x) {
+    if (!(x > 0)) calcFail("DOMAIN");
+    return checkRange(name === "log" ? Math.log10(x) : Math.log(x));
+  }
+
+  function evalAntilog(name, x) {
+    return checkRange(name === "exp10" ? Math.pow(10, x) : Math.exp(x));
   }
 
   function evalTrig(state, name, x) {
@@ -270,6 +287,8 @@ var NetaCalc = (function () {
       if (node.k === "fn") {
         var argn = evalNode(node.a);
         if (node.name === "sin" || node.name === "cos" || node.name === "tan") return evalTrig(state, node.name, argn);
+        if (node.name === "log" || node.name === "ln") return evalLog(node.name, argn);
+        if (node.name === "exp10" || node.name === "exp") return evalAntilog(node.name, argn);
         return evalInv(state, node.name, argn);
       }
       calcFail("SYNTAX");
@@ -281,10 +300,7 @@ var NetaCalc = (function () {
     return evalNode(node);
   }
 
-  function formatResult(value) {
-    if (!Number.isFinite(value) || Object.is(value, -0) || value === 0) return "0";
-    var sign = value < 0 ? MINUS : "";
-    var abs = Math.abs(value);
+  function sigParts(abs) {
     var sci = abs.toPrecision(10);
     var exp;
     var digits;
@@ -294,7 +310,7 @@ var NetaCalc = (function () {
       digits = (parts[1] + (parts[2] || "")).replace(/0+$/, "") || "0";
     } else {
       var rounded = Number(sci);
-      if (rounded === 0) return "0";
+      if (rounded === 0) return { exp: 0, digits: "0", rounded: 0 };
       exp = Math.floor(Math.log10(rounded));
       var norm = rounded / Math.pow(10, exp);
       if (norm >= 10) { norm /= 10; exp += 1; }
@@ -302,18 +318,74 @@ var NetaCalc = (function () {
       var mant = norm.toPrecision(10);
       var bits = /^(\d)(?:\.(\d+))?/.exec(mant);
       digits = (bits[1] + (bits[2] || "")).replace(/0+$/, "") || "0";
+      return { exp: exp, digits: digits, rounded: rounded };
     }
-    if (exp >= 10 || exp <= -10) {
-      var body = digits.length === 1 ? digits : digits.charAt(0) + "." + digits.slice(1);
-      var expSign = exp < 0 ? MINUS : "";
-      return sign + body + TIMES + "10^" + expSign + String(Math.abs(exp));
-    }
+    var roundedSci = Number(sci);
+    return { exp: exp, digits: digits, rounded: roundedSci };
+  }
+
+  function expText(exp) {
+    return (exp < 0 ? MINUS : "") + String(Math.abs(exp));
+  }
+
+  function powerText(body, exp) {
+    return body + TIMES + "10^" + expText(exp);
+  }
+
+  function trimPlain(text) {
+    if (text.indexOf(".") < 0) return text;
+    return text.replace(/0+$/, "").replace(/\.$/, "");
+  }
+
+  function floatNorm(exp, digits) {
     if (exp >= 0) {
       var intLen = exp + 1;
-      if (digits.length <= intLen) return sign + digits + new Array(intLen - digits.length + 1).join("0");
-      return sign + digits.slice(0, intLen) + "." + digits.slice(intLen);
+      if (digits.length <= intLen) return digits + new Array(intLen - digits.length + 1).join("0");
+      return digits.slice(0, intLen) + "." + digits.slice(intLen);
     }
-    return sign + "0." + new Array(-exp).join("0") + digits;
+    return "0." + new Array(-exp).join("0") + digits;
+  }
+
+  function formatSci(rounded, exp, fix) {
+    var mantissa = rounded / Math.pow(10, exp);
+    var body;
+    if (fix == null) body = trimPlain(Number(mantissa.toPrecision(10)).toPrecision(10));
+    else body = mantissa.toFixed(fix);
+    if (Number(body) >= 10) {
+      body = fix == null ? "1" : (1).toFixed(fix);
+      exp += 1;
+    }
+    return powerText(body, exp);
+  }
+
+  function formatEng(rounded, exp, fix) {
+    var shift = ((exp % 3) + 3) % 3;
+    var engExp = exp - shift;
+    var mantissa = rounded / Math.pow(10, engExp);
+    var body;
+    if (fix == null) body = trimPlain(Number(mantissa.toPrecision(10)).toPrecision(10));
+    else body = mantissa.toFixed(fix);
+    if (Number(body) >= 1000) {
+      body = fix == null ? trimPlain((Number(body) / 1000).toPrecision(10)) : (Number(body) / 1000).toFixed(fix);
+      engExp += 3;
+    }
+    return powerText(body, engExp);
+  }
+
+  function formatResult(value, state) {
+    var notation = state && state.notation ? state.notation : "NORM";
+    var fix = state && state.fix != null ? state.fix : null;
+    if (!Number.isFinite(value) || Object.is(value, -0) || value === 0) {
+      return fix == null ? "0" : (0).toFixed(fix);
+    }
+    var sign = value < 0 ? MINUS : "";
+    var parts = sigParts(Math.abs(value));
+    if (!parts.rounded) return fix == null ? "0" : sign + (0).toFixed(fix);
+    var overflow = parts.exp >= 10 || parts.exp <= -10;
+    if (notation === "ENG") return sign + formatEng(parts.rounded, parts.exp, fix);
+    if (notation === "SCI" || overflow) return sign + formatSci(parts.rounded, parts.exp, fix);
+    if (fix == null) return sign + floatNorm(parts.exp, parts.digits);
+    return sign + parts.rounded.toFixed(fix);
   }
 
   function view(state) {
@@ -325,6 +397,8 @@ var NetaCalc = (function () {
       result: shown ? shown.result : (state.error ? "" : state.result),
       error: shown ? "" : state.error,
       angle: state.angle,
+      notation: state.notation,
+      fix: state.fix,
       classic: state.classic,
       second: state.second,
       mode: state.mode,
@@ -388,10 +462,45 @@ var NetaCalc = (function () {
     return "keep";
   }
 
+  var MODE_ROWS = [
+    ["deg", "rad", "grad"],
+    ["norm", "sci", "eng"],
+    ["float", "fix0", "fix1", "fix2", "fix3", "fix4", "fix5", "fix6", "fix7", "fix8", "fix9"],
+    ["classic", "mathprint"]
+  ];
+
+  function clampMode(state) {
+    if (state.modeRow < 0) state.modeRow = 0;
+    if (state.modeRow >= MODE_ROWS.length) state.modeRow = MODE_ROWS.length - 1;
+    var width = MODE_ROWS[state.modeRow].length;
+    if (state.modeCol < 0) state.modeCol = 0;
+    if (state.modeCol >= width) state.modeCol = width - 1;
+  }
+
+  function redisplay(state) {
+    if (state.fresh && state.ans != null && !state.error && state.hist < 0) {
+      state.result = formatResult(state.ans, state);
+    }
+  }
+
   function setAngle(state, angle) {
     state.angle = angle;
     state.modeRow = 0;
-    state.modeCol = angle === "RAD" ? 1 : 0;
+    state.modeCol = angle === "RAD" ? 1 : angle === "GRAD" ? 2 : 0;
+  }
+
+  function setNotation(state, notation) {
+    state.notation = notation;
+    state.modeRow = 1;
+    state.modeCol = notation === "SCI" ? 1 : notation === "ENG" ? 2 : 0;
+    redisplay(state);
+  }
+
+  function setFix(state, fix) {
+    state.fix = fix;
+    state.modeRow = 2;
+    state.modeCol = fix == null ? 0 : fix + 1;
+    redisplay(state);
   }
 
   function setClassic(state, classic) {
@@ -400,8 +509,18 @@ var NetaCalc = (function () {
       state.history = [];
       state.hist = -1;
     }
-    state.modeRow = 1;
+    state.modeRow = 3;
     state.modeCol = classic ? 0 : 1;
+  }
+
+  function applyHighlighted(state) {
+    var key = MODE_ROWS[state.modeRow][state.modeCol];
+    if (key === "deg" || key === "rad" || key === "grad") setAngle(state, key.toUpperCase());
+    else if (key === "norm" || key === "sci" || key === "eng") setNotation(state, key.toUpperCase());
+    else if (key === "float") setFix(state, null);
+    else if (/^fix[0-9]$/.test(key)) setFix(state, Number(key.charAt(3)));
+    else if (key === "classic") setClassic(state, true);
+    else if (key === "mathprint") setClassic(state, false);
   }
 
   function deleteBefore(state) {
@@ -486,7 +605,7 @@ var NetaCalc = (function () {
     state.second = false;
     try {
       var value = evaluateExpr(state, balanced);
-      var shown = formatResult(value);
+      var shown = formatResult(value, state);
       state.ans = value;
       state.result = shown;
       state.error = "";
@@ -500,14 +619,18 @@ var NetaCalc = (function () {
     }
   }
 
-  var SECOND = { sin: "asin", cos: "acos", tan: "atan", x2: "sqrt", neg: "ans" };
+  var SECOND = { sin: "asin", cos: "acos", tan: "atan", x2: "sqrt", neg: "ans", log: "exp10", ln: "exp" };
   var FN_TEXT = {
     sin: "sin(",
     cos: "cos(",
     tan: "tan(",
     asin: "sin" + SUP + "(",
     acos: "cos" + SUP + "(",
-    atan: "tan" + SUP + "("
+    atan: "tan" + SUP + "(",
+    log: "log(",
+    ln: "ln(",
+    exp10: "10^(",
+    exp: "e^("
   };
 
   function canonical(raw) {
@@ -531,13 +654,18 @@ var NetaCalc = (function () {
       sqrt: "sqrt",
       sin: "sin", cos: "cos", tan: "tan",
       asin: "asin", acos: "acos", atan: "atan",
+      log: "log", ln: "ln", exp10: "exp10", exp: "exp",
       ans: "ans",
       "2nd": "2nd",
       mode: "mode", clear: "clear",
       left: "left", right: "right", up: "up", down: "down",
-      deg: "deg", rad: "rad", classic: "classic", mathprint: "mathprint"
+      deg: "deg", rad: "rad", grad: "grad",
+      norm: "norm", sci: "sci", eng: "eng",
+      float: "float",
+      classic: "classic", mathprint: "mathprint"
     };
     if (map[key]) return map[key];
+    if (/^fix[0-9]$/.test(key)) return key;
     if (/^[0-9]$/.test(key)) return key;
     return "";
   }
@@ -557,24 +685,28 @@ var NetaCalc = (function () {
       state.mode = !state.mode;
       if (state.mode) {
         state.modeRow = 0;
-        state.modeCol = state.angle === "RAD" ? 1 : 0;
+        state.modeCol = state.angle === "RAD" ? 1 : state.angle === "GRAD" ? 2 : 0;
       }
       return state;
     }
-    if (key === "deg") { setAngle(state, "DEG"); return state; }
-    if (key === "rad") { setAngle(state, "RAD"); return state; }
+    if (key === "deg" || key === "rad" || key === "grad") { setAngle(state, key.toUpperCase()); return state; }
+    if (key === "norm" || key === "sci" || key === "eng") { setNotation(state, key.toUpperCase()); return state; }
+    if (key === "float") { setFix(state, null); return state; }
+    if (/^fix[0-9]$/.test(key)) { setFix(state, Number(key.charAt(3))); return state; }
     if (key === "classic") { setClassic(state, true); return state; }
     if (key === "mathprint") { setClassic(state, false); return state; }
     if (state.mode) {
-      if (key === "left") state.modeCol = 0;
-      else if (key === "right") state.modeCol = 1;
-      else if (key === "up") state.modeRow = 0;
-      else if (key === "down") state.modeRow = 1;
+      if (key === "left") state.modeCol -= 1;
+      else if (key === "right") state.modeCol += 1;
+      else if (key === "up") state.modeRow -= 1;
+      else if (key === "down") state.modeRow += 1;
       else if (key === "enter") {
-        if (state.modeRow === 0) setAngle(state, state.modeCol === 1 ? "RAD" : "DEG");
-        else setClassic(state, state.modeCol === 0);
+        clampMode(state);
+        applyHighlighted(state);
         state.mode = false;
+        return state;
       } else if (key === "clear") state.mode = false;
+      if (key === "left" || key === "right" || key === "up" || key === "down") clampMode(state);
       return state;
     }
     if (key === "clear") {
@@ -712,6 +844,7 @@ var NetaCalc = (function () {
 
   var PAD = [
     ["2nd", "mode", "del", "clear"],
+    ["log", "ln"],
     ["pi", "sin", "cos", "tan"],
     ["x2", "inv", "lparen", "rparen"],
     ["pow", "div", "mul", "sub"],
@@ -726,6 +859,8 @@ var NetaCalc = (function () {
     mode: { label: "mode", aria: "Mode" },
     del: { label: "delete", aria: "Delete" },
     clear: { label: "clear", aria: "Clear" },
+    log: { label: "log", alt: "10\u02e3", aria: "Common log", aria2: "10 to the power" },
+    ln: { label: "ln", alt: "e\u02e3", aria: "Natural log", aria2: "e to the power" },
     pi: { label: PI_CHAR, aria: "Pi" },
     sin: { label: "sin", alt: "sin" + SUP, aria: "Sine", aria2: "Inverse sine" },
     cos: { label: "cos", alt: "cos" + SUP, aria: "Cosine", aria2: "Inverse cosine" },
@@ -775,8 +910,11 @@ var NetaCalc = (function () {
     var face = view(ui);
     var status = panel.querySelector(".calc-status");
     status.replaceChildren();
+    panel.classList.toggle("is-mode", !!ui.mode);
     if (ui.second) status.append(el("span", { class: "is-2nd" }, "2nd"));
     status.append(el("span", {}, ui.angle));
+    status.append(el("span", {}, ui.notation || "NORM"));
+    status.append(el("span", {}, ui.fix == null ? "FLOAT" : "FIX " + ui.fix));
     status.append(el("span", {}, ui.classic ? "CLASSIC" : "MATHPRINT"));
     var entry = panel.querySelector(".calc-entry");
     entry.replaceChildren();
@@ -805,10 +943,12 @@ var NetaCalc = (function () {
 
   function paintPad(keys) {
     PAD.forEach(function (row) {
+      var line = el("div", { class: "calc-key-row" });
       row.forEach(function (name) {
         if (!name) return;
-        keys.append(keyButton(name));
+        line.append(keyButton(name));
       });
+      keys.append(line);
     });
   }
 
@@ -828,29 +968,46 @@ var NetaCalc = (function () {
     return btn;
   }
 
-  function paintMode(keys) {
-    var box = el("div", { class: "calc-mode", role: "group", "aria-label": "Mode" });
-    box.append(modeRow("Angle", 0, [["deg", "DEG"], ["rad", "RAD"]]));
-    box.append(modeRow("Display", 1, [["classic", "CLASSIC"], ["mathprint", "MATHPRINT"]]));
-    box.append(el("p", { class: "calc-note" }, "One-line entry either way. CLASSIC evaluates 2^3^2 left to right. MATHPRINT evaluates it right to left. Switching display clears history."));
-    box.append(el("button", { type: "button", class: "calc-key calc-enter", "data-calc-key": "enter", "aria-label": "Use the highlighted mode and close the menu" }, "Done"));
-    keys.append(box);
+  var MODE_LABELS = [
+    [["deg", "DEG"], ["rad", "RAD"], ["grad", "GRAD"]],
+    [["norm", "NORM"], ["sci", "SCI"], ["eng", "ENG"]],
+    [["float", "FLOAT"], ["fix0", "0"], ["fix1", "1"], ["fix2", "2"], ["fix3", "3"], ["fix4", "4"], ["fix5", "5"], ["fix6", "6"], ["fix7", "7"], ["fix8", "8"], ["fix9", "9"]],
+    [["classic", "CLASSIC"], ["mathprint", "MATHPRINT"]]
+  ];
+
+  function modeSelected(key) {
+    if (key === "deg" || key === "rad" || key === "grad") return ui.angle === key.toUpperCase();
+    if (key === "norm" || key === "sci" || key === "eng") return ui.notation === key.toUpperCase();
+    if (key === "float") return ui.fix == null;
+    if (/^fix[0-9]$/.test(key)) return ui.fix === Number(key.charAt(3));
+    if (key === "classic") return !!ui.classic;
+    if (key === "mathprint") return !ui.classic;
+    return false;
   }
 
-  function modeRow(label, row, cells) {
-    var line = el("div", { class: "calc-mode-row" }, el("span", {}, label));
-    cells.forEach(function (cell, col) {
-      var on = row === 0 ? (ui.angle === cell[1]) : (cell[0] === "classic" ? ui.classic : !ui.classic);
-      var point = ui.modeRow === row && ui.modeCol === col;
-      line.append(el("button", {
-        type: "button",
-        class: "calc-key" + (on ? " is-on" : "") + (point ? " is-point" : ""),
-        "data-calc-key": cell[0],
-        "aria-pressed": on ? "true" : "false",
-        "aria-label": cell[1]
-      }, cell[1]));
+  function paintMode(keys) {
+    var box = el("div", { class: "calc-mode", role: "group", "aria-label": "Mode" });
+    MODE_LABELS.forEach(function (cells, row) {
+      var line = el("div", { class: "calc-mode-row" + (row === 2 ? " is-fix" : "") });
+      cells.forEach(function (cell, col) {
+        var on = modeSelected(cell[0]);
+        var point = ui.modeRow === row && ui.modeCol === col;
+        var aria = cell[1];
+        if (/^fix[0-9]$/.test(cell[0])) aria = cell[1] + " decimal places";
+        if (cell[0] === "float") aria = "Floating decimal";
+        line.append(el("button", {
+          type: "button",
+          class: "calc-key" + (on ? " is-on" : "") + (point ? " is-point" : ""),
+          "data-calc-key": cell[0],
+          "aria-pressed": on ? "true" : "false",
+          "aria-label": aria
+        }, cell[1]));
+      });
+      box.append(line);
     });
-    return line;
+    box.append(el("p", { class: "calc-note" }, "One-line entry either way. CLASSIC evaluates 2^3^2 left to right. MATHPRINT evaluates it right to left. Switching those clears history."));
+    box.append(el("button", { type: "button", class: "calc-key calc-enter", "data-calc-key": "enter", "aria-label": "Done" }, "Done"));
+    keys.append(box);
   }
 
   function syncButtons() {

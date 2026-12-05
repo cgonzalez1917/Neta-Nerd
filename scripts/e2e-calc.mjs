@@ -175,6 +175,13 @@ async function runViewport(browser, base, spec, ids) {
   await openCalc(page);
   await assertChoicesClear(page, tag + " drills");
   await shot(page, "calc-drills-" + tag);
+  await page.locator(".calc-key[data-calc-key='mode']").click();
+  await page.getByRole("button", { name: "GRAD", exact: true }).waitFor();
+  await page.locator(".calc-mode").evaluate(function (node) { node.scrollIntoView({ block: "nearest" }); });
+  await page.waitForTimeout(40);
+  await shot(page, "calc-mode-" + tag);
+  await page.locator(".calc-mode [data-calc-key='enter']").click();
+  await page.locator(".calc-mode").waitFor({ state: "detached" });
 
   await page.locator("#calc-panel").focus();
   await page.keyboard.press("2");
