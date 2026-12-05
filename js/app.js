@@ -2060,17 +2060,110 @@
     }
     return { stem: q.question, choices: q.choices, answer: q.answer, picked: picked, image: image };
   }
+  var reviewSyncSig = new WeakMap();
+
+  function reviewSig(el, kind) {
+    var bag = el ? reviewSyncSig.get(el) : null;
+    return bag && bag[kind] ? bag[kind] : "";
+  }
+  function setReviewSig(el, kind, sig) {
+    if (!el) return;
+    var bag = reviewSyncSig.get(el);
+    if (!bag) {
+      bag = {};
+      reviewSyncSig.set(el, bag);
+    }
+    bag[kind] = sig;
+  }
+  function reviewMd(text) {
+    return window.NetaTutorMd && window.NetaTutorMd.render ? window.NetaTutorMd.render(text) : "";
+  }
+  function scrubTutorMd(root) {
+    if (!root || !window.NetaTutorMd || typeof window.NetaTutorMd.scrub !== "function") return;
+    root.querySelectorAll(".tutor-md").forEach(function (el) { window.NetaTutorMd.scrub(el); });
+  }
+  function missByKey(list, key) {
+    var nodes = list.querySelectorAll(":scope > .tutor-miss");
+    for (var i = 0; i < nodes.length; i++) {
+      if ((nodes[i].getAttribute("data-qid") || "") === key) return nodes[i];
+    }
+    return null;
+  }
+  function summarySig(message) {
+    return JSON.stringify({
+      who: message && message.who ? String(message.who) : "",
+      summary: message && message.summary ? String(message.summary) : "",
+      citations: message && message.citations ? message.citations : []
+    });
+  }
+  function tailSig(message) {
+    return JSON.stringify({
+      studyNext: message && message.studyNext ? String(message.studyNext) : "",
+      quickDrill: message && message.quickDrill ? String(message.quickDrill) : "",
+      drafting: message && message.drafting ? message.drafting : []
+    });
+  }
+  function markReviewSigs(node, message) {
+    var summary = node.querySelector(".tutor-summary");
+    var review = node.querySelector(".tutor-review");
+    if (summary) setReviewSig(summary, "summary", summarySig(message));
+    if (review) setReviewSig(review, "tail", tailSig(message));
+  }
+  /* Draft and status polls add misses by qid. Rows already on screen are left alone. */
+  function syncReviewNode(node, message, rows) {
+    var review = node.querySelector(".tutor-review");
+    var list = node.querySelector(".tutor-breakdown");
+    if (!review || !list || !window.NetaTutorReview.planBreakdownPatch) return false;
+    var lookup = function (qid) { return reviewQuestion(qid, rows); };
+    var summary = review.querySelector(".tutor-summary");
+    var sumSig = summarySig(message);
+    if (summary && reviewSig(summary, "summary") !== sumSig) {
+      summary.innerHTML = window.NetaTutorReview.summaryInnerHtml(message, reviewMd);
+      scrubTutorMd(summary);
+      setReviewSig(summary, "summary", sumSig);
+    }
+    var items = Array.isArray(message.breakdown) ? message.breakdown : [];
+    var existing = [];
+    var have = list.querySelectorAll(":scope > .tutor-miss");
+    for (var i = 0; i < have.length; i++) existing.push(have[i].getAttribute("data-qid") || "");
+    var plan = window.NetaTutorReview.planBreakdownPatch(existing, items);
+    plan.remove.forEach(function (key) {
+      var gone = missByKey(list, key);
+      if (gone) gone.remove();
+    });
+    plan.add.forEach(function (row) {
+      var holder = document.createElement("div");
+      holder.innerHTML = window.NetaTutorReview.renderMissHtml(items[row.index], reviewMd, lookup, row.index);
+      var el = holder.firstElementChild;
+      if (!el) return;
+      list.insertBefore(el, row.beforeKey ? missByKey(list, row.beforeKey) : null);
+      scrubTutorMd(el);
+      wireTutorReview(el);
+    });
+    var nextTail = tailSig(message);
+    if (reviewSig(review, "tail") !== nextTail) {
+      while (list.nextSibling) list.nextSibling.remove();
+      var tailHolder = document.createElement("div");
+      tailHolder.innerHTML = window.NetaTutorReview.tailHtml(message, reviewMd);
+      var added = [];
+      while (tailHolder.firstChild) {
+        added.push(tailHolder.firstChild);
+        review.appendChild(tailHolder.firstChild);
+      }
+      added.forEach(scrubTutorMd);
+      setReviewSig(review, "tail", nextTail);
+    }
+    return true;
+  }
   function fillReviewNode(node, message, rows) {
     if (!node || !window.NetaTutorReview) return;
-    node.innerHTML = window.NetaTutorReview.renderAnswerHtml(message, function (text) {
-      return window.NetaTutorMd && window.NetaTutorMd.render ? window.NetaTutorMd.render(text) : "";
-    }, function (qid) {
+    if (node.querySelector(".tutor-breakdown") && syncReviewNode(node, message, rows)) return;
+    node.innerHTML = window.NetaTutorReview.renderAnswerHtml(message, reviewMd, function (qid) {
       return reviewQuestion(qid, rows);
     });
-    if (window.NetaTutorMd && window.NetaTutorMd.scrub) {
-      node.querySelectorAll(".tutor-md").forEach(function (el) { window.NetaTutorMd.scrub(el); });
-    }
+    scrubTutorMd(node);
     wireTutorReview(node);
+    markReviewSigs(node, message);
   }
   function stopDraftWatch() {
     state.draftWatch = (state.draftWatch || 0) + 1;
@@ -2298,30 +2391,91 @@
       syncThreadChrome();
     }
 
+    function canPatchMessage(el, row) {
+      if (!el || !row || !el.classList.contains("tutor-msg")) return false;
+      if (row.role === "user") return el.classList.contains("is-user");
+      if (row.role !== "assistant" || !el.classList.contains("is-bot")) return false;
+      var structured = Array.isArray(row.breakdown) && row.breakdown.length;
+      var hasBreak = !!el.querySelector(".tutor-breakdown");
+      if (structured) return hasBreak;
+      if (hasBreak) return false;
+      var drafting = Array.isArray(row.drafting) ? row.drafting.filter(Boolean) : [];
+      if (drafting.length && row.content === "drafting…") return false;
+      return !!el.querySelector(":scope > .tutor-md");
+    }
+
+    function applyPatch(el, row) {
+      if (row.role !== "assistant" || !Array.isArray(row.breakdown) || !row.breakdown.length) return;
+      var answer = el.querySelector(":scope > .tutor-answer");
+      if (!answer) return;
+      fillReviewNode(answer, {
+        who: user === "angelo" ? "Field tech" : "Tutor",
+        summary: row.summary || "",
+        breakdown: row.breakdown,
+        studyNext: row.studyNext || "",
+        quickDrill: row.quickDrill || "",
+        citations: row.citations || [],
+        content: row.content || "",
+        drafting: row.drafting || []
+      });
+    }
+
+    function patchLog() {
+      if (!messages.length) return false;
+      var kids = Array.prototype.slice.call(log.children);
+      for (var i = 0; i < kids.length; i++) {
+        if (!kids[i].classList || !kids[i].classList.contains("tutor-msg")) return false;
+      }
+      if (kids.length > messages.length) return false;
+      for (var n = 0; n < kids.length; n++) {
+        if (!canPatchMessage(kids[n], messages[n])) return false;
+      }
+      for (var p = 0; p < kids.length; p++) applyPatch(kids[p], messages[p]);
+      for (var j = kids.length; j < messages.length; j++) {
+        log.append(messageEl(messages[j], j, messages.length));
+      }
+      var nodes = log.querySelectorAll(":scope > .tutor-msg");
+      for (var k = 0; k < nodes.length; k++) {
+        nodes[k].classList.toggle("is-older", k < messages.length - 3);
+      }
+      return true;
+    }
+
+    function paintEmpty() {
+      log.append(h("p", { class: "meta tutor-empty" }, "No questions in this chat yet."));
+      log.append(h("div", { class: "prompt-list" }, TUTOR_PROMPTS.map(function (prompt) {
+        return h("button", {
+          type: "button",
+          class: "prompt",
+          onclick: function () {
+            state.tutorDraft = prompt;
+            box.value = prompt;
+            growBox();
+            box.focus();
+          }
+        }, prompt);
+      })));
+    }
+
     function paintLog(mode) {
       var place = capturePlace();
+      var pageX = window.scrollX;
+      var pageY = window.scrollY;
       var force = mode === "force" || jumpLock;
       var follow = force || (mode !== "hold" && place.near && !userGesture);
-      log.replaceChildren();
-      if (!messages.length) {
-        log.append(h("p", { class: "meta tutor-empty" }, "No questions in this chat yet."));
-        log.append(h("div", { class: "prompt-list" }, TUTOR_PROMPTS.map(function (prompt) {
-          return h("button", {
-            type: "button",
-            class: "prompt",
-            onclick: function () {
-              state.tutorDraft = prompt;
-              box.value = prompt;
-              growBox();
-              box.focus();
-            }
-          }, prompt);
-        })));
-      } else {
-        messages.forEach(function (row, index) { log.append(messageEl(row, index, messages.length)); });
+      if (!patchLog()) {
+        log.replaceChildren();
+        if (!messages.length) paintEmpty();
+        else messages.forEach(function (row, index) { log.append(messageEl(row, index, messages.length)); });
+        if (follow) log.scrollTop = log.scrollHeight;
+        else restorePlace(place);
+      } else if (follow) {
+        log.scrollTop = log.scrollHeight;
       }
-      if (follow) log.scrollTop = log.scrollHeight;
-      else restorePlace(place);
+      if (mode === "hold" && !follow) {
+        if (Math.abs(log.scrollTop - place.top) > 1) log.scrollTop = place.top;
+        if (Math.abs(window.scrollX - pageX) > 1 || Math.abs(window.scrollY - pageY) > 1) window.scrollTo(pageX, pageY);
+      }
       syncThreadChrome();
     }
 

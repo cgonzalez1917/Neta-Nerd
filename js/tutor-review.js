@@ -117,16 +117,48 @@
     return html;
   }
 
-  function renderAnswerHtml(message, renderMd, lookup) {
-    var row = message || {};
-    var items = Array.isArray(row.breakdown) ? row.breakdown : [];
-    if (!items.length) return md(renderMd, row.content || "");
-    var who = esc(row.who || "Field tech");
-    var html = '<div class="tutor-review">';
-    html += '<section class="tutor-summary">';
-    html += '<p class="kicker">' + who + "</p>";
-    if (row.summary) html += '<div class="tutor-md">' + md(renderMd, row.summary) + "</div>";
-    var cites = Array.isArray(row.citations) ? row.citations.map(citeText).filter(Boolean) : [];
+  function missKey(item, index) {
+    if (item && item.qid) return String(item.qid);
+    var title = item && item.title ? String(item.title) : "";
+    return "i:" + index + ":" + title;
+  }
+
+  /* Existing rows stay. Remove qids that left, then insert the new ones
+     where they belong without moving the rows that are already on screen. */
+  function planBreakdownPatch(existingKeys, items) {
+    var next = [];
+    (items || []).forEach(function (item, index) { next.push(missKey(item, index)); });
+    var want = {};
+    next.forEach(function (key) { want[key] = true; });
+    var remove = [];
+    var seen = {};
+    (existingKeys || []).forEach(function (key) {
+      if (seen[key]) return;
+      seen[key] = true;
+      if (!want[key]) remove.push(key);
+    });
+    var have = {};
+    (existingKeys || []).forEach(function (key) {
+      if (want[key]) have[key] = true;
+    });
+    var add = [];
+    next.forEach(function (key, index) {
+      if (have[key]) return;
+      var beforeKey = "";
+      for (var j = index + 1; j < next.length; j++) {
+        if (have[next[j]]) { beforeKey = next[j]; break; }
+      }
+      add.push({ key: key, index: index, beforeKey: beforeKey });
+      have[key] = true;
+    });
+    return { remove: remove, add: add };
+  }
+
+  function summaryInnerHtml(row, renderMd) {
+    var who = esc(row && row.who ? row.who : "Field tech");
+    var html = '<p class="kicker">' + who + "</p>";
+    if (row && row.summary) html += '<div class="tutor-md">' + md(renderMd, row.summary) + "</div>";
+    var cites = Array.isArray(row && row.citations) ? row.citations.map(citeText).filter(Boolean) : [];
     if (cites.length) {
       html += '<ul class="tutor-cites">';
       cites.forEach(function (text) {
@@ -134,40 +166,60 @@
       });
       html += "</ul>";
     }
-    html += "</section>";
-    html += '<div class="tutor-breakdown">';
-    items.forEach(function (item) {
-      var title = item && item.title ? item.title : "Missed question";
-      var panelId = "tutor-miss-" + (panelSerial++);
-      html += '<div class="tutor-miss">';
-      html += '<button type="button" class="tutor-miss-toggle" aria-expanded="false" aria-controls="' + panelId + '">' + esc(title) + "</button>";
-      html += '<div id="' + panelId + '" class="tutor-miss-panel" hidden>';
-      html += originalQuestionHtml(item, lookup);
-      html += '<div role="tablist" class="tutor-tabs" aria-label="' + esc(title) + '">';
-      TABS.forEach(function (tab, tabIndex) {
-        var tabId = panelId + "-" + tab.id;
-        var selected = tabIndex === 0;
-        html += '<button type="button" role="tab" id="' + tabId + '-tab" class="tutor-tab" aria-selected="' + (selected ? "true" : "false") + '" aria-controls="' + tabId + '" tabindex="' + (selected ? "0" : "-1") + '">' + esc(tab.label) + "</button>";
-      });
-      html += "</div>";
-      TABS.forEach(function (tab, tabIndex) {
-        var tabId = panelId + "-" + tab.id;
-        var text = item && item[tab.id] ? item[tab.id] : "";
-        html += '<div role="tabpanel" id="' + tabId + '" class="tutor-md tutor-tabpanel" aria-labelledby="' + tabId + '-tab"' + (tabIndex === 0 ? "" : " hidden") + ">" + md(renderMd, text) + "</div>";
-      });
-      html += "</div></div>";
+    return html;
+  }
+
+  function renderMissHtml(item, renderMd, lookup, index) {
+    var key = missKey(item, index);
+    var title = item && item.title ? item.title : "Missed question";
+    var panelId = "tutor-miss-" + (panelSerial++);
+    var html = '<div class="tutor-miss" data-qid="' + esc(key) + '">';
+    html += '<button type="button" class="tutor-miss-toggle" aria-expanded="false" aria-controls="' + panelId + '">' + esc(title) + "</button>";
+    html += '<div id="' + panelId + '" class="tutor-miss-panel" hidden>';
+    html += originalQuestionHtml(item, lookup);
+    html += '<div role="tablist" class="tutor-tabs" aria-label="' + esc(title) + '">';
+    TABS.forEach(function (tab, tabIndex) {
+      var tabId = panelId + "-" + tab.id;
+      var selected = tabIndex === 0;
+      html += '<button type="button" role="tab" id="' + tabId + '-tab" class="tutor-tab" aria-selected="' + (selected ? "true" : "false") + '" aria-controls="' + tabId + '" tabindex="' + (selected ? "0" : "-1") + '">' + esc(tab.label) + "</button>";
     });
     html += "</div>";
-    if (row.studyNext) {
+    TABS.forEach(function (tab, tabIndex) {
+      var tabId = panelId + "-" + tab.id;
+      var text = item && item[tab.id] ? item[tab.id] : "";
+      html += '<div role="tabpanel" id="' + tabId + '" class="tutor-md tutor-tabpanel" aria-labelledby="' + tabId + '-tab"' + (tabIndex === 0 ? "" : " hidden") + ">" + md(renderMd, text) + "</div>";
+    });
+    html += "</div></div>";
+    return html;
+  }
+
+  function tailHtml(row, renderMd) {
+    var html = "";
+    if (row && row.studyNext) {
       html += '<section class="tutor-next"><h3>Study next</h3><div class="tutor-md">' + md(renderMd, row.studyNext) + "</div></section>";
     }
-    if (row.quickDrill) {
+    if (row && row.quickDrill) {
       html += '<section class="tutor-drill"><h3>Quick drill</h3><div class="tutor-md">' + md(renderMd, row.quickDrill) + "</div></section>";
     }
-    var drafting = Array.isArray(row.drafting) ? row.drafting : [];
+    var drafting = Array.isArray(row && row.drafting) ? row.drafting : [];
     drafting.forEach(function (qid) {
       if (qid) html += '<p class="tutor-drafting">' + esc(qid) + " — drafting…</p>";
     });
+    return html;
+  }
+
+  function renderAnswerHtml(message, renderMd, lookup) {
+    var row = message || {};
+    var items = Array.isArray(row.breakdown) ? row.breakdown : [];
+    if (!items.length) return md(renderMd, row.content || "");
+    var html = '<div class="tutor-review">';
+    html += '<section class="tutor-summary">' + summaryInnerHtml(row, renderMd) + "</section>";
+    html += '<div class="tutor-breakdown">';
+    items.forEach(function (item, index) {
+      html += renderMissHtml(item, renderMd, lookup, index);
+    });
+    html += "</div>";
+    html += tailHtml(row, renderMd);
     html += "</div>";
     return html;
   }
@@ -176,6 +228,10 @@
     tabs: TABS,
     acceptPrefire: acceptPrefire,
     planReview: planReview,
+    planBreakdownPatch: planBreakdownPatch,
+    summaryInnerHtml: summaryInnerHtml,
+    renderMissHtml: renderMissHtml,
+    tailHtml: tailHtml,
     renderAnswerHtml: renderAnswerHtml
   };
 })(typeof window !== "undefined" ? window : globalThis);
