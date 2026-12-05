@@ -4,6 +4,8 @@
 
 The ideas behind the Level IV fault and protection questions. These build on the [Level II](#/study/concepts-level-2.md) and [Level III](#/study/concepts-level-3.md) concepts.
 
+Every topic below has a **Deep dive →** link to its own page: the physical picture, how it shows up on test gear, worked examples, and a short self-check.
+
 - [Per-unit: why engineers use it](#/study/concepts-level-4.md/per-unit)
 - [Symmetrical components](#/study/concepts-level-4.md/symmetrical-components)
 - [X/R ratio and asymmetrical fault current](#/study/concepts-level-4.md/x-over-r)
@@ -13,6 +15,8 @@ The ideas behind the Level IV fault and protection questions. These build on the
 ## Per-unit: why engineers use it {#per-unit}
 
 *Level: IV*
+
+**[Deep dive: Per-unit: why engineers use it →](#/study/deep/per-unit.md)**
 
 **What it is.** Each quantity is written as a fraction of a chosen base value. If the base is 480 V, then 456 V is 0.95 per unit.
 
@@ -27,6 +31,8 @@ The ideas behind the Level IV fault and protection questions. These build on the
 ## Symmetrical components {#symmetrical-components}
 
 *Level: IV*
+
+**[Deep dive: Symmetrical components →](#/study/deep/symmetrical-components.md)**
 
 **What it is.** A method that breaks any unbalanced set of three phasors into three balanced sets:
 
@@ -52,6 +58,8 @@ The ideas behind the Level IV fault and protection questions. These build on the
 
 *Level: IV*
 
+**[Deep dive: X/R ratio and asymmetrical fault current →](#/study/deep/x-over-r.md)**
+
 **What it is.** X/R is the ratio of reactance to resistance in the path to a fault. It sets how much DC offset the first cycles of fault current carry.
 
 **Why it happens.** Current in an inductive circuit can't jump instantly. If a fault starts at a point on the voltage wave where the steady-state current "should" already be large, the circuit makes up the difference with a decaying DC component. The first peaks are bigger than the symmetrical value, then settle down. The decay speed is set by L/R, so a higher X/R means a bigger and longer-lasting offset.
@@ -67,6 +75,8 @@ The ideas behind the Level IV fault and protection questions. These build on the
 ## Differential protection {#differential}
 
 *Level: IV*
+
+**[Deep dive: Differential protection →](#/study/deep/differential.md)**
 
 **What it is.** A relay compares the current going into a protected zone with the current coming out. In a healthy zone they match. If they don't, current is leaking somewhere inside, which means a fault.
 
@@ -88,6 +98,8 @@ See [differential math](#/study/formulas-level-3.md/f3-diff).
 ## Coordination and selectivity {#coordination}
 
 *Level: IV*
+
+**[Deep dive: Coordination and selectivity →](#/study/deep/coordination.md)**
 
 **What it is.** Setting protective devices so the one closest to a fault trips first, and devices further upstream only trip if it fails.
 

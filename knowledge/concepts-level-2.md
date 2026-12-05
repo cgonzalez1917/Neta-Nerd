@@ -4,6 +4,8 @@
 
 The math pages show you how to get the number. This page is about what the number means and why the physics works that way. Plain words first, a formula link only where it helps.
 
+Every topic below has a **Deep dive →** link to its own page: the physical picture, how it shows up on test gear, worked examples, and a short self-check.
+
 Each entry has the same parts: what it is, why it happens, the common mix-up, and where the bank tests it. When a section says **Analogy**, it is a memory aid, not the physics.
 
 The deeper levels build on this: [Level III concepts](#/study/concepts-level-3.md) · [Level IV concepts](#/study/concepts-level-4.md). For the numbers, use the [math page](#/study/math.md) and the [power triangle](#/study/power-triangle.md).
@@ -50,6 +52,8 @@ The deeper levels build on this: [Level III concepts](#/study/concepts-level-3.m
 
 *Level: II*
 
+**[Deep dive: Voltage, current, and resistance →](#/study/deep/vir.md)**
+
 **What it is.** Voltage is the push. Current is the flow of charge that the push causes. Resistance is how hard the material fights that flow. Ohm's law ties them together: more push or less resistance means more current.
 
 **Why it matters.** Almost every test you run is Ohm's law in disguise. A DLRO pushes a known current and reads the voltage drop. A megger applies a known voltage and reads a tiny current. Both report the ratio as ohms.
@@ -66,6 +70,8 @@ The deeper levels build on this: [Level III concepts](#/study/concepts-level-3.m
 
 *Level: II*
 
+**[Deep dive: AC, RMS, and peak →](#/study/deep/rms.md)**
+
 **What it is.** AC voltage swings positive and negative many times a second. Its value at any instant keeps changing, so we need one number to describe it. RMS (root mean square) is that number: the DC value that would heat a resistor the same amount.
 
 **Why it matters.** "480 V" and "120 V" are RMS values. The actual peak of a sine wave is higher, about 1.414 times RMS. Insulation and surge devices see the peak, not the RMS.
@@ -80,6 +86,8 @@ The deeper levels build on this: [Level III concepts](#/study/concepts-level-3.m
 
 *Level: II*
 
+**[Deep dive: Phase and phase angle →](#/study/deep/phase.md)**
+
 **What it is.** Two AC waves at the same frequency can be lined up or shifted in time. The shift is measured as an angle, because one full cycle is 360°. "In phase" means they peak together. A 90° shift means one peaks a quarter cycle after the other.
 
 **Why it matters.** In AC, voltage and current don't always peak together. That time shift, the phase angle \( \theta \), is what creates reactive power and sets the power factor. Everything in the power section below comes from this one idea.
@@ -91,6 +99,8 @@ The deeper levels build on this: [Level III concepts](#/study/concepts-level-3.m
 ## Resistance vs reactance {#reactance-vs-resistance}
 
 *Level: II*
+
+**[Deep dive: Resistance vs reactance →](#/study/deep/reactance-vs-resistance.md)**
 
 **What it is.** Both are measured in ohms and both limit AC current, but they act differently.
 
@@ -108,6 +118,8 @@ People sometimes say "inductive resistance." The correct term is **inductive rea
 ## Inductive reactance {#inductive-reactance}
 
 *Level: II*
+
+**[Deep dive: Inductive reactance →](#/study/deep/inductive-reactance.md)**
 
 **What it is.** A coil (inductor) builds a magnetic field when current flows through it. When the current tries to change, the changing field induces a voltage that pushes back against the change. That push-back is inductive reactance, \( X_L \).
 
@@ -127,6 +139,8 @@ People sometimes say "inductive resistance." The correct term is **inductive rea
 
 *Level: II*
 
+**[Deep dive: Capacitive reactance →](#/study/deep/capacitive-reactance.md)**
+
 **What it is.** A capacitor is two conductors separated by insulation. It stores energy in an electric field. Current only flows in or out while the voltage across it is changing. The opposition it gives to AC is capacitive reactance, \( X_C \).
 
 **Why it happens.** The faster the voltage changes (higher frequency), the more charge moves in and out each second, so more current flows. That means \( X_C \) gets *smaller* as frequency goes up, the opposite of a coil. At DC, once charged, a capacitor blocks current completely.
@@ -145,6 +159,8 @@ People sometimes say "inductive resistance." The correct term is **inductive rea
 
 *Level: II*
 
+**[Deep dive: Impedance →](#/study/deep/impedance.md)**
+
 **What it is.** Impedance (Z) is the total opposition to AC current: resistance and reactance combined. It is still measured in ohms.
 
 **Why it happens.** Because resistance and reactance are 90° apart, they add like the two short sides of a right triangle. Z is the long side. Inductive and capacitive reactance point in opposite directions, so they partly cancel each other.
@@ -160,6 +176,8 @@ People sometimes say "inductive resistance." The correct term is **inductive rea
 ## Lagging vs leading {#lag-lead}
 
 *Level: II*
+
+**[Deep dive: Lagging vs leading →](#/study/deep/lag-lead.md)**
 
 **What it is.** Lagging and leading always describe **current compared with voltage**.
 
@@ -190,6 +208,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 *Level: II*
 
+**[Deep dive: Resonance →](#/study/deep/resonance.md)**
+
 **What it is.** Resonance happens at the one frequency where inductive reactance equals capacitive reactance. They cancel, and the circuit acts as if only resistance is left.
 
 **Why it happens.** \( X_L \) rises with frequency and \( X_C \) falls (see the graph under [capacitive reactance](#/study/concepts-level-2.md/capacitive-reactance)). They must cross somewhere. That crossing is the resonant frequency.
@@ -206,6 +226,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 *Level: II*
 
+**[Deep dive: Real power →](#/study/deep/real-power.md)**
+
 **What it is.** Real power (P), in watts or kW, is the power that actually does work: turning a shaft, making heat, lighting a lamp. It is the energy that leaves the circuit and doesn't come back.
 
 **Why it happens.** Only the part of the current that is in step (in phase) with the voltage delivers energy on average. That in-phase part times the voltage is real power.
@@ -221,6 +243,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 ## Reactive power {#reactive-power}
 
 *Level: II*
+
+**[Deep dive: Reactive power →](#/study/deep/reactive-power.md)**
 
 **What it is.** Reactive power (Q), in vars or kvar, is energy that sloshes back and forth between the source and the magnetic or electric fields in the load, twice every cycle. It does no net work, but the current to carry it is real current.
 
@@ -242,6 +266,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 *Level: II*
 
+**[Deep dive: Apparent power →](#/study/deep/apparent-power.md)**
+
 **What it is.** Apparent power (S), in VA or kVA, is simply volts times amps, with no regard for phase. It is the combination of real and reactive power.
 
 **Why it matters in the field.** Equipment heats up from current, regardless of whether that current does work. So transformers, generators, and UPS units are rated in kVA, not kW. A transformer at full kVA is fully loaded even if most of it is vars.
@@ -255,6 +281,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 ## Power factor {#power-factor}
 
 *Level: II*
+
+**[Deep dive: Power factor →](#/study/deep/power-factor.md)**
 
 **What it is.** Power factor is the fraction of apparent power that is real power: kW divided by kVA. It runs from 0 to 1. A PF of 1 (unity) means voltage and current are in step and every amp does work.
 
@@ -272,6 +300,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 *Level: II*
 
+**[Deep dive: Why power-factor correction works →](#/study/deep/pf-correction.md)**
+
 **What it is.** Adding capacitors next to an inductive load to bring the overall PF closer to 1.
 
 **Why it works.** Inductive load current lags; capacitor current leads. They are in opposite directions, so they cancel. The capacitor ends up supplying the vars the motor needs locally, trading energy back and forth with it. The source no longer has to send that reactive current down the line.
@@ -287,6 +317,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 ## Three-phase basics {#three-phase}
 
 *Level: II*
+
+**[Deep dive: Three-phase basics →](#/study/deep/three-phase.md)**
 
 **What it is.** Three AC voltages of the same size and frequency, each shifted one-third of a cycle (120°) from the next. The order they peak in (A-B-C or A-C-B) is the phase rotation.
 
@@ -305,6 +337,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 ## Line vs phase: wye and delta {#line-vs-phase}
 
 *Level: II*
+
+**[Deep dive: Line vs phase: wye and delta →](#/study/deep/line-vs-phase.md)**
 
 **What it is.** "Line" values are measured between the wires coming out (line-to-line voltage, current in each line). "Phase" values are what each winding or load element sees.
 
@@ -327,6 +361,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 *Level: II*
 
+**[Deep dive: How a transformer works →](#/study/deep/transformer-basics.md)**
+
 **What it is.** Two (or more) coils wound on a shared iron core. AC in the primary makes a changing magnetic flux in the core. That changing flux passes through the secondary and induces a voltage in it.
 
 **Why it happens.** Every turn of wire linked by the same changing flux gets the same voltage. So voltage divides by the turns ratio. Power in roughly equals power out, so current goes the other way: step voltage down and current goes up.
@@ -345,6 +381,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 *Level: II*
 
+**[Deep dive: Excitation current and volts per hertz →](#/study/deep/excitation.md)**
+
 **What it is.** Even with no load, a transformer draws a small current just to magnetize its core. That is the excitation (magnetizing) current. It is mostly reactive, so it lags.
 
 **Why it happens.** The core flux is set by voltage divided by frequency. Raise the voltage, or lower the frequency, and the core needs more flux. Iron can only hold so much; near its limit (saturation) the magnetizing current shoots up and the current waveform distorts.
@@ -358,6 +396,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 ## How a CT works, and why you never open one {#ct-basics}
 
 *Level: II*
+
+**[Deep dive: How a CT works, and why you never open one →](#/study/deep/ct-basics.md)**
 
 **What it is.** A current transformer has a primary in series with the circuit (often just the conductor passing through a window) and a secondary with many turns. The secondary current is the primary current divided by the ratio.
 
@@ -375,6 +415,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 *Level: II*
 
+**[Deep dive: Induction motor basics →](#/study/deep/motor-basics.md)**
+
 **What it is.** Three-phase current in the stator makes a magnetic field that rotates at synchronous speed. That field sweeps across the rotor bars, induces currents in them, and those currents make the rotor follow the field.
 
 **Why it never quite keeps up (slip).** If the rotor turned at exactly synchronous speed, the field wouldn't cut across the bars, nothing would be induced, and there'd be no torque. So the rotor always runs a little slower. The difference is slip, and it grows with load.
@@ -390,6 +432,8 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 ## Insulation is a capacitor: the three test currents {#dielectric}
 
 *Level: II*
+
+**[Deep dive: Insulation is a capacitor: the three test currents →](#/study/deep/dielectric.md)**
 
 **What it is.** Any insulation between two conductors forms a capacitor, with the insulation as the dielectric. Put DC across it and three kinds of current flow.
 
@@ -411,6 +455,8 @@ More detail: [what the megger is measuring](#/study/insulation.md/current-compon
 
 *Level: II*
 
+**[Deep dive: Heat goes with current squared →](#/study/deep/i2r-heating.md)**
+
 **What it is.** The heat made in a resistance is current squared times resistance.
 
 **Why it matters in the field.** Double the current through the same bad joint and you get four times the heat. A connection that looks only warm at light load can be very hot at full load. That is why thermographers want circuits loaded during a scan, and why a small rise in contact resistance matters on high-current gear.
@@ -424,6 +470,8 @@ More detail: [what the megger is measuring](#/study/insulation.md/current-compon
 ## Temperature changes resistance {#temp-resistance}
 
 *Level: II*
+
+**[Deep dive: Temperature changes resistance →](#/study/deep/temp-resistance.md)**
 
 **What it is.** The resistance of copper and aluminum goes up as they get warmer. Insulation resistance does the opposite: it drops as temperature rises.
 
@@ -441,6 +489,8 @@ More detail: [what the megger is measuring](#/study/insulation.md/current-compon
 
 *Level: II*
 
+**[Deep dive: Why four-wire (Kelvin) readings work →](#/study/deep/kelvin.md)**
+
 **What it is.** A four-wire (Kelvin) measurement uses one pair of leads to push current and a separate pair to sense voltage right at the object.
 
 **Why it works.** The sensing leads go to a high-impedance voltmeter, so almost no current flows in them. With almost no current, their own resistance drops almost no voltage. The meter sees only the drop across the object, not across the leads and clips.
@@ -455,6 +505,8 @@ More detail: [what the megger is measuring](#/study/insulation.md/current-compon
 
 *Level: II*
 
+**[Deep dive: Emissivity: why shiny metal fools the camera →](#/study/deep/emissivity.md)**
+
 **What it is.** Emissivity is how well a surface gives off infrared energy compared with an ideal radiator, on a scale from 0 to 1. Paint, tape, and oxidized surfaces are high. Clean, shiny metal is low.
 
 **Why it happens.** A surface that gives off little of its own infrared reflects more of its surroundings instead. An IR camera only sees the energy that arrives, so a shiny surface reads cooler than it really is, or shows reflections of something else hot.
@@ -468,6 +520,8 @@ More detail: [what the megger is measuring](#/study/insulation.md/current-compon
 ## Grounding vs bonding {#ground-vs-bond}
 
 *Level: II*
+
+**[Deep dive: Grounding vs bonding →](#/study/deep/ground-vs-bond.md)**
 
 **What it is.** Two different jobs that often get lumped together.
 

@@ -4,6 +4,8 @@
 
 The what and why behind the Level III theory questions. Start with the [Level II concepts](#/study/concepts-level-2.md) if any of the basics (reactance, power factor, lagging and leading) feel shaky. Next up: [Level IV concepts](#/study/concepts-level-4.md).
 
+Every topic below has a **Deep dive →** link to its own page: the physical picture, how it shows up on test gear, worked examples, and a short self-check.
+
 When a section says **Analogy**, it is a memory aid, not the physics.
 
 - [Harmonics](#/study/concepts-level-3.md/harmonics)
@@ -19,6 +21,8 @@ When a section says **Analogy**, it is a memory aid, not the physics.
 ## Harmonics {#harmonics}
 
 *Level: III*
+
+**[Deep dive: Harmonics →](#/study/deep/harmonics.md)**
 
 **What it is.** Harmonics are currents or voltages at whole-number multiples of the power frequency: 180 Hz is the 3rd harmonic on a 60 Hz system, 300 Hz the 5th, and so on. Add them to the clean 60 Hz wave and you get a distorted shape.
 
@@ -43,6 +47,8 @@ When a section says **Analogy**, it is a memory aid, not the physics.
 
 *Level: III*
 
+**[Deep dive: Insulation power factor and tan delta →](#/study/deep/tan-delta.md)**
+
 **What it is.** An AC test on insulation. The current through good insulation is almost all capacitive, leading the voltage by nearly 90°. A small part is in phase with voltage: that's the loss (heat) in the insulation. Power factor and tan delta (dissipation factor) both measure how big that loss part is.
 
 **Why it happens.** Moisture, contamination, voids, and aging make the insulation lossier. The in-phase current grows, the angle pulls back from 90°, and the PF or tan delta goes up.
@@ -62,6 +68,8 @@ See [transformer power factor](#/study/transformers.md/power-factor) and [cable 
 ## Partial discharge {#partial-discharge}
 
 *Level: III*
+
+**[Deep dive: Partial discharge →](#/study/deep/partial-discharge.md)**
 
 **What it is.** Small electrical sparks inside or on the surface of insulation that don't bridge the full gap between conductors. They happen in voids, cracks, gaps, and at sharp edges.
 
@@ -84,6 +92,8 @@ See [cable PD](#/study/cables.md/cable-pd).
 
 *Level: III*
 
+**[Deep dive: Voltage unbalance and why motors hate it →](#/study/deep/unbalance.md)**
+
 **What it is.** The three phase voltages aren't equal in size, or aren't exactly 120° apart.
 
 **Why it hurts motors.** Unbalanced voltages contain a negative-sequence part: a small set of voltages rotating the *wrong* way. The motor's impedance to that backward set is low (about its locked-rotor impedance), so a small voltage unbalance drives a much larger current unbalance. The backward field also slips past the rotor at nearly twice line frequency, inducing extra rotor currents and heat.
@@ -99,6 +109,8 @@ See [cable PD](#/study/cables.md/cable-pd).
 ## CT saturation and the knee point {#ct-saturation}
 
 *Level: III*
+
+**[Deep dive: CT saturation and the knee point →](#/study/deep/ct-saturation.md)**
 
 **What it is.** A CT core can carry only so much magnetic flux. When the voltage the CT must produce gets too high, the core saturates and the secondary stops following the primary.
 
@@ -121,6 +133,8 @@ Things that drive a CT into saturation:
 
 *Level: III*
 
+**[Deep dive: Percent impedance and fault current →](#/study/deep/percent-impedance.md)**
+
 **What it is.** Transformer percent impedance (%Z) is the percent of rated primary voltage it takes to push full rated current through the transformer with its secondary shorted.
 
 **Why it matters.** It tells you how stiff the transformer is. Low %Z means little opposition, so a fault on the secondary can draw a lot of current. High %Z limits fault current but gives more voltage drop under load.
@@ -136,6 +150,8 @@ Things that drive a CT into saturation:
 ## System grounding: solid, resistance, ungrounded {#system-grounding}
 
 *Level: III*
+
+**[Deep dive: System grounding: solid, resistance, ungrounded →](#/study/deep/system-grounding.md)**
 
 **What it is.** How the system's neutral connects to earth.
 
@@ -155,6 +171,8 @@ See [ground-fault protection](#/study/grounding.md/gfp).
 
 *Level: III*
 
+**[Deep dive: Inverse-time overcurrent →](#/study/deep/inverse-time.md)**
+
 **What it is.** A protective element that trips faster as current gets higher. A small overload takes a long time; a big fault trips quickly.
 
 **Why it's shaped that way.** Cables and equipment heat with current squared times time. They can stand a mild overload for a while but a heavy one only briefly. An inverse curve follows that heating behavior, so it rides through motor starts and short overloads but still protects.
@@ -172,6 +190,8 @@ See [ground-fault protection](#/study/grounding.md/gfp).
 ## Distance (impedance) relaying {#distance}
 
 *Level: III*
+
+**[Deep dive: Distance (impedance) relaying →](#/study/deep/distance.md)**
 
 **What it is.** A distance relay divides measured voltage by measured current to get the apparent impedance looking out on a line.
 
