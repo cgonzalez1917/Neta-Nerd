@@ -10,7 +10,8 @@
   ];
   var DCO = {
     II: { safety: "15%", theory: "25%", component: "55%", systems: "5%" },
-    III: { safety: "13%", theory: "23%", component: "47%", systems: "17%" }
+    III: { safety: "13%", theory: "23%", component: "47%", systems: "17%" },
+    IV: { safety: "10%", theory: "15%", component: "55%", systems: "20%" }
   };
   var PROGRESS_KEY = "netanerd-progress-v1";
   var SESSION_KEY = "netanerd-session-v1";
@@ -743,12 +744,21 @@
 
   var MOCK_FRACTIONS = {
     II: { safety: 0.15, theory: 0.25, component: 0.55, systems: 0.05 },
-    III: { safety: 0.13, theory: 0.23, component: 0.47, systems: 0.17 }
+    III: { safety: 0.13, theory: 0.23, component: 0.47, systems: 0.17 },
+    IV: { safety: 0.10, theory: 0.15, component: 0.55, systems: 0.20 }
   };
-  var MOCK_FORMATS = [
-    { id: "full", label: "Full", count: 100, minutes: 120 },
-    { id: "half", label: "Half", count: 50, minutes: 60 }
-  ];
+  function mockFormats(level) {
+    if (level === "IV") {
+      return [
+        { id: "full", label: "Full", count: 65, minutes: 120 },
+        { id: "half", label: "Half", count: 33, minutes: 60 }
+      ];
+    }
+    return [
+      { id: "full", label: "Full", count: 100, minutes: 120 },
+      { id: "half", label: "Half", count: 50, minutes: 60 }
+    ];
+  }
   var MOCK_KEY = "netanerd-mock-v1";
   var MOCK_SESSION = "netanerd-mock-session-v1";
   var MOCK_RESULT = "netanerd-mock-result-v1";
@@ -765,7 +775,15 @@
     var w = DCO[level] || DCO.II;
     return DOMAINS.map(function (d) { return examDomainName(d.id) + " " + w[d.id]; }).join(", ") + ".";
   }
+  function officialLevelName(level) {
+    if (level === "IV") return "Level IV";
+    if (level === "III") return "Level III";
+    return "Level II";
+  }
   function practiceScoreNote(level) {
+    if (level === "IV") {
+      return "The real NETA Level 4 exam requires a scaled score of 410 (200–500 scale). NETA does not publish how raw scores convert, so this practice score is not a scaled score or a pass/fail result.";
+    }
     if (level === "III") {
       return "The real NETA Level 3 exam requires a scaled score of 410 (200–500 scale). NETA does not publish how raw scores convert, so this practice score is not a scaled score or a pass/fail result.";
     }
@@ -781,6 +799,7 @@
     );
   }
   function practiceExamTitle(level) {
+    if (level === "IV") return "Level 4 Practice Exam";
     if (level === "III") return "Level 3 Practice Exam";
     return "Level 2 Practice Exam";
   }
@@ -875,7 +894,7 @@
   function startMock(level, formatId) {
     var existing = loadMockSession();
     if (existing && !window.confirm("A practice exam is already in progress on this device. Start a new one and discard it?")) return;
-    var format = MOCK_FORMATS.filter(function (f) { return f.id === formatId; })[0];
+    var format = mockFormats(level).filter(function (f) { return f.id === formatId; })[0];
     if (!format || !canFillMock(level, format.count)) return;
     var list = drawMock(level, format.count);
     if (!list) return;
@@ -3218,12 +3237,15 @@
 
   function renderMockSetup() {
     document.title = "Mock exam · Neta Nerd";
-    var levels = ["II", "III"].map(function (level) {
+    var levels = ["II", "III", "IV"].map(function (level) {
+      var formats = mockFormats(level);
+      var half = formats.filter(function (f) { return f.id === "half"; })[0];
+      var full = formats.filter(function (f) { return f.id === "full"; })[0];
       return {
         id: level,
         label: "Level " + level,
-        half: canFillMock(level, 50),
-        full: canFillMock(level, 100)
+        half: canFillMock(level, half.count),
+        full: canFillMock(level, full.count)
       };
     }).filter(function (level) { return level.half || level.full; });
     if (!state.mockLevel || !levels.some(function (level) { return level.id === state.mockLevel; })) {
@@ -3234,15 +3256,17 @@
     if (current && state.mockFormat === "full" && !current.full) state.mockFormat = "half";
     if (current && state.mockFormat === "half" && !current.half) state.mockFormat = "full";
     var history = mockHistory();
-    var quotas = current ? mockQuotas(current.id, state.mockFormat === "half" ? 50 : 100) : null;
-    var weightName = current && current.id === "III" ? "Level III" : "Level II";
+    var formats = current ? mockFormats(current.id) : mockFormats("II");
+    var selected = formats.filter(function (f) { return f.id === state.mockFormat; })[0] || formats[0];
+    var quotas = current ? mockQuotas(current.id, selected.count) : null;
+    var weightName = current ? officialLevelName(current.id) : "Level II";
     appendResumeBanners(["mock"]);
     app.append(
       h("p", { class: "kicker" }, "Practice simulation"),
       h("h1", {}, "Mock exam"),
-      h("p", { class: "lede" }, "A closed-book practice exam. A full exam is 100 questions and 2 hours. A half exam is 50 questions and 60 minutes. You can change answers until you end the exam. The on-screen calculator mirrors the exam's TI-30XS MultiView in CLASSIC and DEG. The Formulas button opens our own formula sheet. It is not NETA's sheet. The scratch pad is not in this build. This is not an official NETA exam."),
+      h("p", { class: "lede" }, "A closed-book practice exam. Level II and Level III: a full exam is 100 questions and 2 hours, and a half exam is 50 questions and 60 minutes. Level IV: a full exam is 65 questions and 2 hours, and a half exam is 33 questions and 60 minutes. You can change answers until you end the exam. The on-screen calculator mirrors the exam's TI-30XS MultiView in CLASSIC and DEG. The Formulas button opens our own formula sheet. It is not NETA's sheet. The scratch pad is not in this build. This is not an official NETA exam."),
       h("div", { class: "panel stack" },
-        levels.length ? null : h("p", {}, "Neither Level II nor Level III has enough questions for a mock exam yet."),
+        levels.length ? null : h("p", {}, "None of the levels has enough questions for a mock exam yet."),
         h("div", { class: "filter-label" }, "Level"),
         h("div", { class: "row" }, levels.map(function (level) {
           return h("button", {
@@ -3253,7 +3277,7 @@
           }, level.label);
         })),
         h("div", { class: "filter-label" }, "Format"),
-        h("div", { class: "row" }, MOCK_FORMATS.map(function (format) {
+        h("div", { class: "row" }, formats.map(function (format) {
           var ok = current && (format.id === "full" ? current.full : current.half);
           return h("button", {
             type: "button",
@@ -3843,7 +3867,7 @@
       return;
     }
     var ranOut = result.reason === "time";
-    var weightName = result.level === "III" ? "Level III" : "Level II";
+    var weightName = officialLevelName(result.level);
     var missed = (result.rows || []).map(function (row, idx) {
       return { row: row, n: idx + 1 };
     }).filter(function (entry) { return !entry.row.correct; });
