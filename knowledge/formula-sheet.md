@@ -20,8 +20,8 @@ Each row is `- TAG | name | formula | note`. TAG is `G` or `M`.
 
 ## AC reactance and impedance {#fs-ac}
 
-- G | Inductive reactance | \(X_{L} = 2 \pi f L\) | f in hertz, L in henries.
-- G | Capacitive reactance | \(X_{C} = \dfrac{1}{2 \pi f C}\) | f in hertz, C in farads. Convert mH and µF first.
+- G | Inductive reactance | \(X_{L} = 2 \pi f L\) | f in hertz, L in henries. Convert mH first.
+- G | Capacitive reactance | \(X_{C} = \dfrac{1}{2 \pi f C}\) | f in hertz, C in farads. Convert µF first.
 - G | Series impedance (series R, L, C circuit only) | \(Z = \sqrt{R^{2} + (X_{L} - X_{C})^{2}}\) | Net reactance is \(X_{L} - X_{C}\). Not for parallel branches.
 - G | Current from impedance | \(V = I \times Z\) | Rearrange for \(I = V / Z\).
 - M | Which way current swings | ELI and ICE | Inductive: current lags voltage (lagging PF). Capacitive: current leads voltage (leading PF).
@@ -39,7 +39,7 @@ Each row is `- TAG | name | formula | note`. TAG is `G` or `M`.
 ## Three-phase power, wye and delta {#fs-three}
 
 - G | Three-phase apparent power | \(\text{VA} = \sqrt{3} \times V \times I\) | V is line to line, I is line current.
-- G | Real power from kVA | \(\text{kW} = \text{kVA} \times \text{PF}\) | Same as P = S x PF.
+- G | Real power from kVA | \(\text{kW} = \text{kVA} \times \text{PF}\) | Same as \(P = S \times \text{PF}\).
 - M | Three-phase real power | \(P = \sqrt{3} \times V_{LL} \times I_{L} \times \text{PF}\) | The two given lines combined.
 - M | Three-phase line current | \(I_{L} = \dfrac{P}{\sqrt{3} \times V_{LL} \times \text{PF}}\) | Drop the \(\sqrt{3}\) and you have the single-phase answer.
 - G | Line-to-line voltage | \(V_{LL} = \sqrt{3} \times V_{LN}\) | \(\sqrt{3} \approx 1.732\).
@@ -53,8 +53,8 @@ Each row is `- TAG | name | formula | note`. TAG is `G` or `M`.
 - G | Capacitor kvar at another voltage | \(\text{kVAR}_{1} = \text{kVAR}_{2} \times \left(\dfrac{\text{kV}_{1}}{\text{kV}_{2}}\right)^{2}\) | The ratio is squared.
 - G | Horsepower | \(1\ \text{hp} = 746\ \text{W}\) | Output power of a motor.
 - G | Torque | \(T = \dfrac{33{,}000 \times \text{hp}}{6.28 \times \text{rpm}}\) | Pound-feet.
-- G | Synchronous frequency | \(f = \dfrac{P \times n_{s}}{120}\) | P is poles, \(n_{s}\) is synchronous rpm.
-- G | Watthour constant | \(K_{h}\) = watthours per disk revolution | With instrument transformers the primary \(K_{h}\) applies to the primary circuit.
+- G | Frequency | \(f = \dfrac{P \times n_{s}}{120}\) | P is poles, \(n_{s}\) is synchronous rpm.
+- G | Watthour constant | \(K_{h} = \text{watthours per disk revolution}\) | With instrument transformers the primary \(K_{h}\) applies to the primary circuit.
 - M | Meter demand from disk turns | \(\text{kW} = \dfrac{3.6 \times \text{revolutions} \times K_{h}}{\text{seconds}}\) | 3.6 is 3600 seconds per hour divided by 1000 W per kW.
 
 ## Transformers {#fs-xfmr}
