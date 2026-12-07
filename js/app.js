@@ -126,6 +126,23 @@
     }, "Calculator");
   }
 
+  function openFormulaSheet() {
+    if (window.NetaFormulas && typeof window.NetaFormulas.toggle === "function") window.NetaFormulas.toggle();
+  }
+
+  function formulasButton(className) {
+    var open = window.NetaFormulas && window.NetaFormulas.isOpen && window.NetaFormulas.isOpen();
+    return h("button", {
+      type: "button",
+      class: className || "btn",
+      "data-formula-open": "true",
+      "aria-expanded": open ? "true" : "false",
+      "aria-controls": "formula-panel",
+      "aria-haspopup": "dialog",
+      onclick: openFormulaSheet
+    }, "Formulas");
+  }
+
   function loadJSON(url) {
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error(url + " (" + r.status + ")");
@@ -3152,6 +3169,7 @@
         h("p", { class: "meta" }, match.length + " questions available with these filters. Practice lengths (10, 25, 50, or all) are untimed and show the explanation after each answer. Timed quiz always takes up to 25 and allows 72 seconds each (30:00 at 25)."),
         h("div", { class: "actions" },
           calculatorButton("btn"),
+          formulasButton("btn"),
           h("button", { class: "btn primary", disabled: match.length ? null : true, onclick: function () { startDrill("practice", match); } }, "Start practice"),
           h("button", { class: "btn ghost", disabled: match.length ? null : true, onclick: function () { startDrill("timed", match); } }, "Timed quiz"),
           h("button", { class: "btn", disabled: missed.length ? null : true, onclick: function () {
@@ -3222,7 +3240,7 @@
     app.append(
       h("p", { class: "kicker" }, "Practice simulation"),
       h("h1", {}, "Mock exam"),
-      h("p", { class: "lede" }, "A closed-book practice exam. A full exam is 100 questions and 2 hours. A half exam is 50 questions and 60 minutes. You can change answers until you end the exam. The on-screen calculator mirrors the exam's TI-30XS MultiView in CLASSIC and DEG. The formulae sheet and scratch pad are not in this build. This is not an official NETA exam."),
+      h("p", { class: "lede" }, "A closed-book practice exam. A full exam is 100 questions and 2 hours. A half exam is 50 questions and 60 minutes. You can change answers until you end the exam. The on-screen calculator mirrors the exam's TI-30XS MultiView in CLASSIC and DEG. The Formulas button opens our own formula sheet. It is not NETA's sheet. The scratch pad is not in this build. This is not an official NETA exam."),
       h("div", { class: "panel stack" },
         levels.length ? null : h("p", {}, "Neither Level II nor Level III has enough questions for a mock exam yet."),
         h("div", { class: "filter-label" }, "Level"),
@@ -3297,6 +3315,7 @@
       prev: '<path d="M19 12H7M11 6.5 5.5 12 11 17.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
       pencil: '<path d="M14 4l4 4-9 9H5v-4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12.5 5.5l4 4" stroke="currentColor" stroke-width="1.4"/>',
       calc: '<rect x="5" y="3" width="14" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2" stroke="currentColor" stroke-width="1.4"/>',
+      formula: '<path d="M7 3h8l3 3v15H7z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9h5M12.5 9v8M10 17h5" stroke="currentColor" stroke-width="1.3"/>',
       pad: '<path d="M7 3h8l3 3v15H7z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 10h6M10 13h6M10 16h4" stroke="currentColor" stroke-width="1.3"/>',
       flag: '<path d="M7 3v18" stroke="currentColor" stroke-width="1.7"/><path d="M7 4.2h10l-2.2 3.4L17 11H7z" fill="currentColor" stroke="currentColor" stroke-width="1"/>',
       marker: '<path d="M4.2 15.2 9.4 10l4.3 4.3-5.2 5.2H4.2v-4.3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.4 10 13.6 5.8l4.3 4.3-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>',
@@ -3584,6 +3603,15 @@
         "aria-haspopup": "dialog",
         onclick: openSiteCalculator
       }, ico("calc"), h("span", { class: "td-label" }, k("C"), "alculator")),
+      h("button", {
+        type: "button",
+        class: "td-tool",
+        "data-formula-open": "true",
+        "aria-expanded": window.NetaFormulas && window.NetaFormulas.isOpen && window.NetaFormulas.isOpen() ? "true" : "false",
+        "aria-controls": "formula-panel",
+        "aria-haspopup": "dialog",
+        onclick: openFormulaSheet
+      }, ico("formula"), h("span", { class: "td-label" }, "Formulas")),
       soonTool("Scratch Pad", "pad", false, h("span", { class: "td-label" }, "Scratch Pa", k("d"))),
       h("button", {
         type: "button",
@@ -3937,7 +3965,8 @@
         h("span", { class: "meta" }, (session.mode === "timed" ? "Timed" : session.mode === "missed" ? "Missed review" : session.focus === "formulas" ? "Weak formulas" : "Practice") + " · " + (session.index + 1) + " / " + total),
         h("span", { class: "row" },
           session.endsAt ? h("span", { class: "timer", id: "timer" }, "—") : null,
-          calculatorButton("btn small")
+          calculatorButton("btn small"),
+          formulasButton("btn small")
         )
       ),
       bar,
@@ -4123,7 +4152,7 @@
       h("p", { class: "lede" }, "Written for the people adding questions. Procedures, checked numbers, and worked math. Standards text is not copied here."),
       h("p", {}, "These notes are split by exam level. The exams build on each other and come back to the same equipment with more depth at the higher levels, so a Level III candidate should also study the Level II sections, and a Level IV candidate should study the Level II and Level III sections as well."),
       h("p", {}, h("a", { href: "#/math" }, "Math Cheat Sheet")),
-      h("div", { class: "actions" }, calculatorButton("btn")),
+      h("div", { class: "actions" }, calculatorButton("btn"), formulasButton("btn")),
       h("div", { class: "topics" }, state.docs.map(function (d) {
         return h("a", { class: "topic-card", href: "#/study/" + d.file },
           h("strong", {}, d.title),
@@ -4161,7 +4190,7 @@
   function renderStudyDoc(file, anchor) {
     var doc = state.docs.find(function (d) { return d.file === file; });
     app.append(h("p", {}, h("a", { href: "#/study" }, "All study pages"), doc ? " · " + doc.title : ""));
-    app.append(h("div", { class: "actions" }, calculatorButton("btn small")));
+    app.append(h("div", { class: "actions" }, calculatorButton("btn small"), formulasButton("btn small")));
     app.append(h("p", { class: "meta" }, "These notes are split by exam level. The exams build on each other and come back to the same equipment with more depth at the higher levels, so a Level III candidate should also study the Level II sections, and a Level IV candidate should study the Level II and Level III sections as well."));
     fetch("knowledge/" + file).then(function (r) {
       if (!r.ok) throw new Error("missing");

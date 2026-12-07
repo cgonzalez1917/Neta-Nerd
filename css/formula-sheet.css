@@ -1,0 +1,196 @@
+/* On-screen formula sheet. Same dark, amber, cyan, square-edged look as the calculator.
+   GIVEN rows carry a cyan edge. NOT GIVEN rows carry an amber badge, a dashed amber border and a warm tint,
+   so a memorize-only formula cannot be mistaken for a given one. */
+
+.formula-panel {
+  position: fixed;
+  z-index: 54;
+  top: 108px;
+  right: 12px;
+  width: 400px;
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  font-family: var(--font);
+}
+body.calc-open .formula-panel:not(.is-moved) { right: 356px; }
+.formula-panel::before,
+.formula-panel::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+.formula-panel::before { top: -1px; left: -1px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+.formula-panel::after { right: -1px; bottom: -1px; border-right: 2px solid var(--amber); border-bottom: 2px solid var(--amber); }
+
+.formula-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 8px 10px;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  flex: none;
+}
+.formula-title span { font-size: 0.78rem; font-weight: 700; line-height: 1.25; }
+.formula-title button {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-3);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.formula-title button:hover { border-color: var(--amber); }
+
+.formula-tools {
+  flex: none;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+.formula-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.formula-toggle input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--amber);
+  cursor: pointer;
+}
+.formula-legend {
+  margin: 4px 0 0;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+
+.formula-body {
+  overflow: auto;
+  min-height: 0;
+  padding: 4px 10px 12px;
+  overscroll-behavior: contain;
+}
+.fs-msg { color: var(--text-dim); font-size: 0.85rem; }
+.fs-count {
+  margin: 8px 0 0;
+  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.fs-section h3 {
+  margin: 14px 0 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--amber-2);
+}
+.fs-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fs-row {
+  padding: 7px 9px 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+}
+.fs-row.is-memorize {
+  background: #2a2008;
+  border: 1px dashed var(--amber);
+  border-left: 5px solid var(--amber);
+}
+.fs-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+.fs-name { font-size: 0.8rem; font-weight: 700; color: var(--text); }
+.fs-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.fs-badge-given { color: var(--cyan-ink); background: var(--cyan); }
+.fs-badge-memorize { color: var(--amber-ink); background: var(--amber); }
+.fs-formula {
+  margin-top: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 1rem;
+  color: var(--white);
+  max-width: 100%;
+}
+.fs-formula .katex-display { margin: 0.3em 0; }
+.fs-note { margin: 4px 0 0; font-size: 0.75rem; line-height: 1.4; color: var(--text-dim); }
+.fs-foot { margin: 14px 0 0; font-size: 0.7rem; line-height: 1.4; color: var(--text-faint); }
+
+/* Make room for the sheet, like the calculator does. */
+@media (min-width: 601px) and (max-width: 1560px) {
+  body.formula-open:not(.calc-open):not(.exam-driver) .header-in,
+  body.formula-open:not(.calc-open):not(.exam-driver) .nav-bar,
+  body.formula-open:not(.calc-open):not(.exam-driver) .wrap,
+  body.formula-open:not(.calc-open):not(.exam-driver) .footer-in {
+    width: min(820px, calc(100% - 450px));
+    margin-left: 12px;
+    margin-right: auto;
+  }
+  body.formula-open.calc-open:not(.exam-driver) .header-in,
+  body.formula-open.calc-open:not(.exam-driver) .nav-bar,
+  body.formula-open.calc-open:not(.exam-driver) .wrap,
+  body.formula-open.calc-open:not(.exam-driver) .footer-in {
+    width: max(320px, min(820px, calc(100% - 800px)));
+    margin-left: 12px;
+    margin-right: auto;
+  }
+}
+@media (min-width: 601px) {
+  body.exam-driver.formula-open:not(.calc-open) .td-item { max-width: min(820px, calc(100% - 430px)); }
+  body.exam-driver.formula-open.calc-open .td-item { max-width: max(320px, min(820px, calc(100% - 790px))); }
+}
+
+@media (max-width: 600px) {
+  .formula-title { cursor: default; touch-action: manipulation; }
+  .formula-panel {
+    top: auto;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 52vh;
+  }
+  body.formula-open .formula-panel { right: 0; }
+  body.formula-open:not(.exam-driver) .wrap { padding-bottom: calc(var(--formula-pad, 52vh) + 12px); }
+  body.exam-driver.formula-open .td-main { padding-bottom: var(--formula-pad, 52vh); }
+}
