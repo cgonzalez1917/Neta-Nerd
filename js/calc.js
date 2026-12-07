@@ -1062,6 +1062,8 @@ var NetaCalc = (function () {
   function onKey(ev) {
     if (!panel || !ui) return;
     var target = ev.target;
+    var sheet = document.getElementById("formula-panel");
+    if (sheet && target && sheet.contains(target)) return;
     if (target && !panel.contains(target)) {
       var tag = target.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || target.isContentEditable) return;
@@ -1212,6 +1214,7 @@ var NetaCalc = (function () {
   function open() {
     if (typeof document === "undefined") return;
     if (panel) { panel.focus(); return; }
+    if (window.innerWidth <= 600 && window.NetaFormulas && window.NetaFormulas.isOpen && window.NetaFormulas.isOpen()) window.NetaFormulas.close();
     ui = create();
     build();
     document.body.classList.add("calc-open");
