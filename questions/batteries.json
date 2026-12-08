@@ -246,7 +246,7 @@
       "Every cell"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\text{sample size} = 10\\% \\times \\text{number of cells}\\).\n1. \\(0.10 \\times 120\\) cells = 12 cells, such as every tenth cell.\nAnswer: 12 cells.\nWatch out: Use the same cells each time so the readings trend.\nSource: IEEE 450-2020, 5.2.3 item b).",
+    "explanation": "Given: 120 cells, sample about 10% of cells.\nFormula (not given — memorize): \\(\\text{sample} = 0.10 \\times \\text{cells}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(0.10 \\times 120\\) cells = 12 cells, such as every tenth cell.\nAnswer: 12 cells.\nWatch out: Use the same cells each time so the readings trend.\nSource: IEEE 450-2020, 5.2.3 item b).",
     "formula": "percent-of-limit",
     "reference": "IEEE 450-2020, 5.2.3 item b)",
     "verified": true,
@@ -355,7 +355,7 @@
       "90%"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{capacity \\%} = \\left(\\frac{\\text{actual time}}{\\text{rated time}}\\right) \\times \\text{temperature factor} \\times 100\\).\n1. Temperature factor at \\(25\\,{}^{\\circ}\\mathrm{C} = 1.000\\).\n2. \\(\\frac{2.7\\ \\mathrm{h}}{3.0\\ \\mathrm{h}} = 0.90\\).\n3. \\(0.90 \\times 1.000 \\times 100 = 90\\%\\).\nAnswer: 90%.\nWatch out: Flipping the ratio gives 111%, which would credit a battery that fell short.",
+    "explanation": "Given: rated time 3.0 h, actual 2.7 h, temperature factor 1.000 at 25 °C.\nFormula (not given — memorize): \\(\\text{capacity}\\ \\% = \\dfrac{t_{\\text{actual}}}{t_{\\text{rated}}} \\times K_{t} \\times 100\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. Temperature factor at \\(25\\,{}^{\\circ}\\mathrm{C} = 1.000\\).\n2. \\(\\frac{2.7\\ \\mathrm{h}}{3.0\\ \\mathrm{h}} = 0.90\\).\n3. \\(0.90 \\times 1.000 \\times 100 = 90\\%\\).\nAnswer: 90%.\nWatch out: Flipping the ratio gives 111%, which would credit a battery that fell short.",
     "formula": "battery-calcs",
     "reference": "ANSI/NETA ATS-2025 7.18.1.1.B.6; ref. IEEE 450-2020, 7.4.2.2 Equation (1) and Table 1",
     "verified": true,
@@ -374,7 +374,7 @@
       "264 V"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{end voltage} = \\text{minimum volts per cell} \\times \\text{number of cells}\\).\n1. \\(1.75\\ \\mathrm{V}/\\mathrm{cell} \\times 120\\) cells = 210 V.\nAnswer: 210 V.\nWatch out: Using the 2.0 V nominal cell gives 240 V, which is not the end point.",
+    "explanation": "Given: 120 cells, minimum 1.75 V per cell.\nFormula (not given — memorize): \\(V_{\\text{end}} = \\text{V per cell} \\times \\text{cells}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(1.75\\ \\mathrm{V}/\\mathrm{cell} \\times 120\\) cells = 210 V.\nAnswer: 210 V.\nWatch out: Using the 2.0 V nominal cell gives 240 V, which is not the end point.",
     "formula": "battery-calcs",
     "reference": "ANSI/NETA ATS-2025 7.18.1.1.B.6; ref. IEEE 450-2020, 7.5 item d)",
     "verified": true,
@@ -447,7 +447,7 @@
       "Anything over 60 \u00b5\u03a9"
     ],
     "answer": 2,
-    "explanation": "Formula: flag threshold = the greater of (\\(1.1 \\times \\text{type average}\\)) and (\\(\\text{type average} + 5\\ \\mu\\Omega\\)).\n1. \\(1.1 \\times 40\\ \\mu\\Omega = 44\\ \\mu\\Omega\\).\n2. \\(40\\ \\mu\\Omega + 5\\ \\mu\\Omega = 45\\ \\mu\\Omega\\).\n3. The greater is 45 µΩ, so a connection reading over 45 µΩ is remade.\nAnswer: Anything over 45 µΩ.\nWatch out: Keep separate averages for interunit, inter-tier, inter-rack and terminal connections.\nSource: IEEE 484-2019, 6.3.2 l).",
+    "explanation": "Given: interunit connections average 40 µΩ.\nFormula (not given — memorize): \\(\\text{flag above} = \\max(1.1 \\times \\text{average},\\ \\text{average} + 5\\ \\mu\\Omega)\\)\nRearrange: Work both limbs and take the larger one.\nPlug in:\n1. \\(1.1 \\times 40\\ \\mu\\Omega = 44\\ \\mu\\Omega\\).\n2. \\(40\\ \\mu\\Omega + 5\\ \\mu\\Omega = 45\\ \\mu\\Omega\\).\n3. The greater is 45 µΩ, so a connection reading over 45 µΩ is remade.\nAnswer: Anything over 45 µΩ.\nWatch out: Keep separate averages for interunit, inter-tier, inter-rack and terminal connections.\nSource: IEEE 484-2019, 6.3.2 l).",
     "formula": "battery-calcs",
     "reference": "IEEE 484-2019, 6.3.2 item l)",
     "verified": true,
@@ -574,7 +574,7 @@
       "62 cells, 1.69 V/cell"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{cells} = \\frac{\\text{maximum system voltage}}{\\text{equalize volts per cell}}\\), then \\(\\text{minimum cell voltage} = \\frac{\\text{minimum battery voltage}}{\\text{cells}}\\).\n1. \\(\\frac{140\\ \\mathrm{V}}{2.33\\ \\mathrm{V}/\\mathrm{cell}} = 60.09\\), so use 60 cells.\n2. \\(\\frac{105\\ \\mathrm{V}}{60}\\) cells = 1.75 V/cell, which goes into the sizing calculation.\nAnswer: 60 cells, 1.75 V/cell.\nSource: IEEE 485-2020, 6.2.2.",
+    "explanation": "Given: equalize 2.33 V per cell, maximum system 140 V, minimum battery 105 V.\nFormula (not given — memorize): \\(\\text{cells} = \\dfrac{V_{\\text{max system}}}{V_{\\text{equalize per cell}}}\\), and \\(V_{\\text{min per cell}} = \\dfrac{V_{\\text{min battery}}}{\\text{cells}}\\)\nRearrange: Round the cell count to a whole number that keeps equalize at or under the maximum.\nPlug in:\n1. \\(\\frac{140\\ \\mathrm{V}}{2.33\\ \\mathrm{V}/\\mathrm{cell}} = 60.09\\), so use 60 cells.\n2. \\(\\frac{105\\ \\mathrm{V}}{60}\\) cells = 1.75 V/cell, which goes into the sizing calculation.\nAnswer: 60 cells, 1.75 V/cell.\nSource: IEEE 485-2020, 6.2.2.",
     "formula": "battery-calcs",
     "reference": "IEEE 485-2020, 6.2.2",
     "verified": true,
@@ -647,7 +647,7 @@
       "Only note it for trending"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{rise \\%} = \\frac{\\text{now} - \\text{installation}}{\\text{installation}} \\times 100\\).\n1. \\(62\\ \\mu\\Omega - 50\\ \\mu\\Omega = 12\\ \\mu\\Omega\\).\n2. \\(\\frac{12\\ \\mu\\Omega}{50\\ \\mu\\Omega} = 0.24\\), which is a 24% rise.\n3. 24% is above the 20% trigger, so retorque and retest.\nWatch out: Waiting until the reading doubles ignores the trigger.\nSource: IEEE 1188-2005, 5.3.1 a).",
+    "explanation": "Given: installation 50 µΩ, now 62 µΩ, trigger 20%.\nFormula (not given — memorize): \\(\\%\\ \\text{rise} = \\dfrac{\\text{now} - \\text{installation}}{\\text{installation}} \\times 100\\)\nRearrange: This is the sheet's percent-accuracy form with the installation value standing in for the specified value.\nPlug in:\n1. \\(62\\ \\mu\\Omega - 50\\ \\mu\\Omega = 12\\ \\mu\\Omega\\).\n2. \\(\\frac{12\\ \\mu\\Omega}{50\\ \\mu\\Omega} = 0.24\\), which is a 24% rise.\n3. 24% is above the 20% trigger, so retorque and retest.\nAnswer: Retorque and retest, because it is more than 20% above the installation value.\nWatch out: Waiting until the reading doubles ignores the trigger.\nSource: IEEE 1188-2005, 5.3.1 a).",
     "formula": "battery-calcs",
     "reference": "IEEE 1188-2005, 5.3.1 item a)",
     "verified": true,
@@ -900,7 +900,7 @@
       "Accept, because a 30% band applies"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{ratio to lowest} = \\frac{\\text{highest}}{\\text{lowest}}\\), then compare the excess with the allowed spread.\n1. Highest cell 0.66 mΩ, lowest 0.50 mΩ.\n2. \\(\\frac{0.66\\ \\mathrm{m}\\Omega}{0.50\\ \\mathrm{m}\\Omega} = 1.32\\), so the cell is 32% above the lowest.\n3. 32% is more than the 25% spread allowed between identical cells, so investigate the 0.66 mΩ cell.\nAnswer: Investigate the 0.66 mΩ cell (about 32% high).\nSource: ANSI/NETA ATS-2025 7.18.1.1.D.6.",
+    "explanation": "Given: cell readings 0.50, 0.52 and 0.66 mΩ, allowed spread 25%.\nFormula (not given — memorize): \\(\\%\\ \\text{above lowest} = \\left(\\dfrac{\\text{highest}}{\\text{lowest}} - 1\\right) \\times 100\\)\nRearrange: A ratio of 1.32 means 32% above, because the lowest itself is 1.00.\nPlug in:\n1. Highest cell 0.66 mΩ, lowest 0.50 mΩ.\n2. \\(\\frac{0.66\\ \\mathrm{m}\\Omega}{0.50\\ \\mathrm{m}\\Omega} = 1.32\\), so the cell is 32% above the lowest.\n3. 32% is more than the 25% spread allowed between identical cells, so investigate the 0.66 mΩ cell.\nAnswer: Investigate the 0.66 mΩ cell (about 32% high).\nSource: ANSI/NETA ATS-2025 7.18.1.1.D.6.",
     "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.18.1.1.D.6",
     "verified": true,
@@ -937,7 +937,7 @@
       "1.219"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\text{corrected SG} = \\text{reading} + 0.001\\) for each 3 °F above 77 °F.\n1. Temperature difference: \\(86\\,{}^{\\circ}\\mathrm{F} - 77\\,{}^{\\circ}\\mathrm{F} = 9\\,{}^{\\circ}\\mathrm{F}\\).\n2. Steps of 3 °F: \\(\\frac{9}{3} = 3\\) steps.\n3. Correction: \\(3 \\times 0.001 = +0.003\\).\n4. \\(1.210 + 0.003 = 1.213\\).\nAnswer: 1.213.\nWatch out: Warm electrolyte is less dense, so the raw reading is low and the correction is added.\nSource: IEEE 450-2020, Annex B.2.",
+    "explanation": "Given: reading 1.210 at 86 °F, reference 77 °F.\nFormula (not given — memorize): \\(\\text{SG}_{\\text{corrected}} = \\text{reading} + 0.001 \\times \\dfrac{T - 77}{3}\\)\nRearrange: Above 77 °F the correction adds. One step is 3 °F.\nPlug in:\n1. Temperature difference: \\(86\\,{}^{\\circ}\\mathrm{F} - 77\\,{}^{\\circ}\\mathrm{F} = 9\\,{}^{\\circ}\\mathrm{F}\\).\n2. Steps of 3 °F: \\(\\frac{9}{3} = 3\\) steps.\n3. Correction: \\(3 \\times 0.001 = +0.003\\).\n4. \\(1.210 + 0.003 = 1.213\\).\nAnswer: 1.213.\nWatch out: Warm electrolyte is less dense, so the raw reading is low and the correction is added.\nSource: IEEE 450-2020, Annex B.2.",
     "formula": "battery-calcs",
     "reference": "IEEE 450-2020, Annex B.2",
     "verified": true,
@@ -956,7 +956,7 @@
       "1.222"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{corrected SG} = \\text{reading} - 0.001\\) for each 3 °F below 77 °F.\n1. Temperature difference: \\(77\\,{}^{\\circ}\\mathrm{F} - 71\\,{}^{\\circ}\\mathrm{F} = 6\\,{}^{\\circ}\\mathrm{F}\\).\n2. Steps of 3 °F: \\(\\frac{6}{3} = 2\\) steps.\n3. Correction: \\(2 \\times 0.001 = -0.002\\).\n4. \\(1.220 - 0.002 = 1.218\\).\nAnswer: 1.218.\nSource: IEEE 450-2020, Annex B.2.",
+    "explanation": "Given: reading 1.220 at 71 °F, reference 77 °F.\nFormula (not given — memorize): \\(\\text{SG}_{\\text{corrected}} = \\text{reading} + 0.001 \\times \\dfrac{T - 77}{3}\\)\nRearrange: Below 77 °F, \\(T - 77\\) is negative, so the correction subtracts.\nPlug in:\n1. Temperature difference: \\(77\\,{}^{\\circ}\\mathrm{F} - 71\\,{}^{\\circ}\\mathrm{F} = 6\\,{}^{\\circ}\\mathrm{F}\\).\n2. Steps of 3 °F: \\(\\frac{6}{3} = 2\\) steps.\n3. Correction: \\(2 \\times 0.001 = -0.002\\).\n4. \\(1.220 - 0.002 = 1.218\\).\nAnswer: 1.218.\nSource: IEEE 450-2020, Annex B.2.",
     "formula": "battery-calcs",
     "reference": "IEEE 450-2020, Annex B.2",
     "verified": true,
@@ -975,7 +975,7 @@
       "2.33 V"
     ],
     "answer": 1,
-    "explanation": "Formula given: OCV = SG + 0.845.\n1. \\(1.215 + 0.845 = 2.060\\ \\mathrm{V}\\).\n2. 2.060 V sits inside the 2.05 to 2.15 V resting range quoted for a full lead-acid cell.\nAnswer: 2.06 V.\nSource: IEEE 450-2020, Annex A (OCV and specific gravity).",
+    "explanation": "Given: \\(\\text{SG} = 1.215\\). The question supplies \\(\\text{OCV} = \\text{SG} + 0.845\\).\nFormula (not given — memorize): \\(\\text{OCV} = \\text{SG} + 0.845\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(1.215 + 0.845 = 2.060\\ \\mathrm{V}\\).\n2. 2.060 V sits inside the 2.05 to 2.15 V resting range quoted for a full lead-acid cell.\nAnswer: 2.06 V.\nSource: IEEE 450-2020, Annex A (OCV and specific gravity).",
     "formula": "battery-calcs",
     "reference": "IEEE 450-2020, Annex A (OCV and specific gravity)",
     "verified": true,
@@ -1138,7 +1138,7 @@
       "Equalize it and retest next year"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{rise above ambient} = \\text{terminal temperature} - \\text{cabinet ambient}\\).\n1. \\(95\\,{}^{\\circ}\\mathrm{F} - 75\\,{}^{\\circ}\\mathrm{F} = 20\\,{}^{\\circ}\\mathrm{F}\\) above ambient.\n2. Limit: 18 °F (10 °C) above ambient.\n3. \\(20\\,{}^{\\circ}\\mathrm{F} > 18\\,{}^{\\circ}\\mathrm{F}\\), so the unit is replaced.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(1).",
+    "explanation": "Given: cabinet 75 °F, battery terminal 95 °F, limit 18 °F (10 °C) above ambient.\nFormula (not given — memorize): \\(\\text{rise} = T_{\\text{terminal}} - T_{\\text{ambient}}\\)\nRearrange: A 10 °C difference is \\(1.8 \\times 10 = 18\\ ^{\\circ}\\text{F}\\) (no +32 for a difference).\nPlug in:\n1. \\(95\\,{}^{\\circ}\\mathrm{F} - 75\\,{}^{\\circ}\\mathrm{F} = 20\\,{}^{\\circ}\\mathrm{F}\\) above ambient.\n2. Limit: 18 °F (10 °C) above ambient.\n3. \\(20\\,{}^{\\circ}\\mathrm{F} > 18\\,{}^{\\circ}\\mathrm{F}\\), so the unit is replaced.\nAnswer: Replace it. It is 20°F above ambient, over the 18°F (10°C) limit.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(1).",
     "formula": "percent-of-limit",
     "reference": "NFPA 72-2025, Table 14.4.3.2 item 9(1) (background: not on the ETT reference list)",
     "verified": true,
@@ -1157,7 +1157,7 @@
       "About 13.59 V (2.265 V per \\(\\text{cell} \\times 6\\), \\(\\pm 0.015\\ \\mathrm{V}\\) per cell)"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{float setting} = \\text{volts per cell} \\times \\text{number of cells}\\).\n1. A 12 V VRLA unit has 6 cells.\n2. \\(2.265\\ \\mathrm{V}/\\mathrm{cell} \\times 6\\) cells = 13.59 V.\n3. Tolerance \\(\\pm 0.015\\ \\mathrm{V}/\\mathrm{cell} \\times 6 = \\pm 0.09\\ \\mathrm{V}\\) on the whole unit.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(2).",
+    "explanation": "Given: 12 V VRLA unit (6 cells), 2.265 V per cell \\(\\pm\\) 0.015 V per cell from the cited code.\nFormula (not given — memorize): \\(V_{\\text{float}} = \\text{V per cell} \\times \\text{cells}\\)\nRearrange: The tolerance scales the same way: \\(\\pm 0.015 \\times 6\\).\nPlug in:\n1. A 12 V VRLA unit has 6 cells.\n2. \\(2.265\\ \\mathrm{V}/\\mathrm{cell} \\times 6\\) cells = 13.59 V.\n3. Tolerance \\(\\pm 0.015\\ \\mathrm{V}/\\mathrm{cell} \\times 6 = \\pm 0.09\\ \\mathrm{V}\\) on the whole unit.\nAnswer: About 13.59 V (2.265 V per \\(\\text{cell} \\times 6\\), \\(\\pm 0.015\\ \\mathrm{V}\\) per cell).\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(2).",
     "formula": "battery-calcs",
     "reference": "NFPA 72-2025, Table 14.4.3.2 item 9(2) (background: not on the ETT reference list)",
     "verified": true,
@@ -1176,7 +1176,7 @@
       "Keep it. Ohmic readings are never used"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{rise \\%} = \\frac{\\text{now} - \\text{baseline}}{\\text{baseline}} \\times 100\\).\n1. \\(6.5\\ \\mathrm{m}\\Omega - 5.0\\ \\mathrm{m}\\Omega = 1.5\\ \\mathrm{m}\\Omega\\).\n2. \\(\\frac{1.5\\ \\mathrm{m}\\Omega}{5.0\\ \\mathrm{m}\\Omega} = 0.30\\), which is a 30% rise.\n3. Replacement needs a 40% rise or more in resistance or impedance, so 30% is a keep, with trending.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(4).",
+    "explanation": "Given: baseline 5.0 mΩ, now 6.5 mΩ, replacement at a 40% rise.\nFormula (not given — memorize): \\(\\%\\ \\text{rise} = \\dfrac{\\text{now} - \\text{baseline}}{\\text{baseline}} \\times 100\\)\nRearrange: This is the sheet's percent-accuracy form with the baseline standing in for the specified value.\nPlug in:\n1. \\(6.5\\ \\mathrm{m}\\Omega - 5.0\\ \\mathrm{m}\\Omega = 1.5\\ \\mathrm{m}\\Omega\\).\n2. \\(\\frac{1.5\\ \\mathrm{m}\\Omega}{5.0\\ \\mathrm{m}\\Omega} = 0.30\\), which is a 30% rise.\n3. Replacement needs a 40% rise or more in resistance or impedance, so 30% is a keep, with trending.\nAnswer: Keep it. That is a 30% rise, and replacement is at 40% or more for resistance or impedance.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(4).",
     "formula": "percent-of-limit",
     "reference": "NFPA 72-2025, Table 14.4.3.2 item 9(4) (background: not on the ETT reference list)",
     "verified": true,

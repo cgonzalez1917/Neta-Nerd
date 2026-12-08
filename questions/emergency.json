@@ -426,7 +426,7 @@
       "Investigate only if a pole exceeds twice the average"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\text{investigation line} = \\text{lowest pole} \\times (1 + \\text{allowed deviation})\\).\n1. Allowed deviation without manufacturer data: 50% of the lowest, so the multiplier is 1.5.\n2. \\(42\\ \\mu\\Omega \\times 1.5 = 63\\ \\mu\\Omega\\).\n3. 66 µΩ is over 63 µΩ, so investigate that pole. 45 µΩ is under it.\nSource: ANSI/NETA ATS-2025, 7.22.3.B.4 and D.4.",
+    "explanation": "Given: pole readings 42, 45 and 66 µΩ. No manufacturer range.\nFormula (not given — memorize): \\(\\text{investigate line} = \\text{lowest} \\times 1.5\\)\nRearrange: \"50% above the lowest\" means lowest times \\((1 + 0.50) = 1.5\\).\nPlug in:\n1. Allowed deviation without manufacturer data: 50% of the lowest, so the multiplier is 1.5.\n2. \\(42\\ \\mu\\Omega \\times 1.5 = 63\\ \\mu\\Omega\\).\n3. 66 µΩ is over 63 µΩ, so investigate that pole. 45 µΩ is under it.\nAnswer: Investigate the 66 µΩ pole: it is more than 50% above the lowest value.\nSource: ANSI/NETA ATS-2025, 7.22.3.B.4 and D.4.",
     "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025, 7.22.3.B.4 and D.4",
     "verified": true,
@@ -589,7 +589,7 @@
       "83 minutes"
     ],
     "answer": 0,
-    "explanation": "Formula: the Class number is in hours, so \\(\\text{minutes} = \\text{Class} \\times 60\\).\n1. \\(0.083\\ \\mathrm{h} \\times 60\\ \\mathrm{min}/\\mathrm{h} = 4.98\\ \\mathrm{min}\\), about 5 minutes.\nAnswer: 5 minutes.\nWatch out: Class 0.25 is 15 minutes.\nSource: NFPA 110-2025, 4.2 and Table 4.1(a).",
+    "explanation": "Given: Class 0.083 (hours).\nFormula (not given — memorize): \\(\\text{minutes} = \\text{hours} \\times 60\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(0.083\\ \\mathrm{h} \\times 60\\ \\mathrm{min}/\\mathrm{h} = 4.98\\ \\mathrm{min}\\), about 5 minutes.\nAnswer: 5 minutes.\nWatch out: Class 0.25 is 15 minutes.\nSource: NFPA 110-2025, 4.2 and Table 4.1(a).",
     "formula": "unit-conversion",
     "reference": "NFPA 110-2025, 4.2 and Table 4.1(a) (background: not on the ETT reference list)",
     "verified": true,
@@ -608,7 +608,7 @@
       "At least 150 kW (30% of nameplate) for at least 30 minutes"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{minimum load} = \\text{percent} \\times \\text{nameplate kW}\\).\n1. \\(30\\% = 0.30\\).\n2. \\(0.30 \\times 500\\ \\mathrm{kW} = 150\\ \\mathrm{kW}\\), for at least 30 minutes.\nSource: NFPA 110-2025, 8.4.2 and 8.4.2.1.1 to 8.4.2.1.2.",
+    "explanation": "Given: 500 kW nameplate, monthly minimum 30% of nameplate.\nFormula (not given — memorize): \\(\\text{minimum load} = \\text{percent} \\times \\text{nameplate kW}\\)\nRearrange: 30% becomes 0.30.\nPlug in:\n1. \\(30\\% = 0.30\\).\n2. \\(0.30 \\times 500\\ \\mathrm{kW} = 150\\ \\mathrm{kW}\\), for at least 30 minutes.\nAnswer: At least 150 kW (30% of nameplate) for at least 30 minutes.\nSource: NFPA 110-2025, 8.4.2 and 8.4.2.1.1 to 8.4.2.1.2.",
     "formula": "percent-of-limit",
     "reference": "NFPA 110-2025, 8.4.2 and 8.4.2.1.1 to 8.4.2.1.2 (background: not on the ETT reference list)",
     "verified": true,
@@ -663,7 +663,7 @@
       "At least 240 kW for 30 min, then at least 400 kW for 30 min, then 800 kW for 60 min"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{step load} = \\text{percent} \\times \\text{nameplate kW}\\), for each step of the test.\n1. Step 1 at 30%: \\(0.30 \\times 800\\ \\mathrm{kW} = 240\\ \\mathrm{kW}\\) for 30 min.\n2. Step 2 at 50%: \\(0.50 \\times 800\\ \\mathrm{kW} = 400\\ \\mathrm{kW}\\) for 30 min.\n3. Step 3 at 100%: 800 kW for 60 min.\n4. Total: \\(30 + 30 + 60 = 120\\ \\mathrm{min}\\), which is the 2-hour test.\nWatch out: Site derating is applied where it applies.\nSource: NFPA 110-2025, 7.13.4.5.1 to 7.13.4.5.4.",
+    "explanation": "Given: 800 kW nameplate, steps of 30%, 50% and 100%.\nFormula (not given — memorize): \\(\\text{step load} = \\text{percent} \\times \\text{nameplate kW}\\)\nRearrange: Percent to decimal for each step: 0.30, 0.50, 1.00.\nPlug in:\n1. Step 1 at 30%: \\(0.30 \\times 800\\ \\mathrm{kW} = 240\\ \\mathrm{kW}\\) for 30 min.\n2. Step 2 at 50%: \\(0.50 \\times 800\\ \\mathrm{kW} = 400\\ \\mathrm{kW}\\) for 30 min.\n3. Step 3 at 100%: 800 kW for 60 min.\n4. Total: \\(30 + 30 + 60 = 120\\ \\mathrm{min}\\), which is the 2-hour test.\nAnswer: At least 240 kW for 30 min, then at least 400 kW for 30 min, then 800 kW for 60 min.\nWatch out: Site derating is applied where it applies.\nSource: NFPA 110-2025, 7.13.4.5.1 to 7.13.4.5.4.",
     "formula": "percent-of-limit",
     "reference": "NFPA 110-2025, 7.13.4.5.1 to 7.13.4.5.4 (background: not on the ETT reference list)",
     "verified": true,
@@ -682,7 +682,7 @@
       "No annual test; monthly runs on available load are enough"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{step load} = \\text{percent} \\times \\text{nameplate kW}\\).\n1. Step 1 at 50%: \\(0.50 \\times 600\\ \\mathrm{kW} = 300\\ \\mathrm{kW}\\) for 30 min.\n2. Step 2 at 75%: \\(0.75 \\times 600\\ \\mathrm{kW} = 450\\ \\mathrm{kW}\\) for 60 min.\n3. Total run: \\(30 + 60 = 90\\ \\mathrm{min} = 1.5\\ \\mathrm{h}\\), without stopping.\nSource: NFPA 110-2025, 8.4.2.4.",
+    "explanation": "Given: 600 kW nameplate, steps of 50% and 75%.\nFormula (not given — memorize): \\(\\text{step load} = \\text{percent} \\times \\text{nameplate kW}\\)\nRearrange: Percent to decimal for each step: 0.50, 0.75.\nPlug in:\n1. Step 1 at 50%: \\(0.50 \\times 600\\ \\mathrm{kW} = 300\\ \\mathrm{kW}\\) for 30 min.\n2. Step 2 at 75%: \\(0.75 \\times 600\\ \\mathrm{kW} = 450\\ \\mathrm{kW}\\) for 60 min.\n3. Total run: \\(30 + 60 = 90\\ \\mathrm{min} = 1.5\\ \\mathrm{h}\\), without stopping.\nAnswer: At least 300 kW for 30 min, then at least 450 kW for 60 min, continuously (1.5 h total).\nSource: NFPA 110-2025, 8.4.2.4.",
     "formula": "percent-of-limit",
     "reference": "NFPA 110-2025, 8.4.2.4 (background: not on the ETT reference list)",
     "verified": true,
@@ -827,7 +827,7 @@
       "It fails the uniformity limit: \\(\\frac{5.0}{0.1} = 50\\), and the maximum-to-minimum ratio may not exceed 40 to 1"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{uniformity ratio} = \\frac{\\text{brightest reading}}{\\text{dimmest reading}}\\).\n1. \\(\\frac{5.0\\ \\mathrm{fc}}{0.1\\ \\mathrm{fc}} = 50\\).\n2. The maximum-to-minimum limit is 40 to 1, and 50 is over it.\n3. The layout fails the uniformity limit even though the minimum level is met.\nSource: NFPA 101-2027, 7.9.2.1.3.",
+    "explanation": "Given: brightest 5.0 fc, dimmest 0.1 fc, limit 40 to 1.\nFormula (not given — memorize): \\(\\text{uniformity ratio} = \\dfrac{\\text{brightest}}{\\text{dimmest}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(\\frac{5.0\\ \\mathrm{fc}}{0.1\\ \\mathrm{fc}} = 50\\).\n2. The maximum-to-minimum limit is 40 to 1, and 50 is over it.\n3. The layout fails the uniformity limit even though the minimum level is met.\nAnswer: It fails the uniformity limit: \\(\\frac{5.0}{0.1} = 50\\), and the maximum-to-minimum ratio may not exceed 40 to 1.\nSource: NFPA 101-2027, 7.9.2.1.3.",
     "formula": "percent-of-limit",
     "reference": "NFPA 101-2027, 7.9.2.1.3 (background: not on the ETT reference list)",
     "verified": true,
@@ -972,7 +972,7 @@
       "100% of rated load for 54 minutes, or 60% of rated load for the full 90 minutes"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{test time} = \\text{percent} \\times \\text{Class time}\\).\n1. Class \\(1.5 = 1.5\\ \\mathrm{h} \\times 60\\ \\mathrm{min} = 90\\ \\mathrm{min}\\).\n2. Option 1: \\(0.6 \\times 90\\ \\mathrm{min} = 54\\ \\mathrm{min}\\) at 100% load.\n3. Option 2: 90 min at 60% load.\n4. Pick one option, not both.\nSource: NFPA 111-2025, 8.4.4.",
+    "explanation": "Given: Class 1.5 (hours), two test options from the cited standard.\nFormula (not given — memorize): \\(\\text{test time} = \\text{percent} \\times \\text{Class time}\\)\nRearrange: Hours to minutes: \\(1.5 \\times 60 = 90\\) min. 60% becomes 0.6.\nPlug in:\n1. Class \\(1.5 = 1.5\\ \\mathrm{h} \\times 60\\ \\mathrm{min} = 90\\ \\mathrm{min}\\).\n2. Option 1: \\(0.6 \\times 90\\ \\mathrm{min} = 54\\ \\mathrm{min}\\) at 100% load.\n3. Option 2: 90 min at 60% load.\n4. Pick one option, not both.\nAnswer: 100% of rated load for 54 minutes, or 60% of rated load for the full 90 minutes.\nSource: NFPA 111-2025, 8.4.4.",
     "formula": "percent-of-limit",
     "reference": "NFPA 111-2025, 8.4.4 (background: not on the ETT reference list)",
     "verified": true,
@@ -991,7 +991,7 @@
       "No recharge limit is given"
     ],
     "answer": 0,
-    "explanation": "Formula: 80% \\(\\text{recharge time} \\le 12 \\times \\text{discharge time}\\).\n1. \\(12 \\times 1.5\\ \\mathrm{h} = 18\\ \\mathrm{h}\\) to reach 80%.\n2. Full charge must be back within 48 h.\nWatch out: The 1 hour figure is for ultracapacitor and flywheel-type systems.\nSource: NFPA 111-2025, 5.2.8.2.",
+    "explanation": "Given: Class 1.5 discharge (1.5 h), 80% recharge allowed 12 times the discharge time.\nFormula (not given — memorize): \\(t_{80\\%} \\le 12 \\times t_{\\text{discharge}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(12 \\times 1.5\\ \\mathrm{h} = 18\\ \\mathrm{h}\\) to reach 80%.\n2. Full charge must be back within 48 h.\nAnswer: 80% within 18 hours (12 × the 1.5 h discharge) and 100% within 48 hours.\nWatch out: The 1 hour figure is for ultracapacitor and flywheel-type systems.\nSource: NFPA 111-2025, 5.2.8.2.",
     "formula": "unit-conversion",
     "reference": "NFPA 111-2025, 5.2.8.2 (background: not on the ETT reference list)",
     "verified": true,
@@ -1244,7 +1244,7 @@
       "432 V (10% below)"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{minimum voltage} = (1 - \\text{allowed sag}) \\times \\text{rated voltage}\\).\n1. Allowed sag = 15%, so the factor is 0.85.\n2. \\(0.85 \\times 480\\ \\mathrm{V} = 408\\ \\mathrm{V}\\).\nAnswer: 408 V (no more than 15% below rated).\nWatch out: The tighter 5% limit applies at the motor contactor load terminals while running at 115% of full-load current.\nSource: NFPA 20-2025, 9.4.1 to 9.4.3.",
+    "explanation": "Given: rated 480 V, sag limit 15% below rated.\nFormula (not given — memorize): \\(V_{\\text{min}} = (1 - \\text{allowed sag}) \\times V_{\\text{rated}}\\)\nRearrange: 15% becomes 0.15, so the factor is \\(1 - 0.15 = 0.85\\).\nPlug in:\n1. Allowed sag = 15%, so the factor is 0.85.\n2. \\(0.85 \\times 480\\ \\mathrm{V} = 408\\ \\mathrm{V}\\).\nAnswer: 408 V (no more than 15% below rated).\nWatch out: The tighter 5% limit applies at the motor contactor load terminals while running at 115% of full-load current.\nSource: NFPA 20-2025, 9.4.1 to 9.4.3.",
     "formula": "percent-of-limit",
     "reference": "NFPA 20-2025, 9.4.1 to 9.4.3 (background: not on the ETT reference list)",
     "verified": true,
@@ -1263,7 +1263,7 @@
       "437 V (no more than 5% below the motor rating)"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{minimum voltage} = (1 - \\text{allowed sag}) \\times \\text{motor rated voltage}\\).\n1. Allowed sag = 5%, so the factor is 0.95.\n2. \\(0.95 \\times 460\\ \\mathrm{V} = 437\\ \\mathrm{V}\\).\nSource: NFPA 20-2025, 9.4.4.",
+    "explanation": "Given: motor rated 460 V, sag limit 5% below rated.\nFormula (not given — memorize): \\(V_{\\text{min}} = (1 - \\text{allowed sag}) \\times V_{\\text{rated}}\\)\nRearrange: 5% becomes 0.05, so the factor is \\(1 - 0.05 = 0.95\\).\nPlug in:\n1. Allowed sag = 5%, so the factor is 0.95.\n2. \\(0.95 \\times 460\\ \\mathrm{V} = 437\\ \\mathrm{V}\\).\nAnswer: 437 V (no more than 5% below the motor rating).\nSource: NFPA 20-2025, 9.4.4.",
     "formula": "percent-of-limit",
     "reference": "NFPA 20-2025, 9.4.4 (background: not on the ETT reference list)",
     "verified": true,
@@ -1282,7 +1282,7 @@
       "455 V to 465 V"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{band} = (1 - 0.05) \\times \\text{nameplate}\\) to \\((1 + 0.10) \\times \\text{nameplate}\\).\n1. Low end: \\(0.95 \\times 460\\ \\mathrm{V} = 437\\ \\mathrm{V}\\).\n2. High end: \\(1.10 \\times 460\\ \\mathrm{V} = 506\\ \\mathrm{V}\\).\nSource: NFPA 20-2025, 14.2.6.7.1 to 14.2.6.7.3.",
+    "explanation": "Given: nameplate 460 V, band 5% below to 10% above.\nFormula (not given — memorize): \\(\\text{band} = (1 - 0.05) \\times V_{\\text{np}} \\text{ to } (1 + 0.10) \\times V_{\\text{np}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. Low end: \\(0.95 \\times 460\\ \\mathrm{V} = 437\\ \\mathrm{V}\\).\n2. High end: \\(1.10 \\times 460\\ \\mathrm{V} = 506\\ \\mathrm{V}\\).\nAnswer: 437 V to 506 V (5% below to 10% above nameplate).\nSource: NFPA 20-2025, 14.2.6.7.1 to 14.2.6.7.3.",
     "formula": "percent-of-limit",
     "reference": "NFPA 20-2025, 14.2.6.7.1 to 14.2.6.7.3 (background: not on the ETT reference list)",
     "verified": true,
@@ -1373,7 +1373,7 @@
       "345 V (75%)"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{transfer threshold} = 85\\% \\times \\text{motor rated voltage}\\).\n1. \\(0.85 \\times 460\\ \\mathrm{V} = 391\\ \\mathrm{V}\\).\nAnswer: 391 V (85% of motor-rated voltage).\nSource: NFPA 20-2025, 10.8.3.6.2.",
+    "explanation": "Given: motor rated 460 V, transfer at 85% of rated.\nFormula (not given — memorize): \\(V_{\\text{transfer}} = 0.85 \\times V_{\\text{rated}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(0.85 \\times 460\\ \\mathrm{V} = 391\\ \\mathrm{V}\\).\nAnswer: 391 V (85% of motor-rated voltage).\nSource: NFPA 20-2025, 10.8.3.6.2.",
     "formula": "percent-of-limit",
     "reference": "NFPA 20-2025, 10.8.3.6.2 (background: not on the ETT reference list)",
     "verified": true,

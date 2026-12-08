@@ -1,0 +1,18 @@
+/* Step-by-step calculation explanations (js/app.js explanationEl).
+   One block per line, so the old pre-line newlines are not needed here.
+   Badges reuse .fs-badge from formula-sheet.css: cyan GIVEN, amber NOT GIVEN. */
+.expl-steps { white-space: normal; }
+.expl-steps .expl-line { margin: 0 0 4px; overflow-wrap: anywhere; }
+.expl-steps .expl-line:last-child { margin-bottom: 0; }
+.expl-steps .expl-label { color: var(--text); }
+.expl-steps .expl-num { padding-left: 1.4em; text-indent: -1.4em; }
+.expl-steps .expl-formula { padding: 2px 0 2px 8px; border-left: 2px solid var(--cyan); }
+.expl-steps .expl-formula.is-memorize { border-left: 2px dashed var(--amber); }
+.expl-steps .expl-formula .fs-badge { vertical-align: 1px; margin-right: 2px; }
+.expl-steps .expl-plug-in { margin-top: 8px; }
+.expl-steps .expl-answer { margin-top: 6px; }
+.expl-steps .expl-answer strong:last-child { color: var(--amber); }
+.expl-steps .katex-display, .expl-steps .katex { max-width: 100%; }
+@media (max-width: 600px) {
+  .expl-steps .expl-formula .expl-math { display: block; margin-top: 2px; }
+}

@@ -90,7 +90,7 @@ Each topic file is a JSON array. One object is one question. Fields the validato
 | `question` | yes | Plain text. No HTML. |
 | `choices` | yes | 2 to 6 unique non-empty strings. Four is normal. |
 | `answer` | yes | Integer index into `choices`, starting at 0. |
-| `explanation` | yes | Teach the idea. The site shuffles choices, so do not write “choice B”. Line breaks (`\n`) show as line breaks. For a calculation question, write the formula, then numbered steps with units carried through (`1. 480 V ÷ 1.732 = 277 V.`), then `Answer:` and a `Watch out:` line for the usual slip. |
+| `explanation` | yes | Teach the idea. The site shuffles choices, so do not write “choice B”. Line breaks (`\n`) show as line breaks. For a calculation question, use the step-by-step format below. |
 | `reference` | yes | The citation. See the formats below. Non-empty string. |
 | `verified` | yes | Boolean. `true` only after you checked the deciding fact in a source you were allowed to read. Otherwise `false`. |
 | `kb` | yes | `file.md#anchor`. The file is under `knowledge/`, and that file contains `{#anchor}`. |
@@ -121,6 +121,32 @@ Lead with the acceptance or maintenance book when that is the rule, then the out
 - `NFPA 70E-2024 130.2(A)` or `NFPA 70E-2024 Table 130.4(E)(a)`
 - `NFPA 70B-2026, Table 15.3.5` or `NFPA 70B-2026, 18.1`
 - `29 CFR 1910.146` for OSHA text you read on ecfr.gov
+
+### Step-by-step math explanations
+
+Every question with a `formula` slug writes its explanation as labeled lines, one per line, in this order. The validator checks the labels, and the quiz styles them (bold labels, GIVEN or NOT GIVEN badges, bold answer).
+
+```text
+Given: the numbers from the stem, with units.
+Formula (on the NETA sheet): \(Z = \sqrt{R^{2} + (X_{L} - X_{C})^{2}}\)
+Formula (not given — memorize): \(R_{T} = R_{1} + R_{2}\)
+Rearrange: There is no capacitor, so \(X_{C} = 0\) and the line becomes \(Z = \sqrt{R^{2} + X_{L}^{2}}\).
+Rearrange: Divide both sides of \(V = I \times Z\) by Z: \(I = \dfrac{V}{Z}\).
+Plug in:
+1. One substitution or arithmetic step per line, units carried through.
+2. ...
+Answer: 72 V.
+Watch out: the usual slip.
+Source: optional, as before.
+```
+
+- One formula per `Formula` line. Start from the form as printed on the sheet, not the rearranged form.
+- Tag it the way `knowledge/formula-sheet.md` does. `on the NETA sheet` is only for a line printed on the June 29, 2017 sheet (`G` rows). A rearranged or combined form, a rule from a standard, and a unit prefix are `not given — memorize`.
+- `Rearrange` lines show each change from the sheet form to the form used: solving for the unknown, dropping a term that is zero, combining two lines, and unit conversions (mH to H, µF to F, kVA to VA, percent to per unit, \(\sqrt{3}\) for three phase). If nothing changes, write `Rearrange: none needed. Use the formula as written.`
+- `Plug in` is followed by numbered lines. Do not write the formula list as one comma-joined line.
+- Write formulas in our own words and symbols. Do not copy text from a standard.
+
+The study-side version of this is [How the step-by-step answers read](knowledge/math.md#step-format).
 
 `verified` is `true` only when that citation is a clause, table, or section you actually checked, and the answer comes from it. A calculation you did yourself (three-phase current, ohms) can be `true` when the explanation shows the arithmetic. Equipment settings, trip times, and nameplate ratings that are not in a standard are cited `per manufacturer data` and are `true` only when you read that manual. If you did not, use `verified: false`.
 

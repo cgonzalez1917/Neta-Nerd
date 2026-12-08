@@ -624,7 +624,7 @@
       "20 \u03a9"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{equivalent burden} = \\frac{\\text{terminal voltage}}{I_{\\mathrm{secondary}} \\times 20}\\).\n1. \\(\\frac{100\\ \\mathrm{V}}{1\\ \\mathrm{A} \\times 20} = \\frac{100\\ \\mathrm{V}}{20\\ \\mathrm{A}} = 5\\ \\Omega\\).\nAnswer: 5 Ω.\nSource: IEEE C57.13-2016, Table 13 note a.",
+    "explanation": "Given: C100, secondary 1 A. A C rating is the terminal voltage at 20 times rated current.\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nRearrange: Divide Ohm's law by I, with I at 20 times rated: \\(Z_{b} = \\dfrac{V_{\\text{class}}}{20 \\times I_{\\text{rated}}}\\).\nPlug in:\n1. \\(\\frac{100\\ \\mathrm{V}}{1\\ \\mathrm{A} \\times 20} = \\frac{100\\ \\mathrm{V}}{20\\ \\mathrm{A}} = 5\\ \\Omega\\).\nAnswer: 5 Ω.\nSource: IEEE C57.13-2016, Table 13 note a.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C57.13-2016, Table 13 note a",
     "verified": true,
@@ -805,7 +805,7 @@
       "30 V, within rating"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(V_{\\mathrm{needed}} = I_{\\mathrm{secondary}} \\times Z_{\\mathrm{loop}}\\).\n1. At 20 times rated: \\(20 \\times 5\\ \\mathrm{A} = 100\\ \\mathrm{A}\\).\n2. \\(V_{\\mathrm{needed}} = 100\\ \\mathrm{A} \\times 1.5\\ \\Omega = 150\\ \\mathrm{V}\\).\n3. \\(150\\ \\mathrm{V} > 100\\ \\mathrm{V}\\) (C100), so the CT is likely to saturate.\nSource: IEEE C57.13-2016, 6.4.1.3 and Table 13.",
+    "explanation": "Given: C100, 5 A secondary, loop burden 1.5 Ω, 20 times rated current.\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nRearrange: Use the secondary current at 20 times rated: \\(I = 20 \\times 5\\ \\text{A}\\).\nPlug in:\n1. At 20 times rated: \\(20 \\times 5\\ \\mathrm{A} = 100\\ \\mathrm{A}\\).\n2. \\(V_{\\mathrm{needed}} = 100\\ \\mathrm{A} \\times 1.5\\ \\Omega = 150\\ \\mathrm{V}\\).\n3. \\(150\\ \\mathrm{V} > 100\\ \\mathrm{V}\\) (C100), so the CT is likely to saturate.\nAnswer: 150 V, more than the C100 rating, so it is likely to saturate.\nSource: IEEE C57.13-2016, 6.4.1.3 and Table 13.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C57.13-2016, 6.4.1.3 and Table 13",
     "verified": true,
@@ -1040,7 +1040,7 @@
       "About 6.75 V, using rated 5 A instead of fault current"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(V_{s} = I_{s} \\times (R_{\\mathrm{CT}} + R_{\\mathrm{leads}} + R_{\\mathrm{relay}})\\), with the lead run counted both ways.\n1. Lead loop: \\(2 \\times 150\\ \\mathrm{m} = 300\\ \\mathrm{m}\\), which is 1.0 Ω at 1.0 Ω per 300 m.\n2. Total burden: \\(0.30\\ \\Omega + 1.0\\ \\Omega + 0.05\\ \\Omega = 1.35\\ \\Omega\\).\n3. CT ratio: \\(\\frac{600}{5} = 120\\), so \\(I_{s} = \\frac{12{,}000\\ \\mathrm{A}}{120} = 100\\ \\mathrm{A}\\).\n4. \\(V_{s} = 1.35\\ \\Omega \\times 100\\ \\mathrm{A} = 135\\ \\mathrm{V}\\).\nAnswer: About 135 V.\nSource: IEEE C37.110-2023, 5.1 (sample burden calculation); ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Given: CT 600:5, C200, \\(R_{CT} = 0.30\\ \\Omega\\), relay 0.05 Ω, leads 150 m one way at 1.0 Ω per 300 m, fault 12 kA.\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nFormula (not given — memorize): \\(V_{s} = I_{s} \\times (R_{CT} + R_{\\text{leads}} + R_{\\text{relay}})\\)\nFormula (not given — memorize): \\(I_{s} = \\dfrac{I_{\\text{pri}}}{\\text{CT ratio}}\\)\nRearrange: Count the lead run out and back: \\(2 \\times 150\\ \\text{m} = 300\\ \\text{m}\\). Series resistances add.\nPlug in:\n1. Lead loop: \\(2 \\times 150\\ \\mathrm{m} = 300\\ \\mathrm{m}\\), which is 1.0 Ω at 1.0 Ω per 300 m.\n2. Total burden: \\(0.30\\ \\Omega + 1.0\\ \\Omega + 0.05\\ \\Omega = 1.35\\ \\Omega\\).\n3. CT ratio: \\(\\frac{600}{5} = 120\\), so \\(I_{s} = \\frac{12{,}000\\ \\mathrm{A}}{120} = 100\\ \\mathrm{A}\\).\n4. \\(V_{s} = 1.35\\ \\Omega \\times 100\\ \\mathrm{A} = 135\\ \\mathrm{V}\\).\nAnswer: About 135 V.\nSource: IEEE C37.110-2023, 5.1 (sample burden calculation); ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C37.110-2023, 5.1 (sample burden calculation); ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,
@@ -1059,7 +1059,7 @@
       "The ratio cannot be found without a T-class overcurrent ratio curve"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\text{saturation ratio} = \\frac{V_{\\mathrm{required}}}{V_{\\mathrm{rated}}}\\) class.\n1. \\(V_{\\mathrm{required}} = 135\\ \\mathrm{V}\\), and C200 supports 200 V.\n2. \\(\\frac{135\\ \\mathrm{V}}{200\\ \\mathrm{V}} = 0.675\\), about 0.68.\n3. The guide treats a ratio of 0.5 or less as reasonably secure, and 0.68 is above that, so reduce burden or use a better CT or ratio.\nSource: IEEE C37.110-2023, 4.5.2.1 and 4.5.2.1.1, and Clause 5 introduction; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Given: required 135 V, class C200.\nFormula (not given — memorize): \\(\\text{saturation ratio} = \\dfrac{V_{\\text{required}}}{V_{\\text{class}}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(V_{\\mathrm{required}} = 135\\ \\mathrm{V}\\), and C200 supports 200 V.\n2. \\(\\frac{135\\ \\mathrm{V}}{200\\ \\mathrm{V}} = 0.675\\), about 0.68.\n3. The guide treats a ratio of 0.5 or less as reasonably secure, and 0.68 is above that, so reduce burden or use a better CT or ratio.\nAnswer: The ratio is about 0.68, above the 0.5 the guide treats as reasonably secure, so reduce burden or use a better CT or ratio.\nSource: IEEE C37.110-2023, 4.5.2.1 and 4.5.2.1.1, and Clause 5 introduction; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C37.110-2023, 4.5.2.1 and 4.5.2.1.1, and Clause 5 introduction; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,
@@ -1078,7 +1078,7 @@
       "More than about 156,000 V, using primary current instead of secondary"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(V_{x} > I_{s} \\times Z_{s} \\times (1 + X/R)\\) for a fully offset fault with a resistive burden.\n1. CT ratio: \\(\\frac{1000}{5} = 200\\).\n2. \\(I_{s} = \\frac{15{,}000\\ \\mathrm{A}}{200} = 75\\ \\mathrm{A}\\).\n3. Ac-only requirement: \\(75\\ \\mathrm{A} \\times 0.80\\ \\Omega = 60\\ \\mathrm{V}\\).\n4. Offset factor: \\(1 + 12 = 13\\).\n5. \\(V_{x} > 60\\ \\mathrm{V} \\times 13 = 780\\ \\mathrm{V}\\).\nAnswer: More than about 780 V.\nWatch out: Limits like this often point to very large CTs, so other steps may be needed.\nSource: IEEE C37.110-2023, 4.5.2.3 Equations (10) and (11), and 6.2.3.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Given: tap 1000:5, fault 15 kA, \\(X/R = 12\\), secondary impedance 0.80 Ω, resistive burden.\nFormula (not given — memorize): \\(V_{x} > I_{s} \\times Z_{s} \\times \\left(1 + \\dfrac{X}{R}\\right)\\)\nFormula (not given — memorize): \\(I_{s} = \\dfrac{I_{\\text{pri}}}{\\text{CT ratio}}\\)\nRearrange: The \\(I_{s} Z_{s}\\) part is the ac requirement from Ohm's law. The \\((1 + X/R)\\) factor covers the dc offset.\nPlug in:\n1. CT ratio: \\(\\frac{1000}{5} = 200\\).\n2. \\(I_{s} = \\frac{15{,}000\\ \\mathrm{A}}{200} = 75\\ \\mathrm{A}\\).\n3. Ac-only requirement: \\(75\\ \\mathrm{A} \\times 0.80\\ \\Omega = 60\\ \\mathrm{V}\\).\n4. Offset factor: \\(1 + 12 = 13\\).\n5. \\(V_{x} > 60\\ \\mathrm{V} \\times 13 = 780\\ \\mathrm{V}\\).\nAnswer: More than about 780 V.\nWatch out: Limits like this often point to very large CTs, so other steps may be needed.\nSource: IEEE C37.110-2023, 4.5.2.3 Equations (10) and (11), and 6.2.3.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C37.110-2023, 4.5.2.3 Equations (10) and (11), and 6.2.3.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,
@@ -1097,7 +1097,7 @@
       "About 1.0 ohm, derating twice"
     ],
     "answer": 0,
-    "explanation": "Formula: voltage capability scales with the turns in use, and \\(\\text{max burden} = \\frac{\\text{capability}}{20 \\times 5\\ \\mathrm{A}}\\).\n1. Tap voltage: \\(\\frac{400\\ \\mathrm{V} \\times 600}{1200} = 200\\ \\mathrm{V}\\).\n2. Test current: \\(20 \\times 5\\ \\mathrm{A} = 100\\ \\mathrm{A}\\).\n3. \\(\\text{Max burden} = \\frac{200\\ \\mathrm{V}}{100\\ \\mathrm{A}} = 2.0\\ \\Omega\\).\nAnswer: About 2.0 ohms.\nSource: IEEE C37.110-2023, 4.4.2 Example 2 and 4.5.3; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Given: 1200:5 C400, used on the 600:5 tap, 20 times rated current.\nFormula (not given — memorize): \\(V_{\\text{tap}} = V_{\\text{class}} \\times \\dfrac{\\text{tap turns}}{\\text{full turns}}\\)\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nRearrange: Divide Ohm's law by I: \\(Z_{\\text{max}} = \\dfrac{V_{\\text{tap}}}{20 \\times 5\\ \\text{A}}\\).\nPlug in:\n1. Tap voltage: \\(\\frac{400\\ \\mathrm{V} \\times 600}{1200} = 200\\ \\mathrm{V}\\).\n2. Test current: \\(20 \\times 5\\ \\mathrm{A} = 100\\ \\mathrm{A}\\).\n3. \\(\\text{Max burden} = \\frac{200\\ \\mathrm{V}}{100\\ \\mathrm{A}} = 2.0\\ \\Omega\\).\nAnswer: About 2.0 ohms.\nSource: IEEE C37.110-2023, 4.4.2 Example 2 and 4.5.3; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C37.110-2023, 4.4.2 Example 2 and 4.5.3; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,
@@ -1116,7 +1116,7 @@
       "No. \\(X/R\\) is about 5.67 (\\(\\tan 80\\) degrees), so it needs more than about 400 V, and 360 V falls short"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(V_{\\mathrm{req}} = I_{s} \\times Z_{s} \\times (1 + X/R)\\), with \\(X/R = \\tan(\\text{angle})\\).\n1. \\(X/R = \\tan 80^{\\circ} = 5.67\\).\n2. \\(I_{s} \\times Z_{s} = 50\\ \\mathrm{A} \\times 1.2\\ \\Omega = 60\\ \\mathrm{V}\\).\n3. \\(V_{\\mathrm{req}} = 60\\ \\mathrm{V} \\times (1 + 5.67) = 60\\ \\mathrm{V} \\times 6.67 = 400\\ \\mathrm{V}\\).\n4. \\(360\\ \\mathrm{V} < 400\\ \\mathrm{V}\\), so the CT fails the criterion. Change the ratio, the class or the burden and check again.\nSource: IEEE C37.110-2023, 6.2.3.1 to 6.2.3.3; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Given: angle 80°, \\(I_{s} = 50\\ \\text{A}\\), \\(Z_{s} = 1.2\\ \\Omega\\), saturation voltage 360 V.\nFormula (not given — memorize): \\(V_{\\text{req}} = I_{s} \\times Z_{s} \\times \\left(1 + \\dfrac{X}{R}\\right)\\)\nFormula (not given — memorize): \\(\\dfrac{X}{R} = \\tan(\\text{angle})\\)\nRearrange: The angle gives X/R directly. Calculator in degrees mode.\nPlug in:\n1. \\(X/R = \\tan 80^{\\circ} = 5.67\\).\n2. \\(I_{s} \\times Z_{s} = 50\\ \\mathrm{A} \\times 1.2\\ \\Omega = 60\\ \\mathrm{V}\\).\n3. \\(V_{\\mathrm{req}} = 60\\ \\mathrm{V} \\times (1 + 5.67) = 60\\ \\mathrm{V} \\times 6.67 = 400\\ \\mathrm{V}\\).\n4. \\(360\\ \\mathrm{V} < 400\\ \\mathrm{V}\\), so the CT fails the criterion. Change the ratio, the class or the burden and check again.\nAnswer: No. \\(X/R\\) is about 5.67 (\\(\\tan 80\\) degrees), so it needs more than about 400 V, and 360 V falls short.\nSource: IEEE C37.110-2023, 6.2.3.1 to 6.2.3.3; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C37.110-2023, 6.2.3.1 to 6.2.3.3; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,
@@ -1135,7 +1135,7 @@
       "It does not change, because remanence decays in service"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{required voltage} = \\frac{\\text{base requirement}}{1 - \\text{per-unit remanence}}\\).\n1. \\(\\text{Usable flux swing} = 1 - 0.5 = 0.5\\).\n2. \\(\\frac{400\\ \\mathrm{V}}{0.5} = 800\\ \\mathrm{V}\\), roughly double.\nAnswer: It roughly doubles, to about 800 V.\nWatch out: At 80% remanence the usable swing is only 20%, and the requirement grows fivefold.\nSource: IEEE C37.110-2023, 4.5.2.3 Equation (13), 4.6, and 4.6.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Given: base requirement 400 V, remanence 50% in the worst direction.\nFormula (not given — memorize): \\(V_{\\text{req}} = \\dfrac{V_{\\text{base}}}{1 - \\text{remanence (pu)}}\\)\nRearrange: 50% becomes 0.5. Less flux swing is left, so the requirement grows by \\(\\dfrac{1}{1 - 0.5}\\).\nPlug in:\n1. \\(\\text{Usable flux swing} = 1 - 0.5 = 0.5\\).\n2. \\(\\frac{400\\ \\mathrm{V}}{0.5} = 800\\ \\mathrm{V}\\), roughly double.\nAnswer: It roughly doubles, to about 800 V.\nWatch out: At 80% remanence the usable swing is only 20%, and the requirement grows fivefold.\nSource: IEEE C37.110-2023, 4.5.2.3 Equation (13), 4.6, and 4.6.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C37.110-2023, 4.5.2.3 Equation (13), 4.6, and 4.6.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,
@@ -1154,7 +1154,7 @@
       "About 600 V, twice the knee-point"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{demagnetizing voltage} \\approx 60\\% \\times \\text{knee-point voltage}\\).\n1. \\(0.60 \\times 300\\ \\mathrm{V} = 180\\ \\mathrm{V}\\).\nWatch out: Do not hold the voltage above the knee, and follow the manufacturer's demagnetizing method.\nSource: IEEE C37.110-2023, 4.6; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Given: knee-point about 300 V, demagnetizing voltage about 60% of the knee from the cited guide.\nFormula (not given — memorize): \\(V_{\\text{demag}} \\approx 0.60 \\times V_{\\text{knee}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(0.60 \\times 300\\ \\mathrm{V} = 180\\ \\mathrm{V}\\).\nAnswer: About 180 V or more, roughly 60% of the knee-point.\nWatch out: Do not hold the voltage above the knee, and follow the manufacturer's demagnetizing method.\nSource: IEEE C37.110-2023, 4.6; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C37.110-2023, 4.6; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,
@@ -1191,7 +1191,7 @@
       "About 0.22 ms, dividing 1 by \\(X/R\\) and by \\(2 \\pi f\\)"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\tau = \\frac{X/R}{\\omega}\\), with \\(\\omega = 2 \\pi \\times f\\).\n1. \\(\\omega = 2 \\pi \\times 60\\ \\mathrm{Hz} = 377\\ \\mathrm{rad}/\\mathrm{s}\\).\n2. \\(\\tau = \\frac{12}{377\\ \\mathrm{rad}/\\mathrm{s}} = 0.0318\\ \\mathrm{s}\\).\n3. \\(0.0318\\ \\mathrm{s} = 31.8\\ \\mathrm{ms}\\).\nAnswer: About 31.8 ms.\nSource: IEEE C37.110-2023, 4.5.3.1 (time-to-saturate example); ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Given: \\(X/R = 12\\), \\(f = 60\\ \\text{Hz}\\).\nFormula (on the NETA sheet): \\(X_{L} = 2 \\pi f L\\)\nFormula (not given — memorize): \\(\\tau = \\dfrac{L}{R}\\)\nRearrange: Divide the sheet line by \\(2 \\pi f\\): \\(L = \\dfrac{X}{2 \\pi f}\\). Put that into \\(\\dfrac{L}{R}\\): \\(\\tau = \\dfrac{X/R}{\\omega}\\), with \\(\\omega = 2 \\pi f\\).\nRearrange: Seconds to ms: times 1000.\nPlug in:\n1. \\(\\omega = 2 \\pi \\times 60\\ \\mathrm{Hz} = 377\\ \\mathrm{rad}/\\mathrm{s}\\).\n2. \\(\\tau = \\frac{12}{377\\ \\mathrm{rad}/\\mathrm{s}} = 0.0318\\ \\mathrm{s}\\).\n3. \\(0.0318\\ \\mathrm{s} = 31.8\\ \\mathrm{ms}\\).\nAnswer: About 31.8 ms.\nSource: IEEE C37.110-2023, 4.5.3.1 (time-to-saturate example); ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "xr-offset",
     "reference": "IEEE C37.110-2023, 4.5.3.1 (time-to-saturate example); ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,
@@ -1210,7 +1210,7 @@
       "The same, because VA ratings do not change ohms"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(Z = \\frac{\\mathrm{VA}}{I^{2}}\\).\n1. \\(I^{2} = 5^{2} = 25\\ \\mathrm{A}^{2}\\).\n2. Electromechanical: \\(\\frac{14\\ \\mathrm{VA}}{25\\ \\mathrm{A}^{2}} = 0.56\\ \\Omega\\).\n3. Microprocessor: \\(\\frac{0.3\\ \\mathrm{VA}}{25\\ \\mathrm{A}^{2}} = 0.012\\ \\Omega\\).\n4. On modern panels, lead and winding resistance usually dominate.\nSource: IEEE C37.110-2023, 5.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Given: 14 VA at 5 A (electromechanical), 0.3 VA at 5 A (microprocessor).\nFormula (on the NETA sheet): \\(P = I^{2} \\times R\\)\nRearrange: Use VA in place of watts and Z in place of R, then divide both sides by \\(I^{2}\\): \\(Z = \\dfrac{\\text{VA}}{I^{2}}\\).\nPlug in:\n1. \\(I^{2} = 5^{2} = 25\\ \\mathrm{A}^{2}\\).\n2. Electromechanical: \\(\\frac{14\\ \\mathrm{VA}}{25\\ \\mathrm{A}^{2}} = 0.56\\ \\Omega\\).\n3. Microprocessor: \\(\\frac{0.3\\ \\mathrm{VA}}{25\\ \\mathrm{A}^{2}} = 0.012\\ \\Omega\\).\n4. On modern panels, lead and winding resistance usually dominate.\nAnswer: About 0.56 ohm for the electromechanical relay and about 0.012 ohm for the microprocessor relay.\nSource: IEEE C37.110-2023, 5.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C37.110-2023, 5.1; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,
@@ -1229,7 +1229,7 @@
       "6000:5, using 1 times rated"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\text{minimum ratio} = \\frac{\\text{maximum fault current}}{20 \\times 5\\ \\mathrm{A}}\\).\n1. \\(20 \\times 5\\ \\mathrm{A} = 100\\ \\mathrm{A}\\).\n2. \\(\\frac{30{,}000\\ \\mathrm{A}}{100\\ \\mathrm{A}} = 300\\) to 1.\n3. The smallest standard 5 A ratio of 300 or more is 1500:5 (\\(\\frac{1500}{5} = 300\\)).\nAnswer: 1500:5.\nSource: IEEE C37.110-2023, 5.2; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
+    "explanation": "Given: maximum fault 30 kA, 5 A secondary, limit 20 times rated.\nFormula (not given — memorize): \\(\\text{minimum ratio} = \\dfrac{I_{\\text{fault, max}}}{20 \\times I_{\\text{rated sec}}}\\)\nRearrange: This is \\(I_{\\text{sec}} = \\dfrac{I_{\\text{pri}}}{\\text{ratio}} \\le 20 \\times 5\\ \\text{A}\\), solved for the ratio.\nPlug in:\n1. \\(20 \\times 5\\ \\mathrm{A} = 100\\ \\mathrm{A}\\).\n2. \\(\\frac{30{,}000\\ \\mathrm{A}}{100\\ \\mathrm{A}} = 300\\) to 1.\n3. The smallest standard 5 A ratio of 300 or more is 1500:5 (\\(\\frac{1500}{5} = 300\\)).\nAnswer: 1500:5.\nSource: IEEE C37.110-2023, 5.2; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G.",
     "formula": "ct-ratio",
     "reference": "IEEE C37.110-2023, 5.2; ANSI/NETA ETT-2026, 8.4.3.F and 8.4.2.G",
     "verified": true,
@@ -1332,7 +1332,7 @@
       "8,000 A"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\text{continuous primary current} = \\text{RF} \\times \\text{rated primary}\\).\n1. \\(2.0 \\times 400\\ \\mathrm{A} = 800\\ \\mathrm{A}\\).\nAnswer: 800 A.\nWatch out: RF is a continuous thermal rating, not a short-time or fault rating. Hotter air derates it.\nSource: IEEE C57.13-2016, 4.4.2 and 6.5.",
+    "explanation": "Given: 400:5 CT, \\(\\text{RF} = 2.0\\) at 30 °C.\nFormula (not given — memorize): \\(I_{\\text{cont, max}} = \\text{RF} \\times I_{\\text{rated pri}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(2.0 \\times 400\\ \\mathrm{A} = 800\\ \\mathrm{A}\\).\nAnswer: 800 A.\nWatch out: RF is a continuous thermal rating, not a short-time or fault rating. Hotter air derates it.\nSource: IEEE C57.13-2016, 4.4.2 and 6.5.",
     "formula": "ct-ratio",
     "reference": "IEEE C57.13-2016, 4.4.2 and 6.5",
     "verified": true,
@@ -1369,7 +1369,7 @@
       "25 VA"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\mathrm{VA} = I^{2} \\times Z\\), where Z is the number after the B.\n1. B-0.5 means \\(Z = 0.5\\ \\Omega\\).\n2. \\(\\mathrm{VA} = 5^{2}\\ \\mathrm{A}^{2} \\times 0.5\\ \\Omega = 25 \\times 0.5 = 12.5\\ \\mathrm{VA}\\).\nAnswer: 12.5 VA.\nWatch out: The same math gives B-0.1 = 2.5 VA and B-1.0 = 25 VA.\nSource: IEEE C57.13-2016, Table 10; arithmetic.",
+    "explanation": "Given: burden B-0.5 (0.5 Ω), 5 A secondary.\nFormula (on the NETA sheet): \\(P = I^{2} \\times R\\)\nRearrange: Use VA in place of watts and the burden Z in place of R: \\(\\text{VA} = I^{2} \\times Z\\).\nPlug in:\n1. B-0.5 means \\(Z = 0.5\\ \\Omega\\).\n2. \\(\\mathrm{VA} = 5^{2}\\ \\mathrm{A}^{2} \\times 0.5\\ \\Omega = 25 \\times 0.5 = 12.5\\ \\mathrm{VA}\\).\nAnswer: 12.5 VA.\nWatch out: The same math gives B-0.1 = 2.5 VA and B-1.0 = 25 VA.\nSource: IEEE C57.13-2016, Table 10; arithmetic.",
     "formula": "ct-burden-saturation",
     "reference": "IEEE C57.13-2016, Table 10; arithmetic",
     "verified": true,
@@ -1442,7 +1442,7 @@
       "64 VA"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(V = I \\times Z\\), and \\(\\mathrm{VA} = I^{2} \\times Z\\).\n1. \\(V = 8.0\\ \\mathrm{A} \\times 0.5\\ \\Omega = 4.0\\ \\mathrm{V}\\).\n2. \\(\\mathrm{VA} = 8.0^{2}\\ \\mathrm{A}^{2} \\times 0.5\\ \\Omega = 64 \\times 0.5 = 32\\ \\mathrm{VA}\\).\n3. Check: at 5 A it is 12.5 VA, and \\(\\left(\\frac{8}{5}\\right)^{2} = 2.56\\), so \\(12.5 \\times 2.56 = 32\\ \\mathrm{VA}\\).\nAnswer: 32 VA.\nWatch out: 4.0 is the voltage, not VA. 64 forgets to multiply by the impedance.",
+    "explanation": "Given: burden 0.5 Ω, secondary current 8.0 A.\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nFormula (on the NETA sheet): \\(P = I^{2} \\times R\\)\nRearrange: Use VA in place of watts and the burden Z in place of R: \\(\\text{VA} = I^{2} \\times Z\\).\nPlug in:\n1. \\(V = 8.0\\ \\mathrm{A} \\times 0.5\\ \\Omega = 4.0\\ \\mathrm{V}\\).\n2. \\(\\mathrm{VA} = 8.0^{2}\\ \\mathrm{A}^{2} \\times 0.5\\ \\Omega = 64 \\times 0.5 = 32\\ \\mathrm{VA}\\).\n3. Check: at 5 A it is 12.5 VA, and \\(\\left(\\frac{8}{5}\\right)^{2} = 2.56\\), so \\(12.5 \\times 2.56 = 32\\ \\mathrm{VA}\\).\nAnswer: 32 VA.\nWatch out: 4.0 is the voltage, not VA. 64 forgets to multiply by the impedance.",
     "formula": "ct-burden-saturation",
     "reference": "Engineering fundamentals (CT burden, \\(V = I Z\\) and \\(\\mathrm{VA} = I^{2} Z\\)); IEEE C57.13-2016, Table 13 (standard burdens)",
     "verified": true,
@@ -1461,7 +1461,7 @@
       "About 26.7 kA"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(I_{s,\\mathrm{max}} = \\frac{V_{\\mathrm{knee}}}{R_{\\mathrm{CT}} + R_{\\mathrm{leads}} + R_{\\mathrm{relay}}}\\), and \\(I_{p,\\mathrm{max}} = I_{s,\\mathrm{max}} \\times \\mathrm{CTR}\\).\n1. Loop resistance: \\(0.3\\ \\Omega + 0.4\\ \\Omega + 0.2\\ \\Omega = 0.9\\ \\Omega\\).\n2. \\(I_{s,\\mathrm{max}} = \\frac{200\\ \\mathrm{V}}{0.9\\ \\Omega} = 222.2\\ \\mathrm{A}\\).\n3. \\(\\mathrm{CTR} = \\frac{600}{5} = 120\\).\n4. \\(I_{p,\\mathrm{max}} = 222.2\\ \\mathrm{A} \\times 120 = 26{,}667\\ \\mathrm{A}\\), about 26.7 kA.\nAnswer: About 26.7 kA.\nWatch out: 34.3 kA uses one-way lead resistance. 40.0 kA leaves out the CT winding. 222 A was not multiplied up to primary. This screen ignores dc offset and remanence.",
+    "explanation": "Given: CT 600:5, knee 200 V, \\(R_{CT} = 0.3\\ \\Omega\\), leads 0.4 Ω round trip, relay 0.2 Ω.\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nFormula (not given — memorize): \\(I_{p,\\text{max}} = I_{s,\\text{max}} \\times \\text{CTR}\\)\nRearrange: Series resistances add. Divide Ohm's law by R: \\(I_{s,\\text{max}} = \\dfrac{V_{\\text{knee}}}{R_{\\text{loop}}}\\).\nPlug in:\n1. Loop resistance: \\(0.3\\ \\Omega + 0.4\\ \\Omega + 0.2\\ \\Omega = 0.9\\ \\Omega\\).\n2. \\(I_{s,\\mathrm{max}} = \\frac{200\\ \\mathrm{V}}{0.9\\ \\Omega} = 222.2\\ \\mathrm{A}\\).\n3. \\(\\mathrm{CTR} = \\frac{600}{5} = 120\\).\n4. \\(I_{p,\\mathrm{max}} = 222.2\\ \\mathrm{A} \\times 120 = 26{,}667\\ \\mathrm{A}\\), about 26.7 kA.\nAnswer: About 26.7 kA.\nWatch out: 34.3 kA uses one-way lead resistance. 40.0 kA leaves out the CT winding. 222 A was not multiplied up to primary. This screen ignores dc offset and remanence.",
     "formula": "ct-burden-saturation",
     "reference": "Engineering fundamentals (steady-state CT saturation screen, \\(V = I Z\\)); full method in IEEE C37.110-2023 (ignores dc offset here)",
     "verified": true,
