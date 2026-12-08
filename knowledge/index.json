@@ -176,6 +176,16 @@
       ]
     },
     {
+      "file": "device-numbers.md",
+      "title": "ANSI device numbers: common IEEE C37.2 numbers, suffixes, and combos",
+      "level": "II, III, IV",
+      "levels": [
+        "II",
+        "III",
+        "IV"
+      ]
+    },
+    {
       "file": "instrument-transformers.md",
       "title": "CTs and VTs",
       "level": "II, IV",

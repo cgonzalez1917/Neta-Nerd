@@ -2,6 +2,8 @@
 
 *Level: II*
 
+Full list: [ANSI device numbers](#/study/device-numbers.md/device-numbers), a separate reference page with every common number, suffix and combo.
+
 IEEE device numbers are the short language of a one-line. Learn these until they are boring:
 
 - 21 distance
@@ -117,6 +119,8 @@ Walking the installed scheme, not only the element, is in [walking relay logic](
 
 *Level: II*
 
+Full list: [ANSI device numbers](#/study/device-numbers.md/common).
+
 Source: IEEE C37.2-2022, 3.1 and 3.7.
 
 Know the common ones by what they do in a real event:
@@ -138,6 +142,8 @@ Know the common ones by what they do in a real event:
 
 *Level: II*
 
+Full list: [suffixes and a/b contacts](#/study/device-numbers.md/suffixes) and [combinations](#/study/device-numbers.md/combos).
+
 Source: IEEE C37.2-2022, 3.5 (notes 10 and 12), 3.1.64 note, and 4.1.
 
 - **N** is used when the element works on the residual of the phase CTs, or calculates it from the phase quantities. 50N and 51N are the usual ground elements on a feeder relay.
@@ -150,6 +156,8 @@ Source: IEEE C37.2-2022, 3.5 (notes 10 and 12), 3.1.64 note, and 4.1.
 
 *Level: II*
 
+Full list: [ANSI device numbers](#/study/device-numbers.md/common).
+
 Sources: IEEE C37.2-2022, 3.1.67; Blackburn, Protective Relaying, 4th ed., Chapter 3 and 3.10.
 
 - A 67 operates for overcurrent flowing in one chosen direction.
@@ -160,6 +168,8 @@ Sources: IEEE C37.2-2022, 3.1.67; Blackburn, Protective Relaying, 4th ed., Chapt
 ## Differential (87) basics {#differential-basics}
 
 *Level: II*
+
+Full list: [ANSI device numbers](#/study/device-numbers.md/combos).
 
 Sources: IEEE C37.2-2022, 3.1.87; Blackburn, Protective Relaying, 4th ed., 6.2.
 
@@ -183,6 +193,8 @@ Proving the scheme, not only the element, is a logic check. A trip programmed as
 ## Distance zones {#zones}
 
 *Level: III*
+
+Full list: [less common and line relays](#/study/device-numbers.md/line).
 
 ATS 7.9.1 tests a 21 as a distance relay: reach, angle, and timing. IEEE C37.113-2015 is the line-relaying guide that uses those device numbers (clause 3.2 points at IEEE C37.2).
 
@@ -223,6 +235,8 @@ Source: Blackburn, Protective Relaying, 4th ed., 3.10.
 ## Generator protection {#generator}
 
 *Level: IV*
+
+Full list: [generator and system-swing relays](#/study/device-numbers.md/generator).
 
 Sources: Blackburn and Domin, Protective Relaying, 4th ed., Chapters 8.9 through 8.12; IEEE C37.2-2022, 3.1.32 and 3.1.40. These are application notes, not a substitute for the machine's setting study or IEEE C37.102.
 
