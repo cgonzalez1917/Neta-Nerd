@@ -19,6 +19,8 @@ for (const r of rows) {
   assert.ok(r.name && r.formula && r.note, "row complete: " + r.name);
   assert.ok(!/(^|[^\\$])\$(?!\$)/.test(r.formula.replace(/\$\$/g, "")), "no single dollar math: " + r.name);
 }
+const names = rows.map((r) => r.name);
+assert.equal(new Set(names).size, names.length, "row names are unique");
 const per1000 = rows.find((r) => /per 1000 ft/i.test(r.name) && r.given);
 assert.ok(per1000 && /R_\{\\text\{measured\}\} \\times \\dfrac\{1000\}\{L\}/.test(per1000.formula), "per-1000-ft form");
 console.log("formula-sheet ok: " + rows.length + " rows");

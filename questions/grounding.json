@@ -320,7 +320,7 @@
       "188 \u03a9\u00b7m"
     ],
     "answer": 0,
-    "explanation": "Given: probe spacing \\(a = 3\\ \\text{m}\\), \\(R = 5\\ \\Omega\\), shallow probes.\nFormula (not given — memorize): \\(\\rho = 2 \\pi a R\\) (Wenner, shallow probes)\nRearrange: Shallow probes (depth at most a tenth of a) let the long Wenner equation shrink to this short form.\nPlug in:\n1. \\(\\rho = 2 \\times 3.1416 \\times 3\\ \\mathrm{m} \\times 5\\ \\Omega\\).\n2. \\(\\rho = 94.2\\ \\Omega\\cdot\\mathrm{m}\\).\nAnswer: 94 Ω·m.\nWatch out: Leaving out the 2 gives 47, and leaving out \\(\\pi\\) gives about 30.",
+    "explanation": "Given: probe spacing \\(a = 3\\ \\text{m}\\), \\(R = 5\\ \\Omega\\), shallow probes.\nFormula (not given — memorize): \\(\\rho = 2 \\pi a R\\)\nRearrange: Shallow probes (depth at most a tenth of a) let the long Wenner equation shrink to this short form.\nPlug in:\n1. \\(\\rho = 2 \\times 3.1416 \\times 3\\ \\mathrm{m} \\times 5\\ \\Omega\\).\n2. \\(\\rho = 94.2\\ \\Omega\\cdot\\mathrm{m}\\).\nAnswer: 94 Ω·m.\nWatch out: Leaving out the 2 gives 47, and leaving out \\(\\pi\\) gives about 30.",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 7.2.3, Equation (3)",
     "verified": true,
@@ -393,7 +393,7 @@
       "52 \u03a9"
     ],
     "answer": 2,
-    "explanation": "Given: \\(r_{12} = 30\\ \\Omega\\), \\(r_{13} = 34\\ \\Omega\\), \\(r_{23} = 40\\ \\Omega\\).\nFormula (not given — memorize): \\(r_{1} = \\dfrac{r_{12} + r_{13} - r_{23}}{2}\\)\nRearrange: Each reading is a series pair: \\(r_{12} = r_{1} + r_{2}\\), \\(r_{13} = r_{1} + r_{3}\\), \\(r_{23} = r_{2} + r_{3}\\). Add the first two and subtract the third: \\(r_{2}\\) and \\(r_{3}\\) cancel, leaving \\(2 r_{1}\\).\nPlug in:\n1. \\(r_{12} + r_{13} - r_{23} = 30\\ \\Omega + 34\\ \\Omega - 40\\ \\Omega = 24\\ \\Omega\\).\n2. \\(r_{1} = \\frac{24\\ \\Omega}{2} = 12\\ \\Omega\\).\nAnswer: 12 Ω.\nWatch out: If the electrodes are too close, mutual resistance can give zero or negative answers.",
+    "explanation": "Given: \\(r_{12} = 30\\ \\Omega\\), \\(r_{13} = 34\\ \\Omega\\), \\(r_{23} = 40\\ \\Omega\\).\nFormula (not given — memorize): \\(r_{1} = \\dfrac{r_{12} + r_{13} - r_{23}}{2}\\)\nRearrange: Each pair reads the sum of its two rods: \\(r_{12} = r_{1} + r_{2}\\), \\(r_{13} = r_{1} + r_{3}\\), \\(r_{23} = r_{2} + r_{3}\\).\nRearrange: Add the first two and subtract the third: \\(r_{12} + r_{13} - r_{23} = 2 r_{1}\\).\nRearrange: Divide by 2: \\(r_{1} = \\dfrac{r_{12} + r_{13} - r_{23}}{2}\\).\nRearrange: Each reading is a series pair: \\(r_{12} = r_{1} + r_{2}\\), \\(r_{13} = r_{1} + r_{3}\\), \\(r_{23} = r_{2} + r_{3}\\). Add the first two and subtract the third: \\(r_{2}\\) and \\(r_{3}\\) cancel, leaving \\(2 r_{1}\\).\nPlug in:\n1. \\(r_{12} + r_{13} - r_{23} = 30\\ \\Omega + 34\\ \\Omega - 40\\ \\Omega = 24\\ \\Omega\\).\n2. \\(r_{1} = \\frac{24\\ \\Omega}{2} = 12\\ \\Omega\\).\nAnswer: 12 Ω.\nWatch out: If the electrodes are too close, mutual resistance can give zero or negative answers.",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 8.2.2.2, Equation (8)",
     "verified": true,
@@ -704,7 +704,7 @@
       "188 \u03a9\u00b7m"
     ],
     "answer": 2,
-    "explanation": "Given: spacing \\(a = 10\\ \\text{m}\\), \\(R = 1.5\\ \\Omega\\), shallow probes.\nFormula (not given — memorize): \\(\\rho = 2 \\pi a R\\) (Wenner, shallow probes)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(\\rho = 2 \\pi \\times 10\\ \\mathrm{m} \\times 1.5\\ \\Omega\\).\n2. \\(\\rho = 94.2\\ \\Omega\\cdot\\mathrm{m}\\).\nAnswer: 94 Ω·m.\nWatch out: 188 Ω·m uses \\(4 \\pi a R\\), the deep-probe form, without its correction terms.\nSource: IEEE 81-2012, 7.2.3, Equation (3).",
+    "explanation": "Given: spacing \\(a = 10\\ \\text{m}\\), \\(R = 1.5\\ \\Omega\\), shallow probes.\nFormula (not given — memorize): \\(\\rho = 2 \\pi a R\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(\\rho = 2 \\pi \\times 10\\ \\mathrm{m} \\times 1.5\\ \\Omega\\).\n2. \\(\\rho = 94.2\\ \\Omega\\cdot\\mathrm{m}\\).\nAnswer: 94 Ω·m.\nWatch out: 188 Ω·m uses \\(4 \\pi a R\\), the deep-probe form, without its correction terms.\nSource: IEEE 81-2012, 7.2.3, Equation (3).",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 7.2.3, Equation (3)",
     "verified": true,
@@ -976,7 +976,7 @@
       "240,000 ohms"
     ],
     "answer": 1,
-    "explanation": "Given: isolated system at 120 V. Resistor sized at 200 Ω per volt from the cited code.\nFormula (not given — memorize): \\(R = 200\\ \\Omega/\\text{V} \\times V_{\\text{line}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(200\\ \\Omega/\\mathrm{V} \\times 120\\ \\mathrm{V} = 24{,}000\\ \\Omega\\).\nAnswer: 24,000 ohms (200 × the measured line voltage).\nSource: NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4.",
+    "explanation": "Given: isolated system at 120 V. Resistor sized at 200 Ω per volt from the cited code.\nFormula (not given — memorize): \\(R = k \\times V\\)\nRearrange: With this question's constants the line reads: \\(R = 200\\ \\Omega/\\text{V} \\times V_{\\text{line}}\\)\nPlug in:\n1. \\(200\\ \\Omega/\\mathrm{V} \\times 120\\ \\mathrm{V} = 24{,}000\\ \\Omega\\).\nAnswer: 24,000 ohms (200 × the measured line voltage).\nSource: NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4.",
     "formula": "unit-conversion",
     "reference": "NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4 (background: not on the ETT reference list)",
     "verified": true,
@@ -1067,7 +1067,7 @@
       "As close as possible"
     ],
     "answer": 0,
-    "explanation": "Given: two rods, each driven 10 ft.\nFormula (not given — memorize): \\(\\text{minimum spacing} = d_{1} + d_{2}\\) (sum of the driven depths)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(10\\ \\mathrm{ft} + 10\\ \\mathrm{ft} = 20\\ \\mathrm{ft}\\).\nAnswer: At least 20 ft, the sum of their driven depths.\nSource: NFPA 780-2026, 4.12.2.5.",
+    "explanation": "Given: two rods, each driven 10 ft.\nFormula (not given — memorize): \\(\\text{minimum spacing} = d_{1} + d_{2}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(10\\ \\mathrm{ft} + 10\\ \\mathrm{ft} = 20\\ \\mathrm{ft}\\).\nAnswer: At least 20 ft, the sum of their driven depths.\nSource: NFPA 780-2026, 4.12.2.5.",
     "formula": "unit-conversion",
     "reference": "NFPA 780-2026, 4.12.2.5 (background: not on the ETT reference list)",
     "verified": true,

@@ -48,7 +48,7 @@
       "108 A"
     ],
     "answer": 2,
-    "explanation": "Given: \\(Q = 60\\ \\text{kvar}\\), \\(V_{LL} = 480\\ \\text{V}\\), three phase, conductor factor 135%.\nFormula (on the NETA sheet): \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\)\nFormula (not given — memorize): \\(I_{\\text{conductor}} = 1.35 \\times I_{\\text{rated}}\\)\nRearrange: Divide the VA line by \\(\\sqrt{3} \\times V\\): \\(I = \\dfrac{\\text{kvar} \\times 1000}{\\sqrt{3} \\times V}\\).\nPlug in:\n1. \\(I = \\frac{60{,}000\\ \\mathrm{var}}{1.732 \\times 480\\ \\mathrm{V}} = 72.2\\ \\mathrm{A}\\).\n2. \\(72.2\\ \\mathrm{A} \\times 1.35 = 97.4\\ \\mathrm{A}\\).\nAnswer: 97 A.\nWatch out: The 1.25 multiplier is for continuous loads and does not apply here.\nSource: NFPA 70-2023 460.8(A).",
+    "explanation": "Given: \\(Q = 60\\ \\text{kvar}\\), \\(V_{LL} = 480\\ \\text{V}\\), three phase, conductor factor 135%.\nFormula (on the NETA sheet): \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\)\nFormula (not given — memorize): \\(\\text{result} = \\text{multiple} \\times \\text{reference}\\)\nRearrange: With this question's constants the line reads: \\(I_{\\text{conductor}} = 1.35 \\times I_{\\text{rated}}\\)\nRearrange: Divide the VA line by \\(\\sqrt{3} \\times V\\): \\(I = \\dfrac{\\text{kvar} \\times 1000}{\\sqrt{3} \\times V}\\).\nPlug in:\n1. \\(I = \\frac{60{,}000\\ \\mathrm{var}}{1.732 \\times 480\\ \\mathrm{V}} = 72.2\\ \\mathrm{A}\\).\n2. \\(72.2\\ \\mathrm{A} \\times 1.35 = 97.4\\ \\mathrm{A}\\).\nAnswer: 97 A.\nWatch out: The 1.25 multiplier is for continuous loads and does not apply here.\nSource: NFPA 70-2023 460.8(A).",
     "formula": "full-load-current",
     "reference": "NFPA 70-2023 460.8(A)",
     "verified": true,
@@ -157,7 +157,7 @@
       "45 \u00b5F"
     ],
     "answer": 1,
-    "explanation": "Given: three equal capacitors in delta, 30 µF between two terminals.\nFormula (not given — memorize): Parallel capacitors add. Series capacitors: \\(C_{T} = \\dfrac{C_{1} C_{2}}{C_{1} + C_{2}}\\)\nRearrange: Between two terminals: one capacitor C in parallel with two in series (\\(C/2\\)), so the reading is \\(1.5\\, C\\).\nRearrange: Divide both sides by 1.5 to get C.\nPlug in:\n1. \\(C + \\frac{C}{2} = 1.5 \\times C\\).\n2. \\(1.5 \\times C = 30\\ \\mu\\mathrm{F}\\), so \\(C = \\frac{30\\ \\mu\\mathrm{F}}{1.5} = 20\\ \\mu\\mathrm{F}\\).\nAnswer: 20 µF.\nSource: ANSI/NETA ATS-2025 7.20.1.B.3; Engineering fundamentals (series and parallel capacitance).",
+    "explanation": "Given: three equal capacitors in delta, 30 µF between two terminals.\nFormula (not given — memorize): \\(C_{T} = C_{1} + C_{2} + \\cdots\\)\nFormula (not given — memorize): \\(\\dfrac{1}{C_{T}} = \\dfrac{1}{C_{1}} + \\dfrac{1}{C_{2}} + \\cdots\\)\nFormula (not given — memorize): \\(C_{T} = \\dfrac{C_{1} C_{2}}{C_{1} + C_{2}}\\)\nRearrange: Start from two in series: \\(\\dfrac{1}{C_{T}} = \\dfrac{1}{C_{1}} + \\dfrac{1}{C_{2}}\\).\nRearrange: Common denominator: \\(\\dfrac{1}{C_{T}} = \\dfrac{C_{2} + C_{1}}{C_{1} C_{2}}\\).\nRearrange: Flip both sides: \\(C_{T} = \\dfrac{C_{1} C_{2}}{C_{1} + C_{2}}\\).\nRearrange: Between two terminals: one capacitor C in parallel with two in series (\\(C/2\\)), so the reading is \\(1.5\\, C\\).\nRearrange: Divide both sides by 1.5 to get C.\nPlug in:\n1. \\(C + \\frac{C}{2} = 1.5 \\times C\\).\n2. \\(1.5 \\times C = 30\\ \\mu\\mathrm{F}\\), so \\(C = \\frac{30\\ \\mu\\mathrm{F}}{1.5} = 20\\ \\mu\\mathrm{F}\\).\nAnswer: 20 µF.\nSource: ANSI/NETA ATS-2025 7.20.1.B.3; Engineering fundamentals (series and parallel capacitance).",
     "formula": "series-parallel-circuits",
     "reference": "ANSI/NETA ATS-2025 7.20.1.B.3; Engineering fundamentals (series and parallel capacitance)",
     "verified": true,
@@ -213,7 +213,7 @@
       "34 kV"
     ],
     "answer": 1,
-    "explanation": "Given: factory withstand 34 kV, field limit 75%.\nFormula (not given — memorize): \\(V_{\\text{field}} \\le 0.75 \\times V_{\\text{factory}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(75\\% = 0.75\\).\n2. \\(0.75 \\times 34\\ \\mathrm{kV} = 25.5\\ \\mathrm{kV}\\).\nAnswer: 25.5 kV.\nWatch out: A dc test may go up to 100% of the factory rms value.\nSource: ANSI/NETA ATS-2025 7.20.3.1.D.4.",
+    "explanation": "Given: factory withstand 34 kV, field limit 75%.\nFormula (not given — memorize): \\(\\text{percent} = \\dfrac{\\text{part}}{\\text{whole}} \\times 100\\)\nFormula (not given — memorize): \\(\\text{value} = \\text{percent} \\times \\text{rating}\\)\nRearrange: Start from \\(\\text{percent} = \\dfrac{\\text{part}}{\\text{whole}} \\times 100\\).\nRearrange: Divide by 100 and multiply by the whole: \\(\\text{part} = \\dfrac{\\text{percent}}{100} \\times \\text{whole}\\).\nRearrange: With the percent written as a decimal, the part is the value: \\(\\text{value} = \\text{percent} \\times \\text{rating}\\).\nRearrange: With this question's constants the line reads: \\(V_{\\text{field}} \\le 0.75 \\times V_{\\text{factory}}\\)\nPlug in:\n1. \\(75\\% = 0.75\\).\n2. \\(0.75 \\times 34\\ \\mathrm{kV} = 25.5\\ \\mathrm{kV}\\).\nAnswer: 25.5 kV.\nWatch out: A dc test may go up to 100% of the factory rms value.\nSource: ANSI/NETA ATS-2025 7.20.3.1.D.4.",
     "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.20.3.1.D.4",
     "verified": true,

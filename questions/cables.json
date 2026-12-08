@@ -465,7 +465,7 @@
       "No wait is needed if a discharge stick was used"
     ],
     "answer": 1,
-    "explanation": "Given: previous dc test lasted 15 minutes.\nFormula (not given — memorize): \\(t_{\\text{grounded}} \\ge 4 \\times t_{\\text{test}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(4 \\times 15\\ \\mathrm{min} = 60\\ \\mathrm{min}\\).\nAnswer: At least 60 minutes, four times the previous test.\nSource: IEEE 400.1-2018, 4.3.",
+    "explanation": "Given: previous dc test lasted 15 minutes.\nFormula (not given — memorize): \\(t_{\\text{grounded}} \\ge k \\times t_{\\text{applied}}\\)\nRearrange: With this question's constants the line reads: \\(t_{\\text{grounded}} \\ge 4 \\times t_{\\text{test}}\\)\nPlug in:\n1. \\(4 \\times 15\\ \\mathrm{min} = 60\\ \\mathrm{min}\\).\nAnswer: At least 60 minutes, four times the previous test.\nSource: IEEE 400.1-2018, 4.3.",
     "formula": "unit-conversion",
     "reference": "IEEE 400.1-2018, 4.3",
     "verified": true,
@@ -484,7 +484,7 @@
       "280 k\u03a9"
     ],
     "answer": 3,
-    "explanation": "Given: test voltage 56 kV, resistor sized at 5000 Ω per kV from the cited guide.\nFormula (not given — memorize): \\(R_{\\text{discharge, min}} = 5000\\ \\Omega/\\text{kV} \\times \\text{test kV}\\)\nRearrange: Ω to kΩ: divide by 1000.\nPlug in:\n1. \\(5{,}000\\ \\Omega/\\mathrm{kV} \\times 56\\ \\mathrm{kV} = 280{,}000\\ \\Omega\\).\n2. \\(280{,}000\\ \\Omega = 280\\ \\mathrm{k}\\Omega\\).\nAnswer: 280 kΩ.\nWatch out: The resistor must also withstand the full test voltage and the stored energy (½ C \\(V^{2}\\)).\nSource: IEEE 400.1-2018, 3.2.3.",
+    "explanation": "Given: test voltage 56 kV, resistor sized at 5000 Ω per kV from the cited guide.\nFormula (not given — memorize): \\(R = k \\times V\\)\nRearrange: With this question's constants the line reads: \\(R_{\\text{discharge, min}} = 5000\\ \\Omega/\\text{kV} \\times \\text{test kV}\\)\nRearrange: Ω to kΩ: divide by 1000.\nPlug in:\n1. \\(5{,}000\\ \\Omega/\\mathrm{kV} \\times 56\\ \\mathrm{kV} = 280{,}000\\ \\Omega\\).\n2. \\(280{,}000\\ \\Omega = 280\\ \\mathrm{k}\\Omega\\).\nAnswer: 280 kΩ.\nWatch out: The resistor must also withstand the full test voltage and the stored energy (½ C \\(V^{2}\\)).\nSource: IEEE 400.1-2018, 3.2.3.",
     "formula": "unit-conversion",
     "reference": "IEEE 400.1-2018, 3.2.3",
     "verified": true,
@@ -902,7 +902,7 @@
       "1%"
     ],
     "answer": 1,
-    "explanation": "Given: \\(\\tan \\delta = 0.1 \\times 10^{-3}\\).\nFormula (not given — memorize): \\(\\text{percent} = \\text{decimal} \\times 100\\)\nRearrange: Write \\(10^{-3}\\) out first: \\(0.1 \\times 0.001 = 0.0001\\).\nPlug in:\n1. \\(0.1 \\times 10^{-3} = 0.0001\\).\n2. \\(0.0001 \\times 100 = 0.01\\%\\).\nAnswer: 0.01%.\nWatch out: Mixing up the units can make a good cable look 100 times worse.\nSource: IEEE 400.2-2024, 5.4.3.",
+    "explanation": "Given: \\(\\tan \\delta = 0.1 \\times 10^{-3}\\).\nFormula (not given — memorize): \\(\\text{percent} = \\dfrac{\\text{part}}{\\text{whole}} \\times 100\\)\nFormula (not given — memorize): \\(\\text{percent} = \\text{decimal} \\times 100\\)\nRearrange: Percent of a value is part over whole times 100, and part over whole is already the decimal.\nRearrange: Multiply the decimal by 100.\nRearrange: Write \\(10^{-3}\\) out first: \\(0.1 \\times 0.001 = 0.0001\\).\nPlug in:\n1. \\(0.1 \\times 10^{-3} = 0.0001\\).\n2. \\(0.0001 \\times 100 = 0.01\\%\\).\nAnswer: 0.01%.\nWatch out: Mixing up the units can make a good cable look 100 times worse.\nSource: IEEE 400.2-2024, 5.4.3.",
     "formula": "unit-conversion",
     "reference": "IEEE 400.2-2024, 5.4.3",
     "verified": true,

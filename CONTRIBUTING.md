@@ -143,6 +143,8 @@ Source: optional, as before.
 - One formula per `Formula` line. Start from the form as printed on the sheet, not the rearranged form.
 - Tag it the way `knowledge/formula-sheet.md` does. `on the NETA sheet` is only for a line printed on the June 29, 2017 sheet (`G` rows). A rearranged or combined form, a rule from a standard, and a unit prefix are `not given — memorize`.
 - `Rearrange` lines show each change from the sheet form to the form used: solving for the unknown, dropping a term that is zero, combining two lines, and unit conversions (mH to H, µF to F, kVA to VA, percent to per unit, \(\sqrt{3}\) for three phase). If nothing changes, write `Rearrange: none needed. Use the formula as written.`
+- When a memorize formula comes from a more basic one (a sheet line or a basic identity), list the base formula first, tagged the same way, then write one `Rearrange` line per algebra step from the base to the form used. A fact with no base, such as a unit prefix or a rule-of-thumb constant, needs no derivation.
+- Every `Formula` line must match a row in `knowledge/formula-sheet.md`: `not given — memorize` lines must equal an `M` row's formula, and `on the NETA sheet` lines must be a `G` row (or one span of a chained one). `node scripts/validate.mjs` checks this. Add the row, with a short note in your own words, in the same change.
 - `Plug in` is followed by numbered lines. Do not write the formula list as one comma-joined line.
 - Write formulas in our own words and symbols. Do not copy text from a standard.
 

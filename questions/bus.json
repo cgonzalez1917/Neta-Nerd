@@ -120,7 +120,7 @@
       "Proceed to the withstand test to see whether the insulation holds"
     ],
     "answer": 1,
-    "explanation": "Given: run length 350 ft, reading 0.25 MΩ, no manufacturer value.\nFormula (not given — memorize): \\(\\text{minimum (M}\\Omega\\text{)} = \\dfrac{100}{\\text{length in ft}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(\\frac{100}{350\\ \\mathrm{ft}} = 0.286\\ \\mathrm{M}\\Omega\\).\n2. The reading is 0.25 MΩ, which is below 0.286 MΩ, so investigate.\nAnswer: Investigate; the minimum is about 0.29 MΩ.\nWatch out: Do not proceed to the dielectric withstand until insulation resistance is above the minimum.\nSource: ANSI/NETA ATS-2025 7.4.D.2.a.",
+    "explanation": "Given: run length 350 ft, reading 0.25 MΩ, no manufacturer value.\nFormula (not given — memorize): \\(\\text{minimum} = \\dfrac{k}{\\text{length}}\\)\nRearrange: With this question's constants the line reads: \\(\\text{minimum (M}\\Omega\\text{)} = \\dfrac{100}{\\text{length in ft}}\\)\nPlug in:\n1. \\(\\frac{100}{350\\ \\mathrm{ft}} = 0.286\\ \\mathrm{M}\\Omega\\).\n2. The reading is 0.25 MΩ, which is below 0.286 MΩ, so investigate.\nAnswer: Investigate; the minimum is about 0.29 MΩ.\nWatch out: Do not proceed to the dielectric withstand until insulation resistance is above the minimum.\nSource: ANSI/NETA ATS-2025 7.4.D.2.a.",
     "formula": "per-length-normalization",
     "reference": "ANSI/NETA ATS-2025 7.4.D.2.a",
     "verified": true,
