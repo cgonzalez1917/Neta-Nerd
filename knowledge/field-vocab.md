@@ -6,7 +6,7 @@ On the job, techs often call a test by the tool or the brand that runs it. The N
 
 Each entry gives the **NETA name**, the **field name**, and a short plain definition of what the test does and why you run it. When a test has no common nickname, the field name is marked *same*. Brand names are called out as brands. Section numbers point at ANSI/NETA ATS-2025; look up limits in your own copy. No limits are listed here.
 
-The questions on this site mix both kinds of wording, for example *megger* next to *insulation resistance*, and *hipot* next to *dielectric withstand* and *overpotential*. Treat them as the same test unless the stem says otherwise.
+The questions on this site mix both kinds of wording, for example *megger* next to *insulation resistance*, and *hipot* next to *dielectric withstand* (*overpotential* in the NETA Study Guide and NFPA 70B). Treat them as the same test unless the stem says otherwise.
 
 Pairs at a glance:
 
@@ -14,17 +14,17 @@ Pairs at a glance:
 | --- | --- |
 | Insulation-resistance test | Megger, megging (brand) |
 | Polarization index, dielectric absorption ratio | PI, DAR |
-| Low-resistance ohmmeter test on bolted connections; contact/pole-resistance test | Ductor (brand, spelled Ducter), DLRO, micro-ohm test |
-| Dielectric withstand voltage test (overpotential) | Hipot |
+| Low-resistance ohmmeter test on bolted connections; contact/pole-resistance test | Ductor (field spelling of the Ducter brand), DLRO, micro-ohm test |
+| Dielectric withstand voltage test | Hipot; also "overpotential" (NETA Study Guide, NFPA 70B) |
 | Very low frequency (VLF) dielectric withstand test | VLF, VLF hipot |
-| Primary current injection | Primary injection (same), shooting the breaker |
+| Primary current injection | Primary injection (same), shooting the breaker (informal) |
 | Secondary injection (trip unit) | Secondary injection (same) |
 | Insulation power-factor or dissipation-factor test | Doble test (brand), PF, tan delta |
 | Turns-ratio test | TTR |
 | Winding-resistance test | Winding resistance (same) |
 | Excitation-current test | Excitation test |
 | Sweep frequency response analysis | SFRA |
-| Protection element tests on a relay | Relay testing, secondary injection, shooting relays |
+| Protection element tests on a relay | Relay testing, secondary injection, shooting relays (informal) |
 | Fall-of-potential test | Fall-of-potential (same) |
 | Clamp-on ground resistance test | Clamp-on, stakeless |
 | Point-to-point test | Point-to-point, continuity of the bond |
@@ -37,7 +37,7 @@ Pairs at a glance:
 | CT burden measurement | Burden check |
 | Dissolved-gas analysis | DGA, gas-in-oil |
 | Dielectric breakdown voltage | Oil breakdown, BDV |
-| Core insulation resistance | Core ground test |
+| Core insulation resistance | Core ground test (core insulation test, core megger) |
 | Contact-timing test | Timing test |
 
 ## Insulation resistance {#fv-insulation-resistance}
@@ -60,11 +60,11 @@ More: [insulation resistance](#/study/insulation.md/spot).
 
 More: [PI and DAR](#/study/insulation.md/pi-dar).
 
-## Dielectric withstand (overpotential) {#fv-hipot}
+## Dielectric withstand {#fv-hipot}
 
 *Level: II*
 
-- **NETA name:** Dielectric withstand voltage test (ATS 7.1.1.B, 7.3.3.B.5, and others). NETA's study material also calls it an overpotential test, the older name for applying a voltage above the equipment's rating.
+- **NETA name:** Dielectric withstand voltage test (ATS 7.1.1.B.3 switchgear, 7.3.3.B.5 medium- and high-voltage cable, and others). The NETA Study Guide and NFPA 70B also call this an overpotential test.
 - **Field name:** Hipot, short for high potential. **AC hipot** and **DC hipot** say which kind of voltage is used.
 - **What it is:** A voltage well above normal operating voltage is held on the insulation for a set time to see whether it holds without breaking down. It is a go or no-go proof test, where insulation resistance is a trending measurement.
 
@@ -85,7 +85,7 @@ More: [VLF](#/study/cables.md/vlf).
 *Level: II*
 
 - **NETA name:** Resistance measurements through bolted connections with a low-resistance ohmmeter (ATS 7.2.2.B.1, 7.13.B.1); contact/pole-resistance test on breakers (ATS 7.6.1.2.B.2).
-- **Field name:** Ductor, DLRO, micro-ohm test. Ductor is a brand name used as a test name: **Ducter**, the trademark spelling, and **DLRO** are trademarks of Megger Group. DLRO stands for digital low-resistance ohmmeter.
+- **Field name:** Ductor, DLRO, micro-ohm test. *Ductor* is the common field spelling, taken from the Megger **DUCTER** instrument brand. DLRO stands for digital low-resistance ohmmeter.
 - **What it is:** A four-wire (Kelvin) ohmmeter pushes a known current through a joint, bus connection, or breaker contact and reads the tiny voltage drop as microhms. You run it to find loose, dirty, or worn connections that would heat up under load.
 
 More: [low-resistance ohms](#/study/resistance.md/dlro).
@@ -94,7 +94,7 @@ More: [low-resistance ohms](#/study/resistance.md/dlro).
 
 *Level: II*
 
-- **NETA name:** Measure the resistance of each winding (ATS 7.2.2.B.8).
+- **NETA name:** Measure the resistance of each winding, measured at each tap connection (ATS 7.2.2.B.8).
 - **Field name:** Same. Winding resistance, sometimes called a DC winding resistance test.
 - **What it is:** The DC resistance of each transformer winding, compared across phases and with earlier tests. It finds loose internal joints, broken strands, and bad tap-changer contacts.
 
@@ -145,7 +145,7 @@ More: [SFRA](#/study/transformers.md/sfra).
 *Level: II*
 
 - **NETA name:** Core insulation resistance, measured with the core ground strap removed (ATS 7.2.2.B.11, optional).
-- **Field name:** Core ground test.
+- **Field name:** Core ground test (core insulation test, core megger).
 - **What it is:** Measures the core-to-tank insulation resistance with the designed core ground lifted. It finds an unintended second core ground, which lets circulating current heat the core.
 
 More: [core ground](#/study/transformers.md/core).
@@ -176,7 +176,7 @@ More: [oil](#/study/transformers.md/oil).
 
 - **NETA name:** Primary current injection (ATS 7.6.1.2.B.3 through B.6).
 - **Field name:** Same. Primary injection, and shooting the breaker.
-- **What it is:** A high-current test set pushes current through the breaker poles, so the sensors or CTs, the trip unit, and the trip mechanism are all exercised. It is how the long-time, short-time, instantaneous, and ground-fault functions get timed on a low-voltage power breaker.
+- **What it is:** A high-current test set pushes current through the breaker poles, so the sensors or CTs, the trip unit, and the trip mechanism are all exercised. It is how the long-time, short-time, instantaneous, and ground-fault functions get checked for pickup and timing on a low-voltage power breaker.
 
 More: [primary and secondary injection](#/study/breakers.md/primary).
 
@@ -188,11 +188,13 @@ More: [primary and secondary injection](#/study/breakers.md/primary).
 - **Field name:** Same. Secondary injection.
 - **What it is:** The test set feeds the trip unit's inputs directly instead of the poles. It checks the trip unit's logic and timing but does not prove the sensors or the power path, so it does not replace primary injection.
 
+More: [primary and secondary injection](#/study/breakers.md/primary).
+
 ## Relay testing {#fv-relay-testing}
 
 *Level: II*
 
-- **NETA name:** Protection element tests; apply voltage or current to the analog inputs (ATS 7.9.1 and 7.9.2).
+- **NETA name:** Protection element tests (ATS 7.9.1.B.3 electromechanical and solid-state, 7.9.2.B.4 microprocessor-based).
 - **Field name:** Relay testing, secondary injection. Shooting relays is informal field talk for running the injection tests.
 - **What it is:** A relay test set applies current and voltage to the relay's inputs to check pickup, timing, and outputs, and ideally trips the breaker through the relay's output. It proves the settings and the trip path match the coordination study.
 
@@ -202,9 +204,11 @@ More: [what ATS tells you to test](#/study/relays.md/testing).
 
 *Level: II*
 
-- **NETA name:** Contact-timing test (ATS 7.6.1.3.A, medium-voltage air breakers).
+- **NETA name:** Contact-timing test (ATS 7.6.1.3.A.15; also 7.6.2–7.6.4).
 - **Field name:** Timing test.
 - **What it is:** Records how fast each pole opens and closes, and how evenly the poles move together. Slow or uneven poles point to a worn or dry mechanism.
+
+More: [timing tolerances](#/study/breakers.md/tolerances).
 
 ## CT ratio {#fv-ct-ratio}
 
@@ -214,13 +218,17 @@ More: [what ATS tells you to test](#/study/relays.md/testing).
 - **Field name:** CT ratio test.
 - **What it is:** Checks that the installed turns ratio of a CT matches its nameplate and the tap in use. It confirms the relay or meter sees the current it is set for; it is not an accuracy-class test.
 
+More: [ratio and polarity](#/study/instrument-transformers.md/ratio).
+
 ## CT polarity {#fv-ct-polarity}
 
 *Level: II*
 
 - **NETA name:** Polarity test (ATS 7.10.1.B.2).
 - **Field name:** Polarity check. A DC kick is one method of doing it.
-- **What it is:** Confirms that secondary current leaves the marked terminal when primary current enters the marked primary terminal. Wrong polarity makes differential and directional schemes misoperate.
+- **What it is:** Confirms that when primary current enters H1, secondary current leaves X1 at the same instant. Wrong polarity makes differential and directional schemes misoperate.
+
+More: [ratio and polarity](#/study/instrument-transformers.md/ratio).
 
 ## CT excitation {#fv-ct-excitation}
 
@@ -250,7 +258,7 @@ More: [CT field tests](#/study/instrument-transformers.md/ct-field).
 - **Field name:** Same. Fall-of-potential.
 - **What it is:** Passes current between the grounding electrode and a far current probe, and reads the voltage to a potential probe placed in between, to get the electrode's resistance to earth. You run it to see whether the ground system is low enough in resistance.
 
-Note: the three-point (triangulation) method is a separate ground-resistance method with a different setup. Do not treat *3-point* as another name for fall-of-potential.
+Note: IEEE 81-2012 lists the three-point method (8.2.2.2) and the fall-of-potential method (8.2.2.4) separately. The three-point method (triangulation) measures the resistance between each pair of three electrodes and solves for the one under test, with no probe moved along a line. Some three-terminal ground testers are labeled for "three-point" hookups, but a fall-of-potential test stays fall-of-potential whatever the tester is called.
 
 More: [fall-of-potential](#/study/grounding.md/fop).
 
@@ -260,7 +268,7 @@ More: [fall-of-potential](#/study/grounding.md/fop).
 
 - **NETA name:** Allowed as an alternative under ATS 7.13.B.2 ("fall-of-potential or alternative test").
 - **Field name:** Clamp-on, stakeless.
-- **What it is:** A clamp induces a test voltage around the ground conductor and measures the loop current, with no probes driven. It only reads the electrode on its own when there is a good return path through other grounds, so it fails on an isolated rod.
+- **What it is:** A clamp induces a test voltage around the ground conductor and measures the loop current, with no probes driven. It only reads the electrode on its own when there is a good return path through other grounds, so it doesn't give a valid reading on an isolated rod.
 
 More: [clamp-on testers](#/study/grounding.md/clamp-on).
 
@@ -272,6 +280,8 @@ More: [clamp-on testers](#/study/grounding.md/clamp-on).
 - **Field name:** Point-to-point, continuity of the bond.
 - **What it is:** Measures the resistance between the main grounding system and equipment frames, the system neutral, and derived neutrals. It finds a poor bond between equipment and the ground system.
 
+More: [point-to-point limits](#/study/grounding.md/limits).
+
 ## Phase rotation {#fv-rotation}
 
 *Level: II*
@@ -279,6 +289,8 @@ More: [clamp-on testers](#/study/grounding.md/clamp-on).
 - **NETA name:** Phase rotation (ATS 7.22.1.B.3, engine generators).
 - **Field name:** Rotation check.
 - **What it is:** Confirms the order in which the three phases reach their peaks, usually with a phase rotation meter. Wrong rotation makes motors run backward and stops sources from being paralleled.
+
+More: [emergency systems](#/study/apparatus.md/emergency).
 
 ## Phasing {#fv-phasing-test}
 
