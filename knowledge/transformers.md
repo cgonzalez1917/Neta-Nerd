@@ -10,7 +10,7 @@ Check the test-set self-test and the lead marks before you condemn a winding. A 
 
 On a delta-wye unit, the HV lead pair that goes with X1–X0 depends on the vector group on the plate. Use the TTR's connection chart for that group. See [clock numbers and Dyn1 vs Dyn11](#/study/deep/delta-wye-shift.md/dyn1-dyn11).
 
-![Two panels showing which delta winding pairs with X1 to X0: H1 to H3 for Dyn1 and H1 to H2 for Dyn11](knowledge/img/xfmr/ttr-winding-pairs.svg "TTR winding pairs. Dyn1: excite H1–H3, read X1–X0. Dyn11: excite H1–H2, read X1–X0. Check the set's chart.")
+![Two panels showing which delta winding pairs with X1 to X0: H1 to H3 for Dyn1 and H1 to H2 for Dyn11](knowledge/img/xfmr/ttr-winding-pairs.svg "TTR winding pairs. Dyn1: H1–H3/X1–X0, H2–H1/X2–X0, H3–H2/X3–X0. Dyn11: H1–H2/X1–X0, H2–H3/X2–X0, H3–H1/X3–X0. reading = V_LL(H) / V_LN(X), e.g. 480/120.09 = 3.997. Check the set's chart.")
 
 Polarity matters when transformers will be paralleled and when CTs or VTs land in a scheme. A polarity error between paralleled units is a short circuit, not a paperwork issue. Sweep-frequency response after a through-fault or a move is in [SFRA](#/study/transformers.md/sfra).
 

@@ -47,7 +47,7 @@ Put the HV phasor at 12 o'clock. The LV phasor lands on the hour in the group na
 
 ![Dyn11: HV phasors H1, H2, H3 at 12, 4, 8 o'clock and LV phasors X1, X2, X3 at 11, 3, 7 o'clock, so the LV leads by 30 degrees](knowledge/img/xfmr/dyn11-phasors.svg "Dyn11: X1 sits at 11 o'clock, 30° counterclockwise of H1. The LV leads the HV by 30°.")
 
-The two units can have the same windings and the same ratio. They differ only in how the delta is closed, so the LV set is turned the other way. For a step-down delta-wye (or wye-delta) bank, ANSI practice puts the LV **lagging** the HV by 30°. In clock terms that is the Dyn1 and Yd1 picture, and this site's nameplate notes use it. Other regions and older banks can differ, so read the plate.
+The two units can have the same windings and the same ratio. They differ only in how the delta is closed, so the LV set is turned the other way. For any delta-wye (or wye-delta) bank, ANSI practice puts the LV **lagging** the HV by 30° (IEEE C57.12.00-2021 §5.7.2). In clock terms that is the Dyn1 and Yd1 picture, and this site's nameplate notes use it. Other regions and older banks can differ, so read the plate.
 
 The H phasors are drawn as line-to-neutral equivalents. A delta has no neutral, so they are a reference picture, not a measurement you can take.
 
@@ -56,12 +56,12 @@ The H phasors are drawn as line-to-neutral equivalents. A delta has no neutral, 
 *Level: II*
 
 - **Nameplate.** The phasor diagram and the vector group on the plate are the picture above. Match them to the drawings before testing. See [reading a nameplate](#/study/transformers.md/nameplate).
-- **TTR leads.** A three-phase TTR works one winding pair at a time, and the HV lead pair that goes with X1–X0 depends on the group. Use your set's connection chart for the group on the plate. A wrong pairing is a common cause of a ratio that looks bad.
+- **TTR leads.** A three-phase TTR works one winding pair at a time, and the HV lead pair that goes with X1–X0 depends on the group (IEEE C57.12.90-2021 §7). Use your set's connection chart for the group on the plate. A wrong pairing is a common cause of a ratio that looks bad.
 
-![Two panels showing which delta winding pairs with X1 to X0: H1 to H3 for Dyn1 and H1 to H2 for Dyn11](knowledge/img/xfmr/ttr-winding-pairs.svg "TTR winding pairs. Dyn1: excite H1–H3, read X1–X0. Dyn11: excite H1–H2, read X1–X0. Check the set's chart.")
+![Two panels showing which delta winding pairs with X1 to X0: H1 to H3 for Dyn1 and H1 to H2 for Dyn11](knowledge/img/xfmr/ttr-winding-pairs.svg "TTR winding pairs. Dyn1: H1–H3/X1–X0, H2–H1/X2–X0, H3–H2/X3–X0. Dyn11: H1–H2/X1–X0, H2–H3/X2–X0, H3–H1/X3–X0. reading = V_LL(H) / V_LN(X), e.g. 480/120.09 = 3.997. Check the set's chart.")
 
 - **Paralleling and phasing.** Banks with different shifts cannot be tied. The shots between like-named phases show the angle. See [paralleling and phasing](#/study/apparatus.md/paralleling).
-- **Differential relays.** The relay or its CT connection has to remove the 30°. See [differential protection](#/study/deep/differential.md).
+- **Differential relays.** The relay or its CT connection has to remove the 30° (IEEE C37.91-2021 Annex D). See [differential protection](#/study/deep/differential.md).
 
 ## Worked examples {#examples}
 

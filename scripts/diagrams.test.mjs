@@ -74,6 +74,35 @@ test("every diagram reference in the study pages exists and carries alt text and
   for (const s of svgs) assert.ok(seen.has(s), s + " is not used on any study page");
 });
 
+test("review wording stays on the diagrams and the delta-wye page", () => {
+  const read = (name) => fs.readFileSync(path.join(dir, name), "utf8");
+  assert.match(read("zero-seq-trapped-in-delta.svg"), /no I0 leaves on H1 H2 H3/);
+  assert.ok(!read("zero-seq-trapped-in-delta.svg").includes("none leaves"));
+  const ttr = read("ttr-winding-pairs.svg");
+  assert.match(ttr, /H1–H3\/X1–X0, H2–H1\/X2–X0, H3–H2\/X3–X0/);
+  assert.match(ttr, /H1–H2\/X1–X0, H2–H3\/X2–X0, H3–H1\/X3–X0/);
+  assert.match(ttr, /reading = V_LL\(H\) \/ V_LN\(X\), e\.g\. 480\/120\.09 = 3\.997/);
+  assert.match(read("ac-polarity-test.svg"), />H2–X1</);
+  assert.match(read("ct-polarity-marks.svg"), /Ground the secondary at one point only/);
+  const d11 = read("dyn11-phasors.svg");
+  const h1 = /<text x="([\d.]+)" y="([\d.]+)"[^>]*>H1<\/text>/.exec(d11);
+  const deg = /<text x="([\d.]+)" y="([\d.]+)"[^>]*>30°<\/text>/.exec(d11);
+  assert.ok(h1 && deg, "Dyn11 has H1 and 30° labels");
+  assert.ok(Math.abs(Number(h1[1]) - Number(deg[1])) >= 30, "H1 and 30° are spaced apart");
+  const shift = fs.readFileSync(path.join(root, "knowledge/deep/delta-wye-shift.md"), "utf8");
+  assert.ok(!/step-down/i.test(shift), "30° lag is not limited to step-down");
+  assert.match(shift, /IEEE C57\.12\.00-2021 §5\.7\.2/);
+  assert.match(shift, /IEEE C57\.12\.90-2021 §7/);
+  assert.match(shift, /IEEE C37\.91-2021 Annex D/);
+  for (const rel of ["knowledge/concepts-level-4.md", "knowledge/deep/differential.md"]) {
+    const md = fs.readFileSync(path.join(root, rel), "utf8");
+    assert.match(md, /Delta CTs on the wye side also trap zero-sequence current, so an outside ground fault doesn't look like a differential/);
+    assert.match(md, /The CT delta must be connected the same way as the bank's delta/);
+    assert.match(md, /Many microprocessor relays use wye CTs on both sides and do the shift and zero-sequence removal in settings/);
+    assert.match(md, /\(IEEE C37\.91-2021 Annex D\)/);
+  }
+});
+
 test("study markdown renders an optional figure caption and keeps escaping", () => {
   const html = NetaMd.render('![Alt text](knowledge/img/xfmr/clock-numbers.svg "Hour × 30° <b>lag</b>")');
   assert.match(html, /<figure class="study-fig"><img src="knowledge\/img\/xfmr\/clock-numbers\.svg" alt="Alt text"><figcaption [^>]*>Hour × 30° &lt;b&gt;lag&lt;\/b&gt;<\/figcaption><\/figure>/);

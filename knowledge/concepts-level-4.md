@@ -91,7 +91,7 @@ Every topic below has a **Deep dive →** link to its own page: the physical pic
 - magnetizing inrush, which flows on one side only and looks like an internal fault. Inrush is rich in 2nd harmonic, so relays use that to restrain.
 - overexcitation, which also draws extra magnetizing current on one side. It shows up mostly as 5th harmonic, which some relays use to block.
 
-![A delta-wye bank with CTs connected in wye on the delta side and in delta on the wye side, both feeding one differential relay](knowledge/img/xfmr/diff-ct-compensation.svg "Delta CTs on the wye side make the same 30° shift as the bank, so through-load current lines up at the relay.")
+![A delta-wye bank with CTs connected in wye on the delta side and in delta on the wye side, both feeding one differential relay](knowledge/img/xfmr/diff-ct-compensation.svg "Delta CTs on the wye side make the same 30° shift as the bank, so through-load current lines up at the relay. Delta CTs on the wye side also trap zero-sequence current, so an outside ground fault doesn't look like a differential. The CT delta must be connected the same way as the bank's delta. Many microprocessor relays use wye CTs on both sides and do the shift and zero-sequence removal in settings. (IEEE C37.91-2021 Annex D)")
 
 See [differential math](#/study/formulas-level-3.md/f3-diff). For where the 30° comes from, see [delta-wye banks and the 30° shift](#/study/deep/delta-wye-shift.md).
 
