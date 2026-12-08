@@ -15,6 +15,60 @@ const REQUIRED = ["id", "level", "topic", "domain", "question", "choices", "answ
 const IMAGE_FIELDS = ["image", "image_width", "image_height", "image_alt", "image_credit"];
 const OPTIONAL = new Set(["link", "formula", ...IMAGE_FIELDS]);
 
+// Formula sheet rows, so every Formula line in a calculation explanation can be checked against the sheet.
+// Top-level rows are "- G|M | name | formula | note". An indented "  - ↳ | name | formula | steps | note" line is a
+// derived form of the row above it. A G line must equal a whole G row, or one exact span of a
+// chained G row (a = b = c), or one equation pair cut from such a span.
+// M lines must equal a top-level M row's formula or a derived form's formula.
+const sheetProblems = [];
+const sheetRows = [];
+const sheetDerived = [];
+const sheetNames = new Map();
+{
+  const text = await readFile(join(root, "knowledge/formula-sheet.md"), "utf8");
+  let base = null;
+  const seeName = (name, where) => {
+    if (sheetNames.has(name)) sheetProblems.push(`formula-sheet.md: duplicate row name "${name}" (${where} and ${sheetNames.get(name)})`);
+    else sheetNames.set(name, where);
+  };
+  for (const [i, l] of text.split("\n").entries()) {
+    const at = `line ${i + 1}`;
+    if (/^## /.test(l)) { base = null; continue; }
+    const top = /^- ([GM]) \| (.*)$/.exec(l);
+    if (top) {
+      const p = top[2].split(" | ");
+      base = { tag: top[1], name: p[0], formula: p[1] };
+      sheetRows.push(base);
+      seeName(base.name, at);
+      continue;
+    }
+    const sub = /^\s+- \u21b3 \| (.*)$/.exec(l);
+    if (sub) {
+      const p = sub[1].split(" | ");
+      if (!base) sheetProblems.push(`formula-sheet.md ${at}: derived form "${p[0]}" is not under a base row`);
+      else if (p.length < 4 || !p[2]) sheetProblems.push(`formula-sheet.md ${at}: derived form "${p[0]}" needs name | formula | steps | note`);
+      seeName(p[0], at);
+      sheetDerived.push({ name: p[0], formula: p[1], base: base && base.name });
+    } else if (/^\s+- /.test(l)) sheetProblems.push(`formula-sheet.md ${at}: indented row must be a "  - ↳ | name | formula | steps | note" derived form`);
+  }
+}
+const sheetM = new Set([...sheetRows.filter((r) => r.tag === "M").map((r) => r.formula), ...sheetDerived.map((d) => d.formula)]);
+const normPF = (t) => t.replace(/\\text\{PF\}/g, "\\cos \\theta");
+const sheetGSpans = new Set();
+for (const r of sheetRows.filter((x) => x.tag === "G")) {
+  sheetGSpans.add(normPF(r.formula));
+  for (const span of r.formula.match(/\\\(.*?\\\)/g) || []) {
+    const inner = normPF(span.slice(2, -2));
+    sheetGSpans.add(`\\(${inner}\\)`);
+    const parts = inner.split(" = ");
+    for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) sheetGSpans.add(`\\(${parts[i]} = ${parts[j]}\\)`);
+  }
+}
+const onSheetG = (text) => {
+  const spans = normPF(text.replace(/\s*\((wye|delta)\)/g, "")).match(/\\\(.*?\\\)/g) || [];
+  return spans.length > 0 && spans.every((sp) => sheetGSpans.has(sp));
+};
+
 // WebP stores its canvas size in VP8, VP8L or VP8X. No image-library dependency.
 function webpSize(data) {
   if (data.length < 20 || data.toString("ascii", 0, 4) !== "RIFF" || data.toString("ascii", 8, 12) !== "WEBP" || data.readUInt32LE(4) + 8 !== data.length) throw new Error("invalid WebP container");
@@ -56,6 +110,7 @@ async function validateQuestionImage(q, where) {
 
 const errors = [];
 function fail(msg) { errors.push(msg); }
+for (const p of sheetProblems) fail(p);
 
 const index = JSON.parse(await readFile(join(root, "questions/index.json"), "utf8"));
 if (!index.issuesUrl || !index.issuesUrl.startsWith("https://")) fail("questions/index.json issuesUrl must be https");
@@ -117,6 +172,12 @@ for (const topic of index.topics) {
       if (!has(/^Given: \S/)) fail(`${where} calculation explanation needs a "Given:" line (see CONTRIBUTING.md, step-by-step math explanations)`);
       if (!has(/^Formula \((on the NETA sheet|not given \u2014 memorize)\): \S/)) fail(`${where} calculation explanation needs a "Formula (on the NETA sheet):" or "Formula (not given \u2014 memorize):" line`);
       if (!has(/^Rearrange: \S/)) fail(`${where} calculation explanation needs a "Rearrange:" line (write "Rearrange: none needed. Use the formula as written." if nothing changes)`);
+      for (const l of steps) {
+        const mm = /^Formula \(not given \u2014 memorize\): (.+)$/.exec(l);
+        if (mm && !sheetM.has(mm[1])) fail(`${where} memorize formula is not a row or derived form on knowledge/formula-sheet.md (add it as an M row, or as a derived form under its base): ${mm[1]}`);
+        const gg = /^Formula \(on the NETA sheet\): (.+)$/.exec(l);
+        if (gg && !onSheetG(gg[1])) fail(`${where} given formula is not on knowledge/formula-sheet.md as a G row: ${gg[1]}`);
+      }
       if (!has(/^Plug in:$/) || !has(/^1\. /)) fail(`${where} calculation explanation needs "Plug in:" followed by numbered steps`);
       if (!has(/^Answer: \S/)) fail(`${where} calculation explanation needs an "Answer:" line`);
     }

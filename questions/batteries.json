@@ -246,7 +246,7 @@
       "Every cell"
     ],
     "answer": 2,
-    "explanation": "Given: 120 cells, sample about 10% of cells.\nFormula (not given — memorize): \\(\\text{sample} = 0.10 \\times \\text{cells}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(0.10 \\times 120\\) cells = 12 cells, such as every tenth cell.\nAnswer: 12 cells.\nWatch out: Use the same cells each time so the readings trend.\nSource: IEEE 450-2020, 5.2.3 item b).",
+    "explanation": "Given: 120 cells, sample about 10% of cells.\nFormula (not given — memorize): \\(\\text{percent} = \\dfrac{\\text{part}}{\\text{whole}} \\times 100\\)\nFormula (not given — memorize): \\(\\text{value} = \\text{percent} \\times \\text{rating}\\)\nRearrange: Start from \\(\\text{percent} = \\dfrac{\\text{part}}{\\text{whole}} \\times 100\\).\nRearrange: Divide by 100 and multiply by the whole: \\(\\text{part} = \\dfrac{\\text{percent}}{100} \\times \\text{whole}\\).\nRearrange: With the percent written as a decimal, the part is the value: \\(\\text{value} = \\text{percent} \\times \\text{rating}\\).\nRearrange: With this question's constants the line reads: \\(\\text{sample} = 0.10 \\times \\text{cells}\\)\nPlug in:\n1. \\(0.10 \\times 120\\) cells = 12 cells, such as every tenth cell.\nAnswer: 12 cells.\nWatch out: Use the same cells each time so the readings trend.\nSource: IEEE 450-2020, 5.2.3 item b).",
     "formula": "percent-of-limit",
     "reference": "IEEE 450-2020, 5.2.3 item b)",
     "verified": true,
@@ -374,7 +374,7 @@
       "264 V"
     ],
     "answer": 0,
-    "explanation": "Given: 120 cells, minimum 1.75 V per cell.\nFormula (not given — memorize): \\(V_{\\text{end}} = \\text{V per cell} \\times \\text{cells}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(1.75\\ \\mathrm{V}/\\mathrm{cell} \\times 120\\) cells = 210 V.\nAnswer: 210 V.\nWatch out: Using the 2.0 V nominal cell gives 240 V, which is not the end point.",
+    "explanation": "Given: 120 cells, minimum 1.75 V per cell.\nFormula (not given — memorize): \\(V_{\\text{string}} = \\text{V per cell} \\times \\text{cells}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(1.75\\ \\mathrm{V}/\\mathrm{cell} \\times 120\\) cells = 210 V.\nAnswer: 210 V.\nWatch out: Using the 2.0 V nominal cell gives 240 V, which is not the end point.",
     "formula": "battery-calcs",
     "reference": "ANSI/NETA ATS-2025 7.18.1.1.B.6; ref. IEEE 450-2020, 7.5 item d)",
     "verified": true,
@@ -447,7 +447,7 @@
       "Anything over 60 \u00b5\u03a9"
     ],
     "answer": 2,
-    "explanation": "Given: interunit connections average 40 µΩ.\nFormula (not given — memorize): \\(\\text{flag above} = \\max(1.1 \\times \\text{average},\\ \\text{average} + 5\\ \\mu\\Omega)\\)\nRearrange: Work both limbs and take the larger one.\nPlug in:\n1. \\(1.1 \\times 40\\ \\mu\\Omega = 44\\ \\mu\\Omega\\).\n2. \\(40\\ \\mu\\Omega + 5\\ \\mu\\Omega = 45\\ \\mu\\Omega\\).\n3. The greater is 45 µΩ, so a connection reading over 45 µΩ is remade.\nAnswer: Anything over 45 µΩ.\nWatch out: Keep separate averages for interunit, inter-tier, inter-rack and terminal connections.\nSource: IEEE 484-2019, 6.3.2 l).",
+    "explanation": "Given: interunit connections average 40 µΩ.\nFormula (not given — memorize): \\(\\text{value} \\times (1 - p) \\text{ to } \\text{value} \\times (1 + p)\\)\nFormula (not given — memorize): \\(\\text{flag above} = \\max\\left((1 + p) \\times \\text{average},\\ \\text{average} + \\delta\\right)\\)\nRearrange: A percent above the average is \\((1 + p) \\times \\text{average}\\).\nRearrange: The other way is a fixed step above: \\(\\text{average} + \\delta\\). Use whichever is larger.\nRearrange: With this question's constants the line reads: \\(\\text{flag above} = \\max(1.1 \\times \\text{average},\\ \\text{average} + 5\\ \\mu\\Omega)\\)\nRearrange: Work both limbs and take the larger one.\nPlug in:\n1. \\(1.1 \\times 40\\ \\mu\\Omega = 44\\ \\mu\\Omega\\).\n2. \\(40\\ \\mu\\Omega + 5\\ \\mu\\Omega = 45\\ \\mu\\Omega\\).\n3. The greater is 45 µΩ, so a connection reading over 45 µΩ is remade.\nAnswer: Anything over 45 µΩ.\nWatch out: Keep separate averages for interunit, inter-tier, inter-rack and terminal connections.\nSource: IEEE 484-2019, 6.3.2 l).",
     "formula": "battery-calcs",
     "reference": "IEEE 484-2019, 6.3.2 item l)",
     "verified": true,
@@ -574,7 +574,7 @@
       "62 cells, 1.69 V/cell"
     ],
     "answer": 1,
-    "explanation": "Given: equalize 2.33 V per cell, maximum system 140 V, minimum battery 105 V.\nFormula (not given — memorize): \\(\\text{cells} = \\dfrac{V_{\\text{max system}}}{V_{\\text{equalize per cell}}}\\), and \\(V_{\\text{min per cell}} = \\dfrac{V_{\\text{min battery}}}{\\text{cells}}\\)\nRearrange: Round the cell count to a whole number that keeps equalize at or under the maximum.\nPlug in:\n1. \\(\\frac{140\\ \\mathrm{V}}{2.33\\ \\mathrm{V}/\\mathrm{cell}} = 60.09\\), so use 60 cells.\n2. \\(\\frac{105\\ \\mathrm{V}}{60}\\) cells = 1.75 V/cell, which goes into the sizing calculation.\nAnswer: 60 cells, 1.75 V/cell.\nSource: IEEE 485-2020, 6.2.2.",
+    "explanation": "Given: equalize 2.33 V per cell, maximum system 140 V, minimum battery 105 V.\nFormula (not given — memorize): \\(V_{\\text{string}} = \\text{V per cell} \\times \\text{cells}\\)\nFormula (not given — memorize): \\(\\text{cells} = \\dfrac{V_{\\text{max system}}}{V_{\\text{equalize per cell}}}\\), \\(V_{\\text{min per cell}} = \\dfrac{V_{\\text{min battery}}}{\\text{cells}}\\)\nRearrange: Start from \\(V_{\\text{string}} = \\text{V per cell} \\times \\text{cells}\\).\nRearrange: Divide both sides by the per-cell voltage for the cell count, or by the cells for the per-cell voltage.\nRearrange: Round the cell count to a whole number that keeps equalize at or under the maximum.\nPlug in:\n1. \\(\\frac{140\\ \\mathrm{V}}{2.33\\ \\mathrm{V}/\\mathrm{cell}} = 60.09\\), so use 60 cells.\n2. \\(\\frac{105\\ \\mathrm{V}}{60}\\) cells = 1.75 V/cell, which goes into the sizing calculation.\nAnswer: 60 cells, 1.75 V/cell.\nSource: IEEE 485-2020, 6.2.2.",
     "formula": "battery-calcs",
     "reference": "IEEE 485-2020, 6.2.2",
     "verified": true,
@@ -647,7 +647,7 @@
       "Only note it for trending"
     ],
     "answer": 1,
-    "explanation": "Given: installation 50 µΩ, now 62 µΩ, trigger 20%.\nFormula (not given — memorize): \\(\\%\\ \\text{rise} = \\dfrac{\\text{now} - \\text{installation}}{\\text{installation}} \\times 100\\)\nRearrange: This is the sheet's percent-accuracy form with the installation value standing in for the specified value.\nPlug in:\n1. \\(62\\ \\mu\\Omega - 50\\ \\mu\\Omega = 12\\ \\mu\\Omega\\).\n2. \\(\\frac{12\\ \\mu\\Omega}{50\\ \\mu\\Omega} = 0.24\\), which is a 24% rise.\n3. 24% is above the 20% trigger, so retorque and retest.\nAnswer: Retorque and retest, because it is more than 20% above the installation value.\nWatch out: Waiting until the reading doubles ignores the trigger.\nSource: IEEE 1188-2005, 5.3.1 a).",
+    "explanation": "Given: installation 50 µΩ, now 62 µΩ, trigger 20%.\nFormula (on the NETA sheet): \\(\\%\\ \\text{accuracy} = \\dfrac{\\text{actual} - \\text{specified}}{\\text{specified}} \\times 100\\)\nFormula (not given — memorize): \\(\\%\\ \\text{rise} = \\dfrac{\\text{now} - \\text{baseline}}{\\text{baseline}} \\times 100\\)\nRearrange: Use the sheet's percent-accuracy line with the baseline in place of the specified value and today's reading in place of the actual.\nRearrange: This is the sheet's percent-accuracy form with the installation value standing in for the specified value.\nPlug in:\n1. \\(62\\ \\mu\\Omega - 50\\ \\mu\\Omega = 12\\ \\mu\\Omega\\).\n2. \\(\\frac{12\\ \\mu\\Omega}{50\\ \\mu\\Omega} = 0.24\\), which is a 24% rise.\n3. 24% is above the 20% trigger, so retorque and retest.\nAnswer: Retorque and retest, because it is more than 20% above the installation value.\nWatch out: Waiting until the reading doubles ignores the trigger.\nSource: IEEE 1188-2005, 5.3.1 a).",
     "formula": "battery-calcs",
     "reference": "IEEE 1188-2005, 5.3.1 item a)",
     "verified": true,
@@ -900,7 +900,7 @@
       "Accept, because a 30% band applies"
     ],
     "answer": 0,
-    "explanation": "Given: cell readings 0.50, 0.52 and 0.66 mΩ, allowed spread 25%.\nFormula (not given — memorize): \\(\\%\\ \\text{above lowest} = \\left(\\dfrac{\\text{highest}}{\\text{lowest}} - 1\\right) \\times 100\\)\nRearrange: A ratio of 1.32 means 32% above, because the lowest itself is 1.00.\nPlug in:\n1. Highest cell 0.66 mΩ, lowest 0.50 mΩ.\n2. \\(\\frac{0.66\\ \\mathrm{m}\\Omega}{0.50\\ \\mathrm{m}\\Omega} = 1.32\\), so the cell is 32% above the lowest.\n3. 32% is more than the 25% spread allowed between identical cells, so investigate the 0.66 mΩ cell.\nAnswer: Investigate the 0.66 mΩ cell (about 32% high).\nSource: ANSI/NETA ATS-2025 7.18.1.1.D.6.",
+    "explanation": "Given: cell readings 0.50, 0.52 and 0.66 mΩ, allowed spread 25%.\nFormula (on the NETA sheet): \\(\\%\\ \\text{accuracy} = \\dfrac{\\text{actual} - \\text{specified}}{\\text{specified}} \\times 100\\)\nFormula (not given — memorize): \\(\\%\\ \\text{above lowest} = \\left(\\dfrac{\\text{highest}}{\\text{lowest}} - 1\\right) \\times 100\\)\nRearrange: Use the sheet's percent-accuracy line with the lowest reading as the specified value: \\(\\dfrac{\\text{highest} - \\text{lowest}}{\\text{lowest}} \\times 100\\).\nRearrange: Split the fraction: \\(\\dfrac{\\text{highest}}{\\text{lowest}} - \\dfrac{\\text{lowest}}{\\text{lowest}} = \\dfrac{\\text{highest}}{\\text{lowest}} - 1\\).\nRearrange: A ratio of 1.32 means 32% above, because the lowest itself is 1.00.\nPlug in:\n1. Highest cell 0.66 mΩ, lowest 0.50 mΩ.\n2. \\(\\frac{0.66\\ \\mathrm{m}\\Omega}{0.50\\ \\mathrm{m}\\Omega} = 1.32\\), so the cell is 32% above the lowest.\n3. 32% is more than the 25% spread allowed between identical cells, so investigate the 0.66 mΩ cell.\nAnswer: Investigate the 0.66 mΩ cell (about 32% high).\nSource: ANSI/NETA ATS-2025 7.18.1.1.D.6.",
     "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.18.1.1.D.6",
     "verified": true,
@@ -1157,7 +1157,7 @@
       "About 13.59 V (2.265 V per \\(\\text{cell} \\times 6\\), \\(\\pm 0.015\\ \\mathrm{V}\\) per cell)"
     ],
     "answer": 3,
-    "explanation": "Given: 12 V VRLA unit (6 cells), 2.265 V per cell \\(\\pm\\) 0.015 V per cell from the cited code.\nFormula (not given — memorize): \\(V_{\\text{float}} = \\text{V per cell} \\times \\text{cells}\\)\nRearrange: The tolerance scales the same way: \\(\\pm 0.015 \\times 6\\).\nPlug in:\n1. A 12 V VRLA unit has 6 cells.\n2. \\(2.265\\ \\mathrm{V}/\\mathrm{cell} \\times 6\\) cells = 13.59 V.\n3. Tolerance \\(\\pm 0.015\\ \\mathrm{V}/\\mathrm{cell} \\times 6 = \\pm 0.09\\ \\mathrm{V}\\) on the whole unit.\nAnswer: About 13.59 V (2.265 V per \\(\\text{cell} \\times 6\\), \\(\\pm 0.015\\ \\mathrm{V}\\) per cell).\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(2).",
+    "explanation": "Given: 12 V VRLA unit (6 cells), 2.265 V per cell \\(\\pm\\) 0.015 V per cell from the cited code.\nFormula (not given — memorize): \\(V_{\\text{string}} = \\text{V per cell} \\times \\text{cells}\\)\nRearrange: The tolerance scales the same way: \\(\\pm 0.015 \\times 6\\).\nPlug in:\n1. A 12 V VRLA unit has 6 cells.\n2. \\(2.265\\ \\mathrm{V}/\\mathrm{cell} \\times 6\\) cells = 13.59 V.\n3. Tolerance \\(\\pm 0.015\\ \\mathrm{V}/\\mathrm{cell} \\times 6 = \\pm 0.09\\ \\mathrm{V}\\) on the whole unit.\nAnswer: About 13.59 V (2.265 V per \\(\\text{cell} \\times 6\\), \\(\\pm 0.015\\ \\mathrm{V}\\) per cell).\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(2).",
     "formula": "battery-calcs",
     "reference": "NFPA 72-2025, Table 14.4.3.2 item 9(2) (background: not on the ETT reference list)",
     "verified": true,
@@ -1176,7 +1176,7 @@
       "Keep it. Ohmic readings are never used"
     ],
     "answer": 1,
-    "explanation": "Given: baseline 5.0 mΩ, now 6.5 mΩ, replacement at a 40% rise.\nFormula (not given — memorize): \\(\\%\\ \\text{rise} = \\dfrac{\\text{now} - \\text{baseline}}{\\text{baseline}} \\times 100\\)\nRearrange: This is the sheet's percent-accuracy form with the baseline standing in for the specified value.\nPlug in:\n1. \\(6.5\\ \\mathrm{m}\\Omega - 5.0\\ \\mathrm{m}\\Omega = 1.5\\ \\mathrm{m}\\Omega\\).\n2. \\(\\frac{1.5\\ \\mathrm{m}\\Omega}{5.0\\ \\mathrm{m}\\Omega} = 0.30\\), which is a 30% rise.\n3. Replacement needs a 40% rise or more in resistance or impedance, so 30% is a keep, with trending.\nAnswer: Keep it. That is a 30% rise, and replacement is at 40% or more for resistance or impedance.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(4).",
+    "explanation": "Given: baseline 5.0 mΩ, now 6.5 mΩ, replacement at a 40% rise.\nFormula (on the NETA sheet): \\(\\%\\ \\text{accuracy} = \\dfrac{\\text{actual} - \\text{specified}}{\\text{specified}} \\times 100\\)\nFormula (not given — memorize): \\(\\%\\ \\text{rise} = \\dfrac{\\text{now} - \\text{baseline}}{\\text{baseline}} \\times 100\\)\nRearrange: Use the sheet's percent-accuracy line with the baseline in place of the specified value and today's reading in place of the actual.\nRearrange: This is the sheet's percent-accuracy form with the baseline standing in for the specified value.\nPlug in:\n1. \\(6.5\\ \\mathrm{m}\\Omega - 5.0\\ \\mathrm{m}\\Omega = 1.5\\ \\mathrm{m}\\Omega\\).\n2. \\(\\frac{1.5\\ \\mathrm{m}\\Omega}{5.0\\ \\mathrm{m}\\Omega} = 0.30\\), which is a 30% rise.\n3. Replacement needs a 40% rise or more in resistance or impedance, so 30% is a keep, with trending.\nAnswer: Keep it. That is a 30% rise, and replacement is at 40% or more for resistance or impedance.\nSource: NFPA 72-2025, Table 14.4.3.2 item 9(4).",
     "formula": "percent-of-limit",
     "reference": "NFPA 72-2025, Table 14.4.3.2 item 9(4) (background: not on the ETT reference list)",
     "verified": true,

@@ -1,0 +1,72 @@
+/* Derived forms under a base formula (Formulas panel and the sheet's study page).
+   Closed by default. Same dark, amber, cyan, square-edged look as the rest of the sheet. */
+
+.fd-group {
+  margin-top: 6px;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: var(--panel-3);
+}
+.fd-summary {
+  display: block;
+  padding: 5px 9px;
+  cursor: pointer;
+  color: var(--amber-2);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  list-style: none;
+  user-select: none;
+}
+.fd-summary::-webkit-details-marker { display: none; }
+.fd-summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.1em;
+  margin-right: 4px;
+  text-align: center;
+  color: var(--cyan);
+  border: 1px solid var(--line-strong);
+}
+.fd-group[open] > .fd-summary::before { content: "\2212"; }
+.fd-summary:hover { color: var(--white); }
+.fd-summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.fd-group[open] > .fd-summary { border-bottom: 1px solid var(--line); }
+
+.fd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.fd-item {
+  min-width: 0;
+  margin: 0;
+  padding: 7px 9px 8px;
+  border-left: 3px solid var(--amber);
+  border-bottom: 1px dashed var(--line);
+}
+.fd-item:last-child { border-bottom: 0; }
+.fd-name { font-size: 0.76rem; font-weight: 700; color: var(--text); }
+.fd-formula {
+  margin-top: 3px;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 0.95rem;
+  color: var(--white);
+}
+.fd-steps { margin-top: 4px; display: flex; flex-direction: column; gap: 1px; }
+.fd-step {
+  position: relative;
+  max-width: 100%;
+  padding-left: 1.2em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+.fd-step::before { content: "\2192"; position: absolute; left: 0; color: var(--cyan); }
+.fd-note { margin: 4px 0 0; font-size: 0.72rem; line-height: 1.4; color: var(--text-dim); }
+.fd-formula .katex-display, .fd-step .katex-display { margin: 0.2em 0; }
+
+/* On the study page the group sits inside a list item. */
+article.study li > .fd-group { margin: 6px 0 4px; }

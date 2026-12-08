@@ -102,7 +102,7 @@
       "96 A"
     ],
     "answer": 2,
-    "explanation": "Given: maximum load 48 A, continuous.\nFormula (not given — memorize): \\(\\text{OCP}_{\\text{min}} = 1.25 \\times I_{\\text{max load}}\\) (continuous load)\nRearrange: 125% becomes 1.25.\nPlug in:\n1. \\(1.25 \\times 48\\ \\mathrm{A} = 60\\ \\mathrm{A}\\).\nAnswer: 60 A.\nSource: NFPA 70-2023 625.41 and 625.42.",
+    "explanation": "Given: maximum load 48 A, continuous.\nFormula (not given — memorize): \\(\\text{result} = \\text{multiple} \\times \\text{reference}\\)\nRearrange: With this question's constants the line reads: \\(\\text{OCP}_{\\text{min}} = 1.25 \\times I_{\\text{max load}}\\) (continuous load)\nRearrange: 125% becomes 1.25.\nPlug in:\n1. \\(1.25 \\times 48\\ \\mathrm{A} = 60\\ \\mathrm{A}\\).\nAnswer: 60 A.\nSource: NFPA 70-2023 625.41 and 625.42.",
     "formula": "percent-of-limit",
     "reference": "NFPA 70-2023 625.41 and 625.42",
     "verified": true,
@@ -157,7 +157,7 @@
       "240 A"
     ],
     "answer": 1,
-    "explanation": "Given: four 48 A chargers, energy management limit 120 A.\nFormula (not given — memorize): \\(\\text{OCP}_{\\text{min}} = 1.25 \\times I_{\\text{max load}}\\)\nRearrange: With an energy management system, the maximum load is its limit, not the sum of the chargers.\nPlug in:\n1. With the EMS, the maximum load is the EMS limit: 120 A.\n2. \\(1.25 \\times 120\\ \\mathrm{A} = 150\\ \\mathrm{A}\\).\n3. Without the EMS: \\(4 \\times 48\\ \\mathrm{A} \\times 1.25 = 240\\ \\mathrm{A}\\).\nAnswer: 150 A.\nSource: NFPA 70-2023 625.42(A) and 625.41.",
+    "explanation": "Given: four 48 A chargers, energy management limit 120 A.\nFormula (not given — memorize): \\(\\text{result} = \\text{multiple} \\times \\text{reference}\\)\nRearrange: With this question's constants the line reads: \\(\\text{OCP}_{\\text{min}} = 1.25 \\times I_{\\text{max load}}\\)\nRearrange: With an energy management system, the maximum load is its limit, not the sum of the chargers.\nPlug in:\n1. With the EMS, the maximum load is the EMS limit: 120 A.\n2. \\(1.25 \\times 120\\ \\mathrm{A} = 150\\ \\mathrm{A}\\).\n3. Without the EMS: \\(4 \\times 48\\ \\mathrm{A} \\times 1.25 = 240\\ \\mathrm{A}\\).\nAnswer: 150 A.\nSource: NFPA 70-2023 625.42(A) and 625.41.",
     "formula": "percent-of-limit",
     "reference": "NFPA 70-2023 625.42(A) and 625.41",
     "verified": true,
@@ -230,7 +230,7 @@
       "It's allowed only with a 60 A breaker"
     ],
     "answer": 1,
-    "explanation": "Given: 48 A charger adjusted to 32 A.\nFormula (not given — memorize): \\(\\text{OCP}_{\\text{min}} = 1.25 \\times I_{\\text{adjusted}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. Adjusted rating = 32 A.\n2. \\(1.25 \\times 32\\ \\mathrm{A} = 40\\ \\mathrm{A}\\).\n3. The adjusted rating goes on the rating label and the device must be at least 40 A.\nAnswer: It's allowed; the adjusted rating goes on the rating label, and the branch overcurrent device must be at least 40 A (125% of 32 A).\nWatch out: A 32 A breaker skips the 125%. A 60 A breaker is sized for the unadjusted 48 A.\nSource: NFPA 70-2023 (NEC) 625.41 and 625.42(B).",
+    "explanation": "Given: 48 A charger adjusted to 32 A.\nFormula (not given — memorize): \\(\\text{result} = \\text{multiple} \\times \\text{reference}\\)\nRearrange: With this question's constants the line reads: \\(\\text{OCP}_{\\text{min}} = 1.25 \\times I_{\\text{adjusted}}\\)\nPlug in:\n1. Adjusted rating = 32 A.\n2. \\(1.25 \\times 32\\ \\mathrm{A} = 40\\ \\mathrm{A}\\).\n3. The adjusted rating goes on the rating label and the device must be at least 40 A.\nAnswer: It's allowed; the adjusted rating goes on the rating label, and the branch overcurrent device must be at least 40 A (125% of 32 A).\nWatch out: A 32 A breaker skips the 125%. A 60 A breaker is sized for the unadjusted 48 A.\nSource: NFPA 70-2023 (NEC) 625.41 and 625.42(B).",
     "formula": "percent-of-limit",
     "reference": "NFPA 70-2023 (NEC) 625.41 and 625.42(B)",
     "verified": true,

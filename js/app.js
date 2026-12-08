@@ -4327,6 +4327,7 @@
     }).then(function (text) {
       var article = h("article", { class: "study panel" });
       article.innerHTML = window.NetaMd.render(text);
+      if (file === "formula-sheet.md" && window.NetaDerived) window.NetaDerived.enhance(article);
       if (/^quick-reference-level-/.test(file)) {
         article.className = "study panel qref";
         wrapQrefCards(article);
