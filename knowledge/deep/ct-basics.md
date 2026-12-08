@@ -48,6 +48,8 @@ Open the secondary and there's no path. The secondary flux that was cancelling t
 - **Excitation test:** finds the knee point and shorted turns. See [CT saturation](#/study/deep/ct-saturation.md).
 - **VTs are the opposite:** a VT is a voltage source and must never be shorted.
 
+![CT polarity marks: current into H1 leaves X1; with the primary reversed the secondary loop runs backward](knowledge/img/xfmr/ct-polarity-marks.svg "CT polarity. Current into H1 comes out of X1. Reverse the primary and the secondary current is 180° off.")
+
 ## Worked examples {#examples}
 
 *Level: II*

@@ -8,6 +8,10 @@ Calculated ratio for a 13800 / 480 nameplate is 28.75, line to line. Percent dev
 
 Check the test-set self-test and the lead marks before you condemn a winding. A reversed lead looks like a ratio with the polarity flipped.
 
+On a delta-wye unit, the HV lead pair that goes with X1–X0 depends on the vector group on the plate. Use the TTR's connection chart for that group. See [clock numbers and Dyn1 vs Dyn11](#/study/deep/delta-wye-shift.md/dyn1-dyn11).
+
+![Two panels showing which delta winding pairs with X1 to X0: H1 to H3 for Dyn1 and H1 to H2 for Dyn11](knowledge/img/xfmr/ttr-winding-pairs.svg "TTR winding pairs. Dyn1: excite H1–H3, read X1–X0. Dyn11: excite H1–H2, read X1–X0. Check the set's chart.")
+
 Polarity matters when transformers will be paralleled and when CTs or VTs land in a scheme. A polarity error between paralleled units is a short circuit, not a paperwork issue. Sweep-frequency response after a through-fault or a move is in [SFRA](#/study/transformers.md/sfra).
 
 ## Level II {#transformers-level-ii}
@@ -105,6 +109,10 @@ The nameplate is the first test you run on a transformer, and ATS starts every t
 - **Liquid and PCB.** Liquid type and volume. The PCB labeling that ATS 7.2.2 checks.
 - **Scott or T connection.** IEEE C57.12.00-2021 5.3.2 describes a Scott-connected or T-connected transformer as the arrangement used to convert a three-phase supply to two-phase, or the reverse. A plain delta-wye unit does not give a two-phase output, and a zig-zag grounding transformer is not the arrangement given for that conversion.
 
+![A clock face with HV H1 at 12 o'clock, a solid LV phasor at 1 o'clock and a dashed LV phasor at 11 o'clock](knowledge/img/xfmr/clock-numbers.svg "The clock number is the LV hour with HV H1 fixed at 12. Each hour is 30°, and clockwise means the LV is behind (lags).")
+
+The clock number is the vector group's last digit. Dyn1 and Yd1 put the LV 30° behind the HV, and Dyn11 puts it 30° ahead. More in [delta-wye banks, clock numbers, and the 30° shift](#/study/deep/delta-wye-shift.md).
+
 
 ### What the readings mean
 
@@ -185,6 +193,8 @@ Sources: IEEE C57.12.90-2021 6.2.3, 8.1 and 9.1; the NETA formula sheet.
 
 - **Rated current.** \(I = \frac{\mathrm{VA}}{\sqrt{3} \times V_{\mathrm{line-to-line}}}\). A 750 kVA, 12,470 V to 480 V unit carries about 34.7 A on the primary and 902 A on the secondary. Current steps up by the same ratio the voltage steps down.
 - **AC polarity check.** Tie H1 to the adjacent low-voltage lead, apply a convenient voltage to the whole high-voltage winding, and read across the other high-to-low pair. Less than the applied voltage (it reads the difference) is subtractive. More than the applied voltage (it reads the sum) is additive. Worked: a 10:1 unit with 240 V applied reads 216 V if subtractive, 264 V if additive.
+
+![AC polarity test on a 10 to 1 transformer: H1 jumpered to X1 reads 216 V (subtractive); H1 jumpered to X2 reads 264 V (additive)](knowledge/img/xfmr/ac-polarity-test.svg "AC polarity test with 240 V on the HV winding. Reads 216 V if subtractive, 264 V if additive.")
 - **Two kinds of loss.** No-load loss comes from exciting the core. It follows voltage, frequency, and waveform, not load. Load loss is \(I^{2} R\) in the windings plus stray loss from leakage flux, and it goes roughly with current squared. At half load, load loss is about a quarter of its full-load value while core loss stays put.
 - **Impedance voltage.** It's the voltage that drives rated current through one winding with the other shorted, stated as a percent of that winding's rated voltage. Its resistive part is in phase with the current and goes with load loss. Its reactive part is 90° from the current and comes from leakage flux.
 

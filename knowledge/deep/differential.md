@@ -27,9 +27,11 @@ So relays use **percentage (slope) restraint**: the trip threshold rises with th
 **Transformer differentials** have extra problems:
 
 - **Ratio and CT mismatch** between windings, handled by taps or settings.
-- **Phase shift:** a delta-wye bank shifts current by 30°, so the relay (or the CT connection) must compensate.
+- **Phase shift:** a delta-wye bank shifts current by 30°, so the relay (or the CT connection) must compensate. [Where the 30° comes from.](#/study/deep/delta-wye-shift.md)
 - **Magnetizing inrush:** on energizing, current flows into one winding only and looks like an internal fault. Inrush is rich in 2nd harmonic, so the relay uses that to restrain.
 - **Overexcitation:** extra magnetizing current that shows up mostly as 5th harmonic, which some relays use to block.
+
+![A delta-wye bank with CTs connected in wye on the delta side and in delta on the wye side, both feeding one differential relay](knowledge/img/xfmr/diff-ct-compensation.svg "Delta CTs on the wye side make the same 30° shift as the bank, so through-load current lines up at the relay.")
 
 ## On test gear and in the field {#field}
 
@@ -111,6 +113,7 @@ Far above any slope: trip.
 - [CT saturation](#/study/deep/ct-saturation.md)
 - [Excitation and inrush](#/study/deep/excitation.md)
 - [Line vs phase (30° shift)](#/study/deep/line-vs-phase.md)
+- [Delta-wye banks, clock numbers, and the 30° shift](#/study/deep/delta-wye-shift.md)
 - [Differential math](#/study/formulas-level-3.md/f3-diff)
 
 [← Back to the Level IV concepts hub](#/study/concepts-level-4.md/differential)

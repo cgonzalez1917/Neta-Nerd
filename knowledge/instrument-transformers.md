@@ -6,6 +6,8 @@ Current transformers, ATS 7.10.1. Voltage transformers, ATS 7.10.2. Insulation r
 
 Polarity results shall agree with the marks (7.10.1.D.2 and 7.10.2.D.2). H1 and X1 are the pair: current into H1 leaves X1.
 
+![CT polarity marks: current into H1 leaves X1; with the primary reversed the secondary loop runs backward](knowledge/img/xfmr/ct-polarity-marks.svg "CT polarity. Current into H1 comes out of X1. Reverse the primary and the secondary current is 180° off.")
+
 CT ratio error, 7.10.1.D.3, is “in accordance with IEEE C57.13.” ATS does not restate a single percent there. Do not invent one.
 
 VT ratio, 7.10.2.D.3, citing IEEE C57.13, is explicit:

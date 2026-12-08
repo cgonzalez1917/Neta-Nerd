@@ -48,6 +48,8 @@ Every topic below has a **Deep dive →** link to its own page: the physical pic
 
 **Why it matters in the field.** Zero-sequence current needs a return path through ground or neutral, and a delta winding traps it (it circulates inside the delta and doesn't pass through). So a ground fault on the wye side of a delta-wye bank puts no zero-sequence current into the delta-side lines, and ground relays on the delta side never see it. Negative-sequence current heats rotors, which is why generators and motors have negative-sequence protection.
 
+![A ground fault on a wye line sends zero-sequence current through the wye neutral; on the delta side it circulates inside the triangle and leaves no zero-sequence current on the lines](knowledge/img/xfmr/zero-seq-trapped-in-delta.svg "A wye-side ground fault: I0 returns through the grounded X0 and circulates inside the delta. No zero-sequence current reaches the delta lines.")
+
 **Math.** See [symmetrical components and asymmetry](#/study/math.md/sequence).
 
 **Common mix-up.** Zero-sequence current isn't "residual" by coincidence: the sum of the three phase currents is three times the zero-sequence current. A residual ground relay is measuring exactly that sum.
@@ -89,7 +91,9 @@ Every topic below has a **Deep dive →** link to its own page: the physical pic
 - magnetizing inrush, which flows on one side only and looks like an internal fault. Inrush is rich in 2nd harmonic, so relays use that to restrain.
 - overexcitation, which also draws extra magnetizing current on one side. It shows up mostly as 5th harmonic, which some relays use to block.
 
-See [differential math](#/study/formulas-level-3.md/f3-diff).
+![A delta-wye bank with CTs connected in wye on the delta side and in delta on the wye side, both feeding one differential relay](knowledge/img/xfmr/diff-ct-compensation.svg "Delta CTs on the wye side make the same 30° shift as the bank, so through-load current lines up at the relay.")
+
+See [differential math](#/study/formulas-level-3.md/f3-diff). For where the 30° comes from, see [delta-wye banks and the 30° shift](#/study/deep/delta-wye-shift.md).
 
 **Common mix-up.** A differential relay doesn't protect outside its CTs. Where zones don't overlap, a fault between a CT and its breaker can land in a blind spot.
 

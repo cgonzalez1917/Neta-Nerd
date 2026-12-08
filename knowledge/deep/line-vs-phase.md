@@ -45,7 +45,10 @@ $$
 *Level: II*
 
 - **480Y/277 V and 208Y/120 V** are wye systems: lighting on line-to-neutral, motors on line-to-line.
-- **Delta-wye transformers** shift the phase by 30° between primary and secondary. It matters for paralleling and differential relays.
+- **Delta-wye transformers** shift the phase by 30° between primary and secondary. It matters for paralleling and differential relays. See [delta-wye banks, clock numbers, and the 30° shift](#/study/deep/delta-wye-shift.md).
+
+![Dyn1: HV phasors H1, H2, H3 at 12, 4, 8 o'clock and LV phasors X1, X2, X3 at 1, 5, 9 o'clock, so the LV lags by 30 degrees](knowledge/img/xfmr/dyn1-phasors.svg "Dyn1: X1 sits at 1 o'clock, 30° clockwise of H1. The LV lags the HV by 30°.")
+
 - **TTR tests** on delta-wye units compare the right winding pairs, and the ratio reflects the \( \sqrt{3} \) relationship between the connections.
 - **Wye-delta starters** start a motor in wye (each winding sees \( 1/\sqrt{3} \) of the voltage) and switch to delta to run.
 
@@ -101,6 +104,7 @@ Delta gives three times the power: \( \sqrt{3} \) more voltage per element, squa
 
 - [Three-phase basics](#/study/deep/three-phase.md)
 - [How a transformer works](#/study/deep/transformer-basics.md)
+- [Delta-wye banks, clock numbers, and the 30° shift](#/study/deep/delta-wye-shift.md)
 - [Three-phase relationships on the math page](#/study/math.md/three-phase)
 
 [← Back to the Level II concepts hub](#/study/concepts-level-2.md/line-vs-phase)

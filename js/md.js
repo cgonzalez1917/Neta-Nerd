@@ -29,9 +29,12 @@
     if (!isSafeStudyImage(src)) return "";
     return '<img src="' + src + '" alt="' + esc(alt) + '">';
   }
-  function figureTag(alt, src) {
+  /* Optional caption: ![alt](src "caption"). The caption goes through inline(), so HTML stays escaped. */
+  function figureTag(alt, src, caption) {
     var img = imageTag(alt, src);
-    return img ? '<figure class="study-fig">' + img + "</figure>" : "";
+    if (!img) return "";
+    var cap = caption ? '<figcaption style="margin-top:6px;color:var(--text-dim);font-size:0.88rem">' + inline(caption) + "</figcaption>" : "";
+    return '<figure class="study-fig">' + img + cap + "</figure>";
   }
   function inline(s) {
     var held = stashMath(s);
@@ -159,9 +162,9 @@
         continue;
       }
       if (line.trim() === "") { i++; continue; }
-      var im = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(line.trim());
+      var im = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/.exec(line.trim());
       if (im && isSafeStudyImage(im[2])) {
-        out.push(figureTag(im[1], im[2]));
+        out.push(figureTag(im[1], im[2], im[3]));
         i++;
         continue;
       }
