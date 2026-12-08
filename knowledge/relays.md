@@ -144,10 +144,10 @@ Know the common ones by what they do in a real event:
 
 Full list: [suffixes and a/b contacts](#/study/device-numbers.md/suffixes) and [combinations](#/study/device-numbers.md/combos).
 
-Source: IEEE C37.2-2022, 3.5 (notes 10 and 12), 3.1.64 note, and 4.1.
+Source: IEEE C37.2-2022, 3.5.3, footnotes 10 and 12; the device 64 note; and 4.1.
 
-- **N** is used when the element works on the residual of the phase CTs, or calculates it from the phase quantities. 50N and 51N are the usual ground elements on a feeder relay.
-- **G** is used when the measured current is in the actual path to ground, such as a CT on a transformer's neutral-to-ground connection: 51G.
+- **N** means the element works on the sum of the three phase currents (or voltages). That sum is zero when the phases are balanced and shows the ground current when one phase faults to ground. 50N and 51N are the usual ground elements on a feeder relay.
+- **G** means a CT is placed in the ground lead itself, such as a transformer's neutral-to-ground connection, so the element sees the current returning through ground: 51G.
 - Ground elements can be set well below phase pickup, because load current mostly cancels in the residual.
 - **a contact:** open when the device is in its reference position (a breaker open), closed when it operates. **b contact:** the opposite.
 - A 52a in series with the trip coil lets the coil pick up only while the breaker is closed, and opens the coil circuit when it trips. The close circuit normally uses a 52b.
@@ -221,12 +221,12 @@ Sources for this section: Adamiak, Baigent, and Mackiewicz, IEC 61850 user overv
 
 *Level: III*
 
-Source: Blackburn, Protective Relaying, 4th ed., 3.10.
+Source: Blackburn, Protective Relaying, 4th ed., 3.10 and 5.14.
 
 - Directional control lets an overcurrent element on a loop ignore faults behind it. That cuts coordination cases and allows lower or faster settings.
 - It costs complexity and some dependability, so it is used only where it actually buys a better setting.
 - Microprocessor relays need a minimum polarizing voltage or current before they trust a direction. A blown VT fuse removes the reference, and the relay's loss-of-potential logic decides what happens. Read the manual.
-- Wrong polarity on CT or VT wiring has caused many misoperations. Finish with an in-service direction check.
+- A swapped CT or VT lead can make forward and reverse trade places. Finish with an in-service direction check.
 
 ## Level IV {#relays-level-iv}
 

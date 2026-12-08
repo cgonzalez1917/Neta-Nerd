@@ -573,7 +573,7 @@ Source: NEMA ICS 7.2-2021, Section 3, 5.2.9.2.1 and 5.2.9.2.2.
 
 Sources: NFPA 70-2023 (NEC), 110.24 Exception, 430.99, 440.10, 670.3(A) and 670.5.
 
-- **Exception to 110.24.** The service field marking and update rules do not apply at industrial installations where maintenance and supervision ensure only qualified persons service the equipment.
+- **Exception to 110.24.** The service field marking and update rules do not apply at industrial sites whose maintenance and supervision make sure only qualified people work on the gear.
 - **Motor control centers (430.99).** Document the available fault current at the MCC and the date of the calculation.
 - **Air-conditioning equipment (440.10).** Controllers and control panels of multimotor and combination-load equipment may not go where the available fault current exceeds their marked SCCR. When the marking is required, document the available fault current and its date.
 - **Industrial machinery (670.3(A), 670.5).** The SCCR is on the machine's nameplate. The machine may not go where the available fault current exceeds it, and it is field-marked with the available fault current and the calculation date.

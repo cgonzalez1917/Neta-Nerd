@@ -1269,14 +1269,14 @@
     "domain": "component",
     "question": "A low-voltage power breaker's rated short-circuit current (its interrupting rating) is the:",
     "choices": [
-      "Highest available current at which it is required to perform its short-circuit interrupting duty",
+      "The top available fault current the breaker has been shown to open on, and close on and open again, in its rated duty test",
       "Current it can carry for 0.5 s without tripping",
       "Pickup setting of its instantaneous element",
       "Current at which the long-time element starts timing"
     ],
     "answer": 0,
-    "explanation": "The rated short-circuit current is the limit of available (prospective) current at which the breaker must close and interrupt in its rated duty. It is the number you compare with available fault current when you check that the breaker can clear a fault. Carrying fault current during a delay is the short-time rating. Settings such as instantaneous pickup are not ratings. Source: IEEE Std C37.13-2015, 5.6.",
-    "reference": "IEEE Std C37.13-2015, 5.6",
+    "explanation": "It is a tested ceiling: the highest available fault current at which the breaker has passed its short-circuit duty test. For an unfused breaker that duty is an opening, then, after a short interval, a close followed by another opening. It is the number you compare with available fault current when you check that the breaker can clear a fault. Carrying fault current during a delay is the short-time rating. Settings such as instantaneous pickup are not ratings. Source: IEEE Std C37.13-2015, 5.6.4 (unfused) and 5.6.5.1 (fused).",
+    "reference": "IEEE Std C37.13-2015, 5.6.4 (unfused) and 5.6.5.1 (fused)",
     "verified": true,
     "kb": "breakers.md#ratings"
   },
@@ -1329,7 +1329,7 @@
       "0.05 s; ten periods back to back"
     ],
     "answer": 0,
-    "explanation": "The preferred duration is 0.5 s, and any other duration may not be shorter than that. The duty is two periods of rated short-time current, each of rated duration, with 15 s at zero current between them, at rated maximum voltage. At 60 Hz, 0.5 s is 30 cycles, which is why upstream short-time bands can wait long enough for downstream devices. Source: IEEE Std C37.13-2015, 5.7.1.",
+    "explanation": "The preferred duration is 0.5 s, and any other duration may not be shorter than that. For the short-time test, the breaker is held closed while rated short-time current flows for the rated time (0.5 s or more). That happens twice, with 15 s of no current in between, at the breaker's maximum rated voltage. At 60 Hz, 0.5 s is 30 cycles, which is why upstream short-time bands can wait long enough for downstream devices. Source: IEEE Std C37.13-2015, 5.7.1.",
     "reference": "IEEE Std C37.13-2015, 5.7.1",
     "verified": true,
     "kb": "breakers.md#ratings"
@@ -1357,7 +1357,7 @@
     "level": "II",
     "topic": "lv-breakers",
     "domain": "component",
-    "question": "A new branch breaker is marked with a 22 kA interrupting rating at 480 V. The study shows 35 kA available at its line terminals. Under NEC 110.9, what is the verdict?",
+    "question": "A new branch breaker is marked with a 22 kA interrupting rating at 480 V. The study shows 35 kA available at its line terminals, and no series rating applies. Under NEC 110.9, what is the verdict?",
     "choices": [
       "Not acceptable as applied: the interrupting rating must be at least the available fault current at its line terminals, at nominal voltage",
       "Acceptable, because interrupting rating only needs to exceed the breaker's trip setting",

@@ -3175,14 +3175,14 @@
     "domain": "theory",
     "question": "Why is an infinite-bus fault current estimate at a transformer's secondary treated as the upper end for checking equipment ratings?",
     "choices": [
-      "It leaves out the utility's source impedance and any cable, so the real available fault current can only be the same or lower",
+      "It leaves out the utility source impedance and any cable, which can only reduce the transformer-limited current",
       "It includes motor contribution, so it is always higher than a study",
       "It uses the transformer's no-load current, which is the largest current the unit can carry",
       "It doubles the transformer impedance to allow for a margin"
     ],
     "answer": 0,
-    "explanation": "An infinite bus means the source has zero impedance. The only thing limiting the fault is the transformer's own impedance. In a real system the utility source impedance and every cable add in series, which can only lower the current. That is why the infinite-bus number is a safe upper check of interrupting ratings and short-circuit current ratings at the secondary. It does not include motor contribution; running motors can add to it for the first few cycles. Source: engineering fundamentals (series impedance).",
-    "reference": "Engineering fundamentals (infinite-bus short-circuit estimate; series impedance)",
+    "explanation": "An infinite bus means the source has zero impedance. The only thing limiting the fault is the transformer's own impedance. In a real system the utility source and every cable add impedance in series, and that can only cut the current the transformer would let through. Two things can still push the real current above the nameplate estimate. First, the transformer impedance has a tolerance: for a two-winding unit above 2.5% Z it is ±7.5% of the stated value (IEEE C57.12.00-2021, 9.2), so a unit built on the low side passes about 8% more current. The 750 kVA, 5.75% Z case gives about 15.7 kA from the nameplate and about 17.0 kA at 7.5% below it. Second, running motors feed the fault for the first few cycles. Source: engineering fundamentals (series impedance).",
+    "reference": "Engineering fundamentals (series impedance); IEEE C57.12.00-2021, 9.2 (impedance tolerance)",
     "verified": true,
     "kb": "formulas-level-2.md#f2-fault-run"
   }

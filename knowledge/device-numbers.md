@@ -17,16 +17,16 @@ One-lines and schematics mark each relay, breaker and switch with a number inste
 | 47 | Phase-sequence voltage | Watches the phase order and balance of three-phase voltage. | Motor starters and ATS controllers that block on reversed rotation or a lost phase. |
 | 49 | Thermal (machine or transformer) | Operates when a load-carrying winding gets too hot. | Motor overload and transformer winding-temperature relays; RTD inputs (49T). |
 | 50 | Instantaneous overcurrent | Trips on overcurrent with no deliberate delay. | Feeder and transformer relays; the fast element for heavy close-in faults. |
-| 51 | Time (inverse) overcurrent | Trips on overcurrent after a delay that gets shorter as the current rises. | Feeders, mains and transformer relays; coordination with downstream devices. |
+| 51 | Time (inverse) overcurrent | Waits to trip on overcurrent. The bigger the current, the shorter the wait, along an inverse curve. | Feeders, mains and transformer relays; coordination with downstream devices. |
 | 52 | AC circuit breaker | The breaker itself, which opens and closes the power circuit. | On one-lines and in trip and close circuits (see 52a/52b below). |
 | 59 | Overvoltage | Operates when the voltage it watches rises above a setting. | Generator and bus overvoltage; ground overvoltage (59G/59N). |
 | 62 | Time-delay stopping or opening | Puts a deliberate delay in front of a stop or trip in a sequence. | Delay timers in control schemes; 62BF for breaker failure without current monitoring. |
-| 63 | Pressure | Operates at a set pressure or a set rate of pressure change. | Sudden-pressure relays on liquid-filled transformers. |
-| 64 | Ground detector | Detects that a machine or other apparatus has failed to ground. | Field ground on generators; stator ground detection. Ground overcurrent in the CT neutral uses 50N/51N instead. |
+| 63 | Pressure | Reacts to pressure reaching a set level, or to pressure changing faster than a set rate. | Sudden-pressure relays on liquid-filled transformers. |
+| 64 | Ground detector | Picks up an insulation failure to ground in a machine or other apparatus. | Field ground on generators; stator ground detection. Ground overcurrent in the CT neutral uses 50N/51N instead. |
 | 67 | Directional overcurrent | Trips on overcurrent flowing in one chosen direction; needs a reference (polarizing) voltage or current. | Parallel feeders, loops, bus ties, generator connections. |
 | 79 | Reclosing | Recloses a breaker automatically after a trip and locks it out after the last failed try. | Overhead distribution feeders. |
-| 81 | Frequency | Operates when frequency, or how fast it changes, goes above or below a setting. | Underfrequency load shedding (81U); generator under/overfrequency. |
-| 86 | Lockout | Trips the equipment and keeps it tripped until a person resets it, at the panel or remotely. | Transformer and bus differential trips; its b contact blocks closing. |
+| 81 | Frequency | Watches system frequency, and sometimes how quickly it is changing, and operates past a high or low setting. | Underfrequency load shedding (81U); generator under/overfrequency. |
+| 86 | Lockout | After tripping, it holds the equipment out of service. Someone has to reset it by hand before it can go back in. | Transformer and bus differential trips; its b contact blocks closing. |
 | 87 | Differential | Compares current going into and out of a zone and operates for faults inside the zone. | Transformers, buses, generators. |
 | 94 | Tripping / trip-free | A trip relay that resets on its own, unlike a lockout. | Trip circuits that repeat or expand a trip to several breakers. |
 
@@ -38,7 +38,7 @@ Letters after a number narrow down what the device watches or which part of the 
 
 | Suffix | Plain meaning | Example |
 | --- | --- | --- |
-| N | Connected in the residual of the phase CTs or VTs, or calculated from them; usually ground current or voltage | 51N, 50N |
+| N | Works on the sum of the three phase currents or voltages (zero when balanced, shows ground current on a ground fault) | 51N, 50N |
 | G | Measured in the path to ground, such as a CT on a neutral-to-ground lead | 51G |
 | P | Phase: the element on a phase current or voltage; also used for phase comparison | 51P, 50P |
 | T | Transformer (on a differential or protection device); also temperature or target in other uses | 87T, 49T |
@@ -79,9 +79,9 @@ Letters after a number narrow down what the device watches or which part of the 
 
 | No. | Short name | What it does, in plain words | Where you'll see it in the field |
 | --- | --- | --- | --- |
-| 24 | Volts per hertz | Operates when the ratio of voltage to frequency goes above (or below) a setting, which means too much flux in the core. | Generators and generator transformers during start-up and shutdown at low speed. |
-| 40 | Loss of field (field over/under excitation) | Operates when a machine's field current is too high, too low or gone, or when the machine draws too many vars. | Synchronous generators and motors. |
+| 24 | Volts per hertz | Watches volts divided by hertz, which tracks core flux, and operates when that ratio leaves its set range. | Generators and generator transformers during start-up and shutdown at low speed. |
+| 40 | Loss of field (field over/under excitation) | Watches the machine's excitation. A field that is lost or too weak, or a machine pulling in excessive vars, makes it operate; overexcitation is covered too. | Synchronous generators and motors. |
 | 46 | Negative-sequence / current unbalance | Operates on unbalanced phase currents, or when negative-sequence current passes a setting. | Generators, motors and feeders; a lost phase or a broken conductor. |
-| 78 | Phase-angle / out of step | Operates on an unstable power swing, or at a set angle between two voltages, two currents, or a voltage and a current. | Generators and tie lines during system swings. |
+| 78 | Phase-angle / out of step | Operates when a power swing goes unstable, or when the angle between a pair of voltages, a pair of currents, or a voltage and a current reaches a set value. | Generators and tie lines during system swings. |
 
 Generator applications are on the relays page: [generator protection](#/study/relays.md/generator).

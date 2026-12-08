@@ -126,7 +126,7 @@ Sources: NEMA AB 4-2017, 8.6.2; ANSI/NETA ATS-2025 7.6.1.2.B.9 and D.10, 7.8.B.7
 
 Sources: IEEE Std C37.13-2015, 5.6, 5.7, A.1.4.6.2 and A.1.4.6.3; NFPA 70-2023 (NEC), 110.9.
 
-- **Rated short-circuit current (interrupting rating).** The most available current at which the breaker is required to do its short-circuit duty: close and open on the fault. This is what NEC 110.9 compares with the available fault current at the line terminals, at nominal voltage.
+- **Rated short-circuit current (interrupting rating).** The highest available fault current at which the breaker has been tested to interrupt. For an unfused breaker the test duty is an opening, then a close and another opening. This is what NEC 110.9 compares with the available fault current at the line terminals, at nominal voltage.
 - **Rated short-time current.** A carry (withstand) rating. The breaker stays closed through that much available current for its short-time duty without damage, so a downstream device gets a chance to clear first. The duty is two periods of rated duration, at least 0.5 s each, with 15 s of no current between them (5.7.1). The preferred duration is 0.5 s.
 - **No instantaneous trip.** A breaker with long-time and short-time elements but no instantaneous has to ride the fault through its delay, so it is applied by its short-time and short-circuit ratings together (A.1.4.6.3).
 - **With an instantaneous trip.** The highest instantaneous setting may not be above the breaker's short-time rating (A.1.4.6.2).

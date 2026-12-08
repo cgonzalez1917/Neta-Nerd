@@ -1256,7 +1256,7 @@
     "domain": "systems",
     "question": "In the NEC, what is a short-circuit current rating (SCCR)?",
     "choices": [
-      "The largest symmetrical fault current, at nominal voltage, that the equipment can be connected to and come through with no more damage than its test criteria allow",
+      "The highest fault current the equipment is tested to be connected to, with no damage beyond its test criteria",
       "The highest current a fuse or breaker can interrupt",
       "The current at which an overcurrent device trips instantaneously",
       "The fault current printed by the utility on the meter base"
@@ -1316,7 +1316,7 @@
       "The service conductor size and length"
     ],
     "answer": 0,
-    "explanation": "Service equipment other than at dwelling units gets a durable field label with the available fault current and the date of the calculation, and the calculation has to be documented for the people who design, install, inspect, maintain, or operate the system. Incident energy and PPE belong on the NFPA 70E equipment label, not this one. Source: NFPA 70-2023 (NEC), 110.24(A).",
+    "explanation": "Service equipment other than at dwelling units gets a durable field label with the available fault current and the date of the calculation, and the calculation must be kept on record so anyone who works on or plans the system can see it. Incident energy and PPE belong on the NFPA 70E equipment label, not this one. Source: NFPA 70-2023 (NEC), 110.24(A).",
     "reference": "NFPA 70-2023 (NEC), 110.24(A)",
     "verified": true,
     "kb": "apparatus.md#sccr"
@@ -1401,13 +1401,13 @@
     "domain": "systems",
     "question": "When is the NEC 110.24 available fault current field marking at service equipment not required?",
     "choices": [
-      "At industrial installations where maintenance and supervision ensure only qualified persons service the equipment",
+      "Industrial sites where only qualified personnel work on the gear",
       "Whenever the available fault current is below 10 kA",
       "At any building with a main breaker",
       "When the utility supplies the number in writing"
     ],
     "answer": 0,
-    "explanation": "110.24 has one exception to the field marking and update rules: industrial installations whose conditions of maintenance and supervision make sure only qualified persons service the equipment. Dwelling units are outside 110.24(A) to begin with. There is no fault-current threshold in the exception. Source: NFPA 70-2023 (NEC), 110.24, Exception.",
+    "explanation": "110.24 has one exception to the field marking and update rules: an industrial site whose maintenance program and supervision make sure that only qualified people work on the equipment. Dwelling units are outside 110.24(A) to begin with. There is no fault-current threshold in the exception. Source: NFPA 70-2023 (NEC), 110.24, Exception.",
     "reference": "NFPA 70-2023 (NEC), 110.24, Exception",
     "verified": true,
     "kb": "apparatus.md#sccr-l3"
@@ -1455,7 +1455,7 @@
     "domain": "systems",
     "question": "What does NEC 430.99 require for a motor control center?",
     "choices": [
-      "The available fault current at the MCC and the date of the calculation must be documented and made available",
+      "Keep a written record of the fault current available at the MCC, with the date it was calculated, and have it on hand for inspectors and maintenance staff",
       "The MCC must be field-marked with incident energy",
       "Each bucket must have a 65 kA interrupting rating",
       "The MCC must be fed through a current-limiting reactor"

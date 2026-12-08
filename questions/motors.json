@@ -667,7 +667,7 @@
       "They keep feeding a steady fault current until their breakers open"
     ],
     "answer": 0,
-    "explanation": "When the bus voltage collapses, a running induction motor still has stored rotation and flux in its rotor. For a short time it acts as a generator and pushes current into the fault. Its flux is not held up by a dc field, so that contribution dies away within a few cycles and there is no steady-state value. Source: IEEE Std 141-1993, 4.2.3.",
+    "explanation": "A running induction motor keeps spinning for a moment after the bus voltage collapses, and the flux trapped in its rotor is dragged around with it. That makes it act like a small generator feeding the fault. Nothing keeps that flux up once the supply is gone, so the current fades out after a few cycles instead of settling to a steady value. Source: IEEE Std 141-1993, 4.2.3.",
     "reference": "IEEE Std 141-1993, 4.2.3",
     "verified": true,
     "kb": "formulas-level-2.md#f2-fault-run"
@@ -685,7 +685,7 @@
       "Synchronous motors never contribute fault current"
     ],
     "answer": 0,
-    "explanation": "A synchronous motor has a dc field winding. With that excitation still applied, the inertia of the load drives it as a generator into the fault, and its current decays as the machine's field decays. It is modeled with the same subtransient, transient and synchronous reactances as a generator. An induction motor's flux comes only from the stator, so its contribution collapses within a few cycles. Source: IEEE Std 141-1993, 4.2.2 and 4.2.3.",
+    "explanation": "A synchronous motor has a dc-excited field. When a fault drops the system voltage, the motor gets less power for its load, and the spinning load and rotor carry it on like a prime mover. With the field still excited it generates into the fault, and that current falls off only as the field decays. It is modeled with the same subtransient, transient and synchronous reactances as a generator. An induction motor's flux comes only from the stator, so its contribution collapses within a few cycles. Source: IEEE Std 141-1993, 4.2.2 and 4.2.3.",
     "reference": "IEEE Std 141-1993, 4.2.2 and 4.2.3",
     "verified": true,
     "kb": "formulas-level-2.md#f2-fault-run"

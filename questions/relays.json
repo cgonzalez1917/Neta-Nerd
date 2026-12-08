@@ -3459,8 +3459,8 @@
       "A contact on the lockout relay"
     ],
     "answer": 0,
-    "explanation": "Contacts are named against the device's standard reference position. For a breaker that is open. A b contact is closed in that position and opens when the breaker closes. A 52a does the opposite. Lockout contacts carry 86, not 52. Source: IEEE C37.2-2022, 4.1.",
-    "reference": "IEEE C37.2-2022, 4.1",
+    "explanation": "Contacts are named from the device's standard reference position. A power circuit breaker's reference position is open (Table 1), so the b contact is closed when the breaker is open. A b contact is closed in that position and opens when the breaker closes. A 52a does the opposite. Lockout contacts carry 86, not 52. Source: IEEE C37.2-2022, 4.1 and Table 1.",
+    "reference": "IEEE C37.2-2022, 4.1 and Table 1",
     "verified": true,
     "kb": "relays.md#suffixes"
   },
@@ -3477,8 +3477,8 @@
       "A ground detector for an ungrounded system"
     ],
     "answer": 0,
-    "explanation": "The N suffix is preferred for a function connected in the residual of a polyphase circuit or calculated from the phase quantities. A 51N is therefore a time-overcurrent element on residual (ground) current. Negative sequence is 46, and the 64 ground detector is not used for CT-neutral elements in a normally grounded system. Source: IEEE C37.2-2022, 3.5 (suffix N, note 10) and 3.1.64 note.",
-    "reference": "IEEE C37.2-2022, 3.5 (suffix N, note 10) and 3.1.64 note",
+    "explanation": "An N on an overcurrent element points to the sum of the three phase currents. That sum is zero for balanced load and shows ground current when one phase faults to ground. The relay can take it from the common return of the phase CTs or work it out internally. A 51N is therefore a time-overcurrent element on residual (ground) current. Negative sequence is 46, and the 64 ground detector is not used for CT-neutral elements in a normally grounded system. Source: IEEE C37.2-2022, 3.5.3, footnote 10, and the device 64 note.",
+    "reference": "IEEE C37.2-2022, 3.5.3, footnote 10, and 3.1.64 note",
     "verified": true,
     "kb": "relays.md#suffixes"
   },
@@ -3490,13 +3490,13 @@
     "question": "A transformer drawing shows a 51G fed from a CT on the neutral-to-ground connection of the wye winding. What does the G tell you?",
     "choices": [
       "The element measures current in the actual path to ground",
-      "The element is a generator protection function",
+      "The element is connected across a broken delta",
       "The element is calculated from the three phase currents",
       "The element is a gas-pressure device"
     ],
     "answer": 0,
-    "explanation": "The G suffix is preferred when the measured quantity is in the path to ground, as with a CT on the transformer neutral ground. N is used when the quantity is the residual of the phase CTs or is calculated from them. Source: IEEE C37.2-2022, 3.5 (suffix G, note 10).",
-    "reference": "IEEE C37.2-2022, 3.5 (suffix G, note 10)",
+    "explanation": "A G on this element means the CT is in the ground lead itself, here the transformer's neutral-to-ground connection, so it measures the current that returns through ground. A broken-delta connection is one of the cases marked N, not G. G can also stand for generator in other uses, but not here. Source: IEEE C37.2-2022, 3.5.3, footnote 10.",
+    "reference": "IEEE C37.2-2022, 3.5.3, footnote 10",
     "verified": true,
     "kb": "relays.md#suffixes"
   },
@@ -3508,13 +3508,13 @@
     "question": "A relay setting sheet lists a 50N element. That element is:",
     "choices": [
       "Instantaneous overcurrent on residual (ground) current",
-      "Instantaneous overcurrent on the neutral conductor's load current",
+      "Instantaneous overcurrent on positive-sequence current",
       "Time overcurrent on negative-sequence current",
       "A neutral voltage relay"
     ],
     "answer": 0,
-    "explanation": "50 is instantaneous overcurrent, with no intentional delay. The N suffix means it works on the residual of the phase currents, the ground current in a grounded system. So 50N trips fast on a heavy ground fault. 46 covers negative sequence. Source: IEEE C37.2-2022, 3.1.50 and 3.5 (suffix N, note 10).",
-    "reference": "IEEE C37.2-2022, 3.1.50 and 3.5 (suffix N, note 10)",
+    "explanation": "50 is instantaneous overcurrent, with no intentional delay. The N on it means it works on the sum of the three phase currents, which is the ground current in a grounded system. So 50N trips fast on a heavy ground fault. 46 covers negative sequence. Source: IEEE C37.2-2022, 3.1.50 and 3.5.3, footnote 10.",
+    "reference": "IEEE C37.2-2022, 3.1.50 and 3.5.3, footnote 10",
     "verified": true,
     "kb": "relays.md#suffixes"
   },
@@ -3721,7 +3721,7 @@
     "level": "II",
     "topic": "protective-relays",
     "domain": "component",
-    "question": "After utility work, the incoming phase rotation is reversed. Which device should keep motors from starting backward?",
+    "question": "After utility work, the incoming phase rotation is reversed. Which device checks voltage phase sequence so the motors aren't started backward?",
     "choices": [
       "47",
       "46",
@@ -3729,8 +3729,8 @@
       "25"
     ],
     "answer": 0,
-    "explanation": "47 is the phase-sequence or phase-balance voltage relay. It checks that the polyphase voltages are in the right sequence and balanced. 46 works on currents, 59 is overvoltage, and 25 is sync check. Source: IEEE C37.2-2022, 3.1.47.",
-    "reference": "IEEE C37.2-2022, 3.1.47",
+    "explanation": "47 watches the order and balance of the three-phase voltages, so it can block starting when rotation is reversed. 46 also responds to reverse phase sequence, but on currents, and a stopped motor carries no current. So before starting, the check is on voltage. 59 is overvoltage, and 25 is sync check. Source: IEEE C37.2-2022, 3.1.46 and 3.1.47.",
+    "reference": "IEEE C37.2-2022, 3.1.46 and 3.1.47",
     "verified": true,
     "kb": "relays.md#numbers-field"
   },
@@ -3783,8 +3783,8 @@
       "87 differential"
     ],
     "answer": 0,
-    "explanation": "Ground-fault current shows up in the residual of the three phase CTs, and load current mostly cancels there. So a 51N (or 50N) can be set far below the phase pickup. A phase 51 set above load would miss it. Source: IEEE C37.2-2022, 3.1.51 and 3.5 (suffix N, note 10).",
-    "reference": "IEEE C37.2-2022, 3.1.51 and 3.5 (suffix N, note 10)",
+    "explanation": "Ground-fault current shows up in the residual of the three phase CTs, and load current mostly cancels there. So a 51N (or 50N) can be set far below the phase pickup. A phase 51 set above load would miss it. Source: IEEE C37.2-2022, 3.1.51 and 3.5.3, footnote 10.",
+    "reference": "IEEE C37.2-2022, 3.1.51 and 3.5.3, footnote 10",
     "verified": true,
     "kb": "relays.md#suffixes"
   },
@@ -3855,7 +3855,7 @@
       "Only inside transformer differential schemes"
     ],
     "answer": 0,
-    "explanation": "On a radial feeder, fault current only flows one way, so plain overcurrent works. In looped or networked circuits, parallel feeders, bus ties, and generator connections the current can come from either side. A 67 only operates for current in the chosen direction, which allows lower or faster settings and fewer coordination cases. Source: IEEE C37.2-2022, 3.1.67; Blackburn, Protective Relaying, 4th ed., 3.10.",
+    "explanation": "On a radial feeder, fault current only flows one way, so plain overcurrent works. In looped or networked circuits, parallel feeders, bus ties, and generator connections the current can come from either side. A 67 only operates for current in the chosen direction. Faults behind it are ignored, so its pickup and time can be set without having to coordinate with them. Source: IEEE C37.2-2022, 3.1.67; Blackburn, Protective Relaying, 4th ed., 3.10.",
     "reference": "IEEE C37.2-2022, 3.1.67; Blackburn, Protective Relaying, 4th ed., 3.10",
     "verified": true,
     "kb": "relays.md#directional"
@@ -3891,8 +3891,8 @@
       "The breaker will close automatically"
     ],
     "answer": 0,
-    "explanation": "The directional decision depends on the polarizing quantity. Microprocessor relays usually need a minimum voltage or current to accept a directional decision, and the relay's own logic decides what happens without it. Check the manual's loss-of-potential behavior, and prove polarity and direction in service, since wrong connections have caused many misoperations. Source: Blackburn, Protective Relaying, 4th ed., 3.10; IEEE C37.2-2022, 3.1.67.",
-    "reference": "Blackburn, Protective Relaying, 4th ed., 3.10; IEEE C37.2-2022, 3.1.67",
+    "explanation": "The directional decision depends on the polarizing quantity. Microprocessor relays usually need a minimum voltage or current to accept a directional decision, and the relay's own logic decides what happens without it. Check the manual's loss-of-potential behavior, and prove polarity and direction in service. A swapped CT or VT lead can make forward and reverse trade places, and that is easy to miss in a bench test. Source: Blackburn, Protective Relaying, 4th ed., Chapter 5 (5.14, voltage transformers and fusing) and 3.10; IEEE C37.2-2022, 3.1.67.",
+    "reference": "Blackburn, Protective Relaying, 4th ed., 5.14 and 3.10; IEEE C37.2-2022, 3.1.67",
     "verified": true,
     "kb": "relays.md#directional-l3"
   },
@@ -3903,7 +3903,7 @@
     "domain": "systems",
     "question": "Why add directional control (67) to overcurrent relays on a looped or networked system?",
     "choices": [
-      "The relay only has to respond to faults in one direction, so pickup can be lower or operation faster, with fewer coordination cases",
+      "Because it ignores faults behind it, it can be set more sensitively or faster without miscoordinating",
       "Directional relays need no CTs",
       "It makes the relay immune to CT saturation",
       "It removes the need for any time delay"
