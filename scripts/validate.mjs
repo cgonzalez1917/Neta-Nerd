@@ -16,13 +16,43 @@ const IMAGE_FIELDS = ["image", "image_width", "image_height", "image_alt", "imag
 const OPTIONAL = new Set(["link", "formula", ...IMAGE_FIELDS]);
 
 // Formula sheet rows, so every Formula line in a calculation explanation can be checked against the sheet.
-// G lines may be one span of a chained row (a = b = c). M lines must equal a row's formula.
-const sheetRows = (await readFile(join(root, "knowledge/formula-sheet.md"), "utf8"))
-  .split("\n")
-  .map((l) => /^- ([GM]) \| (.*)$/.exec(l))
-  .filter(Boolean)
-  .map((m) => ({ tag: m[1], formula: m[2].split(" | ")[1] }));
-const sheetM = new Set(sheetRows.filter((r) => r.tag === "M").map((r) => r.formula));
+// Top-level rows are "- G|M | name | formula | note". An indented "  - ↳ | name | formula | steps | note" line is a
+// derived form of the row above it. A G line must equal a whole G row, or one exact span of a
+// chained G row (a = b = c), or one equation pair cut from such a span.
+// M lines must equal a top-level M row's formula or a derived form's formula.
+const sheetProblems = [];
+const sheetRows = [];
+const sheetDerived = [];
+const sheetNames = new Map();
+{
+  const text = await readFile(join(root, "knowledge/formula-sheet.md"), "utf8");
+  let base = null;
+  const seeName = (name, where) => {
+    if (sheetNames.has(name)) sheetProblems.push(`formula-sheet.md: duplicate row name "${name}" (${where} and ${sheetNames.get(name)})`);
+    else sheetNames.set(name, where);
+  };
+  for (const [i, l] of text.split("\n").entries()) {
+    const at = `line ${i + 1}`;
+    if (/^## /.test(l)) { base = null; continue; }
+    const top = /^- ([GM]) \| (.*)$/.exec(l);
+    if (top) {
+      const p = top[2].split(" | ");
+      base = { tag: top[1], name: p[0], formula: p[1] };
+      sheetRows.push(base);
+      seeName(base.name, at);
+      continue;
+    }
+    const sub = /^\s+- \u21b3 \| (.*)$/.exec(l);
+    if (sub) {
+      const p = sub[1].split(" | ");
+      if (!base) sheetProblems.push(`formula-sheet.md ${at}: derived form "${p[0]}" is not under a base row`);
+      else if (p.length < 4 || !p[2]) sheetProblems.push(`formula-sheet.md ${at}: derived form "${p[0]}" needs name | formula | steps | note`);
+      seeName(p[0], at);
+      sheetDerived.push({ name: p[0], formula: p[1], base: base && base.name });
+    } else if (/^\s+- /.test(l)) sheetProblems.push(`formula-sheet.md ${at}: indented row must be a "  - ↳ | name | formula | steps | note" derived form`);
+  }
+}
+const sheetM = new Set([...sheetRows.filter((r) => r.tag === "M").map((r) => r.formula), ...sheetDerived.map((d) => d.formula)]);
 const normPF = (t) => t.replace(/\\text\{PF\}/g, "\\cos \\theta");
 const sheetGSpans = new Set();
 for (const r of sheetRows.filter((x) => x.tag === "G")) {
@@ -36,7 +66,7 @@ for (const r of sheetRows.filter((x) => x.tag === "G")) {
 }
 const onSheetG = (text) => {
   const spans = normPF(text.replace(/\s*\((wye|delta)\)/g, "")).match(/\\\(.*?\\\)/g) || [];
-  return spans.length > 0 && spans.every((sp) => [...sheetGSpans].some((g) => g.includes(sp)));
+  return spans.length > 0 && spans.every((sp) => sheetGSpans.has(sp));
 };
 
 // WebP stores its canvas size in VP8, VP8L or VP8X. No image-library dependency.
@@ -80,6 +110,7 @@ async function validateQuestionImage(q, where) {
 
 const errors = [];
 function fail(msg) { errors.push(msg); }
+for (const p of sheetProblems) fail(p);
 
 const index = JSON.parse(await readFile(join(root, "questions/index.json"), "utf8"));
 if (!index.issuesUrl || !index.issuesUrl.startsWith("https://")) fail("questions/index.json issuesUrl must be https");
@@ -143,7 +174,7 @@ for (const topic of index.topics) {
       if (!has(/^Rearrange: \S/)) fail(`${where} calculation explanation needs a "Rearrange:" line (write "Rearrange: none needed. Use the formula as written." if nothing changes)`);
       for (const l of steps) {
         const mm = /^Formula \(not given \u2014 memorize\): (.+)$/.exec(l);
-        if (mm && !sheetM.has(mm[1])) fail(`${where} memorize formula is not a row on knowledge/formula-sheet.md (add it as an M row): ${mm[1]}`);
+        if (mm && !sheetM.has(mm[1])) fail(`${where} memorize formula is not a row or derived form on knowledge/formula-sheet.md (add it as an M row, or as a derived form under its base): ${mm[1]}`);
         const gg = /^Formula \(on the NETA sheet\): (.+)$/.exec(l);
         if (gg && !onSheetG(gg[1])) fail(`${where} given formula is not on knowledge/formula-sheet.md as a G row: ${gg[1]}`);
       }

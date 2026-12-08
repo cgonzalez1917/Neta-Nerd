@@ -46,7 +46,8 @@ var NetaFormulas = (function () {
     return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   }
 
-  /* Parse "## Section {#id}" headings and "- G | name | formula | note" rows. */
+  /* Parse "## Section {#id}" headings, "- G | name | formula | note" rows, and the indented
+     "  - ↳ | name | formula | steps | note" derived forms that follow a row (see js/formula-derived.js). */
   function parse(src) {
     var sections = [];
     var current = null;
@@ -57,6 +58,13 @@ var NetaFormulas = (function () {
         sections.push(current);
         return;
       }
+      var sub = window.NetaDerived && window.NetaDerived.parseSub(line);
+      if (sub) {
+        /* An indented "  - ↳ | name | formula | steps | note" line is a derived form of the row above it. */
+        var base = current && current.rows[current.rows.length - 1];
+        if (base) base.derived.push(sub);
+        return;
+      }
       var r = /^-\s+([GM])\s+\|\s+(.*)$/.exec(line);
       if (!r || !current) return;
       var parts = r[2].split(" | ");
@@ -65,7 +73,8 @@ var NetaFormulas = (function () {
         given: r[1] === "G",
         name: parts[0],
         formula: parts[1],
-        note: parts.slice(2).join(" | ")
+        note: parts.slice(2).join(" | "),
+        derived: []
       });
     });
     return sections.filter(function (s) { return s.rows.length; });
@@ -96,7 +105,15 @@ var NetaFormulas = (function () {
     return n;
   }
 
-  function renderRow(row) {
+  function countDerived(sections) {
+    var n = 0;
+    sections.forEach(function (s) {
+      s.rows.forEach(function (r) { n += r.derived.length; });
+    });
+    return n;
+  }
+
+  function renderRow(row, withDerived) {
     var item = el("li", { class: "fs-row " + (row.given ? "is-given" : "is-memorize") });
     var head = el("div", { class: "fs-row-head" },
       el("span", { class: "fs-name" }, row.name),
@@ -111,6 +128,11 @@ var NetaFormulas = (function () {
       var note = el("p", { class: "fs-note" });
       note.innerHTML = inline(row.note);
       item.append(note);
+    }
+    if (withDerived && row.derived.length && window.NetaDerived) {
+      item.append(window.NetaDerived.group(row.derived.map(function (d) {
+        return { name: inline(d.name), formula: inline(d.formula), steps: d.steps.map(inline), note: d.note ? inline(d.note) : "" };
+      })));
     }
     return item;
   }
@@ -128,14 +150,15 @@ var NetaFormulas = (function () {
     }
     var givenN = countRows(rows, true);
     var memN = countRows(rows, false);
+    var derN = countDerived(rows);
     body.append(el("p", { class: "fs-count" },
-      givenN + " given" + (showMemorize ? " \u00b7 " + memN + " to memorize" : " \u00b7 " + memN + " more hidden")));
+      givenN + " given" + (showMemorize ? " \u00b7 " + memN + " to memorize \u00b7 " + derN + " derived" : " \u00b7 " + memN + " more hidden")));
     rows.forEach(function (section) {
       var list = section.rows.filter(function (r) { return showMemorize || r.given; });
       if (!list.length) return;
       var wrap = el("section", { class: "fs-section" }, el("h3", {}, section.title));
       var ul = el("ul", { class: "fs-list" });
-      list.forEach(function (r) { ul.append(renderRow(r)); });
+      list.forEach(function (r) { ul.append(renderRow(r, showMemorize)); });
       wrap.append(ul);
       body.append(wrap);
     });
