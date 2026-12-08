@@ -25,7 +25,7 @@ var NetaDerived = (function () {
     };
   }
 
-  function label(n) { return "derived forms (" + n + ")"; }
+  function label(n) { return "derived forms (" + n + ") \u00b7 memorize"; }
 
   function node(tag, cls, html) {
     var n = document.createElement(tag);

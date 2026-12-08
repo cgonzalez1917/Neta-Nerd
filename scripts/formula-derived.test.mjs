@@ -43,7 +43,7 @@ const g = D.group([
 assert.equal(g.tag, "details");
 assert.equal(g.open, undefined, "closed by default");
 assert.equal(g.children[0].tag, "summary");
-assert.equal(g.children[0].innerHTML, "derived forms (2)");
+assert.equal(g.children[0].innerHTML, "derived forms (2) \u00b7 memorize");
 const items = g.find("li");
 assert.equal(items.length, 2);
 assert.deepEqual(items[0].find("div").filter((d) => d.className === "fd-step").map((d) => d.innerHTML), ["s1", "s2"]);
@@ -64,7 +64,7 @@ article.append(ul);
 D.enhance(article);
 assert.deepEqual(ul.children, [base1, base2], "sub-row items are removed from the list");
 assert.equal(base1.children.length, 1);
-assert.equal(base1.children[0].children[0].innerHTML, "derived forms (2)");
+assert.equal(base1.children[0].children[0].innerHTML, "derived forms (2) \u00b7 memorize");
 assert.equal(base2.children.length, 0);
 
 console.log("formula-derived ok");
