@@ -4,6 +4,8 @@
 
 NETA exam stems borrow the vocabulary of the two test books. Knowing what a word commits you to is half the question. These notes explain the terms in plain language and point to the clause or table. Read the book itself for the full text. The site does not reproduce the tables.
 
+For test names, see [field names vs NETA test names](#/study/field-vocab.md): megger and insulation resistance, ductor and contact resistance, hipot and dielectric withstand, and more.
+
 ## Level II {#neta-wording-level-ii}
 
 *Level: II*

@@ -4234,6 +4234,88 @@
     }
   }
 
+  /* Field-vocab page: a small filter over the entries. Each "##" heading starts
+     one entry, and the entry's text includes its NETA name, its field name, and
+     its definition, so typing "megger" finds insulation resistance. The
+     "pairs at a glance" table rows are filtered the same way. */
+  function mountVocabFilter(article) {
+    var entries = [];
+    var tableRows = [];
+    var entry = null;
+    Array.prototype.slice.call(article.children).forEach(function (node) {
+      var tag = node.tagName;
+      if (tag === "H1") return;
+      if (tag === "H2") {
+        entry = { nodes: [node] };
+        entries.push(entry);
+        return;
+      }
+      if (tag === "TABLE") {
+        Array.prototype.forEach.call(node.tBodies[0] ? node.tBodies[0].rows : [], function (row) {
+          tableRows.push(row);
+        });
+      }
+      if (entry) entry.nodes.push(node);
+    });
+    if (!entries.length) return;
+
+    /* textContent glues table cells together ("testMegger"), so join text
+       nodes with spaces before matching. */
+    function spacedText(nodes) {
+      var parts = [];
+      function walk(n) {
+        if (n.nodeType === 3) { parts.push(n.nodeValue); return; }
+        Array.prototype.forEach.call(n.childNodes, walk);
+      }
+      nodes.forEach(walk);
+      return parts.join(" ");
+    }
+
+    entries.forEach(function (e) {
+      e.text = spacedText(e.nodes).toLowerCase();
+    });
+    tableRows.forEach(function (r) { r._fvText = spacedText([r]).toLowerCase(); });
+
+    var input = h("input", {
+      type: "search",
+      id: "fv-filter",
+      placeholder: "e.g. megger, ductor, hipot",
+      autocomplete: "off",
+      "aria-controls": "fv-results"
+    });
+    var count = h("span", { class: "fv-count", role: "status", "aria-live": "polite" });
+    var bar = h("div", { class: "fv-filter" },
+      h("label", { for: "fv-filter" }, "Find a test"),
+      input,
+      count
+    );
+    article.insertBefore(bar, article.children[1] || null);
+    article.id = "fv-results";
+
+    /* A query word matches at the start of a word, so "meg" finds megger and
+       "ductor" does not match "conductor". */
+    function matches(text, words) {
+      return words.every(function (w) {
+        var safe = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return new RegExp("(^|[^a-z0-9])" + safe).test(text);
+      });
+    }
+
+    function apply() {
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      entries.forEach(function (e) {
+        var on = matches(e.text, words);
+        if (on) shown++;
+        e.nodes.forEach(function (n) { n.hidden = !on; });
+      });
+      tableRows.forEach(function (r) { r.hidden = !matches(r._fvText, words); });
+      count.textContent = words.length ? shown + " of " + entries.length + " entries" : entries.length + " entries";
+    }
+    input.addEventListener("input", apply);
+    apply();
+  }
+
   function renderStudyDoc(file, anchor) {
     var doc = state.docs.find(function (d) { return d.file === file; });
     app.append(h("p", {}, h("a", { href: "#/study" }, "All study pages"), doc ? " · " + doc.title : ""));
@@ -4250,6 +4332,10 @@
         wrapQrefCards(article);
       }
       app.append(article);
+      if (file === "field-vocab.md") {
+        article.classList.add("fv-page");
+        mountVocabFilter(article);
+      }
       if (/^formulas-level-/.test(file) && state.bank) app.append(weakFormulasPanel(5));
       if (anchor) {
         var node = document.getElementById(anchor);

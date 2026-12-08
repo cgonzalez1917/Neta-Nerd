@@ -237,6 +237,14 @@
       ]
     },
     {
+      "file": "field-vocab.md",
+      "title": "Field names vs NETA test names: megger, ductor, hipot, and more",
+      "level": "II",
+      "levels": [
+        "II"
+      ]
+    },
+    {
       "file": "apparatus.md",
       "title": "MV breakers, reclosers, motors, emergency, fiber, EVSE",
       "level": "II, III, IV",
