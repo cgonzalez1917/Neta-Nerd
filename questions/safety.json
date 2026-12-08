@@ -1653,7 +1653,7 @@
       "0.100 s"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\text{total clearing time} \\approx 1.10 \\times \\text{average melt time} + 0.004\\ \\mathrm{s}\\).\n1. \\(1.10 \\times 0.050\\ \\mathrm{s} = 0.055\\ \\mathrm{s}\\).\n2. \\(0.055\\ \\mathrm{s} + 0.004\\ \\mathrm{s} = 0.059\\ \\mathrm{s}\\).\nAnswer: 0.059 s.\nWatch out: If a total-clearing curve exists, use that curve instead.\nSource: ANSI/NETA ATS-2025 6.3 item 6; ref. IEEE 1584-2018, 6.9.2.",
+    "explanation": "Given: average melting time \\(= 0.050\\ \\text{s}\\) at the arcing current. No total-clearing curve.\nFormula (not given — memorize): \\(t_{\\text{clear}} \\approx 1.10 \\times t_{\\text{melt}} + 0.004\\ \\text{s}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(1.10 \\times 0.050\\ \\mathrm{s} = 0.055\\ \\mathrm{s}\\).\n2. \\(0.055\\ \\mathrm{s} + 0.004\\ \\mathrm{s} = 0.059\\ \\mathrm{s}\\).\nAnswer: 0.059 s.\nWatch out: If a total-clearing curve exists, use that curve instead.\nSource: ANSI/NETA ATS-2025 6.3 item 6; ref. IEEE 1584-2018, 6.9.2.",
     "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 6.3 item 6; ref. IEEE 1584-2018, 6.9.2",
     "verified": true,
@@ -2608,7 +2608,7 @@
       "200 ft\u00b3 for either"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{purge gas volume} = \\text{number of volume changes} \\times \\text{enclosure volume}\\).\n1. Control panel: \\(4 \\times 20\\ \\mathrm{ft}^{3} = 80\\ \\mathrm{ft}^{3}\\).\n2. Motor (rotating machine): \\(10 \\times 20\\ \\mathrm{ft}^{3} = 200\\ \\mathrm{ft}^{3}\\).\nWatch out: The enclosure also has to keep its positive pressure during the purge.\nSource: NFPA 496-2027, 5.4.1 to 5.4.2 and 5.5.1 to 5.5.1.1.",
+    "explanation": "Given: free volume \\(= 20\\ \\text{ft}^{3}\\). The number of volume changes (4 for a control panel, 10 for a motor) comes from the cited standard.\nFormula (not given — memorize): \\(\\text{purge gas} = \\text{volume changes} \\times \\text{enclosure volume}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. Control panel: \\(4 \\times 20\\ \\mathrm{ft}^{3} = 80\\ \\mathrm{ft}^{3}\\).\n2. Motor (rotating machine): \\(10 \\times 20\\ \\mathrm{ft}^{3} = 200\\ \\mathrm{ft}^{3}\\).\nAnswer: 80 ft³ for the panel (4 volumes) and 200 ft³ for the motor (10 volumes).\nWatch out: The enclosure also has to keep its positive pressure during the purge.\nSource: NFPA 496-2027, 5.4.1 to 5.4.2 and 5.5.1 to 5.5.1.1.",
     "formula": "unit-conversion",
     "reference": "NFPA 496-2027, 5.4.1 to 5.4.2 and 5.5.1 to 5.5.1.1 (background: not on the ETT reference list)",
     "verified": true,

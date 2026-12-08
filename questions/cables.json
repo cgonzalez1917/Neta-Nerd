@@ -31,7 +31,7 @@
       "1.5 kV"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(U_{o} = \\frac{\\text{phase-to-phase voltage}}{\\sqrt{3}}\\).\n1. \\(\\frac{15\\ \\mathrm{kV}}{1.732} = 8.66\\ \\mathrm{kV}\\), which rounds to 8.7 kV.\nAnswer: 8.7 kV.\nWatch out: 21 kV is the acceptance VLF withstand, not \\(U_{o}\\). The tan-delta steps are 0.5, 1.0 and 1.5 times \\(U_{o}\\).",
+    "explanation": "Given: cable rated 15 kV phase to phase.\nFormula (on the NETA sheet): \\(V_{LL} = \\sqrt{3} \\times V_{LN}\\)\nRearrange: Divide both sides by \\(\\sqrt{3}\\): \\(U_{o} = \\dfrac{V_{LL}}{\\sqrt{3}}\\).\nPlug in:\n1. \\(\\frac{15\\ \\mathrm{kV}}{1.732} = 8.66\\ \\mathrm{kV}\\), which rounds to 8.7 kV.\nAnswer: 8.7 kV.\nWatch out: 21 kV is the acceptance VLF withstand, not \\(U_{o}\\). The tan-delta steps are 0.5, 1.0 and 1.5 times \\(U_{o}\\).",
     "formula": "unit-conversion",
     "reference": "ANSI/NETA ATS-2025 Table 100.6.6 note",
     "verified": true,
@@ -50,7 +50,7 @@
       "It does not change"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(I = 2 \\pi \\times f \\times C \\times V\\), so at the same C and V the current scales with frequency.\n1. Frequency ratio: \\(\\frac{60\\ \\mathrm{Hz}}{0.1\\ \\mathrm{Hz}} = 600\\).\n2. The charging current at 0.1 Hz is 1/600 of the current at 60 Hz, which is why a VLF set can energize a cable a 60 Hz set cannot.\nAnswer: 600 times.",
+    "explanation": "Given: 60 Hz versus 0.1 Hz, same cable and voltage.\nFormula (on the NETA sheet): \\(X_{C} = \\dfrac{1}{2 \\pi f C}\\)\nFormula (on the NETA sheet): \\(V = I \\times Z\\)\nRearrange: For a cable, Z is mostly \\(X_{C}\\), so \\(I = \\dfrac{V}{X_{C}} = 2 \\pi f C V\\).\nRearrange: C and V do not change, so the current scales with f: \\(\\dfrac{I_{60}}{I_{0.1}} = \\dfrac{60}{0.1}\\).\nPlug in:\n1. Frequency ratio: \\(\\frac{60\\ \\mathrm{Hz}}{0.1\\ \\mathrm{Hz}} = 600\\).\n2. The charging current at 0.1 Hz is 1/600 of the current at 60 Hz, which is why a VLF set can energize a cable a 60 Hz set cannot.\nAnswer: 600 times.",
     "formula": "cable-test-math",
     "reference": "Engineering fundamentals (\\(I = 2 \\pi f C V\\)); ANSI/NETA ATS-2025 Table 100.6.3",
     "verified": true,
@@ -465,7 +465,7 @@
       "No wait is needed if a discharge stick was used"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{grounded time} \\ge 4 \\times \\text{previous test duration}\\).\n1. \\(4 \\times 15\\ \\mathrm{min} = 60\\ \\mathrm{min}\\).\nSource: IEEE 400.1-2018, 4.3.",
+    "explanation": "Given: previous dc test lasted 15 minutes.\nFormula (not given — memorize): \\(t_{\\text{grounded}} \\ge 4 \\times t_{\\text{test}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(4 \\times 15\\ \\mathrm{min} = 60\\ \\mathrm{min}\\).\nAnswer: At least 60 minutes, four times the previous test.\nSource: IEEE 400.1-2018, 4.3.",
     "formula": "unit-conversion",
     "reference": "IEEE 400.1-2018, 4.3",
     "verified": true,
@@ -484,7 +484,7 @@
       "280 k\u03a9"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{minimum discharge resistor} = 5{,}000\\ \\Omega\\ \\text{per kV} \\times \\text{test kV}\\).\n1. \\(5{,}000\\ \\Omega/\\mathrm{kV} \\times 56\\ \\mathrm{kV} = 280{,}000\\ \\Omega\\).\n2. \\(280{,}000\\ \\Omega = 280\\ \\mathrm{k}\\Omega\\).\nAnswer: 280 kΩ.\nWatch out: The resistor must also withstand the full test voltage and the stored energy (½ C \\(V^{2}\\)).\nSource: IEEE 400.1-2018, 3.2.3.",
+    "explanation": "Given: test voltage 56 kV, resistor sized at 5000 Ω per kV from the cited guide.\nFormula (not given — memorize): \\(R_{\\text{discharge, min}} = 5000\\ \\Omega/\\text{kV} \\times \\text{test kV}\\)\nRearrange: Ω to kΩ: divide by 1000.\nPlug in:\n1. \\(5{,}000\\ \\Omega/\\mathrm{kV} \\times 56\\ \\mathrm{kV} = 280{,}000\\ \\Omega\\).\n2. \\(280{,}000\\ \\Omega = 280\\ \\mathrm{k}\\Omega\\).\nAnswer: 280 kΩ.\nWatch out: The resistor must also withstand the full test voltage and the stored energy (½ C \\(V^{2}\\)).\nSource: IEEE 400.1-2018, 3.2.3.",
     "formula": "unit-conversion",
     "reference": "IEEE 400.1-2018, 3.2.3",
     "verified": true,
@@ -521,7 +521,7 @@
       "Long cables always show this spread"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{phase ratio} = \\frac{\\text{best insulation resistance}}{\\text{worst}}\\).\n1. \\(\\frac{9{,}000\\ \\mathrm{M}\\Omega}{2{,}500\\ \\mathrm{M}\\Omega} = 3.6\\).\n2. 3.6 is above the 3:1 guide for cables longer than about 1,000 m, so the low phase is suspect.\nSource: IEEE 400.1-2018, 5.2.",
+    "explanation": "Given: phase insulation resistances 9000, 8000 and 2500 MΩ on a 1.5 km feeder. Guide ratio 3:1 for long cables.\nFormula (not given — memorize): \\(\\text{phase ratio} = \\dfrac{R_{\\text{best}}}{R_{\\text{worst}}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(\\frac{9{,}000\\ \\mathrm{M}\\Omega}{2{,}500\\ \\mathrm{M}\\Omega} = 3.6\\).\n2. 3.6 is above the 3:1 guide for cables longer than about 1,000 m, so the low phase is suspect.\nAnswer: The ratio between the best and worst phase is above 3:1, so the low phase is suspect.\nSource: IEEE 400.1-2018, 5.2.",
     "formula": "percent-difference",
     "reference": "IEEE 400.1-2018, 5.2",
     "verified": true,
@@ -792,7 +792,7 @@
       "+0.33: a small upright bump"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\rho = \\frac{Z_{d} - Z_{o}}{Z_{d} + Z_{o}}\\).\n1. \\(Z_{d} - Z_{o} = 10\\ \\Omega - 30\\ \\Omega = -20\\ \\Omega\\).\n2. \\(Z_{d} + Z_{o} = 10\\ \\Omega + 30\\ \\Omega = 40\\ \\Omega\\).\n3. \\(\\rho = \\frac{-20}{40} = -0.5\\).\nAnswer: -0.5: inverted, half amplitude.\nWatch out: A lower impedance reflects inverted. A dead short is −1 and an open is +1.\nSource: IEEE 400-2023, 6.5.",
+    "explanation": "Given: \\(Z_{o} = 30\\ \\Omega\\), \\(Z_{d} = 10\\ \\Omega\\).\nFormula (not given — memorize): \\(\\rho = \\dfrac{Z_{d} - Z_{o}}{Z_{d} + Z_{o}}\\)\nRearrange: A negative \\(\\rho\\) means the reflection is inverted. Its size is the fraction of the pulse sent back.\nPlug in:\n1. \\(Z_{d} - Z_{o} = 10\\ \\Omega - 30\\ \\Omega = -20\\ \\Omega\\).\n2. \\(Z_{d} + Z_{o} = 10\\ \\Omega + 30\\ \\Omega = 40\\ \\Omega\\).\n3. \\(\\rho = \\frac{-20}{40} = -0.5\\).\nAnswer: -0.5: inverted, half amplitude.\nWatch out: A lower impedance reflects inverted. A dead short is −1 and an open is +1.\nSource: IEEE 400-2023, 6.5.",
     "formula": "cable-test-math",
     "reference": "IEEE 400-2023, 6.5",
     "verified": true,
@@ -829,7 +829,7 @@
       "Investigated, because shields must read under 1 ohm"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\text{resistance per 1{,}000 ft} = \\frac{\\text{measured ohms}}{\\text{length in thousands of feet}}\\).\n1. \\(2{,}500\\ \\mathrm{ft} = 2.5\\) thousand feet.\n2. \\(\\frac{31\\ \\Omega}{2.5} = 12.4\\ \\Omega\\) per 1,000 ft.\n3. 12.4 Ω per 1,000 ft is above the 10 Ω per 1,000 ft investigate level.\nAnswer: Investigated; about 12.4 ohms per 1000 ft.\nWatch out: Always normalize to length before judging.\nSource: ANSI/NETA ATS-2025 7.3.3.B.2 and D.2.",
+    "explanation": "Given: \\(R_{\\text{measured}} = 31\\ \\Omega\\), \\(L = 2500\\ \\text{ft}\\).\nFormula (on the NETA sheet): \\(R_{1000\\,\\text{ft}} = R_{\\text{measured}} \\times \\dfrac{1000}{L}\\)\nRearrange: \\(\\dfrac{1000}{L}\\) is the same as dividing by the length in thousands of feet: 2500 ft = 2.5.\nPlug in:\n1. \\(2{,}500\\ \\mathrm{ft} = 2.5\\) thousand feet.\n2. \\(\\frac{31\\ \\Omega}{2.5} = 12.4\\ \\Omega\\) per 1,000 ft.\n3. 12.4 Ω per 1,000 ft is above the 10 Ω per 1,000 ft investigate level.\nAnswer: Investigated; about 12.4 ohms per 1000 ft.\nWatch out: Always normalize to length before judging.\nSource: ANSI/NETA ATS-2025 7.3.3.B.2 and D.2.",
     "formula": "per-length-normalization",
     "reference": "ANSI/NETA ATS-2025 7.3.3.B.2 and D.2",
     "verified": true,
@@ -902,7 +902,7 @@
       "1%"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{percent} = \\text{decimal value} \\times 100\\).\n1. \\(0.1 \\times 10^{-3} = 0.0001\\).\n2. \\(0.0001 \\times 100 = 0.01\\%\\).\nAnswer: 0.01%.\nWatch out: Mixing up the units can make a good cable look 100 times worse.\nSource: IEEE 400.2-2024, 5.4.3.",
+    "explanation": "Given: \\(\\tan \\delta = 0.1 \\times 10^{-3}\\).\nFormula (not given — memorize): \\(\\text{percent} = \\text{decimal} \\times 100\\)\nRearrange: Write \\(10^{-3}\\) out first: \\(0.1 \\times 0.001 = 0.0001\\).\nPlug in:\n1. \\(0.1 \\times 10^{-3} = 0.0001\\).\n2. \\(0.0001 \\times 100 = 0.01\\%\\).\nAnswer: 0.01%.\nWatch out: Mixing up the units can make a good cable look 100 times worse.\nSource: IEEE 400.2-2024, 5.4.3.",
     "formula": "unit-conversion",
     "reference": "IEEE 400.2-2024, 5.4.3",
     "verified": true,

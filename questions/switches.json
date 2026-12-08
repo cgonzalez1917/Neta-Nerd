@@ -282,7 +282,7 @@
       "30 kA"
     ],
     "answer": 1,
-    "explanation": "Formula: for a triangular wave, \\(\\mathrm{rms} = \\frac{\\text{peak}}{\\sqrt{3}}\\).\n1. \\(\\frac{30\\ \\mathrm{kA}}{1.732} = 17.3\\ \\mathrm{kA}\\).\nAnswer: 17.3 kA.\nWatch out: Dividing by \\(\\sqrt{2}\\) (using 0.707) would overstate it at 21.2 kA.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (triangular wave).",
+    "explanation": "Given: peak let-through 30 kA, triangular wave.\nFormula (not given — memorize): \\(I_{\\text{rms}} = \\dfrac{I_{\\text{peak}}}{\\sqrt{3}}\\) (triangular wave)\nRearrange: Not the sine-wave \\(\\sqrt{2}\\) from the sheet. A triangle has a different shape factor.\nPlug in:\n1. \\(\\frac{30\\ \\mathrm{kA}}{1.732} = 17.3\\ \\mathrm{kA}\\).\nAnswer: 17.3 kA.\nWatch out: Dividing by \\(\\sqrt{2}\\) (using 0.707) would overstate it at 21.2 kA.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (triangular wave).",
     "formula": "ac-peak-rms",
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (triangular wave)",
     "verified": true,
@@ -301,7 +301,7 @@
       "48 kA"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{peak} = 1.4 \\times 1.7 \\times I_{\\mathrm{sym}}\\).\n1. Multiplier: \\(1.4 \\times 1.7 = 2.38\\), about 2.4.\n2. \\(20\\ \\mathrm{kA} \\times 2.4 = 48\\ \\mathrm{kA}\\).\nAnswer: 48 kA.\nWatch out: A current-limiting fuse clears before the current reaches that peak.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (first half-cycle current).",
+    "explanation": "Given: \\(I_{\\text{sym}} = 20\\ \\text{kA}\\), asymmetrical factor 1.4, peak factor 1.7.\nFormula (not given — memorize): \\(I_{\\text{peak}} = 1.7 \\times I_{\\text{asym}}\\), with \\(I_{\\text{asym}} = 1.4 \\times I_{\\text{sym}}\\)\nRearrange: Put the second line into the first: \\(I_{\\text{peak}} = 1.4 \\times 1.7 \\times I_{\\text{sym}}\\).\nPlug in:\n1. Multiplier: \\(1.4 \\times 1.7 = 2.38\\), about 2.4.\n2. \\(20\\ \\mathrm{kA} \\times 2.4 = 48\\ \\mathrm{kA}\\).\nAnswer: 48 kA.\nWatch out: A current-limiting fuse clears before the current reaches that peak.\nSource: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (first half-cycle current).",
     "formula": "xr-offset",
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 7.2.2 (first half-cycle current)",
     "verified": true,
@@ -320,7 +320,7 @@
       "Acceptable: the limit is 50% of the lowest"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{ratio} = \\frac{\\text{highest}}{\\text{lowest}}\\), compared with the allowed spread.\n1. \\(\\frac{0.60\\ \\mathrm{m}\\Omega}{0.50\\ \\mathrm{m}\\Omega} = 1.20\\), which is 20% above the lowest.\n2. The spread allowed between fuses is 15%, and 20% is over it, so investigate the 0.60 mΩ fuse.\nWatch out: The 50% rule is for contact and bolted-connection resistance, not fuses.\nSource: ANSI/NETA ATS-2025, 7.5.1.1.B.4 and D.4.",
+    "explanation": "Given: fuse readings 0.50, 0.52 and 0.60 mΩ, allowed spread 15%.\nFormula (not given — memorize): \\(\\%\\ \\text{above lowest} = \\left(\\dfrac{\\text{highest}}{\\text{lowest}} - 1\\right) \\times 100\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(\\frac{0.60\\ \\mathrm{m}\\Omega}{0.50\\ \\mathrm{m}\\Omega} = 1.20\\), which is 20% above the lowest.\n2. The spread allowed between fuses is 15%, and 20% is over it, so investigate the 0.60 mΩ fuse.\nAnswer: Investigate the 0.60 mΩ fuse: it is 20% above 0.50 mΩ.\nWatch out: The 50% rule is for contact and bolted-connection resistance, not fuses.\nSource: ANSI/NETA ATS-2025, 7.5.1.1.B.4 and D.4.",
     "formula": "percent-difference",
     "reference": "ANSI/NETA ATS-2025, 7.5.1.1.B.4 and D.4",
     "verified": true,

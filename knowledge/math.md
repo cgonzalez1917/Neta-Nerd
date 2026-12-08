@@ -43,6 +43,18 @@ Not on the sheet, so memorize them. Each of these was checked against the June 2
 
 Insulation-resistance temperature multipliers are a table, not a line on the sheet. The on-screen calculator is a TI-30XS. If it is in radians, \(\cos(60)\) is not one half. Switch to degrees before an angle problem.
 
+## How the step-by-step answers read {#step-format}
+
+Every calculation question in the bank explains itself in the same order, so you can practice the habit the exam rewards:
+
+1. **Given** lists the numbers in the stem with their units.
+2. **Formula** names the starting line. A cyan GIVEN badge means it is printed on the official sheet. An amber NOT GIVEN — MEMORIZE badge means you have to carry it in your head. A rearranged or combined version of a sheet line counts as not given, because the sheet only prints the original form.
+3. **Rearrange** shows how the sheet line turns into the one you use: solve for the unknown, drop a term that is zero (no capacitor means \(X_{C} = 0\), so \(Z = \sqrt{R^{2} + X_{L}^{2}}\)), combine two lines, or convert units (mH to H, µF to F, kVA to VA, percent to per unit, \(\sqrt{3}\) for three phase).
+4. **Plug in** does the arithmetic one line at a time with units.
+5. **Answer** is the final value. **Watch out** names the usual wrong choice.
+
+The Formulas button opens a sheet with the same GIVEN and NOT GIVEN tags.
+
 ## Level II {#math-level-ii}
 
 *Level: II*

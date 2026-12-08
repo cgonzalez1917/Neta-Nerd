@@ -112,6 +112,13 @@ for (const topic of index.topics) {
     }
     if (q.formula != null) {
       if (typeof q.formula !== "string" || q.formula.length > 40 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(q.formula)) fail(`${where} formula must be a lowercase slug such as ohms-law`);
+      const steps = String(q.explanation || "").split("\n");
+      const has = (re) => steps.some((l) => re.test(l));
+      if (!has(/^Given: \S/)) fail(`${where} calculation explanation needs a "Given:" line (see CONTRIBUTING.md, step-by-step math explanations)`);
+      if (!has(/^Formula \((on the NETA sheet|not given \u2014 memorize)\): \S/)) fail(`${where} calculation explanation needs a "Formula (on the NETA sheet):" or "Formula (not given \u2014 memorize):" line`);
+      if (!has(/^Rearrange: \S/)) fail(`${where} calculation explanation needs a "Rearrange:" line (write "Rearrange: none needed. Use the formula as written." if nothing changes)`);
+      if (!has(/^Plug in:$/) || !has(/^1\. /)) fail(`${where} calculation explanation needs "Plug in:" followed by numbered steps`);
+      if (!has(/^Answer: \S/)) fail(`${where} calculation explanation needs an "Answer:" line`);
     }
     await validateQuestionImage(q, where);
     questions.push(q);

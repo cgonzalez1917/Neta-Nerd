@@ -48,7 +48,7 @@
       "108 A"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(I = \\frac{\\mathrm{kvar} \\times 1000}{\\sqrt{3} \\times V}\\), then multiply by the required factor.\n1. \\(I = \\frac{60{,}000\\ \\mathrm{var}}{1.732 \\times 480\\ \\mathrm{V}} = 72.2\\ \\mathrm{A}\\).\n2. \\(72.2\\ \\mathrm{A} \\times 1.35 = 97.4\\ \\mathrm{A}\\).\nAnswer: 97 A.\nWatch out: The 1.25 multiplier is for continuous loads and does not apply here.\nSource: NFPA 70-2023 460.8(A).",
+    "explanation": "Given: \\(Q = 60\\ \\text{kvar}\\), \\(V_{LL} = 480\\ \\text{V}\\), three phase, conductor factor 135%.\nFormula (on the NETA sheet): \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\)\nFormula (not given — memorize): \\(I_{\\text{conductor}} = 1.35 \\times I_{\\text{rated}}\\)\nRearrange: Divide the VA line by \\(\\sqrt{3} \\times V\\): \\(I = \\dfrac{\\text{kvar} \\times 1000}{\\sqrt{3} \\times V}\\).\nPlug in:\n1. \\(I = \\frac{60{,}000\\ \\mathrm{var}}{1.732 \\times 480\\ \\mathrm{V}} = 72.2\\ \\mathrm{A}\\).\n2. \\(72.2\\ \\mathrm{A} \\times 1.35 = 97.4\\ \\mathrm{A}\\).\nAnswer: 97 A.\nWatch out: The 1.25 multiplier is for continuous loads and does not apply here.\nSource: NFPA 70-2023 460.8(A).",
     "formula": "full-load-current",
     "reference": "NFPA 70-2023 460.8(A)",
     "verified": true,
@@ -157,7 +157,7 @@
       "45 \u00b5F"
     ],
     "answer": 1,
-    "explanation": "Formula: between two delta terminals you see one capacitor C in parallel with the other two in series (\\(\\frac{C}{2}\\)).\n1. \\(C + \\frac{C}{2} = 1.5 \\times C\\).\n2. \\(1.5 \\times C = 30\\ \\mu\\mathrm{F}\\), so \\(C = \\frac{30\\ \\mu\\mathrm{F}}{1.5} = 20\\ \\mu\\mathrm{F}\\).\nAnswer: 20 µF.\nSource: ANSI/NETA ATS-2025 7.20.1.B.3; Engineering fundamentals (series and parallel capacitance).",
+    "explanation": "Given: three equal capacitors in delta, 30 µF between two terminals.\nFormula (not given — memorize): Parallel capacitors add. Series capacitors: \\(C_{T} = \\dfrac{C_{1} C_{2}}{C_{1} + C_{2}}\\)\nRearrange: Between two terminals: one capacitor C in parallel with two in series (\\(C/2\\)), so the reading is \\(1.5\\, C\\).\nRearrange: Divide both sides by 1.5 to get C.\nPlug in:\n1. \\(C + \\frac{C}{2} = 1.5 \\times C\\).\n2. \\(1.5 \\times C = 30\\ \\mu\\mathrm{F}\\), so \\(C = \\frac{30\\ \\mu\\mathrm{F}}{1.5} = 20\\ \\mu\\mathrm{F}\\).\nAnswer: 20 µF.\nSource: ANSI/NETA ATS-2025 7.20.1.B.3; Engineering fundamentals (series and parallel capacitance).",
     "formula": "series-parallel-circuits",
     "reference": "ANSI/NETA ATS-2025 7.20.1.B.3; Engineering fundamentals (series and parallel capacitance)",
     "verified": true,
@@ -176,7 +176,7 @@
       "34.6 kvar"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(X_{C} = \\frac{1}{2 \\pi \\times f \\times C}\\), then \\(Q = \\frac{V^{2}}{X_{C}}\\).\n1. \\(C = 230\\ \\mu\\mathrm{F} = 230 \\times 10^{-6}\\ \\mathrm{F}\\).\n2. \\(X_{C} = \\frac{1}{2 \\pi \\times 60\\ \\mathrm{Hz} \\times 230 \\times 10^{-6}\\ \\mathrm{F}} = 11.53\\ \\Omega\\).\n3. \\(Q = \\frac{(480\\ \\mathrm{V})^{2}}{11.53\\ \\Omega} = 19{,}980\\ \\mathrm{var}\\).\n4. \\(19{,}980\\ \\mathrm{var} \\approx 20\\ \\mathrm{kvar}\\).\nAnswer: 20 kvar.\nWatch out: Comparing the result with the nameplate kvar is a quick check on capacitance.\nSource: NETA Electrical Formulae Sheet (updated June 29, 2017) (\\(X_{C} = \\frac{1}{2 \\pi f C}\\)); Engineering fundamentals (\\(Q = V^{2}/X_{C}\\)).",
+    "explanation": "Given: \\(C = 230\\ \\mu\\text{F}\\), \\(V = 480\\ \\text{V}\\), \\(f = 60\\ \\text{Hz}\\), single phase.\nFormula (on the NETA sheet): \\(X_{C} = \\dfrac{1}{2 \\pi f C}\\)\nFormula (on the NETA sheet): \\(\\text{kVAR} = \\dfrac{\\text{kV}^{2} \\times 1000}{X_{C}}\\)\nRearrange: Convert µF to F: \\(230 \\times 10^{-6}\\) F.\nRearrange: In volts the kvar line is \\(Q = \\dfrac{V^{2}}{X_{C}}\\) in var (the same thing, since \\(\\text{kV}^{2} \\times 1000 = V^{2} / 1000\\)).\nPlug in:\n1. \\(C = 230\\ \\mu\\mathrm{F} = 230 \\times 10^{-6}\\ \\mathrm{F}\\).\n2. \\(X_{C} = \\frac{1}{2 \\pi \\times 60\\ \\mathrm{Hz} \\times 230 \\times 10^{-6}\\ \\mathrm{F}} = 11.53\\ \\Omega\\).\n3. \\(Q = \\frac{(480\\ \\mathrm{V})^{2}}{11.53\\ \\Omega} = 19{,}980\\ \\mathrm{var}\\).\n4. \\(19{,}980\\ \\mathrm{var} \\approx 20\\ \\mathrm{kvar}\\).\nAnswer: 20 kvar.\nWatch out: Comparing the result with the nameplate kvar is a quick check on capacitance.\nSource: NETA Electrical Formulae Sheet (updated June 29, 2017) (\\(X_{C} = \\frac{1}{2 \\pi f C}\\)); Engineering fundamentals (\\(Q = V^{2}/X_{C}\\)).",
     "formula": "capacitor-kvar",
     "reference": "NETA Electrical Formulae Sheet (updated June 29, 2017) (\\(X_{C} = \\frac{1}{2 \\pi f C}\\)); Engineering fundamentals (\\(Q = V^{2}/X_{C}\\))",
     "verified": true,
@@ -213,7 +213,7 @@
       "34 kV"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{field ac test voltage} \\le \\text{percent} \\times \\text{factory test voltage}\\).\n1. \\(75\\% = 0.75\\).\n2. \\(0.75 \\times 34\\ \\mathrm{kV} = 25.5\\ \\mathrm{kV}\\).\nAnswer: 25.5 kV.\nWatch out: A dc test may go up to 100% of the factory rms value.\nSource: ANSI/NETA ATS-2025 7.20.3.1.D.4.",
+    "explanation": "Given: factory withstand 34 kV, field limit 75%.\nFormula (not given — memorize): \\(V_{\\text{field}} \\le 0.75 \\times V_{\\text{factory}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(75\\% = 0.75\\).\n2. \\(0.75 \\times 34\\ \\mathrm{kV} = 25.5\\ \\mathrm{kV}\\).\nAnswer: 25.5 kV.\nWatch out: A dc test may go up to 100% of the factory rms value.\nSource: ANSI/NETA ATS-2025 7.20.3.1.D.4.",
     "formula": "percent-of-limit",
     "reference": "ANSI/NETA ATS-2025 7.20.3.1.D.4",
     "verified": true,
@@ -232,7 +232,7 @@
       "Fails only if the adjacent step also deviates by the same amount"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{percent error} = \\frac{\\text{measured} - \\text{calculated}}{\\text{calculated}} \\times 100\\).\n1. \\(60.42 - 60.00 = 0.42\\).\n2. \\(\\frac{0.42}{60.00} = 0.007\\), which is 0.7%.\n3. The step is held to 0.5%, and 0.7% is over that, so investigate.\nAnswer: Investigated; 0.7% off, limit 0.5%.\nSource: ANSI/NETA ATS-2025 7.12.1.1.B.10 and D.10.",
+    "explanation": "Given: calculated (specified) ratio 60.00, measured (actual) 60.42, limit 0.5%.\nFormula (on the NETA sheet): \\(\\%\\ \\text{accuracy} = \\dfrac{\\text{actual} - \\text{specified}}{\\text{specified}} \\times 100\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(60.42 - 60.00 = 0.42\\).\n2. \\(\\frac{0.42}{60.00} = 0.007\\), which is 0.7%.\n3. The step is held to 0.5%, and 0.7% is over that, so investigate.\nAnswer: Investigated; 0.7% off, limit 0.5%.\nSource: ANSI/NETA ATS-2025 7.12.1.1.B.10 and D.10.",
     "formula": "percent-error",
     "reference": "ANSI/NETA ATS-2025 7.12.1.1.B.10 and D.10",
     "verified": true,

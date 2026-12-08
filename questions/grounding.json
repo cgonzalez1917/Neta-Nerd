@@ -265,7 +265,7 @@
       "100 ft from the rod, next to the current probe"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{potential probe distance} = 0.62 \\times \\text{rod-to-current-probe distance}\\), measured from the rod.\n1. \\(0.62 \\times 100\\ \\mathrm{ft} = 62\\ \\mathrm{ft}\\) from the rod.\nAnswer: 62 ft from the rod.\nWatch out: Measuring 62 ft from the current probe (38 ft from the rod) is the classic mix-up.",
+    "explanation": "Given: current probe 100 ft from the rod, probes in line, same side.\nFormula (not given — memorize): \\(d_{\\text{potential}} = 0.62 \\times d_{\\text{current}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(0.62 \\times 100\\ \\mathrm{ft} = 62\\ \\mathrm{ft}\\) from the rod.\nAnswer: 62 ft from the rod.\nWatch out: Measuring 62 ft from the current probe (38 ft from the rod) is the classic mix-up.",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 8.2.2.4 and 8.2.2.4.1",
     "verified": true,
@@ -320,7 +320,7 @@
       "188 \u03a9\u00b7m"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\rho = 2 \\pi \\times a \\times R\\) (shallow probes).\n1. \\(\\rho = 2 \\times 3.1416 \\times 3\\ \\mathrm{m} \\times 5\\ \\Omega\\).\n2. \\(\\rho = 94.2\\ \\Omega\\cdot\\mathrm{m}\\).\nAnswer: 94 Ω·m.\nWatch out: Leaving out the 2 gives 47, and leaving out \\(\\pi\\) gives about 30.",
+    "explanation": "Given: probe spacing \\(a = 3\\ \\text{m}\\), \\(R = 5\\ \\Omega\\), shallow probes.\nFormula (not given — memorize): \\(\\rho = 2 \\pi a R\\) (Wenner, shallow probes)\nRearrange: Shallow probes (depth at most a tenth of a) let the long Wenner equation shrink to this short form.\nPlug in:\n1. \\(\\rho = 2 \\times 3.1416 \\times 3\\ \\mathrm{m} \\times 5\\ \\Omega\\).\n2. \\(\\rho = 94.2\\ \\Omega\\cdot\\mathrm{m}\\).\nAnswer: 94 Ω·m.\nWatch out: Leaving out the 2 gives 47, and leaving out \\(\\pi\\) gives about 30.",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 7.2.3, Equation (3)",
     "verified": true,
@@ -393,7 +393,7 @@
       "52 \u03a9"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(r_{1} = \\frac{r_{12} + r_{13} - r_{23}}{2}\\).\n1. \\(r_{12} + r_{13} - r_{23} = 30\\ \\Omega + 34\\ \\Omega - 40\\ \\Omega = 24\\ \\Omega\\).\n2. \\(r_{1} = \\frac{24\\ \\Omega}{2} = 12\\ \\Omega\\).\nAnswer: 12 Ω.\nWatch out: If the electrodes are too close, mutual resistance can give zero or negative answers.",
+    "explanation": "Given: \\(r_{12} = 30\\ \\Omega\\), \\(r_{13} = 34\\ \\Omega\\), \\(r_{23} = 40\\ \\Omega\\).\nFormula (not given — memorize): \\(r_{1} = \\dfrac{r_{12} + r_{13} - r_{23}}{2}\\)\nRearrange: Each reading is a series pair: \\(r_{12} = r_{1} + r_{2}\\), \\(r_{13} = r_{1} + r_{3}\\), \\(r_{23} = r_{2} + r_{3}\\). Add the first two and subtract the third: \\(r_{2}\\) and \\(r_{3}\\) cancel, leaving \\(2 r_{1}\\).\nPlug in:\n1. \\(r_{12} + r_{13} - r_{23} = 30\\ \\Omega + 34\\ \\Omega - 40\\ \\Omega = 24\\ \\Omega\\).\n2. \\(r_{1} = \\frac{24\\ \\Omega}{2} = 12\\ \\Omega\\).\nAnswer: 12 Ω.\nWatch out: If the electrodes are too close, mutual resistance can give zero or negative answers.",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 8.2.2.2, Equation (8)",
     "verified": true,
@@ -466,7 +466,7 @@
       "0.6 \u03a9"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(R = \\frac{V_{\\mathrm{LN}}}{I_{G}}\\).\n1. \\(V_{\\mathrm{LN}} = \\frac{4{,}160\\ \\mathrm{V}}{1.732} = 2{,}402\\ \\mathrm{V}\\).\n2. \\(R = \\frac{2{,}402\\ \\mathrm{V}}{400\\ \\mathrm{A}} = 6.0\\ \\Omega\\).\nAnswer: 6.0 Ω.\nWatch out: Using the line-to-line voltage gives 10.4 Ω, which limits the current below the target.",
+    "explanation": "Given: \\(V_{LL} = 4160\\ \\text{V}\\), wye, ground-fault current limited to 400 A.\nFormula (on the NETA sheet): \\(V_{LL} = \\sqrt{3} \\times V_{LN}\\)\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nRearrange: Divide the voltage line by \\(\\sqrt{3}\\): \\(V_{LN} = \\dfrac{V_{LL}}{\\sqrt{3}}\\). A ground fault puts \\(V_{LN}\\) across the resistor.\nRearrange: Divide Ohm's law by I: \\(R = \\dfrac{V_{LN}}{I_{G}}\\).\nPlug in:\n1. \\(V_{\\mathrm{LN}} = \\frac{4{,}160\\ \\mathrm{V}}{1.732} = 2{,}402\\ \\mathrm{V}\\).\n2. \\(R = \\frac{2{,}402\\ \\mathrm{V}}{400\\ \\mathrm{A}} = 6.0\\ \\Omega\\).\nAnswer: 6.0 Ω.\nWatch out: Using the line-to-line voltage gives 10.4 Ω, which limits the current below the target.",
     "formula": "ground-fault-current",
     "reference": "IEEE 142-2007, 1.4.3.2",
     "verified": true,
@@ -593,7 +593,7 @@
       "5000 V"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\mathrm{GPR} = I_{\\mathrm{grid}} \\times R_{\\mathrm{grid}}\\).\n1. \\(5{,}000\\ \\mathrm{A} \\times 0.4\\ \\Omega = 2{,}000\\ \\mathrm{V}\\) relative to remote earth.\nAnswer: 2000 V.\nSource: IEEE 80-2013, 8.1 (definition of GPR).",
+    "explanation": "Given: \\(R_{\\text{grid}} = 0.4\\ \\Omega\\), \\(I_{\\text{grid}} = 5000\\ \\text{A}\\).\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nRearrange: GPR is Ohm's law applied to the grid: \\(\\text{GPR} = I_{\\text{grid}} \\times R_{\\text{grid}}\\).\nPlug in:\n1. \\(5{,}000\\ \\mathrm{A} \\times 0.4\\ \\Omega = 2{,}000\\ \\mathrm{V}\\) relative to remote earth.\nAnswer: 2000 V.\nSource: IEEE 80-2013, 8.1 (definition of GPR).",
     "formula": "ohms-law",
     "reference": "IEEE 80-2013, 8.1",
     "verified": true,
@@ -630,7 +630,7 @@
       "About 271 V"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(E_{\\mathrm{touch50}} = \\frac{(1000 + 1.5 \\times C_{s} \\times \\rho_{s}) \\times 0.116}{\\sqrt{t}}\\).\n1. No surface layer, so \\(C_{s} = 1\\) and \\(\\rho_{s} = 100\\ \\Omega\\cdot\\mathrm{m}\\).\n2. \\(1000 + 1.5 \\times 1 \\times 100 = 1{,}150\\ \\Omega\\).\n3. \\(1{,}150 \\times 0.116 = 133.4\\ \\mathrm{V} \\cdot \\sqrt{\\mathrm{s}}\\).\n4. \\(\\sqrt{0.5\\ \\mathrm{s}} = 0.707\\).\n5. \\(\\frac{133.4}{0.707} = 189\\ \\mathrm{V}\\).\nAnswer: About 189 V.\nSource: IEEE 80-2013, 8.4, Equation (32).",
+    "explanation": "Given: 50 kg person, \\(t = 0.5\\ \\text{s}\\), no surface layer, soil \\(\\rho = 100\\ \\Omega \\cdot \\text{m}\\).\nFormula (not given — memorize): \\(E_{\\text{touch50}} = \\dfrac{(1000 + 1.5\\, C_{s} \\rho_{s}) \\times 0.116}{\\sqrt{t}}\\)\nRearrange: With no surface layer, \\(C_{s} = 1\\) and \\(\\rho_{s}\\) is the native soil, 100 Ω·m.\nPlug in:\n1. No surface layer, so \\(C_{s} = 1\\) and \\(\\rho_{s} = 100\\ \\Omega\\cdot\\mathrm{m}\\).\n2. \\(1000 + 1.5 \\times 1 \\times 100 = 1{,}150\\ \\Omega\\).\n3. \\(1{,}150 \\times 0.116 = 133.4\\ \\mathrm{V} \\cdot \\sqrt{\\mathrm{s}}\\).\n4. \\(\\sqrt{0.5\\ \\mathrm{s}} = 0.707\\).\n5. \\(\\frac{133.4}{0.707} = 189\\ \\mathrm{V}\\).\nAnswer: About 189 V.\nSource: IEEE 80-2013, 8.4, Equation (32).",
     "formula": "ground-testing",
     "reference": "IEEE 80-2013, 8.4, Equation (32)",
     "verified": true,
@@ -649,7 +649,7 @@
       "It is ignored"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(E_{\\mathrm{touch50}} = \\frac{(1000 + 1.5 \\times C_{s} \\times \\rho_{s}) \\times 0.116}{\\sqrt{t}}\\), with \\(\\rho_{s} = 0\\) for metal-to-metal contact.\n1. Only the 1000 Ω body resistance remains.\n2. \\(1000 \\times 0.116 = 116\\ \\mathrm{V} \\cdot \\sqrt{\\mathrm{s}}\\).\n3. \\(\\sqrt{0.5\\ \\mathrm{s}} = 0.707\\).\n4. \\(\\frac{116}{0.707} = 164\\ \\mathrm{V}\\), the lowest of the touch limits.\nSource: IEEE 80-2013, 7.1 and 8.4.",
+    "explanation": "Given: metal-to-metal contact, \\(t = 0.5\\ \\text{s}\\) used for the worked number.\nFormula (not given — memorize): \\(E_{\\text{touch50}} = \\dfrac{(1000 + 1.5\\, C_{s} \\rho_{s}) \\times 0.116}{\\sqrt{t}}\\)\nRearrange: Metal-to-metal means \\(\\rho_{s} = 0\\), so the surface term drops out: \\(E = \\dfrac{1000 \\times 0.116}{\\sqrt{t}}\\).\nPlug in:\n1. Only the 1000 Ω body resistance remains.\n2. \\(1000 \\times 0.116 = 116\\ \\mathrm{V} \\cdot \\sqrt{\\mathrm{s}}\\).\n3. \\(\\sqrt{0.5\\ \\mathrm{s}} = 0.707\\).\n4. \\(\\frac{116}{0.707} = 164\\ \\mathrm{V}\\), the lowest of the touch limits.\nAnswer: It uses \\(\\rho_{s} = 0\\), so only the 1000 Ω body resistance limits current and the tolerable voltage is lowest.\nSource: IEEE 80-2013, 7.1 and 8.4.",
     "formula": "ground-testing",
     "reference": "IEEE 80-2013, 7.1 and 8.4",
     "verified": true,
@@ -704,7 +704,7 @@
       "188 \u03a9\u00b7m"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\rho = 2 \\pi \\times a \\times R\\) (probes no deeper than a tenth of the spacing).\n1. \\(\\rho = 2 \\pi \\times 10\\ \\mathrm{m} \\times 1.5\\ \\Omega\\).\n2. \\(\\rho = 94.2\\ \\Omega\\cdot\\mathrm{m}\\).\nAnswer: 94 Ω·m.\nWatch out: 188 Ω·m uses \\(4 \\pi a R\\), the deep-probe form, without its correction terms.\nSource: IEEE 81-2012, 7.2.3, Equation (3).",
+    "explanation": "Given: spacing \\(a = 10\\ \\text{m}\\), \\(R = 1.5\\ \\Omega\\), shallow probes.\nFormula (not given — memorize): \\(\\rho = 2 \\pi a R\\) (Wenner, shallow probes)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(\\rho = 2 \\pi \\times 10\\ \\mathrm{m} \\times 1.5\\ \\Omega\\).\n2. \\(\\rho = 94.2\\ \\Omega\\cdot\\mathrm{m}\\).\nAnswer: 94 Ω·m.\nWatch out: 188 Ω·m uses \\(4 \\pi a R\\), the deep-probe form, without its correction terms.\nSource: IEEE 81-2012, 7.2.3, Equation (3).",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 7.2.3, Equation (3)",
     "verified": true,
@@ -777,7 +777,7 @@
       "1.25"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\mu = \\frac{R_{3} - R_{2}}{R_{2} - R_{1}}\\).\n1. \\(R_{3} - R_{2} = 2.9\\ \\Omega - 2.4\\ \\Omega = 0.5\\ \\Omega\\).\n2. \\(R_{2} - R_{1} = 2.4\\ \\Omega - 2.0\\ \\Omega = 0.4\\ \\Omega\\).\n3. \\(\\mu = \\frac{0.5}{0.4} = 1.25\\).\n4. Then look up the potential-probe position for that \\(\\mu\\) in the method's table and read there.\nAnswer: 1.25.\nSource: IEEE 81-2012, 8.2.2.4 (slope method).",
+    "explanation": "Given: \\(R_{1} = 2.0\\ \\Omega\\) (0.2), \\(R_{2} = 2.4\\ \\Omega\\) (0.4), \\(R_{3} = 2.9\\ \\Omega\\) (0.6).\nFormula (not given — memorize): \\(\\mu = \\dfrac{R_{3} - R_{2}}{R_{2} - R_{1}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(R_{3} - R_{2} = 2.9\\ \\Omega - 2.4\\ \\Omega = 0.5\\ \\Omega\\).\n2. \\(R_{2} - R_{1} = 2.4\\ \\Omega - 2.0\\ \\Omega = 0.4\\ \\Omega\\).\n3. \\(\\mu = \\frac{0.5}{0.4} = 1.25\\).\n4. Then look up the potential-probe position for that \\(\\mu\\) in the method's table and read there.\nAnswer: 1.25.\nSource: IEEE 81-2012, 8.2.2.4 (slope method).",
     "formula": "ground-testing",
     "reference": "IEEE 81-2012, 8.2.2.4 (slope method)",
     "verified": true,
@@ -976,7 +976,7 @@
       "240,000 ohms"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{resistor} = 200\\ \\Omega\\ \\text{per volt} \\times \\text{measured line voltage}\\).\n1. \\(200\\ \\Omega/\\mathrm{V} \\times 120\\ \\mathrm{V} = 24{,}000\\ \\Omega\\).\nAnswer: 24,000 ohms (200 × the measured line voltage).\nSource: NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4.",
+    "explanation": "Given: isolated system at 120 V. Resistor sized at 200 Ω per volt from the cited code.\nFormula (not given — memorize): \\(R = 200\\ \\Omega/\\text{V} \\times V_{\\text{line}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(200\\ \\Omega/\\mathrm{V} \\times 120\\ \\mathrm{V} = 24{,}000\\ \\Omega\\).\nAnswer: 24,000 ohms (200 × the measured line voltage).\nSource: NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4.",
     "formula": "unit-conversion",
     "reference": "NFPA 99-2027, 6.3.3.3.2 and 6.3.3.3.4 (background: not on the ETT reference list)",
     "verified": true,
@@ -1067,7 +1067,7 @@
       "As close as possible"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{minimum spacing} = \\text{sum of the driven depths}\\).\n1. \\(10\\ \\mathrm{ft} + 10\\ \\mathrm{ft} = 20\\ \\mathrm{ft}\\).\nSource: NFPA 780-2026, 4.12.2.5.",
+    "explanation": "Given: two rods, each driven 10 ft.\nFormula (not given — memorize): \\(\\text{minimum spacing} = d_{1} + d_{2}\\) (sum of the driven depths)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(10\\ \\mathrm{ft} + 10\\ \\mathrm{ft} = 20\\ \\mathrm{ft}\\).\nAnswer: At least 20 ft, the sum of their driven depths.\nSource: NFPA 780-2026, 4.12.2.5.",
     "formula": "unit-conversion",
     "reference": "NFPA 780-2026, 4.12.2.5 (background: not on the ETT reference list)",
     "verified": true,
@@ -1266,7 +1266,7 @@
       "About 151 A"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(I_{G} = \\frac{V_{\\mathrm{LN}}}{R_{G}}\\), with \\(V_{\\mathrm{LN}} = \\frac{V_{\\mathrm{LL}}}{\\sqrt{3}}\\).\n1. \\(V_{\\mathrm{LN}} = \\frac{480\\ \\mathrm{V}}{1.732} = 277.1\\ \\mathrm{V}\\).\n2. \\(I_{G} = \\frac{277.1\\ \\mathrm{V}}{5.5\\ \\Omega} = 50.4\\ \\mathrm{A}\\).\nAnswer: About 50.4 A.\nWatch out: 87.3 A uses 480 V directly, high by \\(\\sqrt{3}\\). 29.1 A divides by \\(\\sqrt{3}\\) twice. 151 A multiplies by 3, which mixes up \\(3 \\times I_{0}\\) with the fault current itself. A residual relay on a 400:5 CT with a 0.5 A secondary pickup operates at 40 A primary, so 50.4 A is above it.",
+    "explanation": "Given: \\(V_{LL} = 480\\ \\text{V}\\), solidly grounded wye, fault path \\(5.5\\ \\Omega\\).\nFormula (on the NETA sheet): \\(V_{LL} = \\sqrt{3} \\times V_{LN}\\)\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nRearrange: Divide the voltage line by \\(\\sqrt{3}\\): a ground fault is driven by \\(V_{LN}\\).\nRearrange: Divide Ohm's law by R: \\(I_{G} = \\dfrac{V_{LN}}{R_{G}}\\).\nPlug in:\n1. \\(V_{\\mathrm{LN}} = \\frac{480\\ \\mathrm{V}}{1.732} = 277.1\\ \\mathrm{V}\\).\n2. \\(I_{G} = \\frac{277.1\\ \\mathrm{V}}{5.5\\ \\Omega} = 50.4\\ \\mathrm{A}\\).\nAnswer: About 50.4 A.\nWatch out: 87.3 A uses 480 V directly, high by \\(\\sqrt{3}\\). 29.1 A divides by \\(\\sqrt{3}\\) twice. 151 A multiplies by 3, which mixes up \\(3 \\times I_{0}\\) with the fault current itself. A residual relay on a 400:5 CT with a 0.5 A secondary pickup operates at 40 A primary, so 50.4 A is above it.",
     "formula": "ground-fault-current",
     "reference": "Engineering fundamentals (line-to-ground fault, \\(\\frac{V_{\\mathrm{LN}}}{R}\\))",
     "verified": true,

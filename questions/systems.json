@@ -426,7 +426,7 @@
       "60 months"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(\\text{adjusted interval} = \\text{base interval} \\times \\text{matrix factor}\\).\n1. Factor for high reliability and poor condition: 0.25.\n2. 24 \\(\\text{months} \\times 0.25 = 6\\) months.\nAnswer: 6 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
+    "explanation": "Given: base interval 24 months, matrix factor 0.25 (high reliability, poor condition).\nFormula (not given — memorize): \\(\\text{adjusted interval} = \\text{base interval} \\times \\text{matrix factor}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. Factor for high reliability and poor condition: 0.25.\n2. 24 \\(\\text{months} \\times 0.25 = 6\\) months.\nAnswer: 6 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
     "formula": "percent-of-limit",
     "reference": "ANSI/NETA MTS-2023 Appendix B",
     "verified": true,
@@ -445,7 +445,7 @@
       "90 months"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{adjusted interval} = \\text{base interval} \\times \\text{matrix factor}\\).\n1. Factor for low reliability and good condition: 2.5.\n2. 36 \\(\\text{months} \\times 2.5 = 90\\) months.\nAnswer: 90 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
+    "explanation": "Given: base interval 36 months, matrix factor 2.5 (low reliability, good condition).\nFormula (not given — memorize): \\(\\text{adjusted interval} = \\text{base interval} \\times \\text{matrix factor}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. Factor for low reliability and good condition: 2.5.\n2. 36 \\(\\text{months} \\times 2.5 = 90\\) months.\nAnswer: 90 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
     "formula": "percent-of-limit",
     "reference": "ANSI/NETA MTS-2023 Appendix B",
     "verified": true,
@@ -464,7 +464,7 @@
       "72 months"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{adjusted interval} = \\text{base interval} \\times \\text{matrix factor}\\).\n1. Factor for high reliability and average condition: 0.50.\n2. 36 \\(\\text{months} \\times 0.50 = 18\\) months.\nAnswer: 18 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
+    "explanation": "Given: base interval 36 months, matrix factor 0.50 (high reliability, average condition).\nFormula (not given — memorize): \\(\\text{adjusted interval} = \\text{base interval} \\times \\text{matrix factor}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. Factor for high reliability and average condition: 0.50.\n2. 36 \\(\\text{months} \\times 0.50 = 18\\) months.\nAnswer: 18 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
     "formula": "percent-of-limit",
     "reference": "ANSI/NETA MTS-2023 Appendix B",
     "verified": true,
@@ -987,7 +987,7 @@
       "About 90 degrees, and bus 2 lags, because the reading is below 480 V"
     ],
     "answer": 0,
-    "explanation": "Formula: \\(V_{\\mathrm{across}}\\) \\(\\text{like phases} = 2 \\times V_{\\mathrm{LG}} \\times \\sin(\\frac{\\text{angle}}{2})\\).\n1. \\(V_{\\mathrm{LG}} = 277\\ \\mathrm{V}\\), so \\(\\frac{392\\ \\mathrm{V}}{277\\ \\mathrm{V}} = 1.415\\).\n2. \\(2 \\times \\sin(\\frac{\\theta}{2}) = 1.415\\), so \\(\\sin(\\frac{\\theta}{2}) = 0.7075\\) and \\(\\frac{\\theta}{2} = 45^{\\circ}\\).\n3. \\(\\theta = 90^{\\circ}\\).\n4. Voltage readings alone cannot show which system leads. Use a phase-angle meter or scope. Do not parallel.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "explanation": "Given: 480Y/277 V buses, 392 V between like phases on all three pairs.\nFormula (not given — memorize): \\(V_{\\text{like phases}} = 2 \\times V_{LG} \\times \\sin\\left(\\dfrac{\\theta}{2}\\right)\\)\nRearrange: Divide both sides by \\(2 V_{LG}\\), then take the inverse sine and double: \\(\\theta = 2 \\times \\sin^{-1}\\left(\\dfrac{V}{2 V_{LG}}\\right)\\).\nPlug in:\n1. \\(V_{\\mathrm{LG}} = 277\\ \\mathrm{V}\\), so \\(\\frac{392\\ \\mathrm{V}}{277\\ \\mathrm{V}} = 1.415\\).\n2. \\(2 \\times \\sin(\\frac{\\theta}{2}) = 1.415\\), so \\(\\sin(\\frac{\\theta}{2}) = 0.7075\\) and \\(\\frac{\\theta}{2} = 45^{\\circ}\\).\n3. \\(\\theta = 90^{\\circ}\\).\n4. Voltage readings alone cannot show which system leads. Use a phase-angle meter or scope. Do not parallel.\nAnswer: About 90 degrees (a bit over 1.4 x the 277 V line-to-ground value). Lead or lag cannot be told from voltage readings alone.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4.",
     "formula": "paralleling-phasing",
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,
@@ -1006,7 +1006,7 @@
       "The systems are 120 degrees apart with the same rotation. Roll the three leads on one side one position (A to the B position, and so on) and phase again; repeat once more if still 120 degrees"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(V_{\\mathrm{across}}\\) \\(\\text{like phases} = 2 \\times V_{\\mathrm{LG}} \\times \\sin(\\frac{\\text{angle}}{2})\\).\n1. At 120°: \\(2 \\times 7.2\\ \\mathrm{kV} \\times \\sin 60^{\\circ} = 2 \\times 7.2 \\times 0.866 = 12.47\\ \\mathrm{kV}\\).\n2. A like-phase reading equal to phase-to-phase voltage means the systems are 120° apart.\n3. Same rotation on all three pairs: roll the three leads on one side one position and phase again.\nWatch out: Opposite rotation shows a different pattern, with two pairs at phase-to-phase voltage and one pair at zero.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1 and Situation 2; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "explanation": "Given: 12.47Y/7.2 kV, about 12.47 kV between like phases on all three pairs, same rotation.\nFormula (not given — memorize): \\(V_{\\text{like phases}} = 2 \\times V_{LG} \\times \\sin\\left(\\dfrac{\\theta}{2}\\right)\\)\nRearrange: Test the 120° case: \\(\\theta/2 = 60^{\\circ}\\), and \\(2 \\sin 60^{\\circ} = \\sqrt{3}\\), so the reading equals \\(\\sqrt{3} \\times V_{LG}\\), the line-to-line voltage.\nPlug in:\n1. At 120°: \\(2 \\times 7.2\\ \\mathrm{kV} \\times \\sin 60^{\\circ} = 2 \\times 7.2 \\times 0.866 = 12.47\\ \\mathrm{kV}\\).\n2. A like-phase reading equal to phase-to-phase voltage means the systems are 120° apart.\n3. Same rotation on all three pairs: roll the three leads on one side one position and phase again.\nAnswer: The systems are 120 degrees apart with the same rotation. Roll the three leads on one side one position (A to the B position, and so on) and phase again; repeat once more if still 120 degrees.\nWatch out: Opposite rotation shows a different pattern, with two pairs at phase-to-phase voltage and one pair at zero.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1 and Situation 2; ANSI/NETA ETT-2026, 8.4.2.A.4.",
     "formula": "paralleling-phasing",
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1 and Situation 2; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,
@@ -1025,7 +1025,7 @@
       "About 4800 V, twice phase-to-ground"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(V_{\\mathrm{across}}\\) \\(\\text{like phases} = 2 \\times V_{\\mathrm{LG}} \\times \\sin(\\frac{\\text{angle}}{2})\\).\n1. \\(2 \\times 2{,}400\\ \\mathrm{V} \\times \\sin 30^{\\circ} = 2 \\times 2{,}400 \\times 0.5 = 2{,}400\\ \\mathrm{V}\\).\n2. At 60° apart the reading equals the phase-to-ground voltage.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "explanation": "Given: 4160Y/2400 V, sources 60° apart.\nFormula (not given — memorize): \\(V_{\\text{like phases}} = 2 \\times V_{LG} \\times \\sin\\left(\\dfrac{\\theta}{2}\\right)\\)\nRearrange: \\(\\theta/2 = 30^{\\circ}\\), and \\(\\sin 30^{\\circ} = 0.5\\), so \\(2 \\times 0.5 = 1\\) and the reading equals \\(V_{LG}\\).\nPlug in:\n1. \\(2 \\times 2{,}400\\ \\mathrm{V} \\times \\sin 30^{\\circ} = 2 \\times 2{,}400 \\times 0.5 = 2{,}400\\ \\mathrm{V}\\).\n2. At 60° apart the reading equals the phase-to-ground voltage.\nAnswer: About 2400 V, equal to the phase-to-ground voltage.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4.",
     "formula": "paralleling-phasing",
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, Table 1; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,
@@ -1044,7 +1044,7 @@
       "Any impedance is fine if the taps match"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{acceptable } \\%Z = 92.5\\%\\) to 107.5% of the other unit's \\(\\%Z\\).\n1. Low end: \\(0.925 \\times 5.75\\% = 5.32\\%\\).\n2. High end: \\(1.075 \\times 5.75\\% = 6.18\\%\\).\n3. \\(\\frac{6.25\\%}{5.75\\%} = 1.087\\), or about 108.7%, which is above 107.5%, so 6.25% is outside.\nWatch out: The lower-%Z unit holds its voltage better under load and takes more of the load.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "explanation": "Given: one unit at 5.75% Z, window 92.5% to 107.5% of it.\nFormula (not given — memorize): \\(\\text{window} = 0.925 \\times Z\\% \\text{ to } 1.075 \\times Z\\%\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. Low end: \\(0.925 \\times 5.75\\% = 5.32\\%\\).\n2. High end: \\(1.075 \\times 5.75\\% = 6.18\\%\\).\n3. \\(\\frac{6.25\\%}{5.75\\%} = 1.087\\), or about 108.7%, which is above 107.5%, so 6.25% is outside.\nAnswer: About 5.32% to 6.18%, so 6.25% is outside the window.\nWatch out: The lower-%Z unit holds its voltage better under load and takes more of the load.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; ANSI/NETA ETT-2026, 8.4.2.A.4.",
     "formula": "percent-of-limit",
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,
@@ -1063,7 +1063,7 @@
       "About 982 kVA on the 5.0% unit and 818 kVA on the 6.0% unit"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{share of unit 1} = \\frac{\\text{total} \\times Z_{2}}{Z_{1} + Z_{2}}\\), because parallel units share inversely to impedance.\n1. 5.0% unit: \\(\\frac{1{,}800\\ \\mathrm{kVA} \\times 6.0}{5.0 + 6.0} = 1{,}800 \\times 0.5455 = 982\\ \\mathrm{kVA}\\).\n2. 6.0% unit: \\(\\frac{1{,}800\\ \\mathrm{kVA} \\times 5.0}{11} = 818\\ \\mathrm{kVA}\\).\n3. Check: \\(982 + 818 = 1{,}800\\ \\mathrm{kVA}\\). Loading is \\(\\frac{982}{1{,}000} = 98\\%\\) and \\(\\frac{818}{1{,}000} = 82\\%\\).\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; Blackburn and Domin, Protective Relaying, 4th ed., 2.6 and 2.10; ANSI/NETA ETT-2026, 8.4.2.A.4.",
+    "explanation": "Given: two 1000 kVA units, \\(Z_{1} = 5.0\\%\\), \\(Z_{2} = 6.0\\%\\), total 1800 kVA.\nFormula (not given — memorize): \\(S_{1} = S_{\\text{total}} \\times \\dfrac{Z_{2}}{Z_{1} + Z_{2}}\\) (current divider)\nRearrange: Parallel paths split inversely to impedance, so each unit's share uses the other unit's impedance on top.\nPlug in:\n1. 5.0% unit: \\(\\frac{1{,}800\\ \\mathrm{kVA} \\times 6.0}{5.0 + 6.0} = 1{,}800 \\times 0.5455 = 982\\ \\mathrm{kVA}\\).\n2. 6.0% unit: \\(\\frac{1{,}800\\ \\mathrm{kVA} \\times 5.0}{11} = 818\\ \\mathrm{kVA}\\).\n3. Check: \\(982 + 818 = 1{,}800\\ \\mathrm{kVA}\\). Loading is \\(\\frac{982}{1{,}000} = 98\\%\\) and \\(\\frac{818}{1{,}000} = 82\\%\\).\nAnswer: About 982 kVA on the 5.0% unit and 818 kVA on the 6.0% unit.\nSource: Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; Blackburn and Domin, Protective Relaying, 4th ed., 2.6 and 2.10; ANSI/NETA ETT-2026, 8.4.2.A.4.",
     "formula": "transformer-load-and-losses",
     "reference": "Lautenschlager, A Guide to Paralleling Electrical Systems, NETA World, Fall 2008, section on checks before phasing; Blackburn and Domin, Protective Relaying, 4th ed., 2.6 and 2.10; ANSI/NETA ETT-2026, 8.4.2.A.4",
     "verified": true,
@@ -1190,7 +1190,7 @@
       "6 months"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{adjusted interval} = \\text{base interval} \\times \\text{matrix factor}\\).\n1. Matrix factor for medium reliability and poor condition: 0.50.\n2. 12 \\(\\text{months} \\times 0.50 = 6\\) months.\nAnswer: 6 months.\nWatch out: the 24-month figure on the transformer line just above is for the full visual, mechanical, and electrical tests, not oil sampling.\nSource: ANSI/NETA MTS-2023 Appendix B.",
+    "explanation": "Given: base interval 12 months, matrix factor 0.50 (medium reliability, poor condition).\nFormula (not given — memorize): \\(\\text{adjusted interval} = \\text{base interval} \\times \\text{matrix factor}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. Matrix factor for medium reliability and poor condition: 0.50.\n2. 12 \\(\\text{months} \\times 0.50 = 6\\) months.\nAnswer: 6 months.\nWatch out: the 24-month figure on the transformer line just above is for the full visual, mechanical, and electrical tests, not oil sampling.\nSource: ANSI/NETA MTS-2023 Appendix B.",
     "reference": "ANSI/NETA MTS-2023 Appendix B",
     "verified": true,
     "kb": "neta-wording.md#maintenance-intervals"
@@ -1208,7 +1208,7 @@
       "30 months"
     ],
     "answer": 3,
-    "explanation": "Formula: \\(\\text{adjusted interval} = \\text{base interval} \\times \\text{matrix factor}\\).\n1. Matrix factor for low reliability and good condition: 2.5.\n2. 12 \\(\\text{months} \\times 2.5 = 30\\) months.\nAnswer: 30 months.\nWatch out: good condition on a high-reliability load is 0.75, which would give 9 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
+    "explanation": "Given: base interval 12 months, matrix factor 2.5 (low reliability, good condition).\nFormula (not given — memorize): \\(\\text{adjusted interval} = \\text{base interval} \\times \\text{matrix factor}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. Matrix factor for low reliability and good condition: 2.5.\n2. 12 \\(\\text{months} \\times 2.5 = 30\\) months.\nAnswer: 30 months.\nWatch out: good condition on a high-reliability load is 0.75, which would give 9 months.\nSource: ANSI/NETA MTS-2023 Appendix B.",
     "reference": "ANSI/NETA MTS-2023 Appendix B",
     "verified": true,
     "kb": "neta-wording.md#maintenance-intervals"

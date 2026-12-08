@@ -275,8 +275,31 @@
       h("p", { class: "meta" }, "Practice sets lean toward the formulas you miss most. They follow the Level and Domain chips and the Length setting on the drills page (All means 25).")
     );
   }
+  /* Calculation explanations use labeled lines (see CONTRIBUTING.md, "Step-by-step math explanations").
+     Labels get bold text, formula tags get the same GIVEN / NOT GIVEN badges as the formula sheet,
+     numbered lines indent, and the Answer value is bold. Other explanations render as before. */
+  var EXPL_LINE = /^(Given|Formula \(on the NETA sheet\)|Formula \(not given \u2014 memorize\)|Rearrange|Plug in|Answer|Watch out|Source):\s*/;
+  function explanationLine(line) {
+    var m = EXPL_LINE.exec(line);
+    if (!m) return h("div", { class: /^\d+\.\s/.test(line) ? "expl-line expl-num" : "expl-line" }, line);
+    var label = m[1], rest = line.slice(m[0].length);
+    if (label.indexOf("Formula") === 0) {
+      var given = label.indexOf("NETA sheet") > 0;
+      return h("div", { class: "expl-line expl-formula " + (given ? "is-given" : "is-memorize") },
+        h("strong", { class: "expl-label" }, "Formula"), " ",
+        h("span", { class: "fs-badge " + (given ? "fs-badge-given" : "fs-badge-memorize") }, given ? "Given" : "Not given \u2014 memorize"),
+        " ", h("span", { class: "expl-math" }, rest));
+    }
+    var key = label.toLowerCase().replace(/\s+/g, "-");
+    return h("div", { class: "expl-line expl-" + key },
+      h("strong", { class: "expl-label" }, label + ":"),
+      rest ? " " : null,
+      rest ? (label === "Answer" ? h("strong", null, rest) : rest) : null);
+  }
   function explanationEl(q) {
-    return h("p", { class: "expl" }, q.explanation);
+    var text = String(q.explanation || "");
+    if (!/^Given:/m.test(text)) return h("p", { class: "expl" }, text);
+    return h("div", { class: "expl expl-steps" }, text.split("\n").map(explanationLine));
   }
   function authUser() {
     if (!window.NetaAuth || typeof window.NetaAuth.user !== "function") return "";

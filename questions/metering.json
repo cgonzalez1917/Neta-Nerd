@@ -12,7 +12,7 @@
       "35"
     ],
     "answer": 1,
-    "explanation": "Formula: \\(\\text{multiplier} = \\text{CT ratio} \\times \\text{VT ratio}\\).\n1. CT ratio: \\(\\frac{600}{5} = 120\\).\n2. VT ratio: \\(\\frac{4{,}200}{120} = 35\\).\n3. \\(120 \\times 35 = 4{,}200\\).\nAnswer: 4200.\nSource: ANSI/NETA ATS-2025 7.11.1.B.3; IEEE 141-1993, 11.7.1.",
+    "explanation": "Given: CTs 600:5, VTs 4200:120.\nFormula (not given — memorize): \\(\\text{multiplier} = \\text{CT ratio} \\times \\text{VT ratio}\\)\nRearrange: Each ratio is the rated primary divided by the rated secondary.\nPlug in:\n1. CT ratio: \\(\\frac{600}{5} = 120\\).\n2. VT ratio: \\(\\frac{4{,}200}{120} = 35\\).\n3. \\(120 \\times 35 = 4{,}200\\).\nAnswer: 4200.\nSource: ANSI/NETA ATS-2025 7.11.1.B.3; IEEE 141-1993, 11.7.1.",
     "formula": "meter-multiplier",
     "reference": "ANSI/NETA ATS-2025 7.11.1.B.3; IEEE 141-1993, 11.7.1",
     "verified": true,
@@ -103,7 +103,7 @@
       "1.5% registration, +101.5% error"
     ],
     "answer": 1,
-    "explanation": "Formula: % \\(\\text{registration} = \\frac{\\text{registered}}{\\text{true}} \\times 100\\), and % error = % \\(\\text{registration} - 100\\).\n1. \\(\\frac{101.5\\ \\mathrm{kWh}}{100.0\\ \\mathrm{kWh}} \\times 100 = 101.5\\%\\) registration.\n2. \\(101.5\\% - 100\\% = +1.5\\%\\) error. The meter reads high.\nAnswer: 101.5% registration, +1.5% error.\nSource: EEI Handbook for Electricity Metering, 11th ed., ch. 3 (Basic Computations Used in Metering).",
+    "explanation": "Given: registered 101.5 kWh, true 100.0 kWh.\nFormula (not given — memorize): \\(\\%\\ \\text{registration} = \\dfrac{\\text{registered}}{\\text{true}} \\times 100\\), and \\(\\%\\ \\text{error} = \\%\\ \\text{registration} - 100\\)\nRearrange: This error is the sheet's percent-accuracy form with true energy as the specified value: \\(\\dfrac{101.5 - 100.0}{100.0} \\times 100\\) gives the same +1.5%.\nPlug in:\n1. \\(\\frac{101.5\\ \\mathrm{kWh}}{100.0\\ \\mathrm{kWh}} \\times 100 = 101.5\\%\\) registration.\n2. \\(101.5\\% - 100\\% = +1.5\\%\\) error. The meter reads high.\nAnswer: 101.5% registration, +1.5% error.\nSource: EEI Handbook for Electricity Metering, 11th ed., ch. 3 (Basic Computations Used in Metering).",
     "formula": "percent-error",
     "reference": "EEI Handbook for Electricity Metering, 11th ed., ch. 3 (Basic Computations Used in Metering)",
     "verified": true,
@@ -140,7 +140,7 @@
       "180 kW"
     ],
     "answer": 2,
-    "explanation": "Formula: \\(\\mathrm{kW} = \\frac{3.6 \\times \\text{revolutions} \\times K_{h} \\times \\text{multiplier}}{\\text{seconds}}\\).\n1. \\(3.6 \\times 10 \\times 1.8 = 64.8\\).\n2. \\(64.8 \\times 80 = 5{,}184\\).\n3. \\(\\frac{5{,}184}{36\\ \\mathrm{s}} = 144\\ \\mathrm{kW}\\).\nAnswer: 144 kW.\nWatch out: Leaving out the multiplier gives 1.8 kW at the meter.\nSource: IEEE 141-1993, 11.7.1.",
+    "explanation": "Given: \\(K_{h} = 1.8\\), combined multiplier 80, 10 revolutions in 36 s.\nFormula (on the NETA sheet): \\(K_{h} = \\text{watthours per disk revolution}\\)\nFormula (not given — memorize): \\(\\text{kW} = \\dfrac{3.6 \\times \\text{revolutions} \\times K_{h} \\times \\text{multiplier}}{\\text{seconds}}\\)\nRearrange: The meter sees secondary energy. Multiply by the instrument-transformer multiplier to get primary kW.\nPlug in:\n1. \\(3.6 \\times 10 \\times 1.8 = 64.8\\).\n2. \\(64.8 \\times 80 = 5{,}184\\).\n3. \\(\\frac{5{,}184}{36\\ \\mathrm{s}} = 144\\ \\mathrm{kW}\\).\nAnswer: 144 kW.\nWatch out: Leaving out the multiplier gives 1.8 kW at the meter.\nSource: IEEE 141-1993, 11.7.1.",
     "formula": "meter-multiplier",
     "reference": "IEEE 141-1993, 11.7.1",
     "verified": true,
@@ -267,7 +267,7 @@
       "1,000 ms"
     ],
     "answer": 2,
-    "explanation": "Formula: repeat pattern after a trigger is min, min, twice-min, then max.\n1. 1st send: 0 ms.\n2. 2nd send: \\(0 + 8\\ \\mathrm{ms} = 8\\ \\mathrm{ms}\\).\n3. 3rd send: \\(8 + 8\\ \\mathrm{ms} = 16\\ \\mathrm{ms}\\).\n4. 4th send: \\(16 + 2 \\times 8\\ \\mathrm{ms} = 32\\ \\mathrm{ms}\\).\nAnswer: 32 ms.\nWatch out: After that the message repeats at the 1,000 ms maximum until another change.\nSource: SEL-751 Instruction Manual (date code 20240329), Appendix G (GOOSE Processing).",
+    "explanation": "Given: minimum time 8 ms, maximum 1000 ms, pattern min, min, twice-min, then max.\nFormula (not given — memorize): \\(t_{n} = t_{n-1} + \\text{interval}_{n}\\)\nRearrange: Add the intervals in order from the trigger at 0 ms.\nPlug in:\n1. 1st send: 0 ms.\n2. 2nd send: \\(0 + 8\\ \\mathrm{ms} = 8\\ \\mathrm{ms}\\).\n3. 3rd send: \\(8 + 8\\ \\mathrm{ms} = 16\\ \\mathrm{ms}\\).\n4. 4th send: \\(16 + 2 \\times 8\\ \\mathrm{ms} = 32\\ \\mathrm{ms}\\).\nAnswer: 32 ms.\nWatch out: After that the message repeats at the 1,000 ms maximum until another change.\nSource: SEL-751 Instruction Manual (date code 20240329), Appendix G (GOOSE Processing).",
     "reference": "SEL-751 Instruction Manual (date code 20240329), Appendix G (GOOSE Processing)",
     "verified": true,
     "kb": "relays.md#iec61850"
