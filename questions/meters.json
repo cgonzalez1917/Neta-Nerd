@@ -145,7 +145,7 @@
       "8.5 \u03a9"
     ],
     "answer": 2,
-    "explanation": "Given: \\(85\\ \\mu\\Omega\\).\nFormula (not given — memorize): \\(\\text{micro } (\\mu) = 10^{-6}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(85\\ \\mu\\Omega = 85 \\times 10^{-6}\\ \\Omega = 0.000085\\ \\Omega\\).\nAnswer: 0.000085 Ω.\nWatch out: Milli would be 0.085 Ω.",
+    "explanation": "Given: \\(85\\ \\mu\\Omega\\).\nFormula (not given — memorize): \\(\\mu = 10^{-6}\\) (micro)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(85\\ \\mu\\Omega = 85 \\times 10^{-6}\\ \\Omega = 0.000085\\ \\Omega\\).\nAnswer: 0.000085 Ω.\nWatch out: Milli would be 0.085 Ω.",
     "formula": "unit-conversion",
     "reference": "Engineering fundamentals (SI prefixes)",
     "verified": true,
@@ -883,7 +883,7 @@
       "360 M\u03a9"
     ],
     "answer": 1,
-    "explanation": "Given: \\(R_{1\\,\\text{min}} = 200\\ \\text{M}\\Omega\\), \\(R_{30\\,\\text{s}} = 160\\ \\text{M}\\Omega\\).\nFormula (not given — memorize): \\(\\text{DAR} = \\dfrac{R_{60\\,\\text{s}}}{R_{30\\,\\text{s}}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(\\frac{200\\ \\mathrm{M}\\Omega}{160\\ \\mathrm{M}\\Omega} = 1.25\\).\nAnswer: 1.25.\nWatch out: Inverting the ratio makes a healthy winding look poor.",
+    "explanation": "Given: \\(R_{60\\,\\text{s}} = 200\\ \\text{M}\\Omega\\), \\(R_{30\\,\\text{s}} = 160\\ \\text{M}\\Omega\\).\nFormula (not given — memorize): \\(\\text{DAR} = \\dfrac{R_{60\\,\\text{s}}}{R_{30\\,\\text{s}}}\\)\nRearrange: none needed. Use the formula as written.\nPlug in:\n1. \\(\\frac{200\\ \\mathrm{M}\\Omega}{160\\ \\mathrm{M}\\Omega} = 1.25\\).\nAnswer: 1.25.\nWatch out: Inverting the ratio makes a healthy winding look poor.",
     "formula": "pi-dar",
     "reference": "Megger S1-568 user manual, per manufacturer instructions; ANSI/NETA ATS-2025 7.15.1.B.2",
     "verified": true,
@@ -1468,7 +1468,7 @@
       "150 A"
     ],
     "answer": 0,
-    "explanation": "Given: \\(Q = 150\\ \\text{kvar}\\) (kVA) bank, \\(V_{LL} = 480\\ \\text{V}\\), three phase.\nFormula (on the NETA sheet): \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\)\nRearrange: Divide both sides by \\(\\sqrt{3} \\times V\\): \\(I = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V}\\).\nPlug in:\n1. \\(I = \\frac{150{,}000\\ \\mathrm{VA}}{1.732 \\times 480\\ \\mathrm{V}} = \\frac{150{,}000}{831.4} = 180\\ \\mathrm{A}\\).\nAnswer: 180 A.\nWatch out: Dropping the \\(\\sqrt{3}\\) lands near 312 A. This is bank current, not discharge-resistor current.",
+    "explanation": "Given: \\(S = 150\\ \\text{kVA}\\) bank, \\(V_{LL} = 480\\ \\text{V}\\), three phase.\nFormula (on the NETA sheet): \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\)\nRearrange: Divide both sides by \\(\\sqrt{3} \\times V\\): \\(I = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V}\\).\nPlug in:\n1. \\(I = \\frac{150{,}000\\ \\mathrm{VA}}{1.732 \\times 480\\ \\mathrm{V}} = \\frac{150{,}000}{831.4} = 180\\ \\mathrm{A}\\).\nAnswer: 180 A.\nWatch out: Dropping the \\(\\sqrt{3}\\) lands near 312 A. This is bank current, not discharge-resistor current.",
     "formula": "three-phase-power",
     "reference": "Engineering fundamentals (Three-phase \\(I = \\frac{S}{\\sqrt{3} \\times V}\\))",
     "verified": true,
@@ -1784,7 +1784,7 @@
       "20.8 kA"
     ],
     "answer": 2,
-    "explanation": "Given: \\(50\\ \\text{kVA}\\), \\(V = 240\\ \\text{V}\\), single phase, \\(Z = 2.5\\%\\), infinite source.\nFormula (not given — memorize): \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{V}\\)\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nRearrange: Single phase, so no \\(\\sqrt{3}\\). kVA to VA: multiply by 1000.\nRearrange: Percent to per unit: 2.5% becomes 0.025.\nPlug in:\n1. \\(I_{\\mathrm{FLA}} = \\frac{50{,}000\\ \\mathrm{VA}}{240\\ \\mathrm{V}} = 208\\ \\mathrm{A}\\).\n2. Per-unit impedance: \\(\\frac{2.5}{100} = 0.025\\).\n3. \\(I_{\\mathrm{SC}} = \\frac{208\\ \\mathrm{A}}{0.025} = 8{,}333\\ \\mathrm{A} = 8.3\\ \\mathrm{kA}\\).\nAnswer: 8.3 kA.\nWatch out: Using the three-phase \\(\\sqrt{3}\\) on a single-phase unit gives a wrong 4.8 kA.\nSource: Engineering fundamentals (per-unit impedance); IEEE C57.12.90-2021, 9.1.",
+    "explanation": "Given: \\(50\\ \\text{kVA}\\), \\(V = 240\\ \\text{V}\\), single phase, \\(Z = 2.5\\%\\), infinite source.\nFormula (not given — memorize): \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{V}\\)\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nRearrange: Single phase, so no \\(\\sqrt{3}\\). kVA to VA: multiply by 1000.\nRearrange: Percent to per unit: 2.5% becomes 0.025.\nPlug in:\n1. \\(I_{\\mathrm{FLA}} = \\frac{50{,}000\\ \\mathrm{VA}}{240\\ \\mathrm{V}} = 208.3\\ \\mathrm{A}\\).\n2. Per-unit impedance: \\(\\frac{2.5}{100} = 0.025\\).\n3. \\(I_{\\mathrm{SC}} = \\frac{208.3\\ \\mathrm{A}}{0.025} = 8{,}332\\ \\mathrm{A} \\approx 8.3\\ \\mathrm{kA}\\).\nAnswer: 8.3 kA.\nWatch out: Using the three-phase \\(\\sqrt{3}\\) on a single-phase unit gives a wrong 4.8 kA.\nSource: Engineering fundamentals (per-unit impedance); IEEE C57.12.90-2021, 9.1.",
     "formula": "percent-impedance-fault-current",
     "reference": "Engineering fundamentals (per-unit impedance); IEEE C57.12.90-2021, 9.1",
     "verified": true,
@@ -2411,7 +2411,7 @@
       "5.0 \u03a9"
     ],
     "answer": 2,
-    "explanation": "Given: \\(0.20\\ \\Omega\\) per 1000 ft, \\(L = 2500\\ \\text{ft}\\).\nFormula (on the NETA sheet): \\(R_{1000\\,\\text{ft}} = R_{\\text{measured}} \\times \\dfrac{1000}{L}\\)\nRearrange: Solve for the run's resistance: multiply both sides by \\(\\dfrac{L}{1000}\\), so \\(R_{\\text{run}} = R_{1000\\,\\text{ft}} \\times \\dfrac{L}{1000}\\).\nPlug in:\n1. \\(\\frac{2{,}500\\ \\mathrm{ft}}{1{,}000\\ \\mathrm{ft}} = 2.5\\).\n2. \\(0.20\\ \\Omega \\times 2.5 = 0.50\\ \\Omega\\).\nAnswer: 0.50 Ω.\nWatch out: A longer run reads more, not less. 0.08 Ω runs the scale backward.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (resistance and length of run line).",
+    "explanation": "Given: \\(0.20\\ \\Omega\\) per 1000 ft, \\(L = 2500\\ \\text{ft}\\).\nFormula (on the NETA sheet): \\(R_{1000\\,\\text{ft}} = R_{\\text{measured}} \\times \\dfrac{1000}{L}\\)\nFormula (not given — memorize): \\(R_{\\text{run}} = R_{1000\\,\\text{ft}} \\times \\dfrac{L}{1000}\\)\nRearrange: Solve for the run's resistance: multiply both sides by \\(\\dfrac{L}{1000}\\), so \\(R_{\\text{run}} = R_{1000\\,\\text{ft}} \\times \\dfrac{L}{1000}\\).\nPlug in:\n1. \\(\\frac{2{,}500\\ \\mathrm{ft}}{1{,}000\\ \\mathrm{ft}} = 2.5\\).\n2. \\(0.20\\ \\Omega \\times 2.5 = 0.50\\ \\Omega\\).\nAnswer: 0.50 Ω.\nWatch out: A longer run reads more, not less. 0.08 Ω runs the scale backward.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (resistance and length of run line).",
     "formula": "per-length-normalization",
     "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (resistance and length of run line)",
     "verified": true,
@@ -2449,7 +2449,7 @@
       "37.5 kA"
     ],
     "answer": 2,
-    "explanation": "Given: \\(300\\ \\text{kVA}\\), \\(V_{LL} = 208\\ \\text{V}\\), \\(Z = 4.5\\%\\), infinite source.\nFormula (not given — memorize): \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\)\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nRearrange: Use the line-to-line 208 V, not the 120 V. kVA to VA: multiply by 1000.\nRearrange: Percent to per unit: 4.5% becomes 0.045.\nPlug in:\n1. \\(I_{\\mathrm{FLA}} = \\frac{300{,}000\\ \\mathrm{VA}}{1.732 \\times 208\\ \\mathrm{V}} = 833\\ \\mathrm{A}\\).\n2. Per-unit impedance: \\(\\frac{4.5}{100} = 0.045\\).\n3. \\(I_{\\mathrm{SC}} = \\frac{833\\ \\mathrm{A}}{0.045} = 18{,}500\\ \\mathrm{A} = 18.5\\ \\mathrm{kA}\\).\nAnswer: 18.5 kA.\nWatch out: Multiplying by 4.5 gives 3.7 kA, the usual miss.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(\\mathrm{VA} = \\sqrt{3} V I\\)); IEEE 141-1993, 4.5 (per-unit impedance method).",
+    "explanation": "Given: \\(300\\ \\text{kVA}\\), \\(V_{LL} = 208\\ \\text{V}\\), \\(Z = 4.5\\%\\), infinite source.\nFormula (not given — memorize): \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\)\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nRearrange: Use the line-to-line 208 V, not the 120 V. kVA to VA: multiply by 1000.\nRearrange: Percent to per unit: 4.5% becomes 0.045.\nPlug in:\n1. \\(I_{\\mathrm{FLA}} = \\frac{300{,}000\\ \\mathrm{VA}}{1.732 \\times 208\\ \\mathrm{V}} = 833\\ \\mathrm{A}\\).\n2. Per-unit impedance: \\(\\frac{4.5}{100} = 0.045\\).\n3. \\(I_{\\mathrm{SC}} = \\frac{833\\ \\mathrm{A}}{0.045} = 18{,}511\\ \\mathrm{A} = 18.5\\ \\mathrm{kA}\\).\nAnswer: 18.5 kA.\nWatch out: Multiplying by 4.5 gives 3.7 kA, the usual miss.\nSource: NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(\\mathrm{VA} = \\sqrt{3} V I\\)); IEEE 141-1993, 4.5 (per-unit impedance method).",
     "formula": "percent-impedance-fault-current",
     "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(\\mathrm{VA} = \\sqrt{3} V I\\)); IEEE 141-1993, 4.5 (per-unit impedance method)",
     "verified": true,

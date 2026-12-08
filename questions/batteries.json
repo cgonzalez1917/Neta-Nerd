@@ -956,7 +956,7 @@
       "1.222"
     ],
     "answer": 1,
-    "explanation": "Given: reading 1.220 at 71 °F, reference 77 °F.\nFormula (not given — memorize): \\(\\text{SG}_{\\text{corrected}} = \\text{reading} + 0.001 \\times \\dfrac{T - 77}{3}\\)\nRearrange: Below 77 °F, \\(T - 77\\) is negative, so the correction subtracts.\nPlug in:\n1. Temperature difference: \\(77\\,{}^{\\circ}\\mathrm{F} - 71\\,{}^{\\circ}\\mathrm{F} = 6\\,{}^{\\circ}\\mathrm{F}\\).\n2. Steps of 3 °F: \\(\\frac{6}{3} = 2\\) steps.\n3. Correction: \\(2 \\times 0.001 = -0.002\\).\n4. \\(1.220 - 0.002 = 1.218\\).\nAnswer: 1.218.\nSource: IEEE 450-2020, Annex B.2.",
+    "explanation": "Given: reading 1.220 at 71 °F, reference 77 °F.\nFormula (not given — memorize): \\(\\text{SG}_{\\text{corrected}} = \\text{reading} + 0.001 \\times \\dfrac{T - 77}{3}\\)\nRearrange: Below 77 °F, \\(T - 77\\) is negative, so the correction subtracts.\nPlug in:\n1. Temperature difference: \\(77\\,{}^{\\circ}\\mathrm{F} - 71\\,{}^{\\circ}\\mathrm{F} = 6\\,{}^{\\circ}\\mathrm{F}\\).\n2. Steps of 3 °F: \\(\\frac{6}{3} = 2\\) steps.\n3. Correction: \\(-2 \\times 0.001 = -0.002\\).\n4. \\(1.220 - 0.002 = 1.218\\).\nAnswer: 1.218.\nSource: IEEE 450-2020, Annex B.2.",
     "formula": "battery-calcs",
     "reference": "IEEE 450-2020, Annex B.2",
     "verified": true,
