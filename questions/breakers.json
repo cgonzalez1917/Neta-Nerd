@@ -1243,5 +1243,131 @@
     "reference": "ANSI/NETA MTS-2023 7.6.1.2.D.3",
     "verified": true,
     "kb": "neta-wording.md#investigate"
+  },
+  {
+    "id": "brkr-069",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "On a low-voltage power circuit breaker, what does the rated short-time current tell you?",
+    "choices": [
+      "How much fault current the breaker can carry closed for a short, rated delay without damage, so a downstream device can clear first",
+      "The most current the breaker can interrupt with its instantaneous trip",
+      "The continuous current it carries at 40 °C ambient",
+      "How long the closing spring takes to charge"
+    ],
+    "answer": 0,
+    "explanation": "Short-time current is a carry rating. It is the available current the breaker can stay closed through for its short-time duty, two periods of rated duration with a cool-off between them, without damage. That is what lets an upstream breaker with a short-time delay wait while a downstream device clears. The interrupting job is a separate rating, the rated short-circuit current. Source: IEEE Std C37.13-2015, 5.6 and 5.7.1.",
+    "reference": "IEEE Std C37.13-2015, 5.6 and 5.7.1",
+    "verified": true,
+    "kb": "breakers.md#ratings"
+  },
+  {
+    "id": "brkr-070",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "A low-voltage power breaker's rated short-circuit current (its interrupting rating) is the:",
+    "choices": [
+      "Highest available current at which it is required to perform its short-circuit interrupting duty",
+      "Current it can carry for 0.5 s without tripping",
+      "Pickup setting of its instantaneous element",
+      "Current at which the long-time element starts timing"
+    ],
+    "answer": 0,
+    "explanation": "The rated short-circuit current is the limit of available (prospective) current at which the breaker must close and interrupt in its rated duty. It is the number you compare with available fault current when you check that the breaker can clear a fault. Carrying fault current during a delay is the short-time rating. Settings such as instantaneous pickup are not ratings. Source: IEEE Std C37.13-2015, 5.6.",
+    "reference": "IEEE Std C37.13-2015, 5.6",
+    "verified": true,
+    "kb": "breakers.md#ratings"
+  },
+  {
+    "id": "brkr-071",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "A main breaker has long-time and short-time trip elements but no instantaneous element, so it can sit closed through a fault for its short-time delay. Which rating has to be checked against the available fault current?",
+    "choices": [
+      "Its short-time current rating, since it must carry the fault for the delay as well as interrupt it",
+      "Only its continuous current rating",
+      "Only the ground-fault pickup",
+      "None, because a breaker with no instantaneous never sees fault current"
+    ],
+    "answer": 0,
+    "explanation": "Without an instantaneous element the breaker does not open on the first cycle. It has to hold the fault for its short-time delay and then interrupt it. IEEE C37.13 applies these breakers by their short-time and short-circuit ratings together, which are listed in a separate table for breakers without instantaneous trip. Source: IEEE Std C37.13-2015, A.1.4.6.3 and Table 3.",
+    "reference": "IEEE Std C37.13-2015, A.1.4.6.3 and Table 3",
+    "verified": true,
+    "kb": "breakers.md#ratings"
+  },
+  {
+    "id": "brkr-072",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "Which kind of low-voltage power circuit breaker has no short-time current rating at all?",
+    "choices": [
+      "A fused breaker (integral current-limiting fuses)",
+      "An unfused breaker with an LSI trip unit",
+      "An unfused breaker with an LS trip unit",
+      "A drawout breaker in switchgear"
+    ],
+    "answer": 0,
+    "explanation": "A fused low-voltage power breaker relies on its fuses to clear high faults quickly, so it is not given a rated short-time current or short-time duration. Unfused breakers, fixed or drawout, carry a short-time rating. Source: IEEE Std C37.13-2015, 5.7.2.",
+    "reference": "IEEE Std C37.13-2015, 5.7.2",
+    "verified": true,
+    "kb": "breakers.md#ratings"
+  },
+  {
+    "id": "brkr-073",
+    "level": "III",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "For an unfused low-voltage power breaker, what is the preferred short-time current duration, and what does the short-time duty consist of?",
+    "choices": [
+      "0.5 s; two periods of rated short-time current, separated by a 15 s interval with no current",
+      "3 cycles; one period followed by an interrupting operation",
+      "2 s; one continuous period",
+      "0.05 s; ten periods back to back"
+    ],
+    "answer": 0,
+    "explanation": "The preferred duration is 0.5 s, and any other duration may not be shorter than that. The duty is two periods of rated short-time current, each of rated duration, with 15 s at zero current between them, at rated maximum voltage. At 60 Hz, 0.5 s is 30 cycles, which is why upstream short-time bands can wait long enough for downstream devices. Source: IEEE Std C37.13-2015, 5.7.1.",
+    "reference": "IEEE Std C37.13-2015, 5.7.1",
+    "verified": true,
+    "kb": "breakers.md#ratings"
+  },
+  {
+    "id": "brkr-074",
+    "level": "III",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "A low-voltage power breaker has an instantaneous phase trip. According to IEEE C37.13, how high may its maximum instantaneous trip setting go?",
+    "choices": [
+      "No higher than the breaker's short-time current rating",
+      "Up to twice its short-time current rating",
+      "Any value, because the instantaneous trip opens before damage occurs",
+      "Only to its continuous current rating"
+    ],
+    "answer": 0,
+    "explanation": "A breaker with an instantaneous phase trip is applied by its short-circuit or short-time ratings, and the maximum instantaneous setting may not be above its short-time current rating. Below the instantaneous pickup the breaker may be riding through a fault on a delayed band, so it has to be able to carry that current. Source: IEEE Std C37.13-2015, A.1.4.6.2.",
+    "reference": "IEEE Std C37.13-2015, A.1.4.6.2",
+    "verified": true,
+    "kb": "breakers.md#ratings"
+  },
+  {
+    "id": "brkr-075",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "A new branch breaker is marked with a 22 kA interrupting rating at 480 V. The study shows 35 kA available at its line terminals. Under NEC 110.9, what is the verdict?",
+    "choices": [
+      "Not acceptable as applied: the interrupting rating must be at least the available fault current at its line terminals, at nominal voltage",
+      "Acceptable, because interrupting rating only needs to exceed the breaker's trip setting",
+      "Acceptable, because 110.9 applies only to fuses",
+      "Acceptable if the breaker's continuous rating is 80% or less of its frame"
+    ],
+    "answer": 0,
+    "explanation": "A device meant to open fault current must be rated to interrupt at least the fault current available where it is connected, at the circuit's nominal voltage. 22 kA is below 35 kA, so the device as applied does not meet 110.9. Report it. Engineered series ratings are a separate rule with their own marking (NEC 240.86). Source: NFPA 70-2023 (NEC), 110.9.",
+    "reference": "NFPA 70-2023 (NEC), 110.9",
+    "verified": true,
+    "kb": "breakers.md#ratings"
   }
 ]

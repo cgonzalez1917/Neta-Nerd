@@ -113,6 +113,61 @@ Sources: IEEE C37.2-2022 4.2.1 and 4.5.1; SEL-751 instruction manual Section 4 (
 
 Walking the installed scheme, not only the element, is in [walking relay logic](#/study/relays.md/testing-logic).
 
+## Device numbers on the job {#numbers-field}
+
+*Level: II*
+
+Source: IEEE C37.2-2022, 3.1 and 3.7.
+
+Know the common ones by what they do in a real event:
+
+- **50** trips with no intentional delay above its setting: heavy close-in faults.
+- **51** waits on an inverse-time curve: rides through starts and short overloads, trips faster as current rises.
+- **50/51** is one device doing both jobs. Above the 50 setting, the 50 operates first.
+- **52** is the ac breaker. It is the device that actually interrupts the circuit.
+- **86** trips and holds the equipment out until a person resets it, locally or remotely. Its b contact blocks closing.
+- **87** compares current in and out of a zone and operates for faults inside it.
+- **27 / 59** under- and overvoltage. **81** frequency or its rate of change, used for load shedding.
+- **25** permits a close only when the two sides match in magnitude, angle and frequency.
+- **32** power flowing the wrong way, such as a generator motoring after losing its prime mover.
+- **46** unbalanced or negative-sequence current, such as a lost phase. **47** voltage phase sequence or balance.
+- **49** winding temperature of a machine or transformer. **26** is the other thermal device, for oil, ambient or apparatus other than the winding.
+- **79** recloses automatically and locks out after the last try.
+
+## Ground suffixes and a/b contacts {#suffixes}
+
+*Level: II*
+
+Source: IEEE C37.2-2022, 3.5 (notes 10 and 12), 3.1.64 note, and 4.1.
+
+- **N** is used when the element works on the residual of the phase CTs, or calculates it from the phase quantities. 50N and 51N are the usual ground elements on a feeder relay.
+- **G** is used when the measured current is in the actual path to ground, such as a CT on a transformer's neutral-to-ground connection: 51G.
+- Ground elements can be set well below phase pickup, because load current mostly cancels in the residual.
+- **a contact:** open when the device is in its reference position (a breaker open), closed when it operates. **b contact:** the opposite.
+- A 52a in series with the trip coil lets the coil pick up only while the breaker is closed, and opens the coil circuit when it trips. The close circuit normally uses a 52b.
+
+## Directional overcurrent (67) basics {#directional}
+
+*Level: II*
+
+Sources: IEEE C37.2-2022, 3.1.67; Blackburn, Protective Relaying, 4th ed., Chapter 3 and 3.10.
+
+- A 67 operates for overcurrent flowing in one chosen direction.
+- Current alone has no direction. Line current can flip about 180° depending on which side of the CTs the fault is, while system voltage holds its phase fairly well. So the relay compares current with a reference, the **polarizing quantity**, usually a voltage. Ground directional elements may use a voltage, a current, or both.
+- Use it where fault current can come from either side: parallel feeders, looped lines, bus ties, and generator connections. On a plain radial feeder it adds nothing.
+- Polarity of the CT and VT wiring decides whether forward really is forward. Prove it in service.
+
+## Differential (87) basics {#differential-basics}
+
+*Level: II*
+
+Sources: IEEE C37.2-2022, 3.1.87; Blackburn, Protective Relaying, 4th ed., 6.2.
+
+- An 87 compares the currents entering and leaving its zone. The zone ends at the CTs.
+- For load and for faults outside the zone, current in essentially equals current out. The difference is small but not zero, because of CT differences and losses.
+- A fault inside the zone makes a large difference, and the relay operates.
+- Restraint and slope keep it secure for heavy through faults. Testing is in [what ATS tells you to test](#/study/relays.md/testing).
+
 ## Level III {#relays-level-iii}
 
 *Level: III*
@@ -149,6 +204,17 @@ Sources for this section: Adamiak, Baigent, and Mackiewicz, IEC 61850 user overv
 - **Process bus and sampled values.** A merging unit at the process layer collects currents, voltages, and status, samples them at an agreed, synchronized rate, and publishes sampled measured values so an IED can align data from more than one unit. IEC 61850-9-1 is a unidirectional point-to-point link with a fixed dataset. 9-2 is a configurable dataset, described in SCL, that can be multicast from one publisher to many subscribers, and is the more general process-bus form. As of the Adamiak overview's implementation agreement, a common base rate was 80 samples in each power-system cycle for ordinary protection and monitoring, and 256 samples in each cycle for high-frequency work such as power quality or high-resolution oscillography. Later editions of 9-2 may publish other rates; read the edition in force on the job. The EEI handbook also describes optical current sensors with a 9-2 output at 80 samples per cycle.
 - **Legacy gateways.** A single physical device may contain more than one logical device, so a concentrator, or a gateway that fronts several devices, can present each legacy IED (for example a DNP or Modbus unit) as its own logical device without leaving the model.
 - **The network is the wiring.** C37.2 calls managed Ethernet switches the auxiliary relays of a GOOSE scheme, device 16 with suffix ES. Their settings decide whether a trip arrives, so record and back them up like relay settings. ATS 7.23 covers firmware, settings, time sync, and failover.
+
+## Directional elements in practice {#directional-l3}
+
+*Level: III*
+
+Source: Blackburn, Protective Relaying, 4th ed., 3.10.
+
+- Directional control lets an overcurrent element on a loop ignore faults behind it. That cuts coordination cases and allows lower or faster settings.
+- It costs complexity and some dependability, so it is used only where it actually buys a better setting.
+- Microprocessor relays need a minimum polarizing voltage or current before they trust a direction. A blown VT fuse removes the reference, and the relay's loss-of-potential logic decides what happens. Read the manual.
+- Wrong polarity on CT or VT wiring has caused many misoperations. Finish with an in-service direction check.
 
 ## Level IV {#relays-level-iv}
 

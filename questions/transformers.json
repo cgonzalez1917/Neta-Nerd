@@ -3034,5 +3034,156 @@
     "reference": "ANSI/NETA ATS-2025 Table 100.4.1; ANSI/NETA MTS-2023 Table 100.4.1",
     "verified": true,
     "kb": "neta-wording.md#service-aged-fluid"
+  },
+  {
+    "id": "xfmr-168",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "A 750 kVA, 480 V three-phase transformer has 5.75% impedance and is fed from an infinite bus. About how much bolted three-phase fault current is available at its secondary terminals?",
+    "choices": [
+      "15.7 kA",
+      "27.2 kA",
+      "5.19 kA",
+      "51.9 A"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(750\\ \\text{kVA}\\), \\(V_{LL} = 480\\ \\text{V}\\), \\(Z = 5.75\\%\\), infinite bus.\nFormula (on the NETA sheet): \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\)\nFormula (not given — memorize): \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\)\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nFormula (not given — memorize): \\(\\text{per unit} = \\dfrac{\\text{percent}}{100}\\)\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nRearrange: Start from the sheet's three-phase line: \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\).\nRearrange: Divide both sides by \\(\\sqrt{3} \\times V\\): \\(I = \\dfrac{\\text{VA}}{\\sqrt{3} \\times V}\\).\nRearrange: Write VA as kVA times 1000, and use that winding's own line-to-line voltage: \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\).\nRearrange: Percent impedance is a percent of the winding's own base, so as a per-unit number \\(Z_{\\text{pu}} = \\dfrac{Z\\%}{100}\\).\nRearrange: Ohm's law in per unit, with 1.0 pu voltage across the fault path: \\(I_{\\text{pu}} = \\dfrac{1.0}{Z_{\\text{pu}}}\\).\nRearrange: Full-load current is the 1.0 pu current, so \\(I_{\\text{SC}} = I_{\\text{FL}} \\times I_{\\text{pu}} = \\dfrac{I_{\\text{FL}}}{Z_{\\text{pu}}}\\).\nRearrange: Put \\(Z_{\\text{pu}} = Z\\% / 100\\) back in: \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\).\nRearrange: kVA to VA: multiply by 1000. Percent to per unit: 5.75% becomes 0.0575.\nPlug in:\n1. \\(I_{\\mathrm{FL}} = \\frac{750{,}000\\ \\mathrm{VA}}{1.732 \\times 480\\ \\mathrm{V}} = 902.1\\ \\mathrm{A}\\).\n2. Per-unit impedance: \\(\\frac{5.75}{100} = 0.0575\\).\n3. \\(I_{\\mathrm{SC}} = \\frac{902.1\\ \\mathrm{A}}{0.0575} = 15{,}689\\ \\mathrm{A} \\approx 15.7\\ \\mathrm{kA}\\).\nAnswer: 15.7 kA.\nWatch out: 27.2 kA leaves the \\(\\sqrt{3}\\) out of full-load current. 5.19 kA multiplies by 5.75 instead of dividing by 0.0575, and 51.9 A multiplies by 0.0575.\nSource: Engineering fundamentals (infinite-bus estimate from percent impedance).",
+    "formula": "percent-impedance-fault-current",
+    "reference": "Engineering fundamentals (infinite-bus short-circuit estimate from percent impedance)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-xfmr"
+  },
+  {
+    "id": "xfmr-169",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "A 50 kVA single-phase 120/240 V pole transformer has 2.0% impedance. On an infinite bus, about how much fault current flows for a bolted fault across the full 240 V secondary?",
+    "choices": [
+      "10.4 kA",
+      "6.01 kA",
+      "20.8 kA",
+      "4.17 A"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(50\\ \\text{kVA}\\), single phase, \\(V = 240\\ \\text{V}\\) across the full winding, \\(Z = 2.0\\%\\), infinite bus.\nFormula (not given — memorize): \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{V}\\)\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nFormula (not given — memorize): \\(\\text{per unit} = \\dfrac{\\text{percent}}{100}\\)\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nRearrange: Single phase has no \\(\\sqrt{3}\\): \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{V}\\), with V the voltage of the winding that is faulted (240 V).\nRearrange: Percent impedance is a percent of the winding's own base, so as a per-unit number \\(Z_{\\text{pu}} = \\dfrac{Z\\%}{100}\\).\nRearrange: Ohm's law in per unit, with 1.0 pu voltage across the fault path: \\(I_{\\text{pu}} = \\dfrac{1.0}{Z_{\\text{pu}}}\\).\nRearrange: Full-load current is the 1.0 pu current, so \\(I_{\\text{SC}} = I_{\\text{FL}} \\times I_{\\text{pu}} = \\dfrac{I_{\\text{FL}}}{Z_{\\text{pu}}}\\).\nRearrange: Put \\(Z_{\\text{pu}} = Z\\% / 100\\) back in: \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\).\nRearrange: Percent to per unit: 2.0% becomes 0.020.\nPlug in:\n1. \\(I_{\\mathrm{FL}} = \\frac{50{,}000\\ \\mathrm{VA}}{240\\ \\mathrm{V}} = 208.3\\ \\mathrm{A}\\).\n2. Per-unit impedance: \\(\\frac{2.0}{100} = 0.020\\).\n3. \\(I_{\\mathrm{SC}} = \\frac{208.3\\ \\mathrm{A}}{0.020} = 10{,}417\\ \\mathrm{A} \\approx 10.4\\ \\mathrm{kA}\\).\nAnswer: 10.4 kA.\nWatch out: 6.01 kA puts a \\(\\sqrt{3}\\) into a single-phase current. 20.8 kA uses 120 V for a fault across the full 240 V winding. 4.17 A multiplies by 0.020 instead of dividing.\nSource: Engineering fundamentals (infinite-bus estimate from percent impedance).",
+    "formula": "percent-impedance-fault-current",
+    "reference": "Engineering fundamentals (single-phase infinite-bus short-circuit estimate)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-xfmr"
+  },
+  {
+    "id": "xfmr-170",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "A transformer nameplate reads 5.0% impedance. On an infinite bus, its bolted secondary fault current is about how many times its full-load current?",
+    "choices": [
+      "20 times",
+      "5 times",
+      "0.05 times",
+      "500 times"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(Z = 5.0\\%\\), infinite bus.\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nFormula (not given — memorize): \\(\\text{multiplier} = \\dfrac{100}{Z\\%}\\)\nRearrange: Start from \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\).\nRearrange: Dividing by \\(\\dfrac{Z\\%}{100}\\) is the same as multiplying by \\(\\dfrac{100}{Z\\%}\\), so \\(I_{\\text{SC}} = I_{\\text{FL}} \\times \\dfrac{100}{Z\\%}\\) and the multiplier is \\(\\dfrac{100}{Z\\%}\\).\nPlug in:\n1. \\(\\text{multiplier} = \\frac{100}{5.0} = 20\\).\nAnswer: 20 times full-load current.\nWatch out: 5 times uses the percent as the multiplier. 0.05 is the per-unit impedance itself, and 500 multiplies 5 by 100.\nSource: Engineering fundamentals (percent impedance).",
+    "formula": "percent-impedance-fault-current",
+    "reference": "Engineering fundamentals (fault multiplier 100 / %Z on an infinite bus)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "xfmr-171",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "A 1,000 kVA, 480 V to 208Y/120 V three-phase transformer has 5.0% impedance. On an infinite bus, about how much bolted three-phase fault current is available at the 208 V terminals?",
+    "choices": [
+      "55.5 kA",
+      "96.2 kA",
+      "24.1 kA",
+      "139 A"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(1000\\ \\text{kVA}\\), \\(V_{LL} = 208\\ \\text{V}\\) on the faulted side, \\(Z = 5.0\\%\\), infinite bus.\nFormula (on the NETA sheet): \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\)\nFormula (not given — memorize): \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\)\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nFormula (not given — memorize): \\(\\text{per unit} = \\dfrac{\\text{percent}}{100}\\)\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nRearrange: Start from the sheet's three-phase line: \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\).\nRearrange: Divide both sides by \\(\\sqrt{3} \\times V\\): \\(I = \\dfrac{\\text{VA}}{\\sqrt{3} \\times V}\\).\nRearrange: Write VA as kVA times 1000, and use that winding's own line-to-line voltage: \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\).\nRearrange: Percent impedance is a percent of the winding's own base, so as a per-unit number \\(Z_{\\text{pu}} = \\dfrac{Z\\%}{100}\\).\nRearrange: Ohm's law in per unit, with 1.0 pu voltage across the fault path: \\(I_{\\text{pu}} = \\dfrac{1.0}{Z_{\\text{pu}}}\\).\nRearrange: Full-load current is the 1.0 pu current, so \\(I_{\\text{SC}} = I_{\\text{FL}} \\times I_{\\text{pu}} = \\dfrac{I_{\\text{FL}}}{Z_{\\text{pu}}}\\).\nRearrange: Put \\(Z_{\\text{pu}} = Z\\% / 100\\) back in: \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\).\nRearrange: Use the 208 V winding, because that is where the fault is. Percent to per unit: 5.0% becomes 0.050.\nPlug in:\n1. \\(I_{\\mathrm{FL}} = \\frac{1{,}000{,}000\\ \\mathrm{VA}}{1.732 \\times 208\\ \\mathrm{V}} = 2{,}775.8\\ \\mathrm{A}\\).\n2. Per-unit impedance: \\(\\frac{5.0}{100} = 0.050\\).\n3. \\(I_{\\mathrm{SC}} = \\frac{2{,}775.8\\ \\mathrm{A}}{0.050} = 55{,}516\\ \\mathrm{A} \\approx 55.5\\ \\mathrm{kA}\\).\nAnswer: 55.5 kA.\nWatch out: 96.2 kA leaves out the \\(\\sqrt{3}\\). 24.1 kA uses the 480 V winding for a fault on the 208 V side. 139 A multiplies by 0.050.\nSource: Engineering fundamentals (infinite-bus estimate from percent impedance).",
+    "formula": "percent-impedance-fault-current",
+    "reference": "Engineering fundamentals (infinite-bus short-circuit estimate from percent impedance)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-xfmr"
+  },
+  {
+    "id": "xfmr-172",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "A study lists 60 kA available at the secondary terminals of a 2,500 kVA, 480 V three-phase transformer, calculated on an infinite bus. About what transformer impedance did the study use?",
+    "choices": [
+      "5.0%",
+      "20%",
+      "0.05%",
+      "8.7%"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(2500\\ \\text{kVA}\\), \\(V_{LL} = 480\\ \\text{V}\\), \\(I_{\\text{SC}} = 60{,}000\\ \\text{A}\\), infinite bus.\nFormula (on the NETA sheet): \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\)\nFormula (not given — memorize): \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\)\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nFormula (not given — memorize): \\(Z\\% = \\dfrac{I_{\\text{FL}}}{I_{\\text{SC}}} \\times 100\\)\nRearrange: Start from the sheet's three-phase line: \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\).\nRearrange: Divide both sides by \\(\\sqrt{3} \\times V\\): \\(I = \\dfrac{\\text{VA}}{\\sqrt{3} \\times V}\\).\nRearrange: Write VA as kVA times 1000, and use that winding's own line-to-line voltage: \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\).\nRearrange: Start from \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\).\nRearrange: Swap \\(I_{\\text{SC}}\\) and \\(\\dfrac{Z\\%}{100}\\): \\(\\dfrac{Z\\%}{100} = \\dfrac{I_{\\text{FL}}}{I_{\\text{SC}}}\\).\nRearrange: Multiply both sides by 100: \\(Z\\% = \\dfrac{I_{\\text{FL}}}{I_{\\text{SC}}} \\times 100\\).\nPlug in:\n1. \\(I_{\\mathrm{FL}} = \\frac{2{,}500{,}000\\ \\mathrm{VA}}{1.732 \\times 480\\ \\mathrm{V}} = 3{,}007.1\\ \\mathrm{A}\\).\n2. \\(Z\\% = \\frac{3{,}007.1\\ \\mathrm{A}}{60{,}000\\ \\mathrm{A}} \\times 100 = 5.01\\%\\).\nAnswer: About 5.0%.\nWatch out: 20% is the fault current over full-load current, which is the multiplier, not the impedance. 0.05% forgets the times 100. 8.7% leaves the \\(\\sqrt{3}\\) out of full-load current.\nSource: Engineering fundamentals (percent impedance).",
+    "formula": "percent-impedance-fault-current",
+    "reference": "Engineering fundamentals (percent impedance from an infinite-bus fault current)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "xfmr-173",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "A 300 kVA, 480 V three-phase transformer has 4.0% impedance. Using the 100 / %Z multiplier on an infinite bus, the bolted secondary fault current is about:",
+    "choices": [
+      "9.02 kA",
+      "1.44 kA",
+      "14.4 A",
+      "15.6 kA"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(300\\ \\text{kVA}\\), \\(V_{LL} = 480\\ \\text{V}\\), \\(Z = 4.0\\%\\), infinite bus.\nFormula (on the NETA sheet): \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\)\nFormula (not given — memorize): \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\)\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nFormula (not given — memorize): \\(\\text{multiplier} = \\dfrac{100}{Z\\%}\\)\nRearrange: Start from the sheet's three-phase line: \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\).\nRearrange: Divide both sides by \\(\\sqrt{3} \\times V\\): \\(I = \\dfrac{\\text{VA}}{\\sqrt{3} \\times V}\\).\nRearrange: Write VA as kVA times 1000, and use that winding's own line-to-line voltage: \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\).\nRearrange: Start from \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\).\nRearrange: Dividing by \\(\\dfrac{Z\\%}{100}\\) is multiplying by \\(\\dfrac{100}{Z\\%}\\): \\(I_{\\text{SC}} = I_{\\text{FL}} \\times \\dfrac{100}{Z\\%}\\).\nPlug in:\n1. \\(I_{\\mathrm{FL}} = \\frac{300{,}000\\ \\mathrm{VA}}{1.732 \\times 480\\ \\mathrm{V}} = 360.9\\ \\mathrm{A}\\).\n2. \\(\\text{multiplier} = \\frac{100}{4.0} = 25\\).\n3. \\(I_{\\mathrm{SC}} = 360.9\\ \\mathrm{A} \\times 25 = 9{,}021\\ \\mathrm{A} \\approx 9.02\\ \\mathrm{kA}\\).\nAnswer: 9.02 kA.\nWatch out: 1.44 kA multiplies by 4 instead of 25. 14.4 A multiplies by 0.04. 15.6 kA leaves the \\(\\sqrt{3}\\) out of full-load current.\nSource: Engineering fundamentals (percent impedance).",
+    "formula": "percent-impedance-fault-current",
+    "reference": "Engineering fundamentals (infinite-bus short-circuit estimate, 100 / %Z multiplier)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "xfmr-174",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "A transformer's full-load secondary current is 3,000 A and its impedance is 6.0%. Assuming an infinite bus, the available bolted fault current at its secondary is about:",
+    "choices": [
+      "50 kA",
+      "18 kA",
+      "180 A",
+      "5 kA"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(I_{\\text{FL}} = 3000\\ \\text{A}\\), \\(Z = 6.0\\%\\), infinite bus.\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nFormula (not given — memorize): \\(\\text{multiplier} = \\dfrac{100}{Z\\%}\\)\nRearrange: Start from \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\).\nRearrange: Dividing by \\(\\dfrac{Z\\%}{100}\\) is multiplying by \\(\\dfrac{100}{Z\\%}\\): \\(I_{\\text{SC}} = I_{\\text{FL}} \\times \\dfrac{100}{Z\\%}\\).\nPlug in:\n1. \\(\\text{multiplier} = \\frac{100}{6.0} = 16.67\\).\n2. \\(I_{\\mathrm{SC}} = 3{,}000\\ \\mathrm{A} \\times 16.67 = 50{,}000\\ \\mathrm{A} = 50\\ \\mathrm{kA}\\).\nAnswer: 50 kA.\nWatch out: 18 kA multiplies by 6. 180 A multiplies by 0.06. 5 kA divides by 0.6, a decimal slip in the percent.\nSource: Engineering fundamentals (percent impedance).",
+    "formula": "percent-impedance-fault-current",
+    "reference": "Engineering fundamentals (infinite-bus short-circuit estimate, 100 / %Z multiplier)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "xfmr-175",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "Why is an infinite-bus fault current estimate at a transformer's secondary treated as the upper end for checking equipment ratings?",
+    "choices": [
+      "It leaves out the utility's source impedance and any cable, so the real available fault current can only be the same or lower",
+      "It includes motor contribution, so it is always higher than a study",
+      "It uses the transformer's no-load current, which is the largest current the unit can carry",
+      "It doubles the transformer impedance to allow for a margin"
+    ],
+    "answer": 0,
+    "explanation": "An infinite bus means the source has zero impedance. The only thing limiting the fault is the transformer's own impedance. In a real system the utility source impedance and every cable add in series, which can only lower the current. That is why the infinite-bus number is a safe upper check of interrupting ratings and short-circuit current ratings at the secondary. It does not include motor contribution; running motors can add to it for the first few cycles. Source: engineering fundamentals (series impedance).",
+    "reference": "Engineering fundamentals (infinite-bus short-circuit estimate; series impedance)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
   }
 ]

@@ -164,6 +164,31 @@ Where a standard defines something, this page names the standard and the section
 
 **Common mistake.** Multiplying by the per-unit impedance instead of dividing. \(2{,}405.6\ \mathrm{A} \times 0.055 = 132\ \mathrm{A}\) is far below full-load current, which should be a warning sign.
 
+## Fault current: multiplier, cable runs, and motors {#f2-fault-run}
+
+*Level: II*
+
+Sources: engineering fundamentals (impedances in series); IEEE Std 141-1993, 4.2.2, 4.2.3, 4.5.4.1 and 4.5.4.3.
+
+- **Multiplier.** On an infinite bus, \(I_{\mathrm{SC}} = I_{\mathrm{FL}} \times \frac{100}{Z\%}\). A 5% transformer gives 20 times full-load current, a 4% one gives 25 times. Working backward, \(Z\% = \frac{I_{\mathrm{FL}}}{I_{\mathrm{SC}}} \times 100\).
+- **Why infinite bus is the top number.** It leaves out the utility's impedance and every cable. Real impedance only adds, so the real current is the same or lower. That makes it a safe upper check for ratings, but not for arc flash, where a lower current can mean a slower trip.
+- **Down a cable run (point-to-point idea).** The cable is in series with everything behind it. Turn the starting fault current into source ohms per phase, \(Z_{\mathrm{source}} = \frac{V_{LL}}{\sqrt{3} \times I_{\mathrm{SC}}}\). Then \(f = \frac{Z_{\mathrm{cable}}}{Z_{\mathrm{source}}}\), \(M = \frac{1}{1 + f}\), and the far-end current is \(M \times I_{\mathrm{SC,start}}\). M is not \(1 - f\).
+- For a balanced three-phase fault, each phase is one conductor long, so use the one-way length. Parallel sets divide the cable ohms by the number of sets.
+- This quick form adds ohm magnitudes directly. A full study adds resistance and reactance separately, and uses the cable maker's data.
+- **Motors feed the fault.** A running induction motor turns into a brief generator when the voltage collapses. Its current dies out within a few cycles, because nothing holds up its flux (4.2.3). A synchronous motor keeps its dc field, so it acts like a generator and decays more slowly (4.2.2).
+- For low-voltage motors of unknown size, IEEE 141 reports a common first-cycle estimate of about 4 times their rated current (4.5.4.1). Add that to the source fault current when checking fuse and breaker first-cycle duty. Leave it out for time-delayed relays set past about six cycles (4.5.4.3).
+
+### Worked example: a panel 200 ft from the switchboard {#f2-fault-run-we}
+
+**Scenario.** A 480 V switchboard has 30 kA available. A panel is fed through a run whose impedance is 0.0050 Ω per phase.
+
+1. Source ohms: \(Z_{\mathrm{source}} = \frac{480}{1.732 \times 30{,}000} = 0.00924\ \Omega\).
+2. \(f = \frac{0.0050}{0.00924} = 0.541\).
+3. \(M = \frac{1}{1.541} = 0.649\).
+4. At the panel: \(0.649 \times 30{,}000\ \mathrm{A} = 19{,}465\ \mathrm{A}\), about 19.5 kA.
+
+**Common mistake.** Multiplying by f (16.2 kA) or by \(1 + f\) (46.2 kA). The cable can only lower the current.
+
 ## Insulation resistance, PI, DAR, and temperature {#f2-ir}
 
 *Level: II*

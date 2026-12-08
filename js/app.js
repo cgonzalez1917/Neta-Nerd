@@ -67,6 +67,8 @@
     "percent-difference": { label: "Percent difference", doc: "percent" },
     "percent-error": { label: "Percent error", doc: "percent" },
     "percent-impedance-fault-current": { label: "Percent impedance and fault current", doc: "xfmr" },
+    "point-to-point-fault-current": { label: "Fault current down a cable run", doc: "xfmr" },
+    "motor-contribution": { label: "Motor contribution to fault current", doc: "xfmr" },
     "percent-of-limit": { label: "Percent of a rating, limit or factor" },
     "pi-dar": { label: "PI and DAR", doc: "ir" },
     "power-triangle": { label: "Power triangle and power factor", doc: "triangle" },

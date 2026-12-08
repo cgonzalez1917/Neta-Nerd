@@ -332,6 +332,24 @@ IEEE 519-2022 clause 5 puts the voltage-distortion limits at the point of common
 
 Three equal capacitors in wye: a measurement from phase A to phase B sees two units in series. Series capacitance is half of one unit when they match. 100 µF cans read about 50 µF from A to B. Do not call the bank failed because the line-to-line reading is not the nameplate microfarads of one can.
 
+## Fault current down a cable run {#fault-cable-run}
+
+*Level: III*
+
+Every ohm between the source and the fault is in series. Turn the bus fault current into ohms per phase, \(Z_{\mathrm{source}} = \frac{V_{LL}}{\sqrt{3} \times I_{\mathrm{SC}}}\), add the cable, and the far-end current is the start current times \(M = \frac{1}{1 + f}\), with \(f = \frac{Z_{\mathrm{cable}}}{Z_{\mathrm{source}}}\).
+
+- Use one-way length for a three-phase fault. Parallel sets divide the cable ohms.
+- A cable that is small against the source (f near 0) barely matters. A cable as big as the source (f = 1) halves the current.
+- This adds magnitudes, which is a quick estimate. A study adds R and X separately.
+
+## Motors feed the fault too {#fault-motors}
+
+*Level: III*
+
+Sources: IEEE Std 141-1993, 4.2.3 and 4.5.4.1; IEEE Std 399-1997, Table 7-2, note 5.
+
+An induction motor's subtransient reactance is about 1 over its per-unit locked-rotor current, so a motor with 6 times locked-rotor current starts out feeding about 6 times its full-load current into a terminal fault. Study practice then applies multipliers by motor size and time frame, and the contribution is gone within a few cycles. For a group of low-voltage motors of unknown size, IEEE 141 reports about 4 times rated current as the accepted first-cycle estimate.
+
 ## Level IV {#math-level-iv}
 
 *Level: IV*

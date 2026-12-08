@@ -401,6 +401,23 @@ Source: IEEE C37.30.1-2022, Annex D, D.3.2.2.
 - Before opening a grounding switch, confirm you aren't removing grounds someone still needs. Before closing one, confirm the circuit is de-energized.
 - ATS 7.5.1.3 covers the acceptance tests for these switches (see the switches section above).
 
+## Available fault current labels and SCCR {#sccr}
+
+*Level: II*
+
+Sources: NFPA 70-2023 (NEC), Article 100, 110.9, 110.10, 110.24, 408.6, 409.22 and 409.110(4).
+
+- **Available fault current** is the most current the system can deliver at a point during a short circuit. It falls as you move away from the source through transformers and cable.
+- **Interrupting rating** belongs to a device that opens fault current, such as a fuse or breaker. It must be at least the available fault current at its line terminals (110.9).
+- **Short-circuit current rating (SCCR)** belongs to equipment: a panelboard, switchboard, control panel or machine. It is the fault current the equipment can be hooked to and come through with no more damage than its test criteria allow (Article 100). It also must be at least the available fault current where the equipment sits.
+- **110.10** asks that devices, circuit impedance and equipment ratings be picked as a set, so a fault gets cleared without serious damage.
+- **Panelboards, switchboards, switchgear (408.6).** SCCR not less than the available fault current. Outside one- and two-family dwellings, field-mark the available fault current and the calculation date at the point of supply.
+- **Service equipment (110.24).** Other than at dwelling units, field-mark the available fault current and the date of the calculation, and keep the calculation on file (A). When a change affects the fault current, verify or recalculate it and update the label (B).
+- **Industrial control panels (409.22).** The SCCR is marked on the panel (409.110(4)). The panel may not go where the available fault current is higher. Document the available fault current and its date.
+- **In the field:** read the SCCR or interrupting rating on the nameplate, read the available fault current on the label or study, and check that the rating is the same or higher. A missing or old label after a transformer change is a finding to report.
+
+Infinite-bus and cable-run estimates are in [fault current: multiplier, cable runs, and motors](#/study/formulas-level-2.md/f2-fault-run).
+
 ## Level III {#apparatus-level-iii}
 
 *Level: III*
@@ -549,6 +566,18 @@ Source: NEMA ICS 7.2-2021, Section 3, 5.2.9.2.1 and 5.2.9.2.2.
 
 - **Cable length.** Drive pulses reflect at the motor. With IGBT drives the peak at the motor terminals can approach twice the dc bus voltage in under 50 ft of cable, and very long runs can ring higher. Faster rise times raise the peak.
 - **Voltage boost.** In V/Hz control, boost adds voltage above the V/Hz line at low frequency to make up for the stator winding's voltage drop.
+
+## SCCR rules for specific equipment {#sccr-l3}
+
+*Level: III*
+
+Sources: NFPA 70-2023 (NEC), 110.24 Exception, 430.99, 440.10, 670.3(A) and 670.5.
+
+- **Exception to 110.24.** The service field marking and update rules do not apply at industrial installations where maintenance and supervision ensure only qualified persons service the equipment.
+- **Motor control centers (430.99).** Document the available fault current at the MCC and the date of the calculation.
+- **Air-conditioning equipment (440.10).** Controllers and control panels of multimotor and combination-load equipment may not go where the available fault current exceeds their marked SCCR. When the marking is required, document the available fault current and its date.
+- **Industrial machinery (670.3(A), 670.5).** The SCCR is on the machine's nameplate. The machine may not go where the available fault current exceeds it, and it is field-marked with the available fault current and the calculation date.
+- The pattern is the same in every article: a marked rating, an available fault current with a date, and a rating that is at least as big.
 
 ## Level IV {#apparatus-level-iv}
 
