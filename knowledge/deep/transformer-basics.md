@@ -68,6 +68,8 @@ Compare that to the acceptance criteria in your standard and job spec; this page
 - If the windings oppose (subtractive): \( 240 - 24 = 216\ \text{V} \).
 - If they add (additive): \( 240 + 24 = 264\ \text{V} \).
 
+![AC polarity test on a 10 to 1 transformer: H1 jumpered to X1 reads 216 V (subtractive); H1 jumpered to X2 reads 264 V (additive)](knowledge/img/xfmr/ac-polarity-test.svg "AC polarity test with 240 V on the HV winding. Reads 216 V if subtractive, 264 V if additive.")
+
 ## Common mix-ups {#mix-ups}
 
 *Level: II*
@@ -99,6 +101,7 @@ Compare that to the acceptance criteria in your standard and job spec; this page
 - [Excitation current and volts per hertz](#/study/deep/excitation.md)
 - [How a CT works](#/study/deep/ct-basics.md)
 - [Line vs phase](#/study/deep/line-vs-phase.md)
+- [Delta-wye banks, clock numbers, and the 30° shift](#/study/deep/delta-wye-shift.md)
 - [Turns-ratio percent on the math page](#/study/math.md/ttr-pct)
 
 [← Back to the Level II concepts hub](#/study/concepts-level-2.md/transformer-basics)

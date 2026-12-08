@@ -38,6 +38,8 @@ Each fault type has a signature:
 
 **Delta windings trap zero sequence.** Zero-sequence currents, all in step, can circulate around a delta but can't leave through its line terminals. So a ground fault on the wye side of a delta-wye bank puts no zero-sequence current into the delta-side lines, and ground relays there don't see it.
 
+![A ground fault on a wye line sends zero-sequence current through the wye neutral; on the delta side it circulates inside the triangle and leaves no zero-sequence current on the lines](knowledge/img/xfmr/zero-seq-trapped-in-delta.svg "A wye-side ground fault: I0 returns through the grounded X0 and circulates inside the delta. No zero-sequence current reaches the delta lines.")
+
 The zero-sequence current from the three phase currents:
 
 $$

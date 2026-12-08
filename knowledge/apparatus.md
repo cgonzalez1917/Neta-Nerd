@@ -152,6 +152,10 @@ Phasing is proved only by measuring voltage across each pair of like-named phase
 
 On a standard wye-delta or delta-wye bank, the high-voltage side is 30 degrees ahead of the low-voltage side. On a standard delta-delta or wye-wye transformer that lead is 0 degrees. A standard delta-wye can therefore be paralleled with a standard wye-delta (aside from the lack of a grounded neutral on a delta secondary), and a wye-wye can be paralleled with a delta-delta. A delta-wye cannot be paralleled with a delta-delta or a wye-wye. Older nonstandard banks can have other shifts, including 150 degrees.
 
+![A clock face with HV H1 at 12 o'clock, a solid LV phasor at 1 o'clock and a dashed LV phasor at 11 o'clock](knowledge/img/xfmr/clock-numbers.svg "The clock number is the LV hour with HV H1 fixed at 12. Each hour is 30°, and clockwise means the LV is behind (lags).")
+
+In clock terms, a standard delta-wye or wye-delta bank is Dyn1 or Yd1 (LV one hour, 30°, behind the HV). A Dyn11 puts the LV 30° ahead, so it cannot be tied to a Dyn1. See [delta-wye banks, clock numbers, and the 30° shift](#/study/deep/delta-wye-shift.md).
+
 ### Reading the voltage between like-named phases (Table 1)
 
 *Level: II*

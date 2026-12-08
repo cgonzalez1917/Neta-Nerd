@@ -32,7 +32,7 @@ Pass and fail here mean “inside or outside the published window.” They are n
 
 ATS-2025 7.10.1 calls for insulation resistance of each CT and its secondary wiring at 1000 V DC for one minute (unless solid-state parts cannot take it), a polarity test per IEEE C57.13.1, a ratio check by the voltage or current method in that same guide, an excitation test on CTs used for relaying, and a burden measurement at the shorting block.
 
-Polarity agrees with the marks. Current into H1 leaves X1. One ground on the secondary, where the drawings show it. Never open a secondary that can be driven by primary current. Short the CT at the block before you lift the burden.
+Polarity agrees with the marks. Current into H1 leaves X1 (see the [polarity picture](#/study/deep/ct-basics.md)). One ground on the secondary, where the drawings show it. Never open a secondary that can be driven by primary current. Short the CT at the block before you lift the burden.
 
 Ratio error is (measured − nameplate) / nameplate, in percent. A low-voltage injection does not prove a metering-class accuracy at full voltage and burden. Excitation is a plot of secondary voltage against exciting current. The knee is a defined point on that curve — IEEE 30°, IEEE 45°, or the 10-percent-voltage / 50-percent-current marker — and those markers are not the same voltage. If the run stops before the slope criterion is met, the set may report no knee. That is a statement about the test, not automatically a failed CT.
 

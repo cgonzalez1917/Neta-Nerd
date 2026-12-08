@@ -34,6 +34,7 @@ The deeper levels build on this: [Level III concepts](#/study/concepts-level-3.m
 
 - [Three-phase basics](#/study/concepts-level-2.md/three-phase)
 - [Line vs phase: wye and delta](#/study/concepts-level-2.md/line-vs-phase)
+- [Delta-wye banks and the 30° shift](#/study/concepts-level-2.md/delta-wye-shift)
 - [How a transformer works](#/study/concepts-level-2.md/transformer-basics)
 - [Excitation current and volts per hertz](#/study/concepts-level-2.md/excitation)
 - [How a CT works, and why you never open one](#/study/concepts-level-2.md/ct-basics)
@@ -357,6 +358,24 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 **In the bank.** 46 theory questions use this (Level II: 29 · Level III: 14 · Level IV: 3), mostly in *Meters and math*, *Transformers*, *Grounding and ground resistance*. Pick those topics in [Drills](#/drills).
 
+## Delta-wye banks and the 30° shift {#delta-wye-shift}
+
+*Level: II*
+
+**[Deep dive: Delta-wye banks, clock numbers, and the 30° shift →](#/study/deep/delta-wye-shift.md)**
+
+**What it is.** A three-phase transformer can have its windings in delta or in wye on each side. The pair, plus a clock number, is its vector group, such as Dyn1.
+
+![A delta winding with line terminals H1, H2, H3 beside a wye winding with terminals X1, X2, X3 and neutral X0](knowledge/img/xfmr/delta-wye-windings.svg "Delta: windings end to end, no neutral point. Wye: windings meet at a neutral point, brought out as X0.")
+
+**Why it happens.** A delta winding carries line-to-line voltage and a wye winding carries line-to-neutral voltage. Those differ by \( \sqrt{3} \) in size and by 30° in angle, so a delta side and a wye side are turned 30° from each other.
+
+![Dyn1: HV phasors H1, H2, H3 at 12, 4, 8 o'clock and LV phasors X1, X2, X3 at 1, 5, 9 o'clock, so the LV lags by 30 degrees](knowledge/img/xfmr/dyn1-phasors.svg "Dyn1: X1 sits at 1 o'clock, 30° clockwise of H1. The LV lags the HV by 30°.")
+
+**Why it matters in the field.** The clock number says which way. Put HV at 12: Dyn1 puts the LV at 1 o'clock (30° behind, a lag) and Dyn11 puts it at 11 (30° ahead, a lead). Units with different shifts can't be paralleled, a transformer differential has to remove the shift, and TTR leads must go on the winding pairs that match the group. Read the [clock numbers](#/study/deep/delta-wye-shift.md/clock) and the [Dyn11 contrast](#/study/deep/delta-wye-shift.md/dyn1-dyn11) in the deep dive.
+
+**Common mix-up.** Reading the clock the wrong way round. Clockwise is behind, so clock 1 lags and clock 11 leads.
+
 ## How a transformer works {#transformer-basics}
 
 *Level: II*
@@ -369,7 +388,9 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 
 **Why it only works on AC.** Induction needs *changing* flux. Steady DC makes a steady field, so nothing is induced, and the winding just looks like a low resistance.
 
-**Why it matters in the field.** A TTR test checks the turns ratio directly. Polarity marks (H1, X1) show which ends rise together at the same instant.
+**Why it matters in the field.** A TTR test checks the turns ratio directly. Polarity marks (H1, X1) show which ends rise together at the same instant. The AC polarity test below uses that: tie H1 to an adjacent low-side lead and read the voltage across the other pair.
+
+![AC polarity test on a 10 to 1 transformer: H1 jumpered to X1 reads 216 V (subtractive); H1 jumpered to X2 reads 264 V (additive)](knowledge/img/xfmr/ac-polarity-test.svg "AC polarity test with 240 V on the HV winding. Reads 216 V if subtractive, 264 V if additive.")
 
 **Math.** \( \dfrac{V_P}{V_S} = \dfrac{N_P}{N_S} = \dfrac{I_S}{I_P} \). See [turns-ratio percent](#/study/math.md/ttr-pct).
 
@@ -404,6 +425,10 @@ On a phasor diagram, arrows spin counterclockwise. A lagging current is drawn cl
 **Why it happens.** A CT is driven by the primary current, not by voltage. The secondary acts like a current source: it will push its share of current through whatever is connected, raising its voltage as needed.
 
 **Why you never open one.** If the secondary is opened while primary current flows, that current has nowhere to go. The CT drives its voltage as high as the core allows, the core saturates, and very high voltage spikes appear at the open terminals. That can shock someone, break down insulation, and damage the CT. Short the secondary before you lift the burden.
+
+**Polarity marks.** The dots and the H1/X1 labels mark ends that go the same way at the same instant: current into H1 comes out of X1. Reverse the primary and the secondary loop runs backward, 180° off, so a differential or directional relay reads it wrong.
+
+![CT polarity marks: current into H1 leaves X1; with the primary reversed the secondary loop runs backward](knowledge/img/xfmr/ct-polarity-marks.svg "CT polarity. Current into H1 comes out of X1. Reverse the primary and the secondary current is 180° off.")
 
 **Math.** See [CT ratio](#/study/math.md/ct-ratio). More at [CT hazards](#/study/instrument-transformers.md/ct-hazards).
 
