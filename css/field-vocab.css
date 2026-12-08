@@ -1,0 +1,43 @@
+/* Field-vocab study page: filter box and entry labels.
+   Theme stays dark, square edges, amber labels and cyan field names. */
+
+.fv-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 14px 0 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+.fv-filter label {
+  font-weight: 700;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+}
+.fv-filter input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 16px;
+  background: var(--panel-2, #11161a);
+  border: 1px solid var(--line-strong);
+  color: inherit;
+}
+.fv-filter input:focus { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.fv-count { color: var(--text-dim, #9aa5ad); font-size: 0.9rem; }
+
+.study.fv-page [hidden] { display: none !important; }
+
+/* Entry labels: NETA name in cyan, field name in amber. */
+.study h2[id^="fv-"] { margin-bottom: 0.3em; }
+.study h2[id^="fv-"] + p + ul > li:first-child strong,
+.study h2[id^="fv-"] + ul > li:first-child strong { color: var(--cyan); }
+.study h2[id^="fv-"] + p + ul > li:nth-child(2) strong,
+.study h2[id^="fv-"] + ul > li:nth-child(2) strong { color: var(--amber); }
+
+/* Glance table: scroll sideways on narrow phones instead of squeezing. */
+.study.fv-page table { display: block; overflow-x: auto; }
