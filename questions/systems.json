@@ -1248,5 +1248,222 @@
     "reference": "ANSI/NETA MTS-2023 Table 100.1 notes 2 and 3",
     "verified": true,
     "kb": "neta-wording.md#trending"
+  },
+  {
+    "id": "sys-070",
+    "level": "II",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "In the NEC, what is a short-circuit current rating (SCCR)?",
+    "choices": [
+      "The highest fault current the equipment is tested to be connected to, with no damage beyond its test criteria",
+      "The highest current a fuse or breaker can interrupt",
+      "The current at which an overcurrent device trips instantaneously",
+      "The fault current printed by the utility on the meter base"
+    ],
+    "answer": 0,
+    "explanation": "SCCR is about the equipment surviving a fault it is connected to, as a whole assembly: a panel, a control panel, a piece of machinery. Interrupting rating is about a protective device opening the fault. Both are compared with the available fault current at the equipment. Source: NFPA 70-2023 (NEC), Article 100, Short-Circuit Current Rating; 110.9.",
+    "reference": "NFPA 70-2023 (NEC), Article 100 (Short-Circuit Current Rating); 110.9",
+    "verified": true,
+    "kb": "apparatus.md#sccr"
+  },
+  {
+    "id": "sys-071",
+    "level": "II",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "What is the difference between an interrupting rating and a short-circuit current rating?",
+    "choices": [
+      "Interrupting rating is what a device can safely open; SCCR is what an assembly or piece of equipment can be connected to and survive",
+      "They are two names for the same number",
+      "Interrupting rating applies only above 1,000 V and SCCR only below",
+      "SCCR is always the larger of the two"
+    ],
+    "answer": 0,
+    "explanation": "An interrupting rating belongs to a device whose job is to open fault current, such as a fuse or breaker (NEC 110.9). An SCCR belongs to equipment such as a panelboard, industrial control panel, or machine, and tells you how much available fault current it can be connected to without damage beyond its acceptance criteria (Article 100). Both have to be at least the available fault current where the equipment is installed. Source: NFPA 70-2023 (NEC), Article 100 and 110.9.",
+    "reference": "NFPA 70-2023 (NEC), Article 100 (Short-Circuit Current Rating) and 110.9",
+    "verified": true,
+    "kb": "apparatus.md#sccr"
+  },
+  {
+    "id": "sys-072",
+    "level": "II",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "A panelboard is marked with a 10 kA short-circuit current rating. The field label at its supply says 14 kA available. What does NEC 408.6 say about this installation?",
+    "choices": [
+      "It does not comply: a panelboard's SCCR may not be less than the available fault current",
+      "It complies, because the branch breakers will clear the fault",
+      "It complies if the panel is in a dwelling unit",
+      "It complies as long as the main breaker is 14 kA rated"
+    ],
+    "answer": 0,
+    "explanation": "Switchboards, switchgear and panelboards need an SCCR at least as high as the available fault current. 10 kA is less than 14 kA, so the panel is under-rated where it sits. Outside one- and two-family dwellings the available fault current and calculation date also have to be field-marked at the point of supply. Source: NFPA 70-2023 (NEC), 408.6.",
+    "reference": "NFPA 70-2023 (NEC), 408.6",
+    "verified": true,
+    "kb": "apparatus.md#sccr"
+  },
+  {
+    "id": "sys-073",
+    "level": "II",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "Under NEC 110.24(A), service equipment at a commercial building must be field-marked with:",
+    "choices": [
+      "The available fault current and the date the calculation was done, durable enough for the environment",
+      "The arc flash incident energy and PPE category",
+      "The utility transformer's kVA and impedance",
+      "The service conductor size and length"
+    ],
+    "answer": 0,
+    "explanation": "Service equipment other than at dwelling units gets a durable field label with the available fault current and the date of the calculation, and the calculation must be kept on record so anyone who works on or plans the system can see it. Incident energy and PPE belong on the NFPA 70E equipment label, not this one. Source: NFPA 70-2023 (NEC), 110.24(A).",
+    "reference": "NFPA 70-2023 (NEC), 110.24(A)",
+    "verified": true,
+    "kb": "apparatus.md#sccr"
+  },
+  {
+    "id": "sys-074",
+    "level": "II",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "The utility replaces the transformer serving a plant's service with a larger, lower-impedance unit. What does NEC 110.24(B) require at the service equipment?",
+    "choices": [
+      "Verify or recalculate the available fault current, confirm the equipment ratings are still adequate, and update the field marking",
+      "Nothing, because the original label stays valid for the life of the service",
+      "Only a new arc flash study, with no change to the fault current label",
+      "Remove the label, since the utility is responsible for the number"
+    ],
+    "answer": 0,
+    "explanation": "A change that affects the available fault current at the service means the number has to be checked or recalculated so the service equipment ratings are known to be enough, and the field label has to be changed to the new value. A larger, lower-impedance transformer generally raises fault current, which is exactly when an old label becomes unsafe. Source: NFPA 70-2023 (NEC), 110.24(B).",
+    "reference": "NFPA 70-2023 (NEC), 110.24(B)",
+    "verified": true,
+    "kb": "apparatus.md#sccr"
+  },
+  {
+    "id": "sys-075",
+    "level": "II",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "An industrial control panel is marked with a 5 kA SCCR. It is fed from a point with 12 kA available. Under NEC 409.22(A), what is the problem?",
+    "choices": [
+      "The panel may not be installed where the available fault current exceeds its marked SCCR",
+      "There is no problem, because the panel's internal fuses will interrupt",
+      "It only needs a label saying 12 kA",
+      "SCCR does not apply to control panels"
+    ],
+    "answer": 0,
+    "explanation": "An industrial control panel's SCCR is marked on it (409.110(4)), and it may not be installed where the available fault current is higher than that marking (409.22(A)). When the SCCR marking is required, the available fault current at the panel and the date of that calculation must also be documented for those who inspect, install or maintain it (409.22(B)). Source: NFPA 70-2023 (NEC), 409.22 and 409.110(4).",
+    "reference": "NFPA 70-2023 (NEC), 409.22 and 409.110(4)",
+    "verified": true,
+    "kb": "apparatus.md#sccr"
+  },
+  {
+    "id": "sys-076",
+    "level": "II",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "What does NEC 110.10 require of overcurrent devices, circuit impedance and equipment short-circuit current ratings?",
+    "choices": [
+      "That they be chosen together so a fault can be cleared by the protective devices without serious damage to the equipment in the circuit",
+      "That every device have the same interrupting rating",
+      "That circuit impedance be kept below a fixed ohm value",
+      "That breakers trip instantaneously on every fault"
+    ],
+    "answer": 0,
+    "explanation": "110.10 is the coordination rule: the devices, the circuit's impedance, and the equipment ratings are picked as a set, so a fault between conductors or from a conductor to the equipment ground gets cleared without serious damage. Listed equipment applied within its listing is taken to meet it. There is no fixed impedance number in the rule. Source: NFPA 70-2023 (NEC), 110.10.",
+    "reference": "NFPA 70-2023 (NEC), 110.10",
+    "verified": true,
+    "kb": "apparatus.md#sccr"
+  },
+  {
+    "id": "sys-077",
+    "level": "II",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "A 1,000 kVA, 480 V three-phase transformer with 5.75% impedance feeds an industrial control panel through a very short run, so cable impedance can be ignored. The panel is marked with an 18 kA SCCR. Assuming an infinite bus, is the panel adequately rated?",
+    "choices": [
+      "No. About 20.9 kA is available, which is above the 18 kA SCCR",
+      "No. About 36.2 kA is available, which is above the 18 kA SCCR",
+      "Yes. About 1.2 kA is available",
+      "Yes. About 6.9 kA is available"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(1000\\ \\text{kVA}\\), \\(V_{LL} = 480\\ \\text{V}\\), \\(Z = 5.75\\%\\), infinite bus, panel SCCR 18 kA.\nFormula (on the NETA sheet): \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\)\nFormula (not given — memorize): \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\)\nFormula (on the NETA sheet): \\(V = I \\times R\\)\nFormula (not given — memorize): \\(\\text{per unit} = \\dfrac{\\text{percent}}{100}\\)\nFormula (not given — memorize): \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\)\nRearrange: Start from the sheet's three-phase line: \\(\\text{VA} = \\sqrt{3} \\times V \\times I\\).\nRearrange: Divide both sides by \\(\\sqrt{3} \\times V\\): \\(I = \\dfrac{\\text{VA}}{\\sqrt{3} \\times V}\\).\nRearrange: Write VA as kVA times 1000, and use that winding's own line-to-line voltage: \\(I_{\\text{FL}} = \\dfrac{\\text{kVA} \\times 1000}{\\sqrt{3} \\times V_{LL}}\\).\nRearrange: Percent impedance is a percent of the winding's own base, so as a per-unit number \\(Z_{\\text{pu}} = \\dfrac{Z\\%}{100}\\).\nRearrange: Ohm's law in per unit, with 1.0 pu voltage across the fault path: \\(I_{\\text{pu}} = \\dfrac{1.0}{Z_{\\text{pu}}}\\).\nRearrange: Full-load current is the 1.0 pu current, so \\(I_{\\text{SC}} = I_{\\text{FL}} \\times I_{\\text{pu}} = \\dfrac{I_{\\text{FL}}}{Z_{\\text{pu}}}\\).\nRearrange: Put \\(Z_{\\text{pu}} = Z\\% / 100\\) back in: \\(I_{\\text{SC}} = \\dfrac{I_{\\text{FL}}}{Z\\% / 100}\\).\nRearrange: Percent to per unit: 5.75% becomes 0.0575. Compare the result with the marked SCCR.\nPlug in:\n1. \\(I_{\\mathrm{FL}} = \\frac{1{,}000{,}000\\ \\mathrm{VA}}{1.732 \\times 480\\ \\mathrm{V}} = 1{,}202.8\\ \\mathrm{A}\\).\n2. \\(I_{\\mathrm{SC}} = \\frac{1{,}202.8\\ \\mathrm{A}}{0.0575} = 20{,}919\\ \\mathrm{A} \\approx 20.9\\ \\mathrm{kA}\\).\n3. \\(20.9\\ \\mathrm{kA} > 18\\ \\mathrm{kA}\\), so the panel may not be installed there (NEC 409.22(A)).\nAnswer: No. About 20.9 kA is available, above the 18 kA SCCR.\nWatch out: 36.2 kA has the right verdict but leaves the \\(\\sqrt{3}\\) out of full-load current. 1.2 kA is full-load current only. 6.9 kA multiplies by 5.75 instead of dividing by 0.0575. A real source impedance would lower the number, but only a study can show it is below 18 kA.\nSource: Engineering fundamentals (infinite-bus estimate); NFPA 70-2023 (NEC), 409.22(A).",
+    "formula": "percent-impedance-fault-current",
+    "reference": "Engineering fundamentals (infinite-bus estimate); NFPA 70-2023 (NEC), 409.22(A)",
+    "verified": true,
+    "kb": "apparatus.md#sccr"
+  },
+  {
+    "id": "sys-078",
+    "level": "III",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "When is the NEC 110.24 available fault current field marking at service equipment not required?",
+    "choices": [
+      "Industrial sites where only qualified personnel work on the gear",
+      "Whenever the available fault current is below 10 kA",
+      "At any building with a main breaker",
+      "When the utility supplies the number in writing"
+    ],
+    "answer": 0,
+    "explanation": "110.24 has one exception to the field marking and update rules: an industrial site whose maintenance program and supervision make sure that only qualified people work on the equipment. Dwelling units are outside 110.24(A) to begin with. There is no fault-current threshold in the exception. Source: NFPA 70-2023 (NEC), 110.24, Exception.",
+    "reference": "NFPA 70-2023 (NEC), 110.24, Exception",
+    "verified": true,
+    "kb": "apparatus.md#sccr-l3"
+  },
+  {
+    "id": "sys-079",
+    "level": "III",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "A rooftop HVAC unit with several motors and a heater is marked with an SCCR. Which NEC section says it may not go where the available fault current exceeds that rating, and what must be documented?",
+    "choices": [
+      "440.10; the available fault current and the date it was calculated",
+      "440.10; only the unit's nameplate kVA",
+      "110.26; the working clearance",
+      "250.122; the equipment grounding conductor size"
+    ],
+    "answer": 0,
+    "explanation": "Motor controllers or industrial control panels of multimotor and combination-load air-conditioning equipment may not be installed where the available fault current exceeds their marked SCCR (440.10(A)). When that marking is required, the available fault current and the date of the calculation have to be documented and made available (440.10(B)). Source: NFPA 70-2023 (NEC), 440.10.",
+    "reference": "NFPA 70-2023 (NEC), 440.10",
+    "verified": true,
+    "kb": "apparatus.md#sccr-l3"
+  },
+  {
+    "id": "sys-080",
+    "level": "III",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "For industrial machinery covered by NEC Article 670, which statement about SCCR is correct?",
+    "choices": [
+      "The machine's nameplate SCCR may not be exceeded by the available fault current, and the machine is field-marked with the available fault current and the calculation date",
+      "Industrial machinery is exempt from SCCR rules",
+      "Only the largest motor's controller needs an SCCR",
+      "The SCCR is set by the utility and printed on the service"
+    ],
+    "answer": 0,
+    "explanation": "Article 670 puts the machine's SCCR on its nameplate (670.3(A)) and says the machine may not be installed where the available fault current exceeds it (670.5(A)). The machine also gets a durable field marking of the available fault current with the date of the calculation (670.5(B)). Source: NFPA 70-2023 (NEC), 670.3(A) and 670.5.",
+    "reference": "NFPA 70-2023 (NEC), 670.3(A) and 670.5",
+    "verified": true,
+    "kb": "apparatus.md#sccr-l3"
+  },
+  {
+    "id": "sys-081",
+    "level": "III",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "What does NEC 430.99 require for a motor control center?",
+    "choices": [
+      "Keep a written record of the fault current available at the MCC, with the date it was calculated, and have it on hand for inspectors and maintenance staff",
+      "The MCC must be field-marked with incident energy",
+      "Each bucket must have a 65 kA interrupting rating",
+      "The MCC must be fed through a current-limiting reactor"
+    ],
+    "answer": 0,
+    "explanation": "430.99 is a documentation rule: record the available fault current at the motor control center and the date the calculation was done, and make it available to those who inspect, install or maintain it. It does not set a rating value. Source: NFPA 70-2023 (NEC), 430.99.",
+    "reference": "NFPA 70-2023 (NEC), 430.99",
+    "verified": true,
+    "kb": "apparatus.md#sccr-l3"
   }
 ]

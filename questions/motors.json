@@ -653,5 +653,59 @@
     "reference": "NETA Official Electrical Formulae Sheet (updated June 29, 2017) (\\(\\text{torque} = \\frac{33{,}000 \\times \\mathrm{hp}}{6.28 \\times \\mathrm{rpm}}\\)); Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., ch. 10 (horsepower, torque, and speed)",
     "verified": true,
     "kb": "apparatus.md#motor-speed"
+  },
+  {
+    "id": "mot-037",
+    "level": "II",
+    "topic": "motors",
+    "domain": "theory",
+    "question": "A bolted fault occurs on a 480 V bus that feeds several running induction motors. What do those motors do during the first few cycles of the fault?",
+    "choices": [
+      "They feed current back into the fault, because the spinning rotor and its decaying flux briefly act like a generator",
+      "They draw locked-rotor current from the fault and lower the fault current",
+      "Nothing, because a motor is a load and cannot supply current",
+      "They keep feeding a steady fault current until their breakers open"
+    ],
+    "answer": 0,
+    "explanation": "A running induction motor keeps spinning for a moment after the bus voltage collapses, and the flux trapped in its rotor is dragged around with it. That makes it act like a small generator feeding the fault. Nothing keeps that flux up once the supply is gone, so the current fades out after a few cycles instead of settling to a steady value. Source: IEEE Std 141-1993, 4.2.3.",
+    "reference": "IEEE Std 141-1993, 4.2.3",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "mot-038",
+    "level": "II",
+    "topic": "motors",
+    "domain": "theory",
+    "question": "Compared with an induction motor of similar size, why does a synchronous motor keep contributing to a nearby fault for longer?",
+    "choices": [
+      "Its dc field excitation is maintained, so it behaves like a generator whose current decays more slowly",
+      "It has no rotor, so it cannot slow down",
+      "It is always connected through a larger transformer",
+      "Synchronous motors never contribute fault current"
+    ],
+    "answer": 0,
+    "explanation": "A synchronous motor has a dc-excited field. When a fault drops the system voltage, the motor gets less power for its load, and the spinning load and rotor carry it on like a prime mover. With the field still excited it generates into the fault, and that current falls off only as the field decays. It is modeled with the same subtransient, transient and synchronous reactances as a generator. An induction motor's flux comes only from the stator, so its contribution collapses within a few cycles. Source: IEEE Std 141-1993, 4.2.2 and 4.2.3.",
+    "reference": "IEEE Std 141-1993, 4.2.2 and 4.2.3",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "mot-039",
+    "level": "II",
+    "topic": "motors",
+    "domain": "systems",
+    "question": "You are checking whether the breakers in a 480 V motor control center are rated for the available fault current. Should the current fed back by the running motors be included?",
+    "choices": [
+      "Yes. The first-cycle duty that fuses and breakers must meet includes the contribution from connected motors",
+      "No. Motor current only matters for time-delayed relays",
+      "No. Motors are loads and never add to fault current",
+      "Only if the motors are synchronous"
+    ],
+    "answer": 0,
+    "explanation": "Fuses and low-voltage breakers have to handle the current in the first cycle of a fault, and the first-cycle calculation includes connected motors. By contrast, a time-delayed relay set to operate after about six cycles or more is checked against a current that leaves motor contribution out, because it has decayed by then. Source: IEEE Std 141-1993, 4.5.4.1 and 4.5.4.3.",
+    "reference": "IEEE Std 141-1993, 4.5.4.1 and 4.5.4.3",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
   }
 ]

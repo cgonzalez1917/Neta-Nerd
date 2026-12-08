@@ -3429,5 +3429,137 @@
     "reference": "Engineering fundamentals (half-cycle offset model); IEEE C37.010-2016 for breaker application multiplying factors",
     "verified": true,
     "kb": "formulas-level-4.md#f4-xr"
+  },
+  {
+    "id": "math-206",
+    "level": "II",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A 480 V switchboard has 30 kA available. A panel is fed from it through a cable run whose impedance is 0.0050 Ω per phase. Using the point-to-point method, about how much bolted three-phase fault current is available at the panel?",
+    "choices": [
+      "19.5 kA",
+      "30.0 kA",
+      "16.2 kA",
+      "46.2 kA"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(V_{LL} = 480\\ \\text{V}\\), \\(I_{\\text{SC, start}} = 30{,}000\\ \\text{A}\\), \\(Z_{\\text{cable}} = 0.0050\\ \\Omega\\) per phase.\nFormula (on the NETA sheet): \\(V = I \\times Z\\)\nFormula (on the NETA sheet): \\(V_{LL} = \\sqrt{3} \\times V_{LN}\\)\nFormula (not given — memorize): \\(Z_{\\text{source}} = \\dfrac{V_{LL}}{\\sqrt{3} \\times I_{\\text{SC}}}\\)\nFormula (not given — memorize): \\(f = \\dfrac{Z_{\\text{cable}}}{Z_{\\text{source}}}\\)\nFormula (not given — memorize): \\(M = \\dfrac{1}{1 + f}\\)\nFormula (not given — memorize): \\(I_{\\text{SC, end}} = M \\times I_{\\text{SC, start}}\\)\nRearrange: Start from \\(V = I \\times Z\\) for one phase of a bolted three-phase fault: \\(Z = \\dfrac{V_{LN}}{I_{\\text{SC}}}\\).\nRearrange: From the sheet, \\(V_{LN} = \\dfrac{V_{LL}}{\\sqrt{3}}\\), so \\(Z_{\\text{source}} = \\dfrac{V_{LL}}{\\sqrt{3} \\times I_{\\text{SC}}}\\).\nRearrange: At the far end the cable is in series with the source: \\(I_{\\text{SC, end}} = \\dfrac{V_{LN}}{Z_{\\text{source}} + Z_{\\text{cable}}}\\).\nRearrange: Divide by \\(I_{\\text{SC, start}} = \\dfrac{V_{LN}}{Z_{\\text{source}}}\\): \\(\\dfrac{I_{\\text{SC, end}}}{I_{\\text{SC, start}}} = \\dfrac{Z_{\\text{source}}}{Z_{\\text{source}} + Z_{\\text{cable}}}\\).\nRearrange: Divide top and bottom by \\(Z_{\\text{source}}\\) and call \\(f = \\dfrac{Z_{\\text{cable}}}{Z_{\\text{source}}}\\): the ratio becomes \\(M = \\dfrac{1}{1 + f}\\).\nRearrange: Multiply back: \\(I_{\\text{SC, end}} = M \\times I_{\\text{SC, start}}\\).\nPlug in:\n1. \\(Z_{\\text{source}} = \\frac{480\\ \\mathrm{V}}{1.732 \\times 30{,}000\\ \\mathrm{A}} = 0.00924\\ \\Omega\\).\n2. \\(f = \\frac{0.0050\\ \\Omega}{0.00924\\ \\Omega} = 0.541\\).\n3. \\(M = \\frac{1}{1 + 0.541} = 0.649\\).\n4. \\(I_{\\text{SC, end}} = 0.649 \\times 30{,}000\\ \\mathrm{A} = 19{,}465\\ \\mathrm{A} \\approx 19.5\\ \\mathrm{kA}\\).\nAnswer: 19.5 kA.\nWatch out: 30.0 kA ignores the cable. 16.2 kA multiplies by f instead of M. 46.2 kA multiplies by \\(1 + f\\), which would make the cable add current.\nSource: Engineering fundamentals (impedances in series; point-to-point estimate that adds ohm magnitudes directly).",
+    "formula": "point-to-point-fault-current",
+    "reference": "Engineering fundamentals (impedances in series; point-to-point estimate that adds ohm magnitudes directly)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "math-207",
+    "level": "II",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "In a point-to-point calculation, the f factor for a feeder works out to 0.25. The fault current at the start of the feeder is 40 kA. What is the fault current at the far end?",
+    "choices": [
+      "32 kA",
+      "30 kA",
+      "10 kA",
+      "50 kA"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(f = 0.25\\), \\(I_{\\text{SC, start}} = 40\\ \\text{kA}\\).\nFormula (not given — memorize): \\(M = \\dfrac{1}{1 + f}\\)\nFormula (not given — memorize): \\(I_{\\text{SC, end}} = M \\times I_{\\text{SC, start}}\\)\nRearrange: Start from the series circuit: \\(\\dfrac{I_{\\text{SC, end}}}{I_{\\text{SC, start}}} = \\dfrac{Z_{\\text{source}}}{Z_{\\text{source}} + Z_{\\text{cable}}}\\).\nRearrange: Divide top and bottom by \\(Z_{\\text{source}}\\): \\(M = \\dfrac{1}{1 + f}\\).\nRearrange: Multiply back: \\(I_{\\text{SC, end}} = M \\times I_{\\text{SC, start}}\\).\nPlug in:\n1. \\(M = \\frac{1}{1 + 0.25} = 0.80\\).\n2. \\(I_{\\text{SC, end}} = 0.80 \\times 40\\ \\mathrm{kA} = 32\\ \\mathrm{kA}\\).\nAnswer: 32 kA.\nWatch out: 30 kA uses \\(1 - f\\), which is not the same as \\(\\frac{1}{1 + f}\\). 10 kA multiplies by f. 50 kA multiplies by \\(1 + f\\).\nSource: Engineering fundamentals (impedances in series; point-to-point estimate that adds ohm magnitudes directly).",
+    "formula": "point-to-point-fault-current",
+    "reference": "Engineering fundamentals (impedances in series; point-to-point estimate that adds ohm magnitudes directly)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "math-208",
+    "level": "II",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "Why is the available fault current at a panel lower than at the switchboard that feeds it through a long cable?",
+    "choices": [
+      "The cable's impedance is in series with the source impedance, so the total impedance to the fault is higher",
+      "Cable capacitance absorbs part of the fault current",
+      "The panel's main breaker limits the current before the cable",
+      "Fault current is the same everywhere on one bus voltage"
+    ],
+    "answer": 0,
+    "explanation": "Fault current is the voltage divided by all the impedance between the source and the fault. The feeder cable adds its own impedance in series with whatever is behind the switchboard. A longer run, a smaller conductor, or fewer parallel sets adds more ohms, so the current drops more. Parallel sets of cable divide the cable's impedance and keep more of the current. That is the idea behind the point-to-point method. Source: engineering fundamentals (impedances in series).",
+    "reference": "Engineering fundamentals (impedances in series)",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "math-209",
+    "level": "III",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A 208 V switchgear bus has 40 kA available. A feeder to a distribution panel uses two parallel sets of conductors, and one set alone has an impedance of 0.0040 Ω per phase over that run. Using the point-to-point method, the available fault current at the panel is about:",
+    "choices": [
+      "24.0 kA",
+      "17.1 kA",
+      "26.6 kA",
+      "40.0 kA"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(V_{LL} = 208\\ \\text{V}\\), \\(I_{\\text{SC, start}} = 40{,}000\\ \\text{A}\\), two parallel sets, each \\(0.0040\\ \\Omega\\) per phase.\nFormula (not given — memorize): \\(\\dfrac{1}{R_{T}} = \\dfrac{1}{R_{1}} + \\dfrac{1}{R_{2}} + \\cdots\\)\nFormula (on the NETA sheet): \\(V = I \\times Z\\)\nFormula (on the NETA sheet): \\(V_{LL} = \\sqrt{3} \\times V_{LN}\\)\nFormula (not given — memorize): \\(Z_{\\text{source}} = \\dfrac{V_{LL}}{\\sqrt{3} \\times I_{\\text{SC}}}\\)\nFormula (not given — memorize): \\(f = \\dfrac{Z_{\\text{cable}}}{Z_{\\text{source}}}\\)\nFormula (not given — memorize): \\(M = \\dfrac{1}{1 + f}\\)\nFormula (not given — memorize): \\(I_{\\text{SC, end}} = M \\times I_{\\text{SC, start}}\\)\nRearrange: Start from the parallel line: \\(\\dfrac{1}{R_{T}} = \\dfrac{1}{R_{1}} + \\dfrac{1}{R_{2}}\\).\nRearrange: Two equal sets give \\(\\dfrac{1}{R_{T}} = \\dfrac{2}{R_{1}}\\), so \\(Z_{\\text{cable}} = \\dfrac{Z_{\\text{one set}}}{2}\\).\nRearrange: Start from \\(V = I \\times Z\\) for one phase of a bolted three-phase fault: \\(Z = \\dfrac{V_{LN}}{I_{\\text{SC}}}\\).\nRearrange: From the sheet, \\(V_{LN} = \\dfrac{V_{LL}}{\\sqrt{3}}\\), so \\(Z_{\\text{source}} = \\dfrac{V_{LL}}{\\sqrt{3} \\times I_{\\text{SC}}}\\).\nRearrange: At the far end the cable is in series with the source: \\(I_{\\text{SC, end}} = \\dfrac{V_{LN}}{Z_{\\text{source}} + Z_{\\text{cable}}}\\).\nRearrange: Divide by \\(I_{\\text{SC, start}} = \\dfrac{V_{LN}}{Z_{\\text{source}}}\\): \\(\\dfrac{I_{\\text{SC, end}}}{I_{\\text{SC, start}}} = \\dfrac{Z_{\\text{source}}}{Z_{\\text{source}} + Z_{\\text{cable}}}\\).\nRearrange: Divide top and bottom by \\(Z_{\\text{source}}\\) and call \\(f = \\dfrac{Z_{\\text{cable}}}{Z_{\\text{source}}}\\): the ratio becomes \\(M = \\dfrac{1}{1 + f}\\).\nRearrange: Multiply back: \\(I_{\\text{SC, end}} = M \\times I_{\\text{SC, start}}\\).\nPlug in:\n1. \\(Z_{\\text{cable}} = \\frac{0.0040\\ \\Omega}{2} = 0.0020\\ \\Omega\\).\n2. \\(Z_{\\text{source}} = \\frac{208\\ \\mathrm{V}}{1.732 \\times 40{,}000\\ \\mathrm{A}} = 0.00300\\ \\Omega\\).\n3. \\(f = \\frac{0.0020\\ \\Omega}{0.00300\\ \\Omega} = 0.666\\).\n4. \\(M = \\frac{1}{1 + 0.666} = 0.600\\).\n5. \\(I_{\\text{SC, end}} = 0.600 \\times 40{,}000\\ \\mathrm{A} = 24{,}007\\ \\mathrm{A} \\approx 24.0\\ \\mathrm{kA}\\).\nAnswer: 24.0 kA.\nWatch out: 17.1 kA uses one set's impedance and forgets the parallel set (f = 1.33). 26.6 kA multiplies by f. 40.0 kA ignores the cable.\nSource: Engineering fundamentals (impedances in series; point-to-point estimate that adds ohm magnitudes directly).",
+    "formula": "point-to-point-fault-current",
+    "reference": "Engineering fundamentals (impedances in series; point-to-point estimate that adds ohm magnitudes directly)",
+    "verified": true,
+    "kb": "math.md#fault-cable-run"
+  },
+  {
+    "id": "math-210",
+    "level": "III",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A 480 V bus has 25 kA available. A 300 ft feeder runs to an MCC, and the cable's impedance is 0.050 Ω per 1,000 ft per conductor. For a bolted three-phase fault at the MCC, the point-to-point estimate is about:",
+    "choices": [
+      "10.6 kA",
+      "6.75 kA",
+      "25.0 kA",
+      "33.8 kA"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(V_{LL} = 480\\ \\text{V}\\), \\(I_{\\text{SC, start}} = 25{,}000\\ \\text{A}\\), \\(L = 300\\ \\text{ft}\\), \\(0.050\\ \\Omega\\) per 1000 ft per conductor.\nFormula (on the NETA sheet): \\(R_{1000\\,\\text{ft}} = R_{\\text{measured}} \\times \\dfrac{1000}{L}\\)\nFormula (not given — memorize): \\(R_{\\text{run}} = R_{1000\\,\\text{ft}} \\times \\dfrac{L}{1000}\\)\nFormula (on the NETA sheet): \\(V = I \\times Z\\)\nFormula (on the NETA sheet): \\(V_{LL} = \\sqrt{3} \\times V_{LN}\\)\nFormula (not given — memorize): \\(Z_{\\text{source}} = \\dfrac{V_{LL}}{\\sqrt{3} \\times I_{\\text{SC}}}\\)\nFormula (not given — memorize): \\(f = \\dfrac{Z_{\\text{cable}}}{Z_{\\text{source}}}\\)\nFormula (not given — memorize): \\(M = \\dfrac{1}{1 + f}\\)\nFormula (not given — memorize): \\(I_{\\text{SC, end}} = M \\times I_{\\text{SC, start}}\\)\nRearrange: Start from the sheet's per-1000-ft line: \\(R_{1000\\,\\text{ft}} = R_{\\text{measured}} \\times \\dfrac{1000}{L}\\).\nRearrange: Solve for the run: \\(R_{\\text{run}} = R_{1000\\,\\text{ft}} \\times \\dfrac{L}{1000}\\), the same for impedance.\nRearrange: In a balanced three-phase fault each phase is one conductor long, so use the one-way length.\nRearrange: Start from \\(V = I \\times Z\\) for one phase of a bolted three-phase fault: \\(Z = \\dfrac{V_{LN}}{I_{\\text{SC}}}\\).\nRearrange: From the sheet, \\(V_{LN} = \\dfrac{V_{LL}}{\\sqrt{3}}\\), so \\(Z_{\\text{source}} = \\dfrac{V_{LL}}{\\sqrt{3} \\times I_{\\text{SC}}}\\).\nRearrange: At the far end the cable is in series with the source: \\(I_{\\text{SC, end}} = \\dfrac{V_{LN}}{Z_{\\text{source}} + Z_{\\text{cable}}}\\).\nRearrange: Divide by \\(I_{\\text{SC, start}} = \\dfrac{V_{LN}}{Z_{\\text{source}}}\\): \\(\\dfrac{I_{\\text{SC, end}}}{I_{\\text{SC, start}}} = \\dfrac{Z_{\\text{source}}}{Z_{\\text{source}} + Z_{\\text{cable}}}\\).\nRearrange: Divide top and bottom by \\(Z_{\\text{source}}\\) and call \\(f = \\dfrac{Z_{\\text{cable}}}{Z_{\\text{source}}}\\): the ratio becomes \\(M = \\dfrac{1}{1 + f}\\).\nRearrange: Multiply back: \\(I_{\\text{SC, end}} = M \\times I_{\\text{SC, start}}\\).\nPlug in:\n1. \\(Z_{\\text{cable}} = 0.050\\ \\Omega \\times \\frac{300}{1000} = 0.015\\ \\Omega\\).\n2. \\(Z_{\\text{source}} = \\frac{480\\ \\mathrm{V}}{1.732 \\times 25{,}000\\ \\mathrm{A}} = 0.01109\\ \\Omega\\).\n3. \\(f = \\frac{0.015\\ \\Omega}{0.01109\\ \\Omega} = 1.353\\).\n4. \\(M = \\frac{1}{1 + 1.353} = 0.425\\).\n5. \\(I_{\\text{SC, end}} = 0.425 \\times 25{,}000\\ \\mathrm{A} = 10{,}624\\ \\mathrm{A} \\approx 10.6\\ \\mathrm{kA}\\).\nAnswer: 10.6 kA.\nWatch out: 6.75 kA doubles the length as if it were a single-phase loop; a balanced three-phase fault uses one conductor per phase. 25.0 kA ignores the cable. 33.8 kA multiplies by f.\nSource: Engineering fundamentals (impedances in series; point-to-point estimate that adds ohm magnitudes directly).",
+    "formula": "point-to-point-fault-current",
+    "reference": "Engineering fundamentals (impedances in series; point-to-point estimate that adds ohm magnitudes directly)",
+    "verified": true,
+    "kb": "math.md#fault-cable-run"
+  },
+  {
+    "id": "math-211",
+    "level": "II",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A 480 V switchboard has 30 kA available from the utility transformer. It also feeds running induction motors with a total full-load current of 400 A. Using the common low-voltage estimate that motors contribute about 4 times their rated current in the first cycle, the total first-cycle fault current is about:",
+    "choices": [
+      "31.6 kA",
+      "30.4 kA",
+      "28.4 kA",
+      "120 kA"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(I_{\\text{SC}} = 30{,}000\\ \\text{A}\\) from the source, motor full-load total \\(400\\ \\text{A}\\), motor multiple \\(k = 4\\).\nFormula (not given — memorize): \\(I_{f} = \\dfrac{I_{\\text{rated}}}{X''_{d}}\\)\nFormula (not given — memorize): \\(I_{\\text{total}} = I_{\\text{SC}} + k \\times I_{\\text{FL, motors}}\\)\nRearrange: Start from a rotating machine on its own base: \\(I_{f} = \\dfrac{I_{\\text{rated}}}{X''_{d}}\\), which for a motor group is \\(\\dfrac{I_{\\text{FL, motors}}}{X''}\\).\nRearrange: Call \\(k = \\dfrac{1}{X''}\\). The cited practice uses about 0.25 pu for the group, so \\(k = 4\\).\nRearrange: The source and the motors feed the same fault in parallel, so their currents add: \\(I_{\\text{total}} = I_{\\text{SC}} + k \\times I_{\\text{FL, motors}}\\).\nPlug in:\n1. Motor part: \\(4 \\times 400\\ \\mathrm{A} = 1{,}600\\ \\mathrm{A}\\).\n2. \\(I_{\\text{total}} = 30{,}000\\ \\mathrm{A} + 1{,}600\\ \\mathrm{A} = 31{,}600\\ \\mathrm{A} \\approx 31.6\\ \\mathrm{kA}\\).\nAnswer: 31.6 kA.\nWatch out: 30.4 kA adds only the motors' full-load current. 28.4 kA subtracts the motor part, as if motors were a load during the fault. 120 kA multiplies the whole fault by 4. The motor part is a first-cycle value; it decays within a few cycles.\nSource: IEEE Std 141-1993, 4.5.4.1 (the 4 times rated current estimate for connected low-voltage motors) and 4.2.3.",
+    "formula": "motor-contribution",
+    "reference": "IEEE Std 141-1993, 4.5.4.1 and 4.2.3",
+    "verified": true,
+    "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "math-212",
+    "level": "III",
+    "topic": "meters-math",
+    "domain": "theory",
+    "question": "A 480 V induction motor has a full-load current of 150 A and a locked-rotor current of 6.0 times full load. Taking its subtransient reactance as 1 over its per-unit locked-rotor current, about how much initial symmetrical current does it feed into a fault at its terminals (no multiplier applied)?",
+    "choices": [
+      "900 A",
+      "150 A",
+      "25 A",
+      "5,400 A"
+    ],
+    "answer": 0,
+    "explanation": "Given: \\(I_{\\text{FL}} = 150\\ \\text{A}\\), locked-rotor current \\(6.0\\) times full load, fault at the motor terminals.\nFormula (not given — memorize): \\(X'' = \\dfrac{1}{I_{\\text{LR, pu}}}\\)\nFormula (not given — memorize): \\(I_{f} = \\dfrac{I_{\\text{rated}}}{X''_{d}}\\)\nRearrange: Start from per-unit Ohm's law, \\(I_{\\text{pu}} = \\dfrac{V_{\\text{pu}}}{X_{\\text{pu}}}\\). At standstill on rated voltage, \\(V_{\\text{pu}} = 1.0\\) and the current is the locked-rotor current, so \\(X'' = \\dfrac{1}{I_{\\text{LR, pu}}}\\).\nRearrange: For a fault fed by the machine, the same per-unit law gives \\(I_{f} = \\dfrac{I_{\\text{rated}}}{X''}\\), with the motor's full-load current as its rated current.\nPlug in:\n1. \\(X'' = \\frac{1}{6.0} = 0.167\\ \\mathrm{pu}\\).\n2. \\(I_{f} = \\frac{150\\ \\mathrm{A}}{1/6.0} = 150\\ \\mathrm{A} \\times 6.0 = 900\\ \\mathrm{A}\\).\nAnswer: About 900 A.\nWatch out: 150 A is only full-load current. 25 A divides by 6 instead of multiplying. 5,400 A squares the multiple. This is the initial symmetrical current. Before the fault the motor was drawing load current from the bus. Once the fault pulls the voltage down, the motor feeds the fault, and its contribution is the locked-rotor current minus that prefault load current (IEEE 399-1997, 3.2.3). Study practice may also raise the reactance with a multiplier, which lowers the contribution.\nSource: IEEE Std 399-1997, Table 7-2, note 5, and 3.2.3.",
+    "formula": "motor-contribution",
+    "reference": "IEEE Std 399-1997, Table 7-2, note 5, and 3.2.3",
+    "verified": true,
+    "kb": "math.md#fault-motors"
   }
 ]

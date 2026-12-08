@@ -3391,5 +3391,599 @@
     "reference": "ANSI/NETA MTS-2023 7.9.1.D.3 and 5.4",
     "verified": true,
     "kb": "neta-wording.md#settings-review"
+  },
+  {
+    "id": "relay-187",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "On a one-line diagram, device 50 is:",
+    "choices": [
+      "Instantaneous overcurrent",
+      "AC time overcurrent",
+      "AC circuit breaker",
+      "Undervoltage"
+    ],
+    "answer": 0,
+    "explanation": "50 is an overcurrent element that trips without any deliberate delay as soon as current passes its setting. 51 is the inverse-time overcurrent element, 52 is the ac breaker, and 27 is undervoltage. Adding TD (50TD) means a definite-time delay has been added. Source: IEEE C37.2-2022, 3.1.50.",
+    "reference": "IEEE C37.2-2022, 3.1.50",
+    "verified": true,
+    "kb": "relays.md#numbers"
+  },
+  {
+    "id": "relay-188",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "On a one-line diagram, device 51 is:",
+    "choices": [
+      "AC inverse-time overcurrent",
+      "Instantaneous overcurrent",
+      "Lockout relay",
+      "Differential relay"
+    ],
+    "answer": 0,
+    "explanation": "51 operates when ac current is above its pickup, and the higher the current the faster it operates over most of its range: an inverse-time curve. 50 has no intentional delay, 86 is lockout, 87 is differential. Source: IEEE C37.2-2022, 3.1.51.",
+    "reference": "IEEE C37.2-2022, 3.1.51",
+    "verified": true,
+    "kb": "relays.md#numbers"
+  },
+  {
+    "id": "relay-189",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "On a one-line diagram, device 87 is:",
+    "choices": [
+      "Differential protective relay",
+      "Lockout relay",
+      "Directional overcurrent",
+      "Frequency relay"
+    ],
+    "answer": 0,
+    "explanation": "87 responds to the difference between currents (or other quantities) that should balance, such as the current into and out of a transformer, bus or generator. 86 is lockout, 67 is directional overcurrent, and 81 is frequency. Source: IEEE C37.2-2022, 3.1.87.",
+    "reference": "IEEE C37.2-2022, 3.1.87",
+    "verified": true,
+    "kb": "relays.md#numbers"
+  },
+  {
+    "id": "relay-190",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "On a breaker control schematic, a 52b auxiliary contact is:",
+    "choices": [
+      "Closed when the breaker is open, and open when the breaker is closed",
+      "Open when the breaker is open, and closed when the breaker is closed",
+      "Closed only while the trip coil is energized",
+      "A contact on the lockout relay"
+    ],
+    "answer": 0,
+    "explanation": "Contacts are named from the device's standard reference position. A power circuit breaker's reference position is open (Table 1), so the b contact is closed when the breaker is open. A b contact is closed in that position and opens when the breaker closes. A 52a does the opposite. Lockout contacts carry 86, not 52. Source: IEEE C37.2-2022, 4.1 and Table 1.",
+    "reference": "IEEE C37.2-2022, 4.1 and Table 1",
+    "verified": true,
+    "kb": "relays.md#suffixes"
+  },
+  {
+    "id": "relay-191",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A feeder relay drawing shows an element labeled 51N wired in the residual of the three phase CTs. That element is:",
+    "choices": [
+      "A time-overcurrent element that sees ground current as the residual of the phase currents",
+      "A time-overcurrent element on the neutral conductor's load current only",
+      "A negative-sequence element",
+      "A ground detector for an ungrounded system"
+    ],
+    "answer": 0,
+    "explanation": "An N on an overcurrent element points to the sum of the three phase currents. That sum is zero for balanced load and shows ground current when one phase faults to ground. The relay can take it from the common return of the phase CTs or work it out internally. A 51N is therefore a time-overcurrent element on residual (ground) current. Negative sequence is 46, and the 64 ground detector is not used for CT-neutral elements in a normally grounded system. Source: IEEE C37.2-2022, 3.5.3, footnote 10, and the device 64 note.",
+    "reference": "IEEE C37.2-2022, 3.5.3, footnote 10, and 3.1.64 note",
+    "verified": true,
+    "kb": "relays.md#suffixes"
+  },
+  {
+    "id": "relay-192",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A transformer drawing shows a 51G fed from a CT on the neutral-to-ground connection of the wye winding. What does the G tell you?",
+    "choices": [
+      "The element measures current in the actual path to ground",
+      "The element is connected across a broken delta",
+      "The element is calculated from the three phase currents",
+      "The element is a gas-pressure device"
+    ],
+    "answer": 0,
+    "explanation": "A G on this element means the CT is in the ground lead itself, here the transformer's neutral-to-ground connection, so it measures the current that returns through ground. A broken-delta connection is one of the cases marked N, not G. G can also stand for generator in other uses, but not here. Source: IEEE C37.2-2022, 3.5.3, footnote 10.",
+    "reference": "IEEE C37.2-2022, 3.5.3, footnote 10",
+    "verified": true,
+    "kb": "relays.md#suffixes"
+  },
+  {
+    "id": "relay-193",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A relay setting sheet lists a 50N element. That element is:",
+    "choices": [
+      "Instantaneous overcurrent on residual (ground) current",
+      "Instantaneous overcurrent on positive-sequence current",
+      "Time overcurrent on negative-sequence current",
+      "A neutral voltage relay"
+    ],
+    "answer": 0,
+    "explanation": "50 is instantaneous overcurrent, with no intentional delay. The N on it means it works on the sum of the three phase currents, which is the ground current in a grounded system. So 50N trips fast on a heavy ground fault. 46 covers negative sequence. Source: IEEE C37.2-2022, 3.1.50 and 3.5.3, footnote 10.",
+    "reference": "IEEE C37.2-2022, 3.1.50 and 3.5.3, footnote 10",
+    "verified": true,
+    "kb": "relays.md#suffixes"
+  },
+  {
+    "id": "relay-194",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "After a feeder fault, the breaker tripped and now cannot be closed from the control switch until someone walks up and resets a handle on the relay panel. Which device is doing that?",
+    "choices": [
+      "86 lockout relay",
+      "79 reclosing relay",
+      "52 circuit breaker",
+      "94 tripping relay"
+    ],
+    "answer": 0,
+    "explanation": "A lockout relay trips and then holds the equipment out of service. It stays that way until a person resets it, at the panel or from a remote point. Its b contact in the close circuit holds the close off. A 79 tries to close the breaker again, a 52 is the breaker itself, and a 94 resets itself. Source: IEEE C37.2-2022, 3.1.86.",
+    "reference": "IEEE C37.2-2022, 3.1.86",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-195",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A feeder relay must trip with no intentional delay for a heavy close-in fault. Which device function does that?",
+    "choices": [
+      "50",
+      "51",
+      "62",
+      "79"
+    ],
+    "answer": 0,
+    "explanation": "50 operates with no intentional time delay above its pickup, which suits heavy close-in faults. 51 waits on an inverse-time curve. 62 is a time-delay relay, and 79 recloses. Source: IEEE C37.2-2022, 3.1.50.",
+    "reference": "IEEE C37.2-2022, 3.1.50",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-196",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A feeder relay must ride through motor starts and short overloads but trip faster as the current gets larger. Which function is that?",
+    "choices": [
+      "51",
+      "50",
+      "27",
+      "87"
+    ],
+    "answer": 0,
+    "explanation": "An inverse-time overcurrent element, 51, operates slower at low multiples of pickup and faster at high multiples, which lets starts and short overloads pass. 50 has no delay, 27 is undervoltage, and 87 is differential. Source: IEEE C37.2-2022, 3.1.51.",
+    "reference": "IEEE C37.2-2022, 3.1.51",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-197",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A relay operates for a fault. Which device on the one-line actually opens the power circuit?",
+    "choices": [
+      "52, the ac circuit breaker",
+      "86, the lockout relay",
+      "51, the overcurrent relay",
+      "89, the line switch"
+    ],
+    "answer": 0,
+    "explanation": "Relays decide and lockouts hold, but the 52 breaker is the device that interrupts the ac power circuit under fault. An 89 line switch is a disconnect, not a fault interrupter. Source: IEEE C37.2-2022, 3.1.52.",
+    "reference": "IEEE C37.2-2022, 3.1.52",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-198",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A relay protects a power transformer by comparing the currents entering and leaving it through CTs on both sides, and operates only for a fault between those CTs. Which device is it?",
+    "choices": [
+      "87",
+      "51",
+      "63",
+      "49"
+    ],
+    "answer": 0,
+    "explanation": "That is a differential relay. It acts on the difference of the currents in and out of its zone. 51 is time overcurrent, 63 is a pressure device, and 49 is thermal. Source: IEEE C37.2-2022, 3.1.87; Blackburn, Protective Relaying, 4th ed., 6.2.",
+    "reference": "IEEE C37.2-2022, 3.1.87; Blackburn, Protective Relaying, 4th ed., 6.2",
+    "verified": true,
+    "kb": "relays.md#differential-basics"
+  },
+  {
+    "id": "relay-199",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "On loss of the utility, bus voltage drops to almost zero and a relay starts the transfer to the generator. Which device senses that?",
+    "choices": [
+      "27",
+      "59",
+      "81",
+      "25"
+    ],
+    "answer": 0,
+    "explanation": "27 is undervoltage: it picks up when the voltage it measures drops below its setting. 59 is overvoltage, 81 is frequency, and 25 is sync check. Source: IEEE C37.2-2022, 3.1.27.",
+    "reference": "IEEE C37.2-2022, 3.1.27",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-200",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A generator's voltage regulator fails and terminal voltage climbs well above rated. Which device function should trip?",
+    "choices": [
+      "59",
+      "27",
+      "47",
+      "32"
+    ],
+    "answer": 0,
+    "explanation": "59 is overvoltage: it picks up when the voltage it measures rises past its setting. 27 is undervoltage, 47 is phase-sequence voltage, and 32 is directional power. Source: IEEE C37.2-2022, 3.1.59.",
+    "reference": "IEEE C37.2-2022, 3.1.59",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-201",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "During a large generation loss, system frequency sags, and a relay sheds load in steps as it falls. Which device is it?",
+    "choices": [
+      "81",
+      "27",
+      "46",
+      "79"
+    ],
+    "answer": 0,
+    "explanation": "81 is the frequency relay. It can operate on frequency, or on the rate of change of frequency, above or below set values. That is the usual load-shedding element (81U for underfrequency). 27 is voltage, 46 is current balance, and 79 is reclosing. Source: IEEE C37.2-2022, 3.1.81.",
+    "reference": "IEEE C37.2-2022, 3.1.81",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-202",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "Before a tie breaker closes two live systems together, a relay must confirm their voltage magnitude, phase angle and frequency are close enough. Which device is that?",
+    "choices": [
+      "25",
+      "79",
+      "32",
+      "67"
+    ],
+    "answer": 0,
+    "explanation": "25 is the synchronizing or sync-check function. It only lets the breaker close when the two sides agree closely enough in voltage, phase angle and frequency. 79 is reclosing, 32 is directional power, and 67 is directional overcurrent. Source: IEEE C37.2-2022, 3.1.25.",
+    "reference": "IEEE C37.2-2022, 3.1.25",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-203",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A generator's prime mover trips, and the generator starts drawing real power from the system and running as a motor. Which device detects that?",
+    "choices": [
+      "32",
+      "40",
+      "46",
+      "81"
+    ],
+    "answer": 0,
+    "explanation": "32 is directional power. It operates when power flows the wrong way past a set value, such as a generator motoring after its prime mover is lost. 40 is loss of field, 46 is current balance, and 81 is frequency. Source: IEEE C37.2-2022, 3.1.32.",
+    "reference": "IEEE C37.2-2022, 3.1.32",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-204",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A motor's supply loses one phase and the current becomes badly unbalanced. Which device is meant to respond to that current condition?",
+    "choices": [
+      "46",
+      "47",
+      "49",
+      "27"
+    ],
+    "answer": 0,
+    "explanation": "46 is the reverse-phase or phase-balance current relay. It responds to unbalanced currents or negative-sequence current. 47 looks at voltage sequence or balance, 49 at temperature, and 27 at undervoltage. Source: IEEE C37.2-2022, 3.1.46.",
+    "reference": "IEEE C37.2-2022, 3.1.46",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-205",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "After utility work, the incoming phase rotation is reversed. Which device checks voltage phase sequence so the motors aren't started backward?",
+    "choices": [
+      "47",
+      "46",
+      "59",
+      "25"
+    ],
+    "answer": 0,
+    "explanation": "47 watches the order and balance of the three-phase voltages, so it can block starting when rotation is reversed. 46 also responds to reverse phase sequence, but on currents, and a stopped motor carries no current. So before starting, the check is on voltage. 59 is overvoltage, and 25 is sync check. Source: IEEE C37.2-2022, 3.1.46 and 3.1.47.",
+    "reference": "IEEE C37.2-2022, 3.1.46 and 3.1.47",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-206",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A transformer's winding temperature climbs past its alarm setting during a heavy overload. Which device function responds?",
+    "choices": [
+      "49",
+      "63",
+      "26",
+      "51"
+    ],
+    "answer": 0,
+    "explanation": "49 is the machine or transformer thermal relay. It acts when a load-carrying winding gets too hot. 63 is pressure, 26 is an apparatus thermal device (oil or ambient, not the winding), and 51 is overcurrent. Source: IEEE C37.2-2022, 3.1.49.",
+    "reference": "IEEE C37.2-2022, 3.1.49",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-207",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A tree branch brushes an overhead feeder. The breaker trips, then closes again by itself a moment later and stays in. Which device closed it?",
+    "choices": [
+      "79",
+      "25",
+      "86",
+      "52"
+    ],
+    "answer": 0,
+    "explanation": "79 is the ac reclosing relay. It recloses the breaker on its own and, if the last try fails, locks it out. 25 only permits a close, 86 blocks closing, and 52 is the breaker itself. Source: IEEE C37.2-2022, 3.1.79.",
+    "reference": "IEEE C37.2-2022, 3.1.79",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-208",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A solidly grounded feeder has a ground fault whose current is well below the phase overcurrent pickup. Which element is set to see it?",
+    "choices": [
+      "51N, time overcurrent on residual ground current",
+      "51 phase element at its normal pickup",
+      "27 undervoltage",
+      "87 differential"
+    ],
+    "answer": 0,
+    "explanation": "Ground-fault current shows up in the residual of the three phase CTs, and load current mostly cancels there. So a 51N (or 50N) can be set far below the phase pickup. A phase 51 set above load would miss it. Source: IEEE C37.2-2022, 3.1.51 and 3.5.3, footnote 10.",
+    "reference": "IEEE C37.2-2022, 3.1.51 and 3.5.3, footnote 10",
+    "verified": true,
+    "kb": "relays.md#suffixes"
+  },
+  {
+    "id": "relay-209",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A feeder relay is labeled 50/51. A fault current flows that is above both the 51 pickup and the 50 pickup. Which element should operate first?",
+    "choices": [
+      "The 50 element, because it has no intentional delay",
+      "The 51 element, because it always operates first",
+      "Neither, because a 50/51 needs both to time out",
+      "The 86, because it is in the same case"
+    ],
+    "answer": 0,
+    "explanation": "A 50/51 is one device doing two jobs, instantaneous and time overcurrent. Above the 50 setting the instantaneous element operates with no intentional delay, ahead of the 51 curve. Below the 50 setting, only the 51 times out. Source: IEEE C37.2-2022, 3.7, 3.1.50 and 3.1.51.",
+    "reference": "IEEE C37.2-2022, 3.7, 3.1.50 and 3.1.51",
+    "verified": true,
+    "kb": "relays.md#numbers-field"
+  },
+  {
+    "id": "relay-210",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "A breaker's trip coil is wired through a 52a contact. What happens to the trip coil circuit once the breaker opens?",
+    "choices": [
+      "The 52a opens and removes current from the trip coil",
+      "The 52a closes and keeps the coil energized",
+      "Nothing; the 52a only drives the open light",
+      "The 52a closes the close circuit"
+    ],
+    "answer": 0,
+    "explanation": "A 52a is open when the breaker is open and closed when it is closed. In series with the trip coil it lets the coil be energized only while the breaker is closed, and it breaks the coil current as soon as the breaker opens. The close circuit normally uses a 52b, closed while the breaker is open. Source: IEEE C37.2-2022, 4.1; engineering fundamentals (trip circuit).",
+    "reference": "IEEE C37.2-2022, 4.1; engineering fundamentals (trip circuit)",
+    "verified": true,
+    "kb": "relays.md#suffixes"
+  },
+  {
+    "id": "relay-211",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "theory",
+    "question": "A directional overcurrent relay (67) needs a voltage input, not just current. Why?",
+    "choices": [
+      "It uses the voltage as a reference (polarizing) quantity to tell which direction the fault current is flowing",
+      "The voltage powers the relay's trip output",
+      "It measures the voltage to set its pickup in volts",
+      "It needs the voltage only for metering"
+    ],
+    "answer": 0,
+    "explanation": "Current by itself has no direction. Line current can swing about 180° depending on which side of the CTs the fault is on, while system voltage stays fairly steady in phase. Comparing the current with a reference voltage (the polarizing quantity) tells the 67 whether the fault is forward or reverse. Ground directional elements can also be current polarized. Source: IEEE C37.2-2022, 3.1.67; Blackburn, Protective Relaying, 4th ed., Chapter 3 (directional sensing and polarization).",
+    "reference": "IEEE C37.2-2022, 3.1.67; Blackburn, Protective Relaying, 4th ed., Chapter 3 (directional sensing and polarization)",
+    "verified": true,
+    "kb": "relays.md#directional"
+  },
+  {
+    "id": "relay-212",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "Where is a directional overcurrent element (67) typically applied?",
+    "choices": [
+      "Where fault current can flow either way through the breaker, such as parallel feeders, looped lines, ties, or a generator connection",
+      "On a single radial feeder with no source at the far end",
+      "Only on dc systems",
+      "Only inside transformer differential schemes"
+    ],
+    "answer": 0,
+    "explanation": "On a radial feeder, fault current only flows one way, so plain overcurrent works. In looped or networked circuits, parallel feeders, bus ties, and generator connections the current can come from either side. A 67 only operates for current in the chosen direction. Faults behind it are ignored, so its pickup and time can be set without having to coordinate with them. Source: IEEE C37.2-2022, 3.1.67; Blackburn, Protective Relaying, 4th ed., 3.10.",
+    "reference": "IEEE C37.2-2022, 3.1.67; Blackburn, Protective Relaying, 4th ed., 3.10",
+    "verified": true,
+    "kb": "relays.md#directional"
+  },
+  {
+    "id": "relay-213",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "theory",
+    "question": "A fault occurs on a feeder outside a transformer's differential zone, and full fault current flows through the transformer. What should the 87 do?",
+    "choices": [
+      "Not operate, because the current entering and leaving the zone is essentially the same",
+      "Operate, because the through current is above its pickup",
+      "Operate only if the fault is on the high side",
+      "Lock out the feeder breaker"
+    ],
+    "answer": 0,
+    "explanation": "For load and for an external (through) fault, current into the zone essentially equals current out, so the difference the 87 sees is small. It is not zero, because of CT differences and losses, which is why settings and restraint exist. Only a fault inside the CT boundaries produces a large difference. Source: IEEE C37.2-2022, 3.1.87; Blackburn, Protective Relaying, 4th ed., 6.2.",
+    "reference": "IEEE C37.2-2022, 3.1.87; Blackburn, Protective Relaying, 4th ed., 6.2",
+    "verified": true,
+    "kb": "relays.md#differential-basics"
+  },
+  {
+    "id": "relay-214",
+    "level": "III",
+    "topic": "protective-relays",
+    "domain": "theory",
+    "question": "A 67 element on a parallel feeder loses its VT input when a VT fuse blows. What is the main concern?",
+    "choices": [
+      "The element has lost its polarizing reference and cannot reliably decide direction, so it may block or misoperate depending on the relay's design",
+      "Nothing; the 67 still has its current inputs",
+      "It will switch to measuring frequency",
+      "The breaker will close automatically"
+    ],
+    "answer": 0,
+    "explanation": "The directional decision depends on the polarizing quantity. Microprocessor relays usually need a minimum voltage or current to accept a directional decision, and the relay's own logic decides what happens without it. Check the manual's loss-of-potential behavior, and prove polarity and direction in service. A swapped CT or VT lead can make forward and reverse trade places, and that is easy to miss in a bench test. Source: Blackburn, Protective Relaying, 4th ed., Chapter 5 (5.14, voltage transformers and fusing) and 3.10; IEEE C37.2-2022, 3.1.67.",
+    "reference": "Blackburn, Protective Relaying, 4th ed., 5.14 and 3.10; IEEE C37.2-2022, 3.1.67",
+    "verified": true,
+    "kb": "relays.md#directional-l3"
+  },
+  {
+    "id": "relay-215",
+    "level": "III",
+    "topic": "protective-relays",
+    "domain": "systems",
+    "question": "Why add directional control (67) to overcurrent relays on a looped or networked system?",
+    "choices": [
+      "Because it ignores faults behind it, it can be set more sensitively or faster without miscoordinating",
+      "Directional relays need no CTs",
+      "It makes the relay immune to CT saturation",
+      "It removes the need for any time delay"
+    ],
+    "answer": 0,
+    "explanation": "In a loop, fault current through a line terminal can come from either side. Making the relay respond only to current flowing into its line means it no longer has to coordinate with faults behind it, so settings can be more sensitive or faster. The tradeoff is added complexity and some loss of dependability, so it is used where it actually improves settings. Source: Blackburn, Protective Relaying, 4th ed., 3.10.",
+    "reference": "Blackburn, Protective Relaying, 4th ed., 3.10",
+    "verified": true,
+    "kb": "relays.md#directional-l3"
+  },
+  {
+    "id": "relay-216",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "Match the device numbers 27, 59 and 81 to their functions.",
+    "choices": [
+      "27 undervoltage, 59 overvoltage, 81 frequency",
+      "27 overvoltage, 59 undervoltage, 81 frequency",
+      "27 undervoltage, 59 frequency, 81 overvoltage",
+      "27 frequency, 59 overvoltage, 81 undervoltage"
+    ],
+    "answer": 0,
+    "explanation": "27 operates below a voltage setting, 59 above one, and 81 on frequency or rate of change of frequency. Source: IEEE C37.2-2022, 3.1.27, 3.1.59 and 3.1.81.",
+    "reference": "IEEE C37.2-2022, 3.1.27, 3.1.59 and 3.1.81",
+    "verified": true,
+    "kb": "relays.md#numbers"
+  },
+  {
+    "id": "relay-217",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "Match the device numbers 52, 86 and 79 to their functions.",
+    "choices": [
+      "52 ac circuit breaker, 86 lockout relay, 79 reclosing relay",
+      "52 lockout relay, 86 ac circuit breaker, 79 reclosing relay",
+      "52 ac circuit breaker, 86 reclosing relay, 79 lockout relay",
+      "52 reclosing relay, 86 lockout relay, 79 ac circuit breaker"
+    ],
+    "answer": 0,
+    "explanation": "52 is the ac breaker that interrupts the circuit, 86 trips and holds it out until reset, and 79 recloses automatically and locks out after its last attempt. Source: IEEE C37.2-2022, 3.1.52, 3.1.79 and 3.1.86.",
+    "reference": "IEEE C37.2-2022, 3.1.52, 3.1.79 and 3.1.86",
+    "verified": true,
+    "kb": "relays.md#numbers"
+  },
+  {
+    "id": "relay-218",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "Match the device numbers 25, 32 and 47 to their functions.",
+    "choices": [
+      "25 sync check, 32 directional power, 47 phase-sequence voltage",
+      "25 directional power, 32 sync check, 47 phase-sequence voltage",
+      "25 sync check, 32 phase-sequence voltage, 47 directional power",
+      "25 phase-sequence voltage, 32 directional power, 47 sync check"
+    ],
+    "answer": 0,
+    "explanation": "25 permits or blocks a close between two circuits, 32 operates on power flow in a set direction, and 47 checks the voltage phase sequence or balance. Source: IEEE C37.2-2022, 3.1.25, 3.1.32 and 3.1.47.",
+    "reference": "IEEE C37.2-2022, 3.1.25, 3.1.32 and 3.1.47",
+    "verified": true,
+    "kb": "relays.md#numbers"
+  },
+  {
+    "id": "relay-219",
+    "level": "II",
+    "topic": "protective-relays",
+    "domain": "component",
+    "question": "Match the device numbers 46, 49 and 67 to their functions.",
+    "choices": [
+      "46 current balance (negative sequence), 49 thermal, 67 directional overcurrent",
+      "46 thermal, 49 current balance, 67 directional overcurrent",
+      "46 current balance, 49 directional overcurrent, 67 thermal",
+      "46 directional overcurrent, 49 thermal, 67 current balance"
+    ],
+    "answer": 0,
+    "explanation": "46 acts on unbalanced or negative-sequence current, 49 on winding temperature, and 67 on overcurrent flowing in a set direction. Source: IEEE C37.2-2022, 3.1.46, 3.1.49 and 3.1.67.",
+    "reference": "IEEE C37.2-2022, 3.1.46, 3.1.49 and 3.1.67",
+    "verified": true,
+    "kb": "relays.md#numbers"
   }
 ]
