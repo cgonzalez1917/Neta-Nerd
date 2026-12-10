@@ -7825,25 +7825,6 @@ With no manufacturer voltage, insulation resistance of a medium-voltage starter 
 
 Reviewer: VERIFIED or FIX
 
-## sw-029 (II / component) {#sw-029}
-
-<!-- q:sw-029 -->
-
-**Bank verified flag:** false
-
-A three-phase motor is fed through a plain fused safety switch. While the motor runs, the fuse in one phase opens. What does the switch itself do?
-
-- 0. A blown-fuse trip built into the switch opens the other two poles
-- 1. A striker pin on the blown fuse releases the switch mechanism and opens all three poles
-- 2. The switch sends a trip signal to the upstream breaker, which opens the circuit
-- 3. Nothing. The switch stays closed on all three poles, so the motor is left running on the two phases that are still live **← answer**
-
-**Citation:** Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.4.1 and 8.2.4 (fuses as single-pole interrupters; blown-fuse detection on fused power breakers); safety-switch behavior not directly sourced
-
-**Open point:** Gill 8.4.1 says fuses are single-pole interrupters and that fused switchgear designs use anti-single-phase features. Gill 8.2.4 says most fused power-breaker makers use blown-fuse detection that trips the breaker. Gill 8.6 says fused motor starters can be supplied with anti-single-phasing auxiliaries. None of the sources on hand says a plain fused safety switch lacks a blown-fuse trip. ATS-2025 7.5 and 7.6 have no blown-fuse trip inspection item. Needs a manufacturer or standard source before it is marked verified.
-
-Reviewer: VERIFIED or FIX
-
 ## Study page items still open {#study-page-items}
 
 - level-3.md and level-4.md, exam format: the Pearson VUE and on-screen calculator details are not in the NETA texts on hand. Confirm against a current NETA candidate handbook.

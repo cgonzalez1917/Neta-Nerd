@@ -525,9 +525,9 @@
       "Nothing. The switch stays closed on all three poles, so the motor is left running on the two phases that are still live"
     ],
     "answer": 3,
-    "explanation": "A safety switch is a manual load-break switch worked by its handle. In its plain form it has no device that reacts to a blown fuse, so when one fuse opens the switch stays closed and the motor can keep running on two phases, single-phasing. Fused switchgear and fused power breakers are commonly built with an anti-single-phase or blown-fuse trip that opens all three poles when one fuse blows, and fused motor starters can be supplied with one. Source: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.4.1 and 8.2.4, for fuses as single-pole interrupters and for blown-fuse detection that trips fused power breakers. No source checked says outright that a plain safety switch lacks that feature, so this item is not marked verified.",
-    "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.4.1 and 8.2.4 (fuses as single-pole interrupters; blown-fuse detection on fused power breakers); safety-switch behavior not directly sourced",
-    "verified": false,
+    "explanation": "A safety switch is a manual load-break switch worked by its handle. In its plain form it has no device that reacts to a blown fuse, so when one fuse opens the switch stays closed and the motor can keep running on two phases, single-phasing. Fused switchgear and fused power breakers are commonly built with an anti-single-phase or blown-fuse trip that opens all three poles when one fuse blows, and fused motor starters can be supplied with one. Some bolted-pressure switches offer a blown-fuse accessory as an option, which is why the question says a plain fused safety switch. Source: Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.1, 8.2.4 and 8.5.1.",
+    "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.1 (switch-and-fuse assemblies and single phasing), 8.2.4 (blown-fuse detection on fused power breakers), 8.5.1 (blown-fuse accessories on bolted-pressure switches)",
+    "verified": true,
     "kb": "apparatus.md#fuses"
   }
 ]
