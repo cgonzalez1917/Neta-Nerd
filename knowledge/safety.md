@@ -138,6 +138,8 @@ The equipment chapters say which tests to run. They do not print numeric pass li
 
 29 CFR 1910.334 requires test instruments, leads, and probes to be looked at before use. Damaged gear comes out of service until it is repaired and tested. 29 CFR 1910.269 covers generation, transmission, and distribution. It does not replace subpart S for ordinary workplace electrical installations.
 
+The testing part of 1910.269, paragraph (o), covers the grounding steps at the end of a high-voltage test. Equipment with high capacitance, such as a long cable after a dc withstand, is not solidly grounded first. The stored energy is drained through a resistor rated for it, and the solid ground goes on the exposed terminals only after that energy is down to a safe level (1910.269(o)(4)(v)). Turning the test set off, or a zero on its meter, does not show the cable itself is discharged.
+
 ## Common mistakes
 
 *Level: II*
