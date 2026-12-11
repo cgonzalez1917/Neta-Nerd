@@ -622,3 +622,27 @@ The reading gives the size of the angle, not whether one side leads or lags. Rea
 **Impedance window.** With taps matched, the guide wants the two \(\%Z\) values within 92.5% to 107.5% of each other. For a 5.75% unit, the window is \(0.925 \times 5.75 \approx 5.32\%\) to \(1.075 \times 5.75 \approx 6.18\%\). A 6.25% unit is outside.
 
 **Load sharing.** Parallel paths split load in inverse proportion to impedance on a common base. Two 1000 kVA units at 5.0% and 6.0% carrying 1800 kVA split about \(\frac{1800 \times 6}{11} \approx 982\ \mathrm{kVA}\) and \(\frac{1800 \times 5}{11} \approx 818\ \mathrm{kVA}\). The lower-impedance unit takes more of the load.
+
+## NFPA 70B UPS maintenance {#nfpa70b-ups}
+
+*Level: II*
+
+NFPA 70B-2026 Table 9.3.2 checks a UPS often: visual 6/3/1 months, electrical 12/6/3 months, and a special row of 24 months. For load-bank testing (25.3.6.2), batteries are fully charged first, critical loads move to bypass or another source, each module is tested alone before the parallel test, and how long it ran on batteries before shutting down is checked against the maker's specs.
+
+## NFPA 70B fuses and switches {#nfpa70b-fuses-switches}
+
+*Level: II*
+
+In NFPA 70B-2026 chapter 16, fuses are scanned with infrared while in operation, through a viewing port or where they can be seen live (Table 16.3.5). At 1000 V and below, fuse resistance and connection resistance are offline enhanced tests. The check that each fuseholder is held firmly enough applies only above 1000 V (Table 16.3.4). Safety switches and BPS/HPC switches (1000 V or less) and load-interrupter switchgear (over 1000 V) fall here. Transfer switches and wiring devices have their own chapters (17.1). A line-to-load resistance check across each phase is listed only above 1000 V. Pole-by-pole contact resistance applies to both classes (Table 17.3.5).
+
+## NFPA 70B motor control equipment {#nfpa70b-motor-control}
+
+*Level: II*
+
+NFPA 70B-2026 Table 28.3.5 splits motor control into low- and medium-voltage columns. A vacuum-bottle test, including the MAC method, applies only to medium voltage, where vacuum contactors are used. Control-system operational tests, such as throw-overs and interlocks, are online enhanced in both columns.
+
+## NFPA 70B rotating machines {#nfpa70b-rotating}
+
+*Level: II*
+
+NFPA 70B-2026 Table 27.3.5 has columns for low-voltage machines (200 hp and below, above 200 hp, dc) and medium-voltage induction and synchronous machines. Insulation power factor and tip-up are listed only for medium-voltage machines. Partial discharge analysis is online enhanced and medium-voltage only. Vibration and current signature analysis are online enhanced on every machine type.

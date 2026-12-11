@@ -1423,5 +1423,113 @@
     "reference": "Eaton AP02602002EN (Sept 2018), Self Interlocking and Steering Diodes",
     "verified": true,
     "kb": "breakers.md#zsi-wiring"
+  },
+  {
+    "id": "brkr-079",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "In NFPA 70B-2026 Table 15.3.4, measuring and recording trip-bar force is:",
+    "choices": [
+      "Done only on fuses",
+      "Required on every molded-case breaker, as an offline enhanced test",
+      "Not applicable to molded-case breakers",
+      "An online standard test"
+    ],
+    "answer": 2,
+    "explanation": "Trip-bar force is an offline enhanced task on insulated-case and low-voltage power breakers. It is marked not applicable for molded-case breakers.",
+    "reference": "NFPA 70B-2026 Table 15.3.4",
+    "verified": true,
+    "kb": "breakers.md#nfpa70b-lv-breakers"
+  },
+  {
+    "id": "brkr-080",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "In NFPA 70B-2026 Table 15.3.5, the 300 percent inverse-time test of a thermal-magnetic trip is not applicable to:",
+    "choices": [
+      "Any molded-case breaker",
+      "Molded-case frames of 225 A and below",
+      "Molded-case frames over 225 A",
+      "Insulated-case and LV power breakers"
+    ],
+    "answer": 3,
+    "explanation": "Thermal-magnetic trips belong to molded-case breakers. The electronic-trip version of the 300 percent test applies to all four columns.",
+    "reference": "NFPA 70B-2026 Table 15.3.5",
+    "verified": true,
+    "kb": "breakers.md#nfpa70b-lv-breakers"
+  },
+  {
+    "id": "brkr-081",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "NFPA 70B-2026 Table 15.3.5 says an adjustable-trip breaker's rating for testing is taken as:",
+    "choices": [
+      "The setting found as-left",
+      "The sensor or rating-plug value times 0.8, the continuous rating",
+      "Its maximum possible setting",
+      "Its minimum setting"
+    ],
+    "answer": 2,
+    "explanation": "A table note sets the rating of an adjustable-trip breaker at its highest possible setting. That keeps the 300 percent test current from being based on a turned-down dial.",
+    "reference": "NFPA 70B-2026 Table 15.3.5, note",
+    "verified": true,
+    "kb": "breakers.md#nfpa70b-lv-breakers"
+  },
+  {
+    "id": "brkr-082",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "Table 15.3.5 of NFPA 70B-2026 has the instantaneous trip test done by:",
+    "choices": [
+      "Only a millivolt drop",
+      "The run-up or pulse method",
+      "A ratio comparison against a reference CT on the same phase",
+      "A dielectric withstand"
+    ],
+    "answer": 1,
+    "explanation": "Instantaneous pickup is found by ramping the current up or by short pulses. Millivolt drop is a separate connection check.",
+    "reference": "NFPA 70B-2026 Table 15.3.5",
+    "verified": true,
+    "kb": "breakers.md#nfpa70b-lv-breakers"
+  },
+  {
+    "id": "brkr-083",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "In NFPA 70B-2026 Table 15.3.5, the millivolt drop test is classed as:",
+    "choices": [
+      "Online or offline enhanced (1A or 2A)",
+      "Offline standard only (2)",
+      "Not applicable to breakers, since it is a bus-joint test",
+      "Online standard only (1)"
+    ],
+    "answer": 0,
+    "explanation": "The table marks millivolt drop as 1A or 2A in every column, so it can be done enhanced with the breaker on line or off line.",
+    "reference": "NFPA 70B-2026 Table 15.3.5",
+    "verified": true,
+    "kb": "breakers.md#nfpa70b-lv-breakers"
+  },
+  {
+    "id": "brkr-084",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "Which item is on the NFPA 70B-2026 Table 15.3.4 mechanical servicing list for draw-out breakers?",
+    "choices": [
+      "Check the shutter assemblies work",
+      "Run a turns ratio",
+      "Measure the vacuum-interrupter contact gap and wipe",
+      "Sample the arc-chute oil"
+    ],
+    "answer": 0,
+    "explanation": "Shutters cover the bus stabs when a draw-out breaker is racked out, so their operation is a mechanical check. Low-voltage breakers have no vacuum bottle or oil.",
+    "reference": "NFPA 70B-2026 Table 15.3.4",
+    "verified": true,
+    "kb": "breakers.md#nfpa70b-lv-breakers"
   }
 ]

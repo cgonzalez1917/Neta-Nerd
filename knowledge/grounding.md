@@ -134,3 +134,9 @@ Two ATS 7.14 checks:
 - **Control-wiring insulation resistance.** ATS lists this test as optional (7.14.B.3). If you run it, hold for one minute: 1000 V dc when the cable is rated 600 V, and 500 V dc when the cable is rated 300 V. The floor in 7.14.D.3 is 2 megohms. If solid-state parts cannot take the voltage, follow the manufacturer.
 
 Source: ANSI/NETA ATS-2025 7.14.
+
+## NFPA 70B ground-fault protection intervals {#nfpa70b-gfp}
+
+*Level: II*
+
+In NFPA 70B-2026 Table 9.3.2, low- and medium-voltage ground-fault protection systems share one pattern: visual 12/12/6 months, and cleaning, mechanical, and electrical testing 60/36/12 months.

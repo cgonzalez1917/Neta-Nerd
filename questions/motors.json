@@ -707,5 +707,59 @@
     "reference": "IEEE Std 141-1993, 4.5.4.1 and 4.5.4.3",
     "verified": true,
     "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "mot-040",
+    "level": "II",
+    "topic": "motors",
+    "domain": "component",
+    "question": "In NFPA 70B-2026 Table 27.3.5, stator insulation power factor and power-factor tip-up tests apply to:",
+    "choices": [
+      "Every machine, including dc machines",
+      "Only dc armatures",
+      "Low-voltage machines up to 200 hp",
+      "Medium-voltage machines"
+    ],
+    "answer": 3,
+    "explanation": "Power factor and tip-up are marked not applicable for low-voltage and dc machines, and offline enhanced for medium-voltage induction and synchronous machines.",
+    "reference": "NFPA 70B-2026 Table 27.3.5",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-rotating"
+  },
+  {
+    "id": "mot-041",
+    "level": "II",
+    "topic": "motors",
+    "domain": "component",
+    "question": "NFPA 70B-2026 Table 27.3.5 lists partial discharge analysis of rotating machines as:",
+    "choices": [
+      "Online enhanced, medium-voltage machines only",
+      "Required on dc machines at each interval",
+      "Not listed for any rotating machine",
+      "Offline standard on every low-voltage motor"
+    ],
+    "answer": 0,
+    "explanation": "PD analysis is done with the machine running, so it is 1A, and only the medium-voltage columns list it.",
+    "reference": "NFPA 70B-2026 Table 27.3.5",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-rotating"
+  },
+  {
+    "id": "mot-042",
+    "level": "II",
+    "topic": "motors",
+    "domain": "component",
+    "question": "Vibration analysis and current signature analysis in NFPA 70B-2026 Table 27.3.5 are classed for every machine column as:",
+    "choices": [
+      "1A, online enhanced",
+      "2A, offline enhanced",
+      "2, offline standard",
+      "Not applicable below 200 hp"
+    ],
+    "answer": 0,
+    "explanation": "Both are done with the machine running under load and add diagnostic data, so they are online enhanced in every column, low-voltage, dc, and medium-voltage.",
+    "reference": "NFPA 70B-2026 Table 27.3.5",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-rotating"
   }
 ]

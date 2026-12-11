@@ -295,3 +295,35 @@ Source: NFPA 70E-2024 120.5(B)(6) and 120.5(B)(12) to (14).
 - **Retest.** Test for absence of voltage again whenever circuit conditions change or the work location has been left unattended, with the tester checked on a known source before and after.
 - **Return to service.** Before re-energizing, confirm by test and inspection that tools, restraints, jumpers, shorts, and temporary grounds are gone, the area is clear of nonessential items, everyone is clear, and operators are notified where applicable.
 - **Temporary release for testing.** Bumping a motor mid-job follows the same steps as return to service. Then re-establish the lockout and retest before work resumes.
+
+## Maintenance program: who owns it and how it is checked {#nfpa70b-emp}
+
+*Level: III*
+
+The equipment owner sets up and documents the electrical maintenance program (EMP) and names an EMP coordinator to run it (NFPA 70B-2026 4.2.1, 4.3.1). The program has to fit with the site's electrical safety program (4.2.4.1). A protective-device operation is one event type the program learns from, alongside incidents and malfunctions (4.2.6). The program itself is audited at least every 5 years (4.2.7).
+
+Studies hang off a current single-line diagram, which is the base reference (6.2). The short-circuit study is updated when the system changes and reviewed at least every 5 years, and an update is followed by a check of equipment ratings (6.3.3, 6.3.5).
+
+
+## Condition, intervals and repairs {#nfpa70b-intervals}
+
+*Level: II*
+
+The overall equipment condition is the worst (highest) of the physical, criticality, and environment ratings, not an average (NFPA 70B-2026 9.2). A starting interval is held for at least two intervals unless something fails unexpectedly (9.1.2.1). Table 9.3.2 is used only where an equipment chapter points to it (9.3.2.1), and some chapters, like batteries, carry their own tables. When testing finds a defect, how soon it gets fixed depends on how bad it is and the gear's condition (9.4.2). Refurbished or remanufactured gear that goes into service is marked so the next person can see that history (4.7.2).
+
+Limited-service gear has a problem that does not hurt its protective job. Nonserviceable gear has a defect that keeps it from operating correctly (3.3.11). Field testing exists so someone can decide whether repair or replacement is needed (8.1).
+
+A few Table 9.3.2 rows that differ from the usual 60/36/12 months: busway visual stays at 60 months through condition 2; GFCI visual and GFP visual run 12/12/6; wiring-device visual runs 12/3/1; corona detection on substation insulators runs 12/6/4.
+
+
+## Reliability-centered maintenance (RCM) {#nfpa70b-rcm}
+
+*Level: III*
+
+NFPA 70B-2026 Annex I describes RCM and FMECA. Each failure mode is ranked for how often it happens, how bad it is, and how hard it is to catch, and the risk priority number is the product of those three ranks (I.6.3, I.6.6.4.1). Items with very low operational risk get little attention and may be left to fail and then be replaced (I.6.6.4.3). The potential-failure (P-F) curve can set the longest maintenance interval: the gap has to be shorter than the time from the first detectable sign to the failure (9.1.1.3).
+
+## Maintenance program oversight {#nfpa70b-emp-oversight}
+
+*Level: IV*
+
+Two NFPA 70B-2026 duties sit with management. The program itself is audited at least every 5 years to confirm it still matches the standard (4.2.7). And the employer confirms, through regular supervision or inspections at least once a year, that each worker is following the maintenance and testing procedures for their tasks; falling short is a reason for retraining (4.3.3.2, 4.3.3.3).

@@ -366,4 +366,8 @@ Example: two VI relays at the same fault. The downstream relay, factor 0.5 at \(
 
 **Reset and reclosing.** If an upstream induction-disk relay has not fully reset when the recloser closes back in, its next run starts partway along. Over several shots it can catch up with the downstream device. Fixes include matching reset behavior, adding margin, or lengthening the dead time beyond the relay's reset time.
 
+## NFPA 70B relay test details {#nfpa70b-relays}
 
+*Level: II*
+
+NFPA 70B-2026 Table 35.3.5 splits tasks by relay type. Only electromechanical relays get the check that the time dial reads zero. On solid-state and microprocessor relays, a copy of the settings and logic is saved when those change, and the relay's maintenance and operating statistics are reviewed. Every type gets an offline enhanced check that each input and output does what the control drawings say. When testing is done, counters, targets, and the events the test created are cleared.

@@ -1487,5 +1487,95 @@
     "reference": "USBR FIST 3-6 (2020), 9.0",
     "verified": true,
     "kb": "batteries.md#dc-ground"
+  },
+  {
+    "id": "batt-083",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "systems",
+    "question": "Table 9.3.2 of NFPA 70B-2026 lists stationary standby battery electrical testing at 3, 3, and 1 months. Which chapter rule decides the float-voltage interval for a vented cell?",
+    "choices": [
+      "Table 9.3.2 always wins, because it is the general interval table for all equipment",
+      "The shorter of the two, so 3 months",
+      "The 60, 36, and 12 month row used for most distribution gear",
+      "Chapter 36 points to Table 36.2, which sets 12, 12, and 1 months"
+    ],
+    "answer": 3,
+    "explanation": "Chapter 36 uses Table 9.3.2 unless Table 36.2 says otherwise. For individual float voltage on vented lead-acid, Table 36.2 does say otherwise.",
+    "reference": "NFPA 70B-2026 36.2 and Table 36.2",
+    "verified": true,
+    "kb": "batteries.md#nfpa70b-batteries"
+  },
+  {
+    "id": "batt-084",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "component",
+    "question": "When does NFPA 70B-2026 Table 36.3.5 have you scan a stationary battery with a thermal camera?",
+    "choices": [
+      "Only on a new battery",
+      "With the charger turned off overnight",
+      "While the performance test is pulling full current",
+      "On float with no discharge current, so readings are stable"
+    ],
+    "answer": 2,
+    "explanation": "A weak connection shows heat only when current flows, so the scan is done while the performance test is pulling full load.",
+    "reference": "NFPA 70B-2026 Table 36.3.5",
+    "verified": true,
+    "kb": "batteries.md#nfpa70b-batteries"
+  },
+  {
+    "id": "batt-085",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "component",
+    "question": "NFPA 70B-2026 Table 36.3.5 accepts which readings for the ohmic check on a stationary battery?",
+    "choices": [
+      "Internal resistance, impedance, or conductance",
+      "Specific gravity",
+      "Float current only",
+      "Insulation resistance from the battery rack to ground"
+    ],
+    "answer": 0,
+    "explanation": "Different instruments report the internal ohmic value in different units. All three are accepted, and the test is listed for valve-regulated batteries only.",
+    "reference": "NFPA 70B-2026 Table 36.3.5",
+    "verified": true,
+    "kb": "batteries.md#nfpa70b-batteries"
+  },
+  {
+    "id": "batt-086",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "component",
+    "question": "Overall float voltage under NFPA 70B-2026 Table 36.3.5 is measured:",
+    "choices": [
+      "At the charger panel meter only",
+      "At the DC panel main breaker",
+      "At one pilot cell",
+      "At the battery, checked against the maker's instructions"
+    ],
+    "answer": 3,
+    "explanation": "Reading at the battery takes out lead drops and a charger meter that may be off. The pass value comes from the battery maker.",
+    "reference": "NFPA 70B-2026 Table 36.3.5",
+    "verified": true,
+    "kb": "batteries.md#nfpa70b-batteries"
+  },
+  {
+    "id": "batt-087",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "systems",
+    "question": "NFPA 70B-2026 36.4.2 has a stationary battery installation keep supporting documents. Which is one of them?",
+    "choices": [
+      "A list of consumable maintenance parts",
+      "The original cell shipping crates",
+      "The utility's billing history",
+      "A weekly photo log of every cell in the string"
+    ],
+    "answer": 0,
+    "explanation": "The records kept on site are drawings, labels, commissioning records, manuals, and a consumables list.",
+    "reference": "NFPA 70B-2026 36.4.2",
+    "verified": true,
+    "kb": "batteries.md#nfpa70b-batteries"
   }
 ]

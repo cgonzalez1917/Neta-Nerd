@@ -154,3 +154,9 @@ Source: Eaton AP02602002EN (Sept 2018).
 - Test the send and receive signals at commissioning.
 
 Source: Eaton AP02602002EN (Sept 2018).
+
+## NFPA 70B low-voltage breaker details {#nfpa70b-lv-breakers}
+
+*Level: II*
+
+In NFPA 70B-2026 Tables 15.3.4 and 15.3.5, trip-bar force is measured on insulated-case and LV power breakers but not molded-case. Draw-out breakers get a shutter check. The 300 percent thermal-magnetic test applies to molded-case frames only, while the electronic-trip version covers all four columns. Instantaneous is found by run-up or pulse. Millivolt drop is an enhanced test, online or offline. A note takes an adjustable breaker's rating at its maximum setting.
