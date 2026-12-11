@@ -189,6 +189,13 @@ h2 { font-size: 1.25rem; margin: 0 0 8px; }
 .resume-banner .resume-copy b { color: var(--amber); letter-spacing: 0.02em; }
 .resume-banner .actions { margin-top: 0; }
 .resume-banner .timer { color: var(--cyan); }
+.seen-note {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
 .timer { font-family: var(--mono); color: var(--amber); font-size: 1.1rem; }
 .timer.mock { font-size: 1.7rem; font-weight: 700; letter-spacing: 0.04em; }
 .timer.low { color: var(--bad); }

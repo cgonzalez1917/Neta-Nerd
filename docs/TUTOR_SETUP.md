@@ -95,15 +95,16 @@ If the capped body is still over 16,384 bytes, the lowest-ranked excerpts are dr
 
 The record key is `progress:<session.user>`. The user id comes from the session only, so one person cannot read or overwrite the other's record. The value lives in `env.PROGRESS_KV` when that binding exists, otherwise in `env.TUTOR_JOBS`. It is not given an expiration. If neither binding has `get` and `put`, the route returns `503` with `{ "error": "progress_not_configured" }`.
 
-`GET` returns `{ "updatedAt", "quizzes", "missed", "topicStats" }`. A person with no record yet gets `updatedAt: null`, empty arrays, and `"topicStats": {}`.
+`GET` returns `{ "updatedAt", "quizzes", "missed", "topicStats", "removed", "clearedAt", "seen", "seenRemoved", "seenClearedAt" }`. A person with no record yet gets `updatedAt: null`, empty arrays and maps, and `"seenClearedAt": 0`.
 
 `POST` validates the JSON body, merges it into that person's record, and returns the saved object:
 
 - `quizzes` keeps the newest 50 summaries: `{ "id", "date", "score", "total", "mode", "topics"? }`.
 - `missed` keeps the newest 200 questions, one row per `questionId`: `{ "questionId", "question", "topic", "table", "userAnswer", "correctAnswer", "timestamp", "mode" }`. A newer timestamp replaces the older row. String fields are clipped.
 - `topicStats` is `{ "<topic>": { "correct", "total" } }`. A merge keeps the higher counts.
+- `seen` is `{ "<question id>": <timestamp> }` for the new-question tracker, capped at 2000 ids. A merge keeps the newest timestamp per id. `seenRemoved` is the same shape and hides a question until a newer answer. `seenClearedAt` hides every seen timestamp at or before that time, which is how "Start tracker over" stays cleared on the other device. Missed questions and quizzes are not part of that reset. The stored JSON stays under the 400,000 character body limit.
 
-The browser keeps the same record in `localStorage` at `neta_progress_v1:<user>`, including the original missed-question `items` map. On sign-in, and on boot while already signed in, it loads `/api/progress` and merges that with the local record so neither copy is dropped. A finished quiz, a missed question, and a clear, resolve, or delete on `#/progress` posts the merged record. Signed out, the log stays on that device and `/api/progress` is not called.
+The browser keeps the same record in `localStorage` at `neta_progress_v1:<user>`, including the original missed-question `items` map. On sign-in, and on boot while already signed in, it loads `/api/progress` and merges that with the local record so neither copy is dropped. A finished quiz, a missed question, a seen-question update, and a clear, resolve, or delete on `#/progress` posts the merged record. Signed out, the log stays on that device and `/api/progress` is not called. The new-question tracker also lives on the device at `netanerd-progress-v1` (`seenSync`, `seenRemoved`, `seenClearedAt`). While signed in, those fields are merged into the same `/api/progress` record. If that route returns 503 or the network fails, the device copy is left as it is.
 
 The signed-in Tutor page has **Review my misses**. The signed-in quiz results screen has **Review with Tutor**. That button opens `#/tutor` and asks about the quiz that just finished. Both are absent when signed out.
 
