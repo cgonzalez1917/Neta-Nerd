@@ -57,7 +57,7 @@ Sources: IEEE 450-2020 Clause 3, 7.2, 7.3 and 7.4.1.
 
 - **Float.** Lead-calcium cells float at lower current but a slightly higher voltage than lead-antimony. Always use the maker's float value.
 - **Self-discharge.** It rises with temperature and with age. In lead-antimony cells, antimony ends up on the negative plates and acts like an impurity, so the cell needs more trickle current as it ages.
-- **Equalize** is corrective, not routine. Start after a heavy discharge, when one cell sits well below the float average, or when gravity is noticeably low. Finish per the manufacturer's instructions. Look for a voltage spread no worse than at the start, low-cell gravity that has stopped rising, and free, even gassing, without treating that list as a fixed sequence.
+- **Equalize** is corrective, not routine. Start after a heavy discharge, when one cell sits well below the float average, or when gravity is noticeably low. Finish per the manufacturer's instructions. Look for a voltage spread no worse than at the start, low-cell gravity that has stopped rising, and free, even gassing.
 
 Source: USBR FIST 3-6 (2020), 3.3.4, 3.4.2, 3.4.3.
 
@@ -84,7 +84,7 @@ Source: USBR FIST 3-6 (2020), 3.5.5.1.
 
 *Level: II*
 
-Station dc is usually run with no earth reference, so the first low-resistance ground often sits quietly and trips nothing. Ground the other pole as well and current has a path through the earth between the two spots. That path can carry thousands of amps and pull the bus down far enough that relays and trip coils stop operating. Clear the first ground as soon as you find it.
+Station dc is usually run with no earth reference, so the first low-resistance ground often sits quietly and trips nothing. If the other pole also gets a ground, current has a path through the earth between the two spots. That path can carry thousands of amps and pull the bus down far enough that relays and trip coils stop operating. Clear the first ground as soon as you find it.
 
 Source: USBR FIST 3-6 (2020), 9.0.
 

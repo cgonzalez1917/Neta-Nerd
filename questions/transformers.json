@@ -3307,7 +3307,7 @@
       "Shorted core steel giving off nitrogen, oxygen, and carbon dioxide together"
     ],
     "answer": 2,
-    "explanation": "Atmospheric gases rising suddenly, and perhaps moisture, point to a leak in the conservator diaphragm or bladder. With the unit out of service and cleared, look inside the conservator for oil on top of the diaphragm or inside the bladder. Until it is replaced, take DGAs often. Never judge from a single sample.",
+    "explanation": "Atmospheric gases rising suddenly, and perhaps moisture, point to a leak in the conservator diaphragm or bladder. With the unit cleared, open the inspection port and look for oil where it shouldn't be: on the diaphragm or inside the bladder. Until it is replaced, take DGAs often. Never judge from a single sample.",
     "reference": "USBR FIST 3-31 (2003), 9.4",
     "verified": true,
     "kb": "transformers.md#conservator-gas"

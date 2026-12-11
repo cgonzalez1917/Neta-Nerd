@@ -130,7 +130,7 @@ Source: Megger, Getting Down to Earth, 'Dead Earth Method' (p. 30).
 
 Two ATS 7.14 checks:
 
-- **Neutral and phase sensors.** Where the scheme uses both, prove the wiring by driving current out on a phase conductor and back on the neutral, then watching the relay. A sensor that is backwards makes ordinary load look like a ground fault, or hides a real one. Do this also when a breaker's neutral sensor is mounted outside the frame (7.14.B.5).
+- **Neutral and phase sensors.** Where the scheme uses both, including a breaker whose neutral sensor is mounted outside the frame (7.14.B.5), drive current out on a phase conductor and back on the neutral, then check that the relay trips when both sensors pass current the same way relative to their marks, and does not trip when the directions are opposite (ATS-2025 7.14.D.5).
 - **Control-wiring insulation resistance.** ATS lists this test as optional (7.14.B.3). If you run it, hold for one minute: 1000 V dc when the cable is rated 600 V, and 500 V dc when the cable is rated 300 V. The floor in 7.14.D.3 is 2 megohms. If solid-state parts cannot take the voltage, follow the manufacturer.
 
 Source: ANSI/NETA ATS-2025 7.14.

@@ -1423,14 +1423,14 @@
     "domain": "component",
     "question": "Some ground-fault schemes use both the phase currents and the neutral current. How does ATS 7.14 want you to prove the sensor polarities?",
     "choices": [
-      "Insulation-test each current sensor to ground and treat the highest reading as the correct polarity",
-      "Send current out a phase and back on the neutral, and confirm the relay responds",
-      "Check the phase sensors only, and leave the neutral sensor disconnected for the whole test",
-      "Read the sensor nameplates and skip injecting any current"
+      "Megger each current sensor to ground and treat the highest insulation reading as proof the polarity marks are already correct, without injecting a test current",
+      "Send current out a phase and back on the neutral; the relay should trip only when both sensors see current the same way relative to their polarity marks.",
+      "Check the phase sensors only, leave the neutral sensor disconnected for the whole test, and accept the result if the relay never moves",
+      "Read the polarity marks on the sensor nameplates, compare them on paper, and skip injecting any current into the circuit"
     ],
     "answer": 1,
-    "explanation": "A sensor wired backwards can make ordinary load look like a ground fault, or it can cancel a real ground fault so the relay never sees it. Sending current out on a phase conductor and returning it on the neutral shows whether the relay adds or cancels correctly. Do the same check when a breaker's neutral sensor sits outside the frame.",
-    "reference": "ANSI/NETA ATS-2025 7.14.B.5",
+    "explanation": "Passing current out on a phase and back on the neutral only sets up the comparison. Polarity is proven when the relay trips if both sensors agree with their marks, and stays quiet when the two currents run opposite those marks. A backwards sensor can make normal load look like a ground fault, or cancel a real one. Repeat the check when a breaker's neutral sensor is mounted outside the frame.",
+    "reference": "ANSI/NETA ATS-2025 7.14.B.5 and 7.14.D.5",
     "verified": true,
     "kb": "grounding.md#gfp-tests"
   },

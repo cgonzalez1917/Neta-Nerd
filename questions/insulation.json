@@ -802,10 +802,10 @@
     "domain": "theory",
     "question": "What makes a time-resistance ratio such as DAR more portable between jobs than a single spot reading?",
     "choices": [
-      "Largely, a ratio of two readings tracks condition rather than temperature or machine size",
-      "It works only on fully dry equipment",
-      "It eliminates the need to record the test voltage",
-      "The ratio never changes with moisture"
+      "A ratio of two readings mainly reflects condition, not temperature or machine size.",
+      "It works only on equipment that is fully dry, and any moisture makes the ratio meaningless",
+      "It removes any need to record the test voltage, the temperature, or how large the machine is",
+      "Moisture, contamination, and how long you run the test never move the ratio, so those notes can be skipped"
     ],
     "answer": 0,
     "explanation": "One spot megohm value swings with the temperature and the size of the insulation being tested. A ratio of two readings on the same insulation cancels much of that, so a small coil and a large one can be judged on the same scale. You still record temperature and humidity, but the ratio is a fair first indicator of condition.",

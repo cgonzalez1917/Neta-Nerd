@@ -1411,7 +1411,7 @@
       "Wait out a fixed 24 hours on equalize and stop, ignoring even gassing, whether weak-cell gravity stopped rising, and whether the voltage spread grew"
     ],
     "answer": 0,
-    "explanation": "Equalizing corrects a problem; it is not a standing routine. Finish per the manufacturer's instructions instead of marching through one fixed sequence. You want a voltage spread no wider than when you started, gravity on the low cells no longer climbing, and every cell gassing freely and evenly. Typical reasons to start are a heavy discharge, a cell well below the others on float, or gravity that is noticeably low.",
+    "explanation": "Equalizing corrects a problem; it is not a standing routine. Finish per the manufacturer's instructions. You want a voltage spread no wider than when you started, gravity on the low cells no longer climbing, and every cell gassing freely and evenly. Typical reasons to start are a heavy discharge, a cell well below the others on float, or gravity that is noticeably low.",
     "reference": "USBR FIST 3-6 (2020), 3.4.3",
     "verified": true,
     "kb": "batteries.md#float-equalize-fist"
