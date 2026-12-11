@@ -275,5 +275,23 @@
     "reference": "IEEE C37.23-2015, 7.1.1",
     "verified": true,
     "kb": "apparatus.md#bus-l3"
+  },
+  {
+    "id": "bus-016",
+    "level": "II",
+    "topic": "bus",
+    "domain": "systems",
+    "question": "In NFPA 70B-2026 Table 9.3.2, busway visual inspection for conditions 1, 2, and 3 is:",
+    "choices": [
+      "60, 60, and 12 months",
+      "60, 36, and 12 months",
+      "12, 12, and 6 months",
+      "36, 36, and 12 months, the same as the cleaning row"
+    ],
+    "answer": 0,
+    "explanation": "Busway visual stays at 60 months for both conditions 1 and 2. Its cleaning, lubrication, mechanical, and electrical rows drop to 36 months at condition 2.",
+    "reference": "NFPA 70B-2026 Table 9.3.2",
+    "verified": true,
+    "kb": "safety.md#nfpa70b-intervals"
   }
 ]

@@ -1474,5 +1474,149 @@
     "image_credit": "Photo: Eaton",
     "image_width": 339,
     "image_height": 500
+  },
+  {
+    "id": "emg-082",
+    "level": "II",
+    "topic": "emergency-systems",
+    "domain": "systems",
+    "question": "When the manufacturer is silent, NFPA 70B-2026 Table 9.3.2 puts UPS visual inspection, conditions 1, 2, and 3, at:",
+    "choices": [
+      "12, 6, and 3 months",
+      "12, 12, and 6 months",
+      "60, 36, and 12 months",
+      "6, 3, and 1 months"
+    ],
+    "answer": 3,
+    "explanation": "A UPS is looked at more often than most gear. Its electrical testing row is 12, 6, and 3 months, and its special row is 24 months in every column.",
+    "reference": "NFPA 70B-2026 Table 9.3.2",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-ups"
+  },
+  {
+    "id": "emg-083",
+    "level": "II",
+    "topic": "emergency-systems",
+    "domain": "systems",
+    "question": "NFPA 70B-2026 Table 9.3.2 puts UPS electrical testing, conditions 1, 2, and 3, at:",
+    "choices": [
+      "6, 3, and 1 months",
+      "60, 36, and 12 months",
+      "12, 6, and 3 months",
+      "24 months in every column"
+    ],
+    "answer": 2,
+    "explanation": "The 6, 3, and 1 month row is the UPS visual check. Twenty-four months in every column is the special row. Ordinary distribution gear uses 60, 36, and 12.",
+    "reference": "NFPA 70B-2026 Table 9.3.2",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-ups"
+  },
+  {
+    "id": "emg-084",
+    "level": "II",
+    "topic": "emergency-systems",
+    "domain": "component",
+    "question": "NFPA 70B-2026 Table 32.3.5 says bolted connection resistance on a battery energy storage system includes:",
+    "choices": [
+      "The PV array connectors",
+      "Only the main DC disconnect and the field terminations",
+      "Intercell resistance, where accessible",
+      "Ground-grid resistance"
+    ],
+    "answer": 2,
+    "explanation": "The connection test covers the links between cells when you can get at them, not just the field terminations.",
+    "reference": "NFPA 70B-2026 Table 32.3.5",
+    "verified": true,
+    "kb": "batteries.md#nfpa70b-bess"
+  },
+  {
+    "id": "emg-085",
+    "level": "II",
+    "topic": "emergency-systems",
+    "domain": "component",
+    "question": "Mechanical servicing of a battery energy storage system under NFPA 70B-2026 focuses on:",
+    "choices": [
+      "Topping off electrolyte",
+      "Lubricating cell posts",
+      "Keeping ventilation airflow per the design",
+      "Tightening every intercell link back to full initial torque"
+    ],
+    "answer": 2,
+    "explanation": "The ventilation system is serviced so airflow stays at what the design requires. Lubrication is reserved in that chapter.",
+    "reference": "NFPA 70B-2026 32.3.4",
+    "verified": true,
+    "kb": "batteries.md#nfpa70b-bess"
+  },
+  {
+    "id": "emg-086",
+    "level": "II",
+    "topic": "emergency-systems",
+    "domain": "component",
+    "question": "The NFPA 70B-2026 Table 32.3.1 visual inspection of a battery energy storage system includes fire systems. One item checked is:",
+    "choices": [
+      "The sprinkler water bill",
+      "That the suppression agent is charged",
+      "Smoke detector paint color",
+      "Only that the fire marshal signed the last inspection tag"
+    ],
+    "answer": 1,
+    "explanation": "The fire alarm, detection, and suppression line looks for damaged heads, blocked spray, leaks, corrosion, and confirms the agent is charged.",
+    "reference": "NFPA 70B-2026 Table 32.3.1",
+    "verified": true,
+    "kb": "batteries.md#nfpa70b-bess"
+  },
+  {
+    "id": "emg-087",
+    "level": "II",
+    "topic": "emergency-systems",
+    "domain": "component",
+    "question": "Before a UPS load-bank test under NFPA 70B-2026 25.3.6.2, a UPS with batteries must have them:",
+    "choices": [
+      "At 50 percent charge",
+      "Fully charged",
+      "Disconnected",
+      "Replaced with new cells"
+    ],
+    "answer": 1,
+    "explanation": "A partly charged string would cut the run time short and give a false result. Critical loads are moved to isolation bypass or another source during the test.",
+    "reference": "NFPA 70B-2026 25.3.6.2",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-ups"
+  },
+  {
+    "id": "emg-088",
+    "level": "II",
+    "topic": "emergency-systems",
+    "domain": "component",
+    "question": "On a multi-module UPS, NFPA 70B-2026 has each module load-tested by itself:",
+    "choices": [
+      "With critical load still on it",
+      "Before the parallel load test",
+      "Only after a module fails",
+      "Instead of any parallel test"
+    ],
+    "answer": 1,
+    "explanation": "Testing each module alone proves it works before the group is loaded together, so a weak module cannot hide behind the others.",
+    "reference": "NFPA 70B-2026 25.3.6.2",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-ups"
+  },
+  {
+    "id": "emg-089",
+    "level": "II",
+    "topic": "emergency-systems",
+    "domain": "component",
+    "question": "During a UPS low-battery-shutdown test under NFPA 70B-2026, what is recorded and compared with specifications?",
+    "choices": [
+      "The charger's paint condition",
+      "The bypass breaker's serial number and trip-unit settings",
+      "Elapsed time to low-battery shutdown",
+      "Room humidity only"
+    ],
+    "answer": 2,
+    "explanation": "The run time from full load to shutdown shows whether the battery can still carry the load as long as the design says.",
+    "reference": "NFPA 70B-2026 25.3.6.2",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-ups"
   }
 ]

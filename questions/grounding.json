@@ -1451,5 +1451,23 @@
     "reference": "ANSI/NETA ATS-2025 7.14.B.3 and 7.14.D.3",
     "verified": true,
     "kb": "grounding.md#gfp-tests"
+  },
+  {
+    "id": "gnd-081",
+    "level": "II",
+    "topic": "grounding",
+    "domain": "systems",
+    "question": "Low-voltage ground-fault protection systems in NFPA 70B-2026 Table 9.3.2: visual and electrical testing, condition 1, are:",
+    "choices": [
+      "Both 12 months",
+      "Visual 6 months, electrical 36 months",
+      "Both 60 months, the same as most distribution gear",
+      "Visual 12 months, electrical 60 months"
+    ],
+    "answer": 3,
+    "explanation": "GFP visual is 12, 12, and 6 months. Electrical testing is 60, 36, and 12 months. The medium-voltage GFP row uses the same numbers.",
+    "reference": "NFPA 70B-2026 Table 9.3.2",
+    "verified": true,
+    "kb": "grounding.md#nfpa70b-gfp"
   }
 ]

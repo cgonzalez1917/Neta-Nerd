@@ -83,3 +83,9 @@ Sources: IEEE 400.3-2022 Clause 3, 5.2.2.3, 7.3 and 8.4.3; ATS-2025 7.3.3.B.7 an
 - **Noise.** On an offline test, anything seen before the voltage is raised is noise. Some noise also rises with voltage, so not every voltage-dependent signal is PD.
 - **Calibration.** Inject a known pulse at the near end first to prove the setup, then at the far end where possible to judge sensitivity to distant PD. ATS wants the calibration recorded on offline tests and the noise floor recorded on online tests.
 - **Units.** IEC 60270-calibrated systems report apparent charge in pC. Ultra-wideband systems report mV after a sensitivity check. The two aren't directly convertible.
+
+## NFPA 70B cable extras {#nfpa70b-cables}
+
+*Level: II*
+
+Besides the insulation tests, NFPA 70B-2026 Table 18.3.5 lists airborne ultrasonic listening for cable over 1000 V as an online enhanced test, and a connection-quality check by millivolt drop, low-resistance ohmmeter, or thermography. Which circuits get the connection check depends on how critical they are.

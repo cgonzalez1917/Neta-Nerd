@@ -1465,5 +1465,23 @@
     "reference": "NFPA 70-2023 (NEC), 430.99",
     "verified": true,
     "kb": "apparatus.md#sccr-l3"
+  },
+  {
+    "id": "sys-082",
+    "level": "II",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "Corona detection on high-voltage substation insulators, NFPA 70B-2026 Table 9.3.2, conditions 1, 2, and 3:",
+    "choices": [
+      "6, 3, and 1 months",
+      "12, 6, and 4 months",
+      "60, 36, and 12 months",
+      "12, 12, and 6 months"
+    ],
+    "answer": 1,
+    "explanation": "Corona detection has its own short row. The insulator visual row is 12, 12, and 6 months, and maintenance and testing is 60, 36, and 12 months.",
+    "reference": "NFPA 70B-2026 Table 9.3.2",
+    "verified": true,
+    "kb": "safety.md#nfpa70b-intervals"
   }
 ]

@@ -1069,5 +1069,59 @@
     "reference": "ANSI/NETA ATS-2025, 7.3.3.B.3 and 7.3.3.D.3",
     "verified": true,
     "kb": "cables.md#tdr"
+  },
+  {
+    "id": "cable-060",
+    "level": "II",
+    "topic": "cables",
+    "domain": "component",
+    "question": "For cable rated over 1000 V, NFPA 70B-2026 Table 18.3.5 also lists airborne ultrasonic acoustic emissions as a:",
+    "choices": [
+      "Required withstand at rated kV",
+      "2, offline standard test",
+      "1A, online enhanced test",
+      "Test for 1000 V and below only"
+    ],
+    "answer": 2,
+    "explanation": "Ultrasonic listening is done with the cable in service, and it gathers extra diagnostic data, so it is online enhanced. It is not applicable at 1000 V and below.",
+    "reference": "NFPA 70B-2026 Table 18.3.5",
+    "verified": true,
+    "kb": "cables.md#nfpa70b-cables"
+  },
+  {
+    "id": "cable-061",
+    "level": "II",
+    "topic": "cables",
+    "domain": "component",
+    "question": "NFPA 70B-2026 Table 18.3.5 checks cable connection quality with which methods?",
+    "choices": [
+      "Tan delta only",
+      "Specific gravity",
+      "A VLF withstand at the cable's rated voltage class",
+      "Millivolt drop, DLRO, or infrared"
+    ],
+    "answer": 3,
+    "explanation": "Connection quality can be checked with a millivolt drop, a low-resistance ohmmeter, or thermography. Which circuits get it depends on how critical they are.",
+    "reference": "NFPA 70B-2026 Table 18.3.5",
+    "verified": true,
+    "kb": "cables.md#nfpa70b-cables"
+  },
+  {
+    "id": "cable-062",
+    "level": "II",
+    "topic": "cables",
+    "domain": "component",
+    "question": "Under NFPA 70B-2026 Table 18.3.5, what decides which circuits get the connection-quality test?",
+    "choices": [
+      "Conductor color",
+      "Whether it is aluminum",
+      "The cable's age and the date it was last pulled",
+      "How critical the circuit is"
+    ],
+    "answer": 3,
+    "explanation": "The table ties the choice of circuits to criticality, the same idea the condition assessment uses.",
+    "reference": "NFPA 70B-2026 Table 18.3.5",
+    "verified": true,
+    "kb": "cables.md#nfpa70b-cables"
   }
 ]

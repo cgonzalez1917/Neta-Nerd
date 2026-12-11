@@ -529,5 +529,95 @@
     "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2nd ed., 8.1 (switch-and-fuse assemblies and single phasing), 8.2.4 (blown-fuse detection on fused power breakers), 8.5.1 (blown-fuse accessories on bolted-pressure switches)",
     "verified": true,
     "kb": "apparatus.md#fuses"
+  },
+  {
+    "id": "sw-030",
+    "level": "II",
+    "topic": "switches-fuses",
+    "domain": "component",
+    "question": "NFPA 70B-2026 Table 16.3.5 lists infrared thermography of fuses as an online standard test when:",
+    "choices": [
+      "The fuses have been pulled and laid on a bench",
+      "The gear has an IR port or is reachable live",
+      "The circuit is above 1000 V and fully de-energized",
+      "The fuse clips have been cleaned and retorqued first"
+    ],
+    "answer": 1,
+    "explanation": "Thermography needs current flowing, so it is done in operation through a viewing port or where the parts can be safely seen while energized.",
+    "reference": "NFPA 70B-2026 Table 16.3.5",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-fuses-switches"
+  },
+  {
+    "id": "sw-031",
+    "level": "II",
+    "topic": "switches-fuses",
+    "domain": "component",
+    "question": "For fuses rated 1000 V or less, NFPA 70B-2026 Table 16.3.5 classes measuring fuse resistance as:",
+    "choices": [
+      "1, online standard, done with the fuse in service",
+      "Not applicable at 1000 V or less",
+      "2A, offline enhanced",
+      "2, offline standard, the same as above 1000 V"
+    ],
+    "answer": 2,
+    "explanation": "At 1000 V and below, fuse resistance and fuse connection resistance are offline enhanced tests. Above 1000 V the same tasks are offline standard.",
+    "reference": "NFPA 70B-2026 Table 16.3.5",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-fuses-switches"
+  },
+  {
+    "id": "sw-032",
+    "level": "II",
+    "topic": "switches-fuses",
+    "domain": "component",
+    "question": "In NFPA 70B-2026 Table 16.3.4, checking that each fuseholder has enough mechanical support applies to:",
+    "choices": [
+      "Every fuse, at any voltage, as an online check",
+      "Only current-limiting Class J fuses",
+      "Fuses over 1000 V only",
+      "Fuses 1000 V or less only"
+    ],
+    "answer": 2,
+    "explanation": "The support check is marked not applicable at 1000 V and below. Checking fuseholder terminations for tightness applies at both voltage classes.",
+    "reference": "NFPA 70B-2026 Table 16.3.4",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-fuses-switches"
+  },
+  {
+    "id": "sw-033",
+    "level": "II",
+    "topic": "switches-fuses",
+    "domain": "component",
+    "question": "Which equipment falls inside the NFPA 70B-2026 chapter 17 switch scope?",
+    "choices": [
+      "Molded-case breakers used as disconnects",
+      "Wall light switches and receptacles",
+      "Automatic transfer switches with bypass",
+      "Bolted-pressure switches"
+    ],
+    "answer": 3,
+    "explanation": "Chapter 17 covers enclosed and safety switches, bolted-pressure and high-pressure contact switches at 1000 V or less, and metal-enclosed load interrupter switches above 1000 V. Transfer switches and wiring devices have their own chapters.",
+    "reference": "NFPA 70B-2026 17.1",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-fuses-switches"
+  },
+  {
+    "id": "sw-034",
+    "level": "II",
+    "topic": "switches-fuses",
+    "domain": "component",
+    "question": "NFPA 70B-2026 Table 17.3.5 lists measuring resistance between the line and load terminal pads on each phase for:",
+    "choices": [
+      "Only switches that have shunt trip",
+      "Every switch, at any voltage, as an online test",
+      "Switches 1000 V or less only",
+      "Switches over 1000 V"
+    ],
+    "answer": 3,
+    "explanation": "The pad-to-pad resistance check is not applicable at 1000 V and below. Contact resistance of each switching pole applies to both classes.",
+    "reference": "NFPA 70B-2026 Table 17.3.5",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-fuses-switches"
   }
 ]

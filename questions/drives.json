@@ -328,5 +328,41 @@
     "reference": "NEMA ICS 7.2-2021, Section 3 (voltage boost; volts/Hz ratio)",
     "verified": true,
     "kb": "apparatus.md#drives-l3"
+  },
+  {
+    "id": "asd-019",
+    "level": "II",
+    "topic": "drives-mcc",
+    "domain": "component",
+    "question": "In NFPA 70B-2026 Table 28.3.5, a vacuum bottle integrity or magnetron atmospheric condition (MAC) test applies to:",
+    "choices": [
+      "Both classes, as an online test",
+      "Low-voltage motor control only",
+      "Medium-voltage motor control",
+      "Neither class; it is in the breaker chapter only"
+    ],
+    "answer": 2,
+    "explanation": "Vacuum contactors show up in medium-voltage starters, so the bottle test is marked not applicable for low-voltage motor control.",
+    "reference": "NFPA 70B-2026 Table 28.3.5",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-motor-control"
+  },
+  {
+    "id": "asd-020",
+    "level": "II",
+    "topic": "drives-mcc",
+    "domain": "component",
+    "question": "NFPA 70B-2026 Table 28.3.5 classes control-system operational tests on motor control equipment as:",
+    "choices": [
+      "2A, offline enhanced, medium-voltage only",
+      "Not applicable to low-voltage starters",
+      "1A, online enhanced",
+      "2, offline standard, with the starter isolated"
+    ],
+    "answer": 2,
+    "explanation": "Operational tests of throw-overs, paralleling controls, and interlocks are run with the system live and give extra information, so both voltage classes mark them 1A.",
+    "reference": "NFPA 70B-2026 Table 28.3.5",
+    "verified": true,
+    "kb": "apparatus.md#nfpa70b-motor-control"
   }
 ]
