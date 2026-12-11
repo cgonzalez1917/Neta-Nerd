@@ -1,6 +1,6 @@
 # Review queue
 
-Level II, Level III, and Level IV questions for a human pass. The bank flag `verified: true` means the deciding fact was checked in the owner's ATS-2025, MTS-2023, NFPA 70E-2024, NFPA 70B-2026, or OSHA 3120 text. `verified: false` means the item is original teaching (math, scheme logic, or field practice) and still needs a reviewer eye.
+Level II, Level III, and Level IV questions for a human pass. The bank flag `verified: true` means the deciding fact was checked in the owner's ATS-2025, MTS-2023, NFPA 70E-2024, NFPA 70B-2026, or OSHA 3120 text, or in a book NETA names on its published exam reference lists for certification Levels II-IV and for ETT, such as a Megger guide, a USBR FIST manual, Gill, IEEE 43, or an Eaton application paper. `verified: false` means the item is original teaching (math, scheme logic, or field practice) and still needs a reviewer eye.
 
 Mark each item **VERIFIED** or **FIX** at the end of its block. Do not treat any item as a recalled exam question.
 
