@@ -3261,5 +3261,23 @@
     "reference": "IEEE 1584-2018, Clause 4 (4.1, 4.2) and Clause 6 (6.6 through 6.11)",
     "verified": true,
     "kb": "formulas-level-4.md#f4-arc-flash"
+  },
+  {
+    "id": "safety-184",
+    "level": "II",
+    "topic": "electrical-safety",
+    "domain": "safety",
+    "question": "A dc withstand test has just ended on a long shielded cable, which is still holding a large charge. Before a solid ground is connected to the conductor, what must be done?",
+    "choices": [
+      "Leave the conductor ungrounded and floating until the charge leaks off by itself",
+      "Switch off the test set and take a zero reading on its output meter as proof the cable is discharged",
+      "Drain the charge through a resistor rated for the stored energy, then put the solid ground on once the energy has dropped to a safe level",
+      "Clamp the solid ground straight onto the conductor as soon as the test voltage is removed"
+    ],
+    "answer": 2,
+    "explanation": "A long shielded cable acts like a big capacitor and can hold a dangerous charge after a dc test. Putting a solid ground straight onto it dumps that energy all at once, so the stored energy is first bled off through a resistor that can handle it. The solid ground goes on only after the energy has fallen to a safe level. Turning the set off, or seeing zero on its meter, says nothing about the charge left in the cable, and leaving the conductor floating leaves that charge in place. The same paragraph also calls for a ground on the high-voltage terminal and any other exposed terminals whenever someone goes into the test area after the equipment is de-energized. Source: 29 CFR 1910.269(o)(4)(v)(A) and (B); IEEE 400.1-2018, 3.2.3.",
+    "reference": "29 CFR 1910.269(o)(4)(v)(A) and (B); IEEE 400.1-2018, 3.2.3",
+    "verified": true,
+    "kb": "safety.md#osha"
   }
 ]
