@@ -802,14 +802,14 @@
     "domain": "theory",
     "question": "What makes a time-resistance ratio such as DAR more portable between jobs than a single spot reading?",
     "choices": [
-      "The ratio of two readings is largely independent of temperature and equipment size",
+      "Largely, a ratio of two readings tracks condition rather than temperature or machine size",
       "It works only on fully dry equipment",
       "It eliminates the need to record the test voltage",
       "The ratio never changes with moisture"
     ],
     "answer": 0,
     "explanation": "One spot megohm value swings with the temperature and the size of the insulation being tested. A ratio of two readings on the same insulation cancels much of that, so a small coil and a large one can be judged on the same scale. You still record temperature and humidity, but the ratio is a fair first indicator of condition.",
-    "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2.3.1.2 (p. 105)",
+    "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2.3.1.2 (p. 105); IEEE 43-2013, 5.4 and 6.3.4",
     "verified": true,
     "kb": "insulation.md#time-resistance"
   },
@@ -838,10 +838,10 @@
     "domain": "theory",
     "question": "A motor has been idle with no space heater, so its windings sit below the dew point. Its insulation resistance and PI come in low. What does IEEE 43 suggest?",
     "choices": [
-      "Ignore the result because humidity cannot matter",
-      "Suspect surface moisture; it may need to be dried per the manufacturer before further high-voltage testing or return to service",
-      "Replace the winding immediately",
-      "Raise the test voltage until the reading improves"
+      "Ignore the low readings, because humidity and a cold winding cannot change insulation resistance or PI",
+      "Suspect surface moisture, and dry it per the manufacturer before high-voltage tests or return to service",
+      "Replace the winding immediately, because a low PI after sitting idle always means the insulation has failed",
+      "Keep raising the megohmmeter voltage until the reading climbs back to a number you expected"
     ],
     "answer": 1,
     "explanation": "Condensation on a cold winding lowers the readings and pushes PI toward one. IEEE 43 notes that such a machine may need drying out before it goes back to service or sees high-voltage tests, and that a machine with low IR and PI should not just be pushed with more voltage. Use the machine's history, visual inspection and other tests to judge how risky it is.",
@@ -856,13 +856,13 @@
     "domain": "theory",
     "question": "Windings are below the dew point. Why does IEEE 43 warn against correcting the reading to 40 °C for trending?",
     "choices": [
-      "Correction is only needed below the dew point",
-      "Condensation effects are hard to predict, so the correction would add unacceptable error; use the machine's history under similar conditions",
-      "Temperature has no effect below the dew point",
-      "40 °C is only valid for rotating equipment"
+      "Correct to 40 °C only while the windings are below the dew point, and skip the correction once they are warm and dry",
+      "Surface moisture does not follow the dry curve, so a 40 °C correction for trending would mislead",
+      "Below the dew point, temperature no longer affects the reading, so the raw megohms can be trended unchanged",
+      "The 40 °C reference is valid only for rotating machines that are already warm, dry, and carrying load"
     ],
     "answer": 1,
-    "explanation": "Temperature correction assumes the dry insulation behaves in a known way. Surface moisture from condensation does not follow that curve. The standard points to the machine's own history, tested under similar conditions, as the better guide, and says there is no good way to convert a reading from one humidity to another.",
+    "explanation": "Temperature correction assumes dry insulation that changes with heat in a known way. Condensation on a winding below the dew point does not follow that curve, so forcing the reading to 40 °C for a trend would mislead. IEEE 43 also says there is no dependable way to convert a result from one humidity to another.",
     "reference": "IEEE 43-2013, 6.3.1",
     "verified": true,
     "kb": "insulation.md#dew-point"
@@ -874,10 +874,10 @@
     "domain": "component",
     "question": "How does IEEE 43 recommend building a field curve of insulation resistance against winding temperature?",
     "choices": [
-      "Use only readings taken below the dew point",
-      "Measure at several winding temperatures, all above the dew point, and plot them on a semi-log scale",
-      "Read the curve from the nameplate",
-      "Measure once at ambient and extend the line with a ruler"
+      "Collect the points only while the windings are colder than the dew point, and throw out every reading taken after the winding warms",
+      "Use semi-log paper, repeat the test at other winding temperatures, and stay warmer than the dew point",
+      "Copy the finished curve from the nameplate; building one in the field is not required",
+      "Measure once at room temperature and extend the rest of the line with a straightedge"
     ],
     "answer": 1,
     "explanation": "A semi-log plot of resistance against temperature straightens out the change, so you can read a machine-specific correction instead of a rule of thumb. Keeping every point above the dew point keeps condensation from distorting the curve.",

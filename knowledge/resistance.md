@@ -65,7 +65,7 @@ Source: Megger, A Guide to Low Resistance Testing, pp. 3-11.
 - **Why it matters.** At fixed load current, heat at a joint is current squared times resistance, so heating climbs right along with resistance. A joint that goes from one microhm to a hundred makes about a hundred times the heat at the same current.
 - **Temperature.** Copper's resistance rises with temperature. Carbon and graphite go the other way. Record temperature and material with each reading, and correct before comparing.
 
-Source: Megger, A Guide to Low Resistance Testing, pp. 3-4 and 17-18.
+Source: Megger, A Guide to Low Resistance Testing, 'Trending' (p. 14); 'Effects of Temperature' (p. 18).
 
 ## Level III {#resistance-level-iii}
 

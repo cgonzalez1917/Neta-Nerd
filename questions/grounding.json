@@ -1304,7 +1304,7 @@
     ],
     "answer": 0,
     "explanation": "Metal and clamps are tiny next to soil. Picture the earth around the rod as thin concentric shells: current spreads outward through ever-larger shells, so the shells close to the rod have the least area and carry most of the resistance. That is why soil condition near the electrode matters more than the hardware. A poor rod-to-soil film or loose clamp can still add error, but it is normally the smaller share.",
-    "reference": "Megger, Getting Down to Earth, 'Electrode Resistance' (pp. 21-22)",
+    "reference": "Megger, Getting Down to Earth, 'Electrode Resistance' (pp. 22-23)",
     "verified": true,
     "kb": "grounding.md#electrode-resistance"
   },
@@ -1351,10 +1351,10 @@
     "domain": "safety",
     "question": "Why is a ground test treated as live work even though the system is running normally?",
     "choices": [
-      "A fault on the power system during the test can drive current into the ground and put hazardous voltage on the probes, leads and test set",
-      "The test set injects line voltage into the electrode",
-      "The test is only hazardous when the soil is dry",
-      "Soil always carries 120 V to the probes"
+      "A fault during the test can raise hazardous voltage on the leads and the set",
+      "The instrument forces full line voltage into the electrode for as long as the leads stay connected",
+      "There is no hazard unless the soil is dry; wet soil keeps the probes and leads safe to hold bare-handed",
+      "The soil itself always sits at 120 V, so the probes are live even with the test set switched off"
     ],
     "answer": 0,
     "explanation": "The risk is a fault elsewhere on the system while your leads are connected. Fault current into the grounding system raises the earth potential and can show up on the probes and at the instrument terminals. The guide's precautions are to judge the available fault current, wear rubber gloves rated for the work, and stand on an insulating mat while operating the set. Treat the leads as live.",
@@ -1369,14 +1369,14 @@
     "domain": "safety",
     "question": "You are about to connect an earth tester to the electrode of an operating facility. What quick check does Megger suggest first?",
     "choices": [
-      "Measure the soil temperature and skip the leads",
-      "Clamp a sensitive milliammeter around the electrode conductor to see whether current is already flowing to ground",
-      "Short the electrode to the neutral to discharge it",
-      "Open the electrode bond to the system and test the rod isolated"
+      "Measure soil temperature at the surface, record it, and then skip connecting the test leads altogether",
+      "Clamp a milliammeter on the electrode conductor to see if current is already flowing",
+      "Short the electrode to the neutral so any charge bleeds off before you connect the tester",
+      "Skip any check, because an electrode only carries current during a fault"
     ],
     "answer": 1,
-    "explanation": "On an unbalanced or faulted system the electrode can carry current to ground all the time, from milliamps to amps, without anyone knowing. A clamp-on milliammeter finds that in seconds and warns the crew before they are in the circuit. Never open the bond of an energized system to make a test easier.",
-    "reference": "Megger, Getting Down to Earth, 'How to Improve Earth Resistance' and supplementary checks (pp. 36-38)",
+    "explanation": "On an unbalanced or faulted system the electrode can carry current to ground all the time, from milliamps to amps, without anyone knowing. A clamp-on milliammeter finds that in seconds and warns the crew before they are in the circuit.",
+    "reference": "Megger, Getting Down to Earth, 'Supplementary Tests' (p. 36)",
     "verified": true,
     "kb": "grounding.md#ground-test-safety"
   },
@@ -1387,10 +1387,10 @@
     "domain": "component",
     "question": "You shunt the terminals of an earth tester so it reads across a grounding-conductor bond. How does Megger describe that reading?",
     "choices": [
-      "Invalid in every case; earth testers cannot be used on conductors",
-      "A test that must be done with the system energized",
-      "A full proof of the bond, better than a low-resistance ohmmeter",
-      "A convenient backup check only, because the test current is kept low; a 10 A or larger low-resistance ohmmeter is preferred to prove a bond"
+      "Worthless in every case, because an earth tester must never be connected across a conductor or a bond",
+      "A valid bond test only while the system is energized and carrying its normal load current",
+      "Full proof of the bond, and a stronger result than a low-resistance ohmmeter can give",
+      "A backup check only; prove the bond with a low-resistance ohmmeter at 10 A or more"
     ],
     "answer": 3,
     "explanation": "Earth testers hold their test current low for personal safety. A bond can look fine at that small current and still hide corrosion, cracks or a loose joint. To stress the connection enough to expose those, use a dedicated low-resistance ohmmeter that can push 10 A or more.",
@@ -1405,10 +1405,10 @@
     "domain": "theory",
     "question": "What does the dead-earth (two-point) test actually measure?",
     "choices": [
-      "The soil resistivity between the two points",
-      "Only the electrode under test, whatever the reference is",
-      "The potential between two probes with no current injected",
-      "The electrode under test and a reference such as an all-metallic water-pipe system in series, so the pipe must be large enough to be a negligible part"
+      "Soil resistivity alone, measured between the two points, with both electrodes cancelled out of the result",
+      "Only the electrode under test, no matter whether the reference pipe is metal, plastic, or very small",
+      "Open-circuit voltage between two probes, with the tester injecting no current into the earth at all",
+      "The electrode and a low-resistance reference, such as a large metal water system, in series"
     ],
     "answer": 3,
     "explanation": "You connect the electrode on one side and a large all-metallic water system on the other, so the instrument reads both in series. If the pipe network is extensive its own resistance is only a small fraction of an ohm, and the reading is a fair estimate of the rod. It is the simplest ground test, but it is not valid if the reference is small, partly plastic or otherwise not truly low resistance.",
@@ -1421,15 +1421,15 @@
     "level": "III",
     "topic": "grounding",
     "domain": "component",
-    "question": "A summation-type ground-fault system uses phase and neutral current transformers. How does ATS 7.14 have you prove the polarities?",
+    "question": "Some ground-fault schemes use both the phase currents and the neutral current. How does ATS 7.14 want you to prove the sensor polarities?",
     "choices": [
-      "Measure insulation resistance of each CT",
-      "Apply current to each phase-neutral CT pair and verify the response",
-      "Check only the phase CTs with the neutral open",
-      "Read the nameplate and skip the test"
+      "Insulation-test each current sensor to ground and treat the highest reading as the correct polarity",
+      "Send current out a phase and back on the neutral, and confirm the relay responds",
+      "Check the phase sensors only, and leave the neutral sensor disconnected for the whole test",
+      "Read the sensor nameplates and skip injecting any current"
     ],
     "answer": 1,
-    "explanation": "A summation scheme adds phase and neutral CT outputs, so a reversed CT makes normal current look like ground current, or hides a real one. Injecting through each phase-neutral pair shows whether the outputs add or cancel as they should. The same test applies to molded-case breakers that use an external neutral CT.",
+    "explanation": "A sensor wired backwards can make ordinary load look like a ground fault, or it can cancel a real ground fault so the relay never sees it. Sending current out on a phase conductor and returning it on the neutral shows whether the relay adds or cancels correctly. Do the same check when a breaker's neutral sensor sits outside the frame.",
     "reference": "ANSI/NETA ATS-2025 7.14.B.5",
     "verified": true,
     "kb": "grounding.md#gfp-tests"
@@ -1439,16 +1439,16 @@
     "level": "III",
     "topic": "grounding",
     "domain": "component",
-    "question": "ATS 7.14 asks for an insulation resistance test on ground-fault control wiring. Which pairing of test voltage and cable rating is correct?",
+    "question": "ATS 7.14 lists an optional insulation-resistance test on ground-fault control wiring. Which result meets the acceptance value?",
     "choices": [
-      "250 V dc on any control cable for 10 minutes",
-      "500 V dc on 300 V-rated cable and 1000 V dc on 600 V-rated cable, one minute",
-      "No voltage; use a continuity check only",
-      "5 kV dc on all control wiring"
+      "Anything above 250 kilohms after holding 250 V dc on every control cable for 10 minutes",
+      "2 megohms or more",
+      "A continuity beep with no test voltage applied",
+      "5 kilohms on every conductor, tested at 5 kV dc no matter how the cable is rated"
     ],
     "answer": 1,
-    "explanation": "Test the control wiring against ground at a voltage matched to its insulation rating, and hold it for one minute. Where solid-state parts or control devices cannot take the voltage, follow the manufacturer instead of forcing the test. That keeps the test from damaging the electronics it is meant to protect.",
-    "reference": "ANSI/NETA ATS-2025 7.14.B.3",
+    "explanation": "7.14.B.3 lists the test as optional. When you run it, hold for one minute: 1000 V dc on cable rated 600 V, and 500 V dc on cable rated 300 V. If solid-state parts cannot take that voltage, follow the manufacturer. The minimum in 7.14.D.3 is 2 megohms.",
+    "reference": "ANSI/NETA ATS-2025 7.14.B.3 and 7.14.D.3",
     "verified": true,
     "kb": "grounding.md#gfp-tests"
   }

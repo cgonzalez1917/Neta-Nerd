@@ -3229,10 +3229,10 @@
     "domain": "theory",
     "question": "Interfacial tension and acid number are read together on aged oil. What do they tell you?",
     "choices": [
-      "The load current at sampling",
-      "The tap changer position",
-      "The winding turns ratio",
-      "How far oxidation products have built up, which signals when reclaiming is due and warns of sludge"
+      "How much load current the transformer was carrying at the moment the oil sample was drawn",
+      "The tap position when the sample was taken, and nothing about the condition of the oil",
+      "The turns ratio, which these two oil tests are supposed to calculate for you",
+      "How far oxidation has gone, including when to reclaim the oil and whether sludge is a risk"
     ],
     "answer": 3,
     "explanation": "As oil oxidizes it picks up acids and polar by-products. Interfacial tension drops and acid number rises. Taken together they track that aging and mark when the oil should be reclaimed before sludge starts to form on the windings, where it hurts cooling.",
@@ -3247,13 +3247,13 @@
     "domain": "theory",
     "question": "Why is oxidation-inhibitor content tracked in inhibited oil?",
     "choices": [
-      "The inhibitor is used up protecting the oil, so a falling level tells you it needs replenishing",
+      "The additive gets used up protecting the oil, so a falling level means it should be replenished",
       "It sets the oil flash point and nothing else",
-      "It is a color additive for sampling",
-      "It builds up forever, so a rising level shows trouble"
+      "It is only a dye added so the sample is easier to see in the bottle",
+      "It piles up without limit and is never consumed, so a level that keeps climbing is what shows the oil is in trouble"
     ],
     "answer": 0,
-    "explanation": "The inhibitor acts like a sacrificial anode: oxygen attacks it instead of the paper. As the transformer ages it is used up, and once it is gone the oil and paper age much faster. A low reading says it needs replacing, which generally means treating the oil as well. FIST 3-31 says to test for it every 3 to 5 years along with the annual DGA.",
+    "explanation": "Inhibited oil carries an additive that is used up as the transformer ages. While some remains, the oil and the paper age more slowly. A low result means the additive should be restored, and restoring it generally means treating the oil too. FIST 3-31 has you test for it every 3 to 5 years along with the annual DGA.",
     "reference": "USBR FIST 3-31 (2003), 6.1.6",
     "verified": true,
     "kb": "transformers.md#oil-aging"
@@ -3265,10 +3265,10 @@
     "domain": "component",
     "question": "Which transformer test is aimed at finding winding deformation by how much space sits between windings?",
     "choices": [
-      "Oil breakdown voltage",
-      "Insulation power factor, because it reads the paint",
-      "Excitation current at one voltage",
-      "Percent impedance (leakage reactance), because the flux path through the spaces changes if the windings move"
+      "Dielectric breakdown of the oil, because a shifted winding always fails the cup test first",
+      "Insulation power factor, on the idea that the test is really reading the paint on the tank",
+      "One excitation-current reading at a single voltage, with no earlier result to set it against",
+      "Percent impedance (leakage reactance), which shifts if the winding gaps change"
     ],
     "answer": 3,
     "explanation": "Leakage reactance is set by the magnetic path through the gaps between windings. If a through-fault moves or buckles a winding, those gaps change and so does the impedance. Compare to nameplate or a prior test. Capacitance changes can point to the same kind of deformation from another angle.",
@@ -3301,10 +3301,10 @@
     "domain": "component",
     "question": "A conservator-type transformer shows a sudden jump in dissolved nitrogen, oxygen and carbon dioxide in its DGA. What does that suggest?",
     "choices": [
-      "A winding hot spot",
-      "A bad turns ratio",
-      "A leak in the conservator bladder or diaphragm letting atmosphere into the oil",
-      "A shorted core lamination"
+      "A hot spot in the winding paper producing nitrogen, oxygen, and carbon dioxide all at once",
+      "A wrong turns ratio that draws those atmospheric gases into the oil",
+      "Air getting in through a leak in the conservator bladder or diaphragm",
+      "Shorted core steel giving off nitrogen, oxygen, and carbon dioxide together"
     ],
     "answer": 2,
     "explanation": "Atmospheric gases rising suddenly, and perhaps moisture, point to a leak in the conservator diaphragm or bladder. With the unit out of service and cleared, look inside the conservator for oil on top of the diaphragm or inside the bladder. Until it is replaced, take DGAs often. Never judge from a single sample.",
@@ -3337,10 +3337,10 @@
     "domain": "component",
     "question": "How far gone should a conservator desiccant breather be before you renew the desiccant?",
     "choices": [
-      "Only when an oil sample fails dielectric strength",
-      "Renew when roughly one-third still has its proper color, and never let more than two-thirds discolor",
-      "Never; the desiccant is maintenance-free",
-      "Only after every bead has changed color"
+      "Do nothing until an oil sample fails its dielectric test, no matter how many beads have already changed color",
+      "Renew it while about one-third still has its proper color, and never let more than two-thirds discolor",
+      "Never; breather desiccant needs no maintenance, and the color of the beads can be ignored",
+      "Only after every bead has changed color and the breather has been left fully spent"
     ],
     "answer": 1,
     "explanation": "The breather dries the air that moves in and out as oil temperature changes. A used-up desiccant lets damp air through to wet the oil and paper, so renew it well before it is spent. In an oil-type breather, also check that the oil level is at its line.",

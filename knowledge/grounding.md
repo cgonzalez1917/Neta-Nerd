@@ -102,7 +102,7 @@ A driven rod's resistance to earth has three parts: the rod and its connection, 
 - **To lower a single rod**, go deeper. A longer rod reaches more soil, and deeper soil is usually moister, so doubling the length helps far more than doubling the diameter. Other options are several rods spaced well apart, or treating the soil.
 - **Seasons.** Moisture, salts and temperature set soil resistivity, and frozen soil is much worse than thawed soil. A deep electrode swings less through the year because deep soil stays moist and clear of frost. Record the season and soil condition with each test.
 
-Source: Megger, Getting Down to Earth, pp. 12-13, 21-22 and 36-38.
+Source: Megger, Getting Down to Earth, pp. 12-13, 22-23 and 36-38.
 
 ## Ground testing: stay safe, check for current first {#ground-test-safety}
 
@@ -110,11 +110,11 @@ Source: Megger, Getting Down to Earth, pp. 12-13, 21-22 and 36-38.
 
 A ground test is live work. If a fault happens on the power system while your leads are on the ground, fault current can raise the earth potential and put a hazardous voltage on the probes, leads and the test set. The person in charge judges the available fault current, and the crew wears rubber gloves rated for it and stands on an insulating mat while running the set.
 
-Before connecting, clamp a sensitive milliammeter around the electrode conductor. An unbalanced or faulted system can leave current flowing in the electrode all the time, from milliamps to amps, and the clamp shows it in seconds. Do not open the bond on an energized system to make the test easier.
+Before connecting, clamp a sensitive milliammeter around the electrode conductor. An unbalanced or faulted system can leave current flowing in the electrode all the time, from milliamps to amps, and the clamp shows it in seconds.
 
 An earth tester shunted across a bond is only a convenient backup continuity check, because its test current is kept low for safety. To prove a bond, stress it with a low-resistance ohmmeter that can deliver 10 A or more.
 
-Source: Megger, Getting Down to Earth, pp. 5 and 36-38.
+Source: Megger, Getting Down to Earth, 'Safety' (p. 5) and 'Supplementary Tests' (p. 36).
 
 ## Dead-earth (two-point) test {#dead-earth}
 
@@ -128,9 +128,9 @@ Source: Megger, Getting Down to Earth, 'Dead Earth Method' (p. 30).
 
 *Level: III*
 
-Two ATS 7.14 electrical tests that people skip:
+Two ATS 7.14 checks:
 
-- **Summation systems and neutral CTs.** When the ground-fault function adds phase and neutral CT outputs, prove the polarities by applying current to each phase-neutral CT pair. A reversed CT makes normal load look like ground current, or hides a real fault. The same test applies to molded-case breakers that use an external neutral CT (7.14.B.5).
-- **Control-wiring insulation resistance.** Test control wiring to ground for one minute, at 500 V dc on 300 V-rated cable and 1000 V dc on 600 V-rated cable. Where solid-state parts cannot take the voltage, follow the manufacturer (7.14.B.3).
+- **Neutral and phase sensors.** Where the scheme uses both, prove the wiring by driving current out on a phase conductor and back on the neutral, then watching the relay. A sensor that is backwards makes ordinary load look like a ground fault, or hides a real one. Do this also when a breaker's neutral sensor is mounted outside the frame (7.14.B.5).
+- **Control-wiring insulation resistance.** ATS lists this test as optional (7.14.B.3). If you run it, hold for one minute: 1000 V dc when the cable is rated 600 V, and 500 V dc when the cable is rated 300 V. The floor in 7.14.D.3 is 2 megohms. If solid-state parts cannot take the voltage, follow the manufacturer.
 
 Source: ANSI/NETA ATS-2025 7.14.

@@ -213,7 +213,7 @@ Source: IEEE C37.91-2021, 6.5.3 and 6.5.4.
 *Level: II*
 
 - **Furans** come from paper insulation breaking down. The trend between samples matters most.
-- **Inhibitor.** Oxygen attacks the inhibitor instead of the paper, like a sacrificial anode. It gets used up as the unit ages, and replacing it generally means treating the oil.
+- **Inhibitor.** The additive is consumed as the transformer ages. A low result means it should be put back, which generally includes treating the oil. Once it is gone, the oil and the paper age faster.
 - Do not judge from one sample. Look at trends in IFT, acid number and furans together.
 
 Source: USBR FIST 3-31 (2003), 6.1.1 to 6.1.6.

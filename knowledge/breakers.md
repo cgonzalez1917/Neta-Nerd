@@ -147,9 +147,9 @@ Source: Eaton AP02602002EN (Sept 2018).
 
 *Level: III*
 
-- Do not connect the zone-interlock common to earth ground. It is a digital common that must stay isolated from the system ground.
+- On Eaton trip units, leave the zone-interlock common off earth ground. That terminal is only the reference for the interlock circuit.
 - Use twisted-pair control wire kept away from power conductors. Each output and input counts as a load on the line, so there is a limit to how many devices fit on one run.
-- A trip unit with its output jumpered to its own input is self-interlocked and runs its full delay.
+- On Eaton trip units, a unit with its output jumpered to its own input is self-interlocked and runs its full delay.
 - Main-tie-main schemes use steering (blocking) diodes so one group's output reaches only the upstream devices meant to see it.
 - Test the send and receive signals at commissioning.
 

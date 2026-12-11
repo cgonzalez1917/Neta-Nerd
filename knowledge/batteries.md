@@ -57,7 +57,7 @@ Sources: IEEE 450-2020 Clause 3, 7.2, 7.3 and 7.4.1.
 
 - **Float.** Lead-calcium cells float at lower current but a slightly higher voltage than lead-antimony. Always use the maker's float value.
 - **Self-discharge.** It rises with temperature and with age. In lead-antimony cells, antimony ends up on the negative plates and acts like an impurity, so the cell needs more trickle current as it ages.
-- **Equalize** is corrective, not routine. Reasons: after a heavy discharge, a cell well below the average on float, or gravity noticeably low. It is done when all cells gas freely and evenly, the low cells' gravity has stopped rising, and the voltage spread is no worse than at the start.
+- **Equalize** is corrective, not routine. Start after a heavy discharge, when one cell sits well below the float average, or when gravity is noticeably low. Finish per the manufacturer's instructions. Look for a voltage spread no worse than at the start, low-cell gravity that has stopped rising, and free, even gassing, without treating that list as a fixed sequence.
 
 Source: USBR FIST 3-6 (2020), 3.3.4, 3.4.2, 3.4.3.
 
@@ -75,16 +75,16 @@ Source: USBR FIST 3-6 (2020), 3.5.9.
 
 - Use a micro-ohm meter with the battery on float. A multimeter will not do.
 - If the meter has no bipolar source, read in both polarities and average.
-- A string of N cells gives N+1 readings. The first and last are about half a typical reading and should be close to each other. Long jumpers between racks can read two to three times typical; leave the ends and long jumpers out of the typical average.
+- A string of N cells gives N+1 readings. The first and last are about half a typical reading and should be close to each other. Long jumpers between racks can read 2-3 times typical; leave the ends and long jumpers out of the typical average.
 - Never put the probes across a cell with the meter on ohms. The meter can be destroyed and the battery can arc.
 
-Source: USBR FIST 3-6 (2020), 3.5.5.
+Source: USBR FIST 3-6 (2020), 3.5.5.1.
 
 ## Ungrounded dc systems and the second ground {#dc-ground}
 
 *Level: II*
 
-Station dc systems are usually ungrounded, so the first low-resistance ground trips nothing and may go unnoticed. A second ground on the opposite polarity makes a fault path through the earth. That can mean thousands of amps and a bus voltage low enough that relays and trip coils stop working. Find and clear the first ground promptly.
+Station dc is usually run with no earth reference, so the first low-resistance ground often sits quietly and trips nothing. Ground the other pole as well and current has a path through the earth between the two spots. That path can carry thousands of amps and pull the bus down far enough that relays and trip coils stop operating. Clear the first ground as soon as you find it.
 
 Source: USBR FIST 3-6 (2020), 9.0.
 
