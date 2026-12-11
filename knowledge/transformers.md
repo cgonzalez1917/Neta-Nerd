@@ -208,6 +208,46 @@ Source: IEEE C37.91-2021, 6.5.3 and 6.5.4.
 - **Overexcitation.** Too many volts per hertz saturates the core equally on both half-cycles, so the exciting current shows odd harmonics (third and fifth) and almost no even ones. Delta windings and delta CTs can cancel the third, so relays use the fifth. Overexcitation heats the core and structure. Protection is a V/Hz function set from the manufacturer's limits.
 - **Worked V/Hz.** A 60 Hz transformer at rated voltage on 50 Hz runs at \(60/50 = 120\%\) V/Hz.
 
+## Oil aging tests {#oil-aging}
+
+*Level: II*
+
+- **Furans** come from paper insulation breaking down. The trend between samples matters most.
+- **Inhibitor.** Oxygen attacks the inhibitor instead of the paper, like a sacrificial anode. It gets used up as the unit ages, and replacing it generally means treating the oil.
+- Do not judge from one sample. Look at trends in IFT, acid number and furans together.
+
+Source: USBR FIST 3-31 (2003), 6.1.1 to 6.1.6.
+
+## What each Doble-type test sees {#diag-tests}
+
+*Level: II*
+
+- **Percent impedance (leakage reactance)** depends on the flux path through the spaces between windings. A through-fault that moves or buckles a winding changes it.
+- **Capacitance changes** can also point to winding deformation.
+- **Excitation current** must be run before any dc test, because residual magnetism changes the result.
+
+Source: USBR FIST 3-31 (2003), 8.2, 8.3, 8.5.
+
+## Conservator, breather and nitrogen blanket {#conservator-gas}
+
+*Level: II*
+
+- **Conservator.** A sudden rise in nitrogen, oxygen and carbon dioxide (and maybe moisture) in the DGA suggests a leak in the bladder or diaphragm. Inspect it when the unit is out of service.
+- **Breather.** Renew the desiccant when about one-third still has its proper color. Never let more than two-thirds discolor. Check the oil level in an oil-type breather.
+- **Nitrogen blanket.** If recorded pressure never changes, the gauge is probably defective, and a leak could go unnoticed. Lost nitrogen lets in oxygen and moisture, so watch O2 and moisture in the DGA.
+
+Source: USBR FIST 3-31 (2003), 9.4 to 9.6.
+
+## Reading diagnostics together {#diag-together}
+
+*Level: III*
+
+- **Dielectric strength alone is not enough.** Moisture, oxygen and heat damage the paper before the oil's breakdown voltage changes (FIST 3-31, 6.1.1).
+- **IFT and acid number** fall and rise as oil oxidizes. Read together, they tell you when to reclaim the oil before sludge forms (6.1.2, 6.1.3).
+- **SFRA.** Changes at low frequency point to the core. Changes at higher frequency point to the windings. Compare with a baseline taken with the same instrument and leads, and run it before and after a move or a through-fault (8.6).
+
+Source: USBR FIST 3-31 (2003).
+
 ## Level IV {#transformers-level-iv}
 
 *Level: IV*

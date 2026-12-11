@@ -156,3 +156,22 @@ Same as a normal insulation test: line lead to the winding (all phases tied toge
 *Level: II*
 
 Stored charge is the main hazard. The winding stays dangerous until it is discharged and solidly grounded, and a big machine can recover voltage after a short ground. Barricade the far end of the circuit and anything connected to it.
+
+## Time-resistance readings {#time-resistance}
+
+*Level: II*
+
+A ratio of two readings on the same insulation, such as DAR (60 s over 30 s) or PI (10 min over 1 min), is largely independent of temperature and equipment size, which a single spot megohm reading is not. If you plot a 10-minute test as resistance against time on log-log paper, good insulation rises steadily, and contaminated insulation flattens out. Record temperature and humidity anyway.
+
+Source: Gill, Electrical Power Equipment Maintenance and Testing, 2.3.1.2 and 2.4.2; IEEE 43-2013, 5.4.
+
+## Dew point and moisture {#dew-point}
+
+*Level: II*
+
+- **Idle machines.** A machine with no space heater can cool below the dew point. Condensation then lowers insulation resistance and PI. It may need drying out (per the manufacturer) before high-voltage tests or return to service, and a machine with low IR and PI should not just be pushed with more voltage (IEEE 43-2013, 6.2).
+- **Do not correct below the dew point.** Condensation effects are hard to predict, so correcting to 40 °C for trending would add unacceptable error. Use the machine's history under similar conditions. There is no good way to convert a reading from one humidity to another (6.3.1).
+- **Field curve.** To build a resistance-versus-temperature curve, measure at several winding temperatures, all above the dew point, and plot on a semi-log scale (6.3.2).
+
+Source: IEEE 43-2013, 6.2 to 6.3.2.
+

@@ -1361,5 +1361,131 @@
     "reference": "IEEE 450-2020, 6.3",
     "verified": true,
     "kb": "batteries.md#capacity-test"
+  },
+  {
+    "id": "batt-076",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "theory",
+    "question": "Compared with a lead-antimony cell, how does a lead-calcium cell behave on float?",
+    "choices": [
+      "It needs more float current and a lower float voltage",
+      "It floats at the same current and voltage as lead-antimony",
+      "It needs less float current but a slightly higher float voltage",
+      "It cannot be floated"
+    ],
+    "answer": 2,
+    "explanation": "Calcium alloy grids lose less charge internally, so they need less trickle current to stay full. The trade is a slightly higher float voltage. Always float at the maker's stated value for that cell type, because the wrong voltage under- or overcharges the string.",
+    "reference": "USBR FIST 3-6 (2020), 3.4.2",
+    "verified": true,
+    "kb": "batteries.md#float-equalize-fist"
+  },
+  {
+    "id": "batt-077",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "theory",
+    "question": "In a flooded string, why do older lead-antimony cells need more float current as they age?",
+    "choices": [
+      "Their electrolyte becomes pure water",
+      "The charger voltage drifts down by itself",
+      "Antimony migrates onto the negative plates and acts like an impurity, raising internal self-discharge",
+      "Their terminals gradually lose resistance"
+    ],
+    "answer": 2,
+    "explanation": "Self-discharge in a lead-antimony cell grows with age because antimony ends up deposited on the negative plates, where it behaves like an impurity. A bigger trickle current is needed just to stay even. Calcium alloys avoid most of this. Self-discharge also rises with temperature.",
+    "reference": "USBR FIST 3-6 (2020), 3.3.4",
+    "verified": true,
+    "kb": "batteries.md#float-equalize-fist"
+  },
+  {
+    "id": "batt-078",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "systems",
+    "question": "When is an equalizing charge on a flooded string finished?",
+    "choices": [
+      "Every cell is gassing freely and evenly, the low cells' gravity has stopped rising, and cell voltages are no more spread than when it began",
+      "As soon as the first cell gasses",
+      "When the charger current reaches its highest value",
+      "After a fixed 24 hours, whatever the cells show"
+    ],
+    "answer": 0,
+    "explanation": "Equalizing is a corrective step, not a routine, so end it on what the cells show: free, even gassing; low-gravity cells that have stopped climbing; and a voltage spread that is no worse than at the start. Reasons to equalize include a heavy discharge, a cell well below the average on float, or specific gravity noticeably low.",
+    "reference": "USBR FIST 3-6 (2020), 3.4.3",
+    "verified": true,
+    "kb": "batteries.md#float-equalize-fist"
+  },
+  {
+    "id": "batt-079",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "systems",
+    "question": "A lead-acid string has floated for a long time. At the start of a discharge its voltage dips briefly, then recovers. What is this called, and what should you do?",
+    "choices": [
+      "Thermal runaway; shut the room down",
+      "Coup de fouet; set low-voltage settings so the dip does not trip, and record it at commissioning",
+      "Plate shorting; equalize immediately",
+      "Sulfation; replace the whole string"
+    ],
+    "answer": 1,
+    "explanation": "After a long float the voltage can dip briefly at the start of a discharge before it recovers. That is not a failed string. A low-voltage relay or alarm set from the later, steady value can false-trip on the dip, so allow for it. Record the dip at commissioning so later discharges have something to compare against.",
+    "reference": "USBR FIST 3-6 (2020), 3.5.9",
+    "verified": true,
+    "kb": "batteries.md#coup-de-fouet"
+  },
+  {
+    "id": "batt-080",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "component",
+    "question": "A 60-cell string is measured for connection resistance, one reading across each connection from the first post to the last. How many readings should you record, and what should the first and last look like?",
+    "choices": [
+      "60 readings; all identical",
+      "61 readings; the first and last are about half a typical reading and about equal to each other",
+      "61 readings; the first and last must be zero",
+      "59 readings; the first and last are double"
+    ],
+    "answer": 1,
+    "explanation": "A connection sits at each end of the string and between each pair of cells, so one more reading than cells. The end readings have only one side of a typical intercell connection, so they come out around half of a typical value and should match. Long jumpers between racks can read several times higher; leave those and the ends out when averaging typical intercell values.",
+    "reference": "USBR FIST 3-6 (2020), 3.5.5",
+    "verified": true,
+    "kb": "batteries.md#connection-readings"
+  },
+  {
+    "id": "batt-081",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "safety",
+    "question": "What must you never do with a micro-ohm meter on a battery string?",
+    "choices": [
+      "Record the reading for each connection",
+      "Test with the battery on float charge",
+      "Put the probes across a cell (positive to negative post) with the meter on ohms",
+      "Average readings taken in both current directions"
+    ],
+    "answer": 2,
+    "explanation": "Across a cell is the battery itself, not a resistance. On an ohms setting the meter will drive its current into a live source, can be destroyed, and can arc at the battery. Put the probes across a connection, post to post of the same intercell link, with the string on float. If the meter does not have a bipolar source, take readings in both polarities and average them.",
+    "reference": "USBR FIST 3-6 (2020), 3.5.5 (caution)",
+    "verified": true,
+    "kb": "batteries.md#connection-readings"
+  },
+  {
+    "id": "batt-082",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "systems",
+    "question": "A station dc system is ungrounded and has one low-resistance ground. Why is a second ground the real danger?",
+    "choices": [
+      "A second ground on the opposite polarity can make a very high fault current and collapse bus voltage so trip coils and relays may not work",
+      "A second ground only improves reliability",
+      "Ungrounded systems cannot carry fault current",
+      "The first ground makes the second one trip a breaker harmlessly"
+    ],
+    "answer": 0,
+    "explanation": "With the system ungrounded, the first ground has nowhere to complete a circuit, so it does not trip anything and often goes unnoticed. A second ground on the other polarity completes a path through the earth between the two points. That can mean thousands of amps and a bus voltage low enough that protection stops working. Find and clear the first ground promptly.",
+    "reference": "USBR FIST 3-6 (2020), 9.0",
+    "verified": true,
+    "kb": "batteries.md#dc-ground"
   }
 ]

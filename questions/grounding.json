@@ -1289,5 +1289,167 @@
     "reference": "Engineering fundamentals (residual current as the phasor sum, \\(3 I_{0}\\)); IEEE 242-2001, 2.7 Equations (2-4) and (2-5)",
     "verified": true,
     "kb": "formulas-level-3.md#f3-ground"
+  },
+  {
+    "id": "gnd-072",
+    "level": "II",
+    "topic": "grounding",
+    "domain": "theory",
+    "question": "A driven ground rod's resistance to earth has three parts: the rod and its connection, the film where the rod meets the soil, and the surrounding earth. Which part usually dominates?",
+    "choices": [
+      "The surrounding earth, mostly the soil in the shells nearest the rod",
+      "The rust or paint film on the rod surface, which is always the largest part",
+      "The steel or copper of the rod itself",
+      "The clamp and the lead that attach to the rod"
+    ],
+    "answer": 0,
+    "explanation": "Metal and clamps are tiny next to soil. Picture the earth around the rod as thin concentric shells: current spreads outward through ever-larger shells, so the shells close to the rod have the least area and carry most of the resistance. That is why soil condition near the electrode matters more than the hardware. A poor rod-to-soil film or loose clamp can still add error, but it is normally the smaller share.",
+    "reference": "Megger, Getting Down to Earth, 'Electrode Resistance' (pp. 21-22)",
+    "verified": true,
+    "kb": "grounding.md#electrode-resistance"
+  },
+  {
+    "id": "gnd-073",
+    "level": "II",
+    "topic": "grounding",
+    "domain": "component",
+    "question": "One driven rod reads too high and the soil is uniform. Which single change lowers its resistance the most?",
+    "choices": [
+      "Swap to a rod with twice the diameter at the same depth",
+      "Paint the buried part to keep it from rusting",
+      "Add a heavier clamp on the same rod",
+      "Drive a rod of the same diameter twice as deep"
+    ],
+    "answer": 3,
+    "explanation": "Length reaches more soil, and deeper soil is usually moister, so doubling the length cuts resistance far more than doubling the thickness. Diameter barely changes the shells nearest the rod, so a fatter rod gains little. If one deep rod is not enough, the other options in the same guide are several rods spaced apart, or treating the soil.",
+    "reference": "Megger, Getting Down to Earth, 'Effect of Rod Size' (pp. 36-38)",
+    "verified": true,
+    "kb": "grounding.md#electrode-resistance"
+  },
+  {
+    "id": "gnd-074",
+    "level": "II",
+    "topic": "grounding",
+    "domain": "theory",
+    "question": "Why does a deeply driven electrode usually read steadier through the seasons than a shallow one?",
+    "choices": [
+      "Deeper electrodes have a larger diameter, so resistance cannot change",
+      "Soil resistivity depends on the electrode, not on moisture or temperature",
+      "Deeper soil stays moist and clear of frost, so its resistivity changes less",
+      "Seasonal change only affects the clamp connection"
+    ],
+    "answer": 2,
+    "explanation": "Moisture, dissolved salts and temperature set soil resistivity, and frozen soil is far more resistive than thawed soil. The top layer swings with rain, drying and frost. Deeper soil moves much less, so an electrode that reaches it varies less through the year. Log the season and soil condition with every ground test so readings can be compared fairly.",
+    "reference": "Megger, Getting Down to Earth, 'Seasonal Variations' (pp. 12-13)",
+    "verified": true,
+    "kb": "grounding.md#electrode-resistance"
+  },
+  {
+    "id": "gnd-075",
+    "level": "II",
+    "topic": "grounding",
+    "domain": "safety",
+    "question": "Why is a ground test treated as live work even though the system is running normally?",
+    "choices": [
+      "A fault on the power system during the test can drive current into the ground and put hazardous voltage on the probes, leads and test set",
+      "The test set injects line voltage into the electrode",
+      "The test is only hazardous when the soil is dry",
+      "Soil always carries 120 V to the probes"
+    ],
+    "answer": 0,
+    "explanation": "The risk is a fault elsewhere on the system while your leads are connected. Fault current into the grounding system raises the earth potential and can show up on the probes and at the instrument terminals. The guide's precautions are to judge the available fault current, wear rubber gloves rated for the work, and stand on an insulating mat while operating the set. Treat the leads as live.",
+    "reference": "Megger, Getting Down to Earth, 'Safety' (p. 5)",
+    "verified": true,
+    "kb": "grounding.md#ground-test-safety"
+  },
+  {
+    "id": "gnd-076",
+    "level": "II",
+    "topic": "grounding",
+    "domain": "safety",
+    "question": "You are about to connect an earth tester to the electrode of an operating facility. What quick check does Megger suggest first?",
+    "choices": [
+      "Measure the soil temperature and skip the leads",
+      "Clamp a sensitive milliammeter around the electrode conductor to see whether current is already flowing to ground",
+      "Short the electrode to the neutral to discharge it",
+      "Open the electrode bond to the system and test the rod isolated"
+    ],
+    "answer": 1,
+    "explanation": "On an unbalanced or faulted system the electrode can carry current to ground all the time, from milliamps to amps, without anyone knowing. A clamp-on milliammeter finds that in seconds and warns the crew before they are in the circuit. Never open the bond of an energized system to make a test easier.",
+    "reference": "Megger, Getting Down to Earth, 'How to Improve Earth Resistance' and supplementary checks (pp. 36-38)",
+    "verified": true,
+    "kb": "grounding.md#ground-test-safety"
+  },
+  {
+    "id": "gnd-077",
+    "level": "II",
+    "topic": "grounding",
+    "domain": "component",
+    "question": "You shunt the terminals of an earth tester so it reads across a grounding-conductor bond. How does Megger describe that reading?",
+    "choices": [
+      "Invalid in every case; earth testers cannot be used on conductors",
+      "A test that must be done with the system energized",
+      "A full proof of the bond, better than a low-resistance ohmmeter",
+      "A convenient backup check only, because the test current is kept low; a 10 A or larger low-resistance ohmmeter is preferred to prove a bond"
+    ],
+    "answer": 3,
+    "explanation": "Earth testers hold their test current low for personal safety. A bond can look fine at that small current and still hide corrosion, cracks or a loose joint. To stress the connection enough to expose those, use a dedicated low-resistance ohmmeter that can push 10 A or more.",
+    "reference": "Megger, Getting Down to Earth, 'Supplementary Tests' (p. 36)",
+    "verified": true,
+    "kb": "grounding.md#ground-test-safety"
+  },
+  {
+    "id": "gnd-078",
+    "level": "II",
+    "topic": "grounding",
+    "domain": "theory",
+    "question": "What does the dead-earth (two-point) test actually measure?",
+    "choices": [
+      "The soil resistivity between the two points",
+      "Only the electrode under test, whatever the reference is",
+      "The potential between two probes with no current injected",
+      "The electrode under test and a reference such as an all-metallic water-pipe system in series, so the pipe must be large enough to be a negligible part"
+    ],
+    "answer": 3,
+    "explanation": "You connect the electrode on one side and a large all-metallic water system on the other, so the instrument reads both in series. If the pipe network is extensive its own resistance is only a small fraction of an ohm, and the reading is a fair estimate of the rod. It is the simplest ground test, but it is not valid if the reference is small, partly plastic or otherwise not truly low resistance.",
+    "reference": "Megger, Getting Down to Earth, 'Dead Earth Method' (p. 30)",
+    "verified": true,
+    "kb": "grounding.md#dead-earth"
+  },
+  {
+    "id": "gnd-079",
+    "level": "III",
+    "topic": "grounding",
+    "domain": "component",
+    "question": "A summation-type ground-fault system uses phase and neutral current transformers. How does ATS 7.14 have you prove the polarities?",
+    "choices": [
+      "Measure insulation resistance of each CT",
+      "Apply current to each phase-neutral CT pair and verify the response",
+      "Check only the phase CTs with the neutral open",
+      "Read the nameplate and skip the test"
+    ],
+    "answer": 1,
+    "explanation": "A summation scheme adds phase and neutral CT outputs, so a reversed CT makes normal current look like ground current, or hides a real one. Injecting through each phase-neutral pair shows whether the outputs add or cancel as they should. The same test applies to molded-case breakers that use an external neutral CT.",
+    "reference": "ANSI/NETA ATS-2025 7.14.B.5",
+    "verified": true,
+    "kb": "grounding.md#gfp-tests"
+  },
+  {
+    "id": "gnd-080",
+    "level": "III",
+    "topic": "grounding",
+    "domain": "component",
+    "question": "ATS 7.14 asks for an insulation resistance test on ground-fault control wiring. Which pairing of test voltage and cable rating is correct?",
+    "choices": [
+      "250 V dc on any control cable for 10 minutes",
+      "500 V dc on 300 V-rated cable and 1000 V dc on 600 V-rated cable, one minute",
+      "No voltage; use a continuity check only",
+      "5 kV dc on all control wiring"
+    ],
+    "answer": 1,
+    "explanation": "Test the control wiring against ground at a voltage matched to its insulation rating, and hold it for one minute. Where solid-state parts or control devices cannot take the voltage, follow the manufacturer instead of forcing the test. That keeps the test from damaging the electronics it is meant to protect.",
+    "reference": "ANSI/NETA ATS-2025 7.14.B.3",
+    "verified": true,
+    "kb": "grounding.md#gfp-tests"
   }
 ]

@@ -134,3 +134,23 @@ Sources: IEEE Std C37.13-2015, 5.6, 5.7, A.1.4.6.2 and A.1.4.6.3; NFPA 70-2023 (
 - **Field check.** On the nameplate, find the interrupting (short-circuit) rating at the system voltage and, for a power breaker with delayed short-time, the short-time rating. Compare both with the study's available fault current. A trip setting is not a rating.
 
 Equipment short-circuit current ratings (SCCR) and available fault current labels are in [available fault current labels and SCCR](#/study/apparatus.md/sccr).
+
+## Zone selective interlocking basics {#zsi-basics}
+
+*Level: II*
+
+ZSI lets a trip unit skip part of its intentional delay when no downstream device is restraining it, so a fault is cleared faster while selectivity stays. It acts on the short-time and ground-fault delays. The instantaneous element has no intentional delay to skip. Shorter clearing time lowers arc-flash incident energy. Eaton's example drops a 300 ms trip to 75 ms.
+
+Source: Eaton AP02602002EN (Sept 2018).
+
+## ZSI wiring notes {#zsi-wiring}
+
+*Level: III*
+
+- Do not connect the zone-interlock common to earth ground. It is a digital common that must stay isolated from the system ground.
+- Use twisted-pair control wire kept away from power conductors. Each output and input counts as a load on the line, so there is a limit to how many devices fit on one run.
+- A trip unit with its output jumpered to its own input is self-interlocked and runs its full delay.
+- Main-tie-main schemes use steering (blocking) diodes so one group's output reaches only the upstream devices meant to see it.
+- Test the send and receive signals at commissioning.
+
+Source: Eaton AP02602002EN (Sept 2018).

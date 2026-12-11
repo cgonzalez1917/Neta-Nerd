@@ -46,6 +46,27 @@ A 200-foot run is 0.5 MΩ. A 50-foot run is 2 MΩ. Shorter bus should read highe
 
 Medium-voltage busway falls back to Table 100.1 when the manufacturer is silent (7.4.D.2.b). Connection resistance on the bus still uses the 50 percent screen (7.4.D.4) if there is no manufacturer band.
 
+## Getting a trustworthy low-resistance reading {#dlro-practice}
+
+*Level: II*
+
+- **High current, four wires.** A true low-resistance ohmmeter pushes a high current and senses voltage on a separate pair of leads, so lead and clip resistance fall out of the answer. A multimeter cannot push enough current to show how a joint behaves under real load.
+- **Reverse and average.** Joints between unlike metals make small standing voltages (thermal emfs). A meter that reads forward and reverse and averages cancels them.
+- **Dead only.** The instrument's internal current source is low impedance. Connected across a live circuit it acts as a current sink. Test only de-energized, locked-out samples.
+- **Never connect a potential clip to a current clip.** The drop at the current contact then adds error.
+
+Source: Megger, A Guide to Low Resistance Testing, pp. 3-11.
+
+## Trending and temperature {#dlro-trend}
+
+*Level: II*
+
+- **Why trend.** Keep each joint's earlier readings. Changes point to temperature, corrosion, vibration, lost torque or fatigue, often long before a fixed limit is crossed.
+- **Why it matters.** At fixed load current, heat at a joint is current squared times resistance, so heating climbs right along with resistance. A joint that goes from one microhm to a hundred makes about a hundred times the heat at the same current.
+- **Temperature.** Copper's resistance rises with temperature. Carbon and graphite go the other way. Record temperature and material with each reading, and correct before comparing.
+
+Source: Megger, A Guide to Low Resistance Testing, pp. 3-4 and 17-18.
+
 ## Level III {#resistance-level-iii}
 
 *Level: III*
@@ -60,3 +81,11 @@ Sources: ANSI/NETA ATS-2025 7.6.1.2.D.2 and 7.24.1.D.3.
 - **Manufacturer range first.** When the manufacturer publishes a normal range, values up to its top are acceptable, even if one pole is more than 50% above another. Note the spread and trend it.
 - **50% screen only as the fallback.** With no published data, investigate any pole more than 50% above the lowest of adjacent poles or similar units. \(60\ \mu\Omega \times 1.5 = 90\ \mu\Omega\), so 93 µΩ is flagged.
 - There's no universal pass line such as 100 µΩ.
+
+## Contact placement on round conductors {#dlro-spacing}
+
+*Level: III*
+
+For rigorous tests, put the current contacts well outside the potential contacts so the current has spread evenly where voltage is sensed. For a round conductor, Megger shows about one and a half circumferences between a current contact and the nearest potential contact (ASTM B193 practice). The order of clips within a pair does not matter, but a potential clip must never be attached to a current clip.
+
+Source: Megger, A Guide to Low Resistance Testing, pp. 10-11.

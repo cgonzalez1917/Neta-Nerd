@@ -50,3 +50,41 @@ Sources: IEEE 450-2020 Clause 3, 7.2, 7.3 and 7.4.1.
 - **Initial conditions.** Equalize if the maker recommends it, then float at least 72 hours. Check connections. Record float current, each cell's float voltage, and terminal voltage. Record electrolyte temperature on at least 10% of the cells, and every 8 hours if the test will run past 24 hours. Isolate the battery so a failure can't take down critical loads.
 - **Method.** Rate-adjusted works for any length and is required under one hour. Time-adjusted may be used above one hour. Stay with one method so the results trend.
 - See [flooded cells](#/study/batteries.md/flooded) for the ATS cell-voltage, ohmic, and connection limits.
+
+## Float, self-discharge and equalize (USBR FIST 3-6) {#float-equalize-fist}
+
+*Level: II*
+
+- **Float.** Lead-calcium cells float at lower current but a slightly higher voltage than lead-antimony. Always use the maker's float value.
+- **Self-discharge.** It rises with temperature and with age. In lead-antimony cells, antimony ends up on the negative plates and acts like an impurity, so the cell needs more trickle current as it ages.
+- **Equalize** is corrective, not routine. Reasons: after a heavy discharge, a cell well below the average on float, or gravity noticeably low. It is done when all cells gas freely and evenly, the low cells' gravity has stopped rising, and the voltage spread is no worse than at the start.
+
+Source: USBR FIST 3-6 (2020), 3.3.4, 3.4.2, 3.4.3.
+
+## Voltage dip at the start of a discharge (coup de fouet) {#coup-de-fouet}
+
+*Level: II*
+
+After long float, a lead-acid string can show a brief voltage dip at the start of a discharge before voltage recovers. It is called coup de fouet. It is not a failed string. Set low-voltage relays and alarms so the dip does not trip them, and record it at commissioning for comparison.
+
+Source: USBR FIST 3-6 (2020), 3.5.9.
+
+## Connection resistance readings {#connection-readings}
+
+*Level: II*
+
+- Use a micro-ohm meter with the battery on float. A multimeter will not do.
+- If the meter has no bipolar source, read in both polarities and average.
+- A string of N cells gives N+1 readings. The first and last are about half a typical reading and should be close to each other. Long jumpers between racks can read two to three times typical; leave the ends and long jumpers out of the typical average.
+- Never put the probes across a cell with the meter on ohms. The meter can be destroyed and the battery can arc.
+
+Source: USBR FIST 3-6 (2020), 3.5.5.
+
+## Ungrounded dc systems and the second ground {#dc-ground}
+
+*Level: II*
+
+Station dc systems are usually ungrounded, so the first low-resistance ground trips nothing and may go unnoticed. A second ground on the opposite polarity makes a fault path through the earth. That can mean thousands of amps and a bus voltage low enough that relays and trip coils stop working. Find and clear the first ground promptly.
+
+Source: USBR FIST 3-6 (2020), 9.0.
+

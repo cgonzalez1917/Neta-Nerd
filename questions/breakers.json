@@ -1369,5 +1369,59 @@
     "reference": "NFPA 70-2023 (NEC), 110.9",
     "verified": true,
     "kb": "breakers.md#ratings"
+  },
+  {
+    "id": "brkr-076",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "theory",
+    "question": "On which breaker trip functions can zone selective interlocking shorten the delay?",
+    "choices": [
+      "Long-time only",
+      "Instantaneous only",
+      "Short-time and ground-fault delays, not instantaneous",
+      "None; it works only on thermal-magnetic breakers"
+    ],
+    "answer": 2,
+    "explanation": "ZSI works by letting a device skip part of an intentional delay when no downstream device is restraining it. The instantaneous element has no intentional delay to skip. So the signal applies to the short-time and ground-fault delays. Shortening them cuts the time a fault lasts and so lowers arc-flash incident energy.",
+    "reference": "Eaton AP02602002EN (Sept 2018), Zone Selective Interlocking",
+    "verified": true,
+    "kb": "breakers.md#zsi-basics"
+  },
+  {
+    "id": "brkr-077",
+    "level": "III",
+    "topic": "lv-breakers",
+    "domain": "safety",
+    "question": "When landing the zone-interlock wiring on trip units, what is the warning about the common terminal?",
+    "choices": [
+      "It must be tied to the neutral bus",
+      "It must be connected to the cable shield at every terminal",
+      "Do not connect it to earth ground; it is a digital common that must stay isolated from the system ground",
+      "It must be bonded to the grounding bar at each breaker"
+    ],
+    "answer": 2,
+    "explanation": "The interlock circuit is a low-voltage digital signal with its own common. Tying that common to earth ties logic to the system ground, and can inject noise or fault the signal. Run the signal on twisted-pair control wire separated from power conductors, and test the send and receive signals at commissioning.",
+    "reference": "Eaton AP02602002EN (Sept 2018), Connection Requirements",
+    "verified": true,
+    "kb": "breakers.md#zsi-wiring"
+  },
+  {
+    "id": "brkr-078",
+    "level": "III",
+    "topic": "lv-breakers",
+    "domain": "systems",
+    "question": "A trip unit has its zone output jumpered to its own zone input (self-interlocked). What does it do on a fault?",
+    "choices": [
+      "It sends its signal downstream instead of upstream",
+      "It restrains itself and trips only after its full set delay",
+      "It trips with no delay",
+      "It never trips"
+    ],
+    "answer": 1,
+    "explanation": "Self-interlock means the unit sees its own restraint signal, so it never takes the unrestrained fast path and always runs its full time delay. Main-tie-main schemes use steering diodes so that one group's output reaches only the upstream devices meant to see it.",
+    "reference": "Eaton AP02602002EN (Sept 2018), Self Interlocking and Steering Diodes",
+    "verified": true,
+    "kb": "breakers.md#zsi-wiring"
   }
 ]
