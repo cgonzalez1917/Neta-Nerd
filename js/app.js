@@ -14,6 +14,7 @@
     IV: { safety: "10%", theory: "15%", component: "55%", systems: "20%" }
   };
   var PROGRESS_KEY = "netanerd-progress-v1";
+  var NEW_ONLY_KEY = "netanerd-new-only-v1";
   var SESSION_KEY = "netanerd-session-v1";
   var LIVE_KEY = "netanerd-live-v1";
   var ACTIVE_KEY = "netanerd-live-active-v1";
@@ -91,7 +92,8 @@
     docs: [],
     error: "",
     filters: { levels: ["II"], domains: DOMAINS.map(function (d) { return d.id; }), topics: [] },
-    practiceCount: "25"
+    practiceCount: "25",
+    newOnly: false
   };
 
   function h(tag, props) {
@@ -161,15 +163,74 @@
     try { localStorage.setItem(key, JSON.stringify(val)); }
     catch (e) { /* private mode */ }
   }
+  state.newOnly = storageGet(NEW_ONLY_KEY) === true;
   function progress() {
-    return storageGet(PROGRESS_KEY) || { seen: {}, sessions: [] };
+    var p = storageGet(PROGRESS_KEY) || { seen: {}, sessions: [] };
+    if (window.NetaSeen && typeof window.NetaSeen.ensure === "function" && window.NetaSeen.ensure(p)) saveProgress(p);
+    return p;
   }
   function saveProgress(p) { storageSet(PROGRESS_KEY, p); }
   function recordAnswer(id, correct, choice) {
     var p = progress();
-    p.seen[id] = { correct: !!correct, choice: choice, at: Date.now() };
+    var at = Date.now();
+    p.seen[id] = { correct: !!correct, choice: choice, at: at };
+    if (choice != null) {
+      if (!p.seenSync || typeof p.seenSync !== "object") p.seenSync = {};
+      p.seenSync[id] = at;
+    }
     saveProgress(p);
-    if (choice != null) recordFormula(id, correct);
+    if (choice != null) {
+      recordFormula(id, correct);
+      syncTracker();
+    }
+  }
+  function activeTracker() {
+    var p = progress();
+    var sync = p.seenSync && typeof p.seenSync === "object" ? p.seenSync : {};
+    if (!window.NetaSeen) return sync;
+    return window.NetaSeen.activeMap(sync, p.seenRemoved || {}, p.seenClearedAt || 0);
+  }
+  function trackerSnapshot() {
+    if (window.NetaSeen && typeof window.NetaSeen.snapshot === "function") return window.NetaSeen.snapshot();
+    var p = progress();
+    return { seen: p.seenSync || {}, seenRemoved: p.seenRemoved || {}, seenClearedAt: p.seenClearedAt || 0 };
+  }
+  function syncTracker() {
+    if (!authUser() || !window.NetaAuth || typeof window.NetaAuth.noteTracker !== "function") return;
+    window.NetaAuth.noteTracker(trackerSnapshot());
+  }
+  function resetSeenSelection(questions) {
+    var active = activeTracker();
+    var ids = [];
+    (questions || []).forEach(function (q) {
+      if (q && active[q.id]) ids.push(q.id);
+    });
+    if (!ids.length) return;
+    var noun = ids.length === 1 ? "question" : "questions";
+    if (!window.confirm("Clear seen history for this selection? " + ids.length + " " + noun + " will count as new. Missed questions and quiz scores stay.")) return;
+    var p = progress();
+    var now = Date.now();
+    if (!p.seenRemoved || typeof p.seenRemoved !== "object") p.seenRemoved = {};
+    if (!p.seenSync || typeof p.seenSync !== "object") p.seenSync = {};
+    ids.forEach(function (id) {
+      p.seenRemoved[id] = now;
+      delete p.seenSync[id];
+    });
+    saveProgress(p);
+    syncTracker();
+    render();
+  }
+  function startTrackerOver() {
+    var signed = !!authUser();
+    var where = signed ? "on this device and your other signed-in devices" : "on this device";
+    if (!window.confirm("Start the new-question tracker over? This clears every seen question " + where + ". Missed questions and quiz scores stay.")) return;
+    var p = progress();
+    p.seenSync = {};
+    p.seenRemoved = {};
+    p.seenClearedAt = Date.now();
+    saveProgress(p);
+    syncTracker();
+    render();
   }
 
   /* Weak formulas. Right and wrong counts per formula slug, kept on this device. */
@@ -1039,7 +1100,17 @@
     var list = questions.slice();
     var count = list.length;
     var ordered = !!(opts && opts.ordered);
-    if (mode === "timed") {
+    var seenNote = "";
+    var fresh = state.newOnly && window.NetaSeen && (mode === "timed" || (mode === "practice" && !ordered));
+    if (fresh) {
+      var want = mode === "timed"
+        ? Math.min(25, list.length)
+        : (state.practiceCount === "all" ? list.length : Math.min(Number(state.practiceCount) || list.length, list.length));
+      var picked = window.NetaSeen.pickUnseenFirst(list, activeTracker(), want);
+      list = shuffle(picked.questions);
+      count = list.length;
+      seenNote = picked.note || "";
+    } else if (mode === "timed") {
       var n = Math.min(25, list.length);
       list = shuffle(list).slice(0, n);
       count = list.length;
@@ -1063,6 +1134,7 @@
       startedAt: Date.now(),
       endsAt: mode === "timed" ? Date.now() + seconds * 1000 : null,
       focus: opts && opts.focus ? opts.focus : null,
+      seenNote: seenNote,
       tutorSession: (window.NetaTutorReview && window.NetaTutorReview.acceptPrefire(authUser())) ? draftSessionNew() : "",
       filters: JSON.parse(JSON.stringify(state.filters)),
       settings: {
@@ -3091,6 +3163,18 @@
     var openRows = rows.filter(function (row) { return !row.resolved && state.bank.byId[row.id]; });
     app.append(
       h("p", { class: "lede" }, "Missed questions for " + personName(user) + ". This list syncs across devices. " + (user === "cristian" ? "Angelo" : "Cristian") + "'s log stays separate."),
+      h("div", { class: "panel", style: "margin-top:14px", "data-tracker": "reset" },
+        h("h2", {}, "New-question tracker"),
+        h("p", {}, "Practice and timed drills can skip questions you have already answered. Starting over clears that list here and on your other signed-in devices. Missed questions and quiz scores stay."),
+        h("div", { class: "actions" },
+          h("button", {
+            type: "button",
+            class: "btn",
+            "data-start-over": "progress",
+            onclick: startTrackerOver
+          }, "Start tracker over")
+        )
+      ),
       h("div", { class: "actions" },
         h("button", {
           type: "button",
@@ -3191,6 +3275,8 @@
     var seen = progress().seen;
     var seenN = Object.keys(seen).length;
     var correctN = Object.keys(seen).filter(function (id) { return seen[id].correct; }).length;
+    var tracker = activeTracker();
+    var seenIn = window.NetaSeen ? window.NetaSeen.countSeen(match, tracker) : 0;
     var missed = missedIds().filter(function (id) { return b.byId[id]; });
     var onlyII = state.filters.levels.length === 1 && state.filters.levels[0] === "II";
     var dco = DCO.II;
@@ -3210,6 +3296,41 @@
         chipRow("Level", LEVELS.map(function (id) { return { id: id, label: "Level " + id }; }), state.filters.levels, function (id) { toggle(state.filters.levels, id); }),
         chipRow("Domain", DOMAINS, state.filters.domains, function (id) { toggle(state.filters.domains, id); }),
         chipRow("Length", [{ id: "10", label: "10" }, { id: "25", label: "25" }, { id: "50", label: "50" }, { id: "all", label: "All matching" }], [state.practiceCount], function (id) { state.practiceCount = id; }),
+        h("div", { class: "row", style: "margin:8px 0" },
+          h("div", { class: "filter-label" }, "New questions"),
+          h("button", {
+            type: "button",
+            class: "chip",
+            "data-new-only": "true",
+            "aria-pressed": state.newOnly ? "true" : "false",
+            onclick: function () {
+              state.newOnly = !state.newOnly;
+              storageSet(NEW_ONLY_KEY, state.newOnly);
+              render();
+            }
+          }, "New questions only")
+        ),
+        h("p", { class: "meta", "data-seen-count": String(seenIn) },
+          seenIn + " of " + match.length + " seen. " +
+          (state.newOnly
+            ? "Practice and timed drills skip questions you have already answered. If this set runs out, the oldest ones fill in."
+            : "Practice and timed drills can include questions you have already answered.")
+        ),
+        h("div", { class: "actions" },
+          h("button", {
+            type: "button",
+            class: "btn ghost small",
+            "data-reset-seen": "true",
+            disabled: seenIn ? null : true,
+            onclick: function () { resetSeenSelection(match); }
+          }, "Reset seen"),
+          h("button", {
+            type: "button",
+            class: "btn ghost small",
+            "data-start-over": "drills",
+            onclick: startTrackerOver
+          }, "Start tracker over")
+        ),
         h("p", { class: "meta" }, match.length + " questions available with these filters. Practice lengths (10, 25, 50, or all) are untimed and show the explanation after each answer. Timed quiz always takes up to 25 and allows 72 seconds each (30:00 at 25)."),
         h("div", { class: "actions" },
           calculatorButton("btn"),
@@ -4061,6 +4182,9 @@
       );
     }
 
+    if (session.seenNote) {
+      app.append(h("p", { class: "seen-note", role: "status", "data-seen-note": "true" }, session.seenNote));
+    }
     app.append(
       head,
       h("div", { class: "panel" },
@@ -4457,6 +4581,12 @@
   if (window.NetaAuth && typeof window.NetaAuth.onProgress === "function") {
     window.NetaAuth.onProgress(function () {
       if (parseHash() === "/progress") render();
+    });
+  }
+  if (window.NetaSeen && typeof window.NetaSeen.setOnApplied === "function") {
+    window.NetaSeen.setOnApplied(function () {
+      var path = parseHash();
+      if (path === "/drills" || path === "/progress") render();
     });
   }
 

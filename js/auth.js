@@ -1,8 +1,10 @@
 /* Header sign-in, session cookie client, and the per-user study log.
    localStorage key: neta_progress_v1:<user>
    Shape: { v: 1, items: { [id]: { id, misses, lastMissed, level, domain, topic, resolved } },
-     quizzes, missed, topicStats, removed, clearedAt, updatedAt }
+     quizzes, missed, topicStats, removed, clearedAt, updatedAt,
+     seen, seenRemoved, seenClearedAt }
    items stays compatible with the original missed-question log.
+   seen is the new-question tracker (id -> timestamp). It is separate from missed questions.
    Signed-in browsers merge that record with /api/progress. Signed-out browsers never call it.
    Angelo and Cristian never share a key. No PIN is stored here. */
 (function () {
@@ -364,7 +366,19 @@
   }
 
   function emptyLog() {
-    return { v: 1, items: {}, quizzes: [], missed: [], topicStats: {}, removed: {}, clearedAt: 0, updatedAt: null };
+    return {
+      v: 1,
+      items: {},
+      quizzes: [],
+      missed: [],
+      topicStats: {},
+      removed: {},
+      clearedAt: 0,
+      updatedAt: null,
+      seen: {},
+      seenRemoved: {},
+      seenClearedAt: 0
+    };
   }
 
   /* Miss logs store plain text. Bank strings carry \( \) math, and a clip must never cut inside a span. */
@@ -388,6 +402,9 @@
       raw.removed = raw.removed && typeof raw.removed === "object" && !Array.isArray(raw.removed) ? raw.removed : {};
       raw.clearedAt = Number(raw.clearedAt) || 0;
       raw.updatedAt = raw.updatedAt || null;
+      raw.seen = raw.seen && typeof raw.seen === "object" && !Array.isArray(raw.seen) ? raw.seen : {};
+      raw.seenRemoved = raw.seenRemoved && typeof raw.seenRemoved === "object" && !Array.isArray(raw.seenRemoved) ? raw.seenRemoved : {};
+      raw.seenClearedAt = Number(raw.seenClearedAt) || 0;
       return raw;
     } catch (e) {
       return emptyLog();
@@ -443,14 +460,29 @@
         resolved: !!item.resolved
       });
     });
-    return {
+    var tracker = {
+      seen: log.seen || {},
+      seenRemoved: log.seenRemoved || {},
+      seenClearedAt: log.seenClearedAt || 0
+    };
+    if (window.NetaSeen && typeof window.NetaSeen.mergeSeen === "function" && typeof window.NetaSeen.snapshot === "function") {
+      tracker = window.NetaSeen.mergeSeen(tracker, window.NetaSeen.snapshot());
+    }
+    var payload = {
       quizzes: log.quizzes || [],
       missed: missed,
       topicStats: log.topicStats || {},
       removed: log.removed || {},
       clearedAt: log.clearedAt || 0,
-      updatedAt: log.updatedAt || null
+      updatedAt: log.updatedAt || null,
+      seen: tracker.seen,
+      seenRemoved: tracker.seenRemoved,
+      seenClearedAt: tracker.seenClearedAt
     };
+    if (window.NetaSeen && typeof window.NetaSeen.trimSeenPayload === "function") {
+      payload = window.NetaSeen.trimSeenPayload(payload);
+    }
+    return payload;
   }
 
   function canon(payload) {
@@ -468,7 +500,22 @@
     var removed = Object.keys(payload.removed || {}).sort().map(function (id) {
       return id + "|" + payload.removed[id];
     });
-    return JSON.stringify({ quizzes: quizzes, missed: missed, topics: topics, removed: removed, clearedAt: payload.clearedAt || 0 });
+    var seenIds = Object.keys(payload.seen || {}).sort().map(function (id) {
+      return id + "|" + (payload.seen[id] || 0);
+    });
+    var seenGone = Object.keys(payload.seenRemoved || {}).sort().map(function (id) {
+      return id + "|" + (payload.seenRemoved[id] || 0);
+    });
+    return JSON.stringify({
+      quizzes: quizzes,
+      missed: missed,
+      topics: topics,
+      removed: removed,
+      clearedAt: payload.clearedAt || 0,
+      seen: seenIds,
+      seenRemoved: seenGone,
+      seenClearedAt: payload.seenClearedAt || 0
+    });
   }
 
   function mergeCloud(local, remote) {
@@ -549,13 +596,24 @@
     fold(local.topicStats);
     fold(remote.topicStats);
     var updatedAt = remote.updatedAt || local.updatedAt || null;
+    var tracker = {
+      seen: {},
+      seenRemoved: {},
+      seenClearedAt: Math.max(Number(local.seenClearedAt) || 0, Number(remote.seenClearedAt) || 0)
+    };
+    if (window.NetaSeen && typeof window.NetaSeen.mergeSeen === "function") {
+      tracker = window.NetaSeen.mergeSeen(local, remote);
+    }
     return {
       updatedAt: updatedAt,
       quizzes: quizList.slice(0, 50),
       missed: missList.slice(0, 200),
       topicStats: topicStats,
       removed: removed,
-      clearedAt: clearedAt
+      clearedAt: clearedAt,
+      seen: tracker.seen,
+      seenRemoved: tracker.seenRemoved,
+      seenClearedAt: tracker.seenClearedAt
     };
   }
 
@@ -570,6 +628,9 @@
     log.removed = merged.removed;
     log.clearedAt = merged.clearedAt;
     log.updatedAt = merged.updatedAt;
+    log.seen = merged.seen || {};
+    log.seenRemoved = merged.seenRemoved || {};
+    log.seenClearedAt = merged.seenClearedAt || 0;
     var items = {};
     Object.keys(log.items || {}).forEach(function (id) {
       var item = log.items[id];
@@ -594,6 +655,13 @@
     });
     log.items = items;
     saveLog(user, log);
+    if (window.NetaSeen && typeof window.NetaSeen.applyRemote === "function") {
+      window.NetaSeen.applyRemote({
+        seen: log.seen,
+        seenRemoved: log.seenRemoved,
+        seenClearedAt: log.seenClearedAt
+      });
+    }
   }
 
   function readBody(res) {
@@ -817,6 +885,23 @@
     return { quizzes: quizzes, missed: missed, topicStats: payload.topicStats };
   }
 
+  function noteTracker(snapshot) {
+    if (!signedInUser() || !snapshot) return Promise.resolve();
+    var log = loadLog(current);
+    var merged = window.NetaSeen && typeof window.NetaSeen.mergeSeen === "function"
+      ? window.NetaSeen.mergeSeen({
+        seen: log.seen || {},
+        seenRemoved: log.seenRemoved || {},
+        seenClearedAt: log.seenClearedAt || 0
+      }, snapshot)
+      : snapshot;
+    log.seen = merged.seen || {};
+    log.seenRemoved = merged.seenRemoved || {};
+    log.seenClearedAt = merged.seenClearedAt || 0;
+    saveLog(current, log);
+    return pushProgress();
+  }
+
   function cloudProgress() {
     var log = loadLog(current);
     return {
@@ -845,6 +930,7 @@
     clearMisses: clearMisses,
     noteAnswer: noteAnswer,
     recordQuiz: recordQuiz,
+    noteTracker: noteTracker,
     pushProgress: pushProgress,
     progressSummary: progressSummary,
     cloudProgress: cloudProgress

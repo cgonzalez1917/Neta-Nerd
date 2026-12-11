@@ -4,7 +4,17 @@ import { after, before, test } from "node:test";
 import { randomBytes } from "node:crypto";
 import { mintSession } from "../functions/api/auth/_lib.js";
 import { onRequestGet as progressGet, onRequestPost as progressPost } from "../functions/api/progress/index.js";
-import { MISS_CAP, QUIZ_CAP, tutorProgress } from "../functions/api/progress/_lib.js";
+import {
+  BODY_MAX,
+  MISS_CAP,
+  QUIZ_CAP,
+  SEEN_BODY_BUDGET,
+  SEEN_CAP,
+  mergeProgress,
+  publicProgress,
+  sanitizeProgress,
+  tutorProgress
+} from "../functions/api/progress/_lib.js";
 import { onRequestPost as askRoute } from "../functions/api/tutor/ask.js";
 
 const secret = randomBytes(32).toString("hex");
@@ -147,7 +157,10 @@ test("empty progress and a saved record stay on the session user", async () => {
     missed: [],
     topicStats: {},
     removed: {},
-    clearedAt: 0
+    clearedAt: 0,
+    seen: {},
+    seenRemoved: {},
+    seenClearedAt: 0
   });
   const saved = await call(progressPost, "POST", {
     user: "cristian",
@@ -380,4 +393,183 @@ test("PROGRESS_KV wins over TUTOR_JOBS and an empty record still shapes the webh
   assert.equal(compact.recentMisses.length, 1);
   assert.equal(compact.recentQuizzes.length, 1);
   assert.deepEqual(compact.weakTopics, []);
+});
+
+test("seen timestamps merge by newest and a full reset does not bring them back", async () => {
+  const box = isolated();
+  const first = await call(progressPost, "POST", {
+    quizzes: [quiz("keep-quiz", 3, 4, 5)],
+    missed: [miss("keep-miss", { timestamp: 1_700_000_000_000 })],
+    seen: { "a-1": 1_700_000_000_100, "b-1": 1_700_000_000_200 },
+    topicStats: { Insulation: { correct: 1, total: 2 } }
+  }, "angelo", box.useEnv);
+  assert.equal(first.status, 200);
+  const firstBody = await first.json();
+  assert.equal(firstBody.seen["a-1"], 1_700_000_000_100);
+  assert.equal(firstBody.seen["b-1"], 1_700_000_000_200);
+  assert.equal(firstBody.quizzes[0].id, "keep-quiz");
+  assert.equal(firstBody.missed[0].questionId, "keep-miss");
+
+  const older = await call(progressPost, "POST", {
+    seen: { "a-1": 1_700_000_000_050, "c-1": 1_700_000_000_300 }
+  }, "angelo", box.useEnv);
+  const olderBody = await older.json();
+  assert.equal(olderBody.seen["a-1"], 1_700_000_000_100);
+  assert.equal(olderBody.seen["c-1"], 1_700_000_000_300);
+  assert.equal(olderBody.quizzes[0].id, "keep-quiz");
+  assert.equal(olderBody.missed[0].questionId, "keep-miss");
+
+  const cleared = await call(progressPost, "POST", {
+    seen: {},
+    seenRemoved: {},
+    seenClearedAt: 1_700_000_000_500
+  }, "angelo", box.useEnv);
+  const clearedBody = await cleared.json();
+  assert.deepEqual(clearedBody.seen, {});
+  assert.equal(clearedBody.seenClearedAt, 1_700_000_000_500);
+  assert.equal(clearedBody.quizzes[0].id, "keep-quiz");
+  assert.equal(clearedBody.missed[0].questionId, "keep-miss");
+  assert.equal(clearedBody.topicStats.Insulation.total, 2);
+
+  const stale = await call(progressPost, "POST", {
+    seen: { "a-1": 1_700_000_000_100, "b-1": 1_700_000_000_200, "c-1": 1_700_000_000_300 },
+    seenClearedAt: 0
+  }, "angelo", box.useEnv);
+  const staleBody = await stale.json();
+  assert.deepEqual(staleBody.seen, {});
+  assert.equal(staleBody.seenClearedAt, 1_700_000_000_500);
+  assert.equal(staleBody.missed[0].questionId, "keep-miss");
+  assert.equal(staleBody.quizzes[0].id, "keep-quiz");
+
+  const again = await call(progressPost, "POST", {
+    seen: { "a-1": 1_700_000_000_800 }
+  }, "angelo", box.useEnv);
+  const againBody = await again.json();
+  assert.equal(againBody.seen["a-1"], 1_700_000_000_800);
+  assert.equal(againBody.seen["b-1"], undefined);
+  assert.equal(againBody.missed[0].questionId, "keep-miss");
+});
+
+test("a selection reset hides one question until a newer answer", async () => {
+  const box = isolated();
+  await call(progressPost, "POST", {
+    seen: { "a-1": 1_700_000_001_000, "b-1": 1_700_000_002_000 },
+    missed: [miss("keep-miss")],
+    quizzes: [quiz("keep-quiz", 4, 2, 2)]
+  }, "cristian", box.useEnv);
+  const reset = await call(progressPost, "POST", {
+    seen: { "b-1": 1_700_000_002_000 },
+    seenRemoved: { "a-1": 1_700_000_003_000 }
+  }, "cristian", box.useEnv);
+  const body = await reset.json();
+  assert.equal(body.seen["a-1"], undefined);
+  assert.equal(body.seen["b-1"], 1_700_000_002_000);
+  assert.equal(body.seenRemoved["a-1"], 1_700_000_003_000);
+  assert.equal(body.missed[0].questionId, "keep-miss");
+  assert.equal(body.quizzes[0].id, "keep-quiz");
+
+  const stale = await call(progressPost, "POST", {
+    seen: { "a-1": 1_700_000_001_000 }
+  }, "cristian", box.useEnv);
+  assert.equal((await stale.json()).seen["a-1"], undefined);
+
+  const redone = await call(progressPost, "POST", {
+    seen: { "a-1": 1_700_000_004_000 }
+  }, "cristian", box.useEnv);
+  const redoneBody = await redone.json();
+  assert.equal(redoneBody.seen["a-1"], 1_700_000_004_000);
+  assert.equal(redoneBody.missed[0].questionId, "keep-miss");
+});
+
+test("seen map keeps the newest ids and stays under the body limit", () => {
+  const seen = {};
+  for (let i = 0; i < SEEN_CAP + 25; i++) seen["q-" + i] = 1_700_000_000_000 + i;
+  const capped = sanitizeProgress({ seen: seen });
+  assert.equal(Object.keys(capped.seen).length, SEEN_CAP);
+  assert.equal(capped.seen["q-0"], undefined);
+  assert.equal(capped.seen["q-" + (SEEN_CAP + 24)], 1_700_000_000_000 + SEEN_CAP + 24);
+
+  const wide = {};
+  const removed = {};
+  for (let i = 0; i < 1725; i++) {
+    const id = "q-" + String(i).padStart(4, "0");
+    wide[id] = 1_700_000_000_000 + i;
+    removed[id] = 1_700_000_000_000 + i - 1;
+  }
+  const missed = [];
+  for (let i = 0; i < MISS_CAP; i++) {
+    missed.push(miss("m-" + i, {
+      question: "Q".repeat(500),
+      userAnswer: "A".repeat(300),
+      correctAnswer: "B".repeat(300),
+      timestamp: 1_700_000_000_000 + i
+    }));
+  }
+  const quizzes = [];
+  for (let day = 1; day <= QUIZ_CAP; day++) quizzes.push(quiz("day-" + day, day, 1, 2));
+  const shrunk = sanitizeProgress({
+    seen: wide,
+    seenRemoved: removed,
+    missed: missed,
+    quizzes: quizzes
+  });
+  const text = JSON.stringify(publicProgress(shrunk));
+  assert.equal(shrunk.missed.length, MISS_CAP);
+  assert.equal(shrunk.quizzes.length, QUIZ_CAP);
+  assert.equal(Object.keys(shrunk.seen).length, 1725);
+  assert.equal(Object.keys(shrunk.seenRemoved).length, 1725);
+  assert.ok(text.length <= SEEN_BODY_BUDGET);
+  assert.ok(text.length <= BODY_MAX);
+
+  const fatSeen = {};
+  const fatRemoved = {};
+  for (let i = 0; i < SEEN_CAP; i++) {
+    const id = ("fat-" + i + "-").padEnd(80, "x");
+    fatSeen[id] = 1_700_000_000_000 + i;
+    fatRemoved[id] = 1_700_000_000_000 + i - 1;
+  }
+  const fat = sanitizeProgress({
+    seen: fatSeen,
+    seenRemoved: fatRemoved,
+    missed: missed,
+    quizzes: quizzes
+  });
+  const fatText = JSON.stringify(publicProgress(fat));
+  assert.equal(fat.missed.length, MISS_CAP);
+  assert.equal(fat.quizzes.length, QUIZ_CAP);
+  assert.ok(fatText.length <= SEEN_BODY_BUDGET);
+  assert.ok(Object.keys(fat.seen).length < SEEN_CAP);
+  const newestId = ("fat-" + (SEEN_CAP - 1) + "-").padEnd(80, "x");
+  assert.equal(fat.seen[newestId], 1_700_000_000_000 + SEEN_CAP - 1);
+});
+
+test("a later quiz post does not erase seen, and a far-future clear is clamped", () => {
+  const stored = sanitizeProgress({
+    seen: { "a-1": 1_700_000_000_100 },
+    quizzes: [quiz("q-1", 2, 1, 1)],
+    missed: [miss("keep-miss")]
+  });
+  const merged = mergeProgress(stored, { topicStats: { Wiring: { correct: 1, total: 1 } } });
+  assert.equal(merged.seen["a-1"], 1_700_000_000_100);
+  assert.equal(merged.missed[0].questionId, "keep-miss");
+  assert.equal(merged.quizzes[0].id, "q-1");
+  assert.equal(merged.topicStats.Wiring.total, 1);
+
+  const future = sanitizeProgress({
+    seenClearedAt: 9e12,
+    seen: { "a-1": 1_700_000_000_100 }
+  });
+  assert.ok(future.seenClearedAt <= Date.now() + 86400000);
+  assert.ok(future.seenClearedAt > Date.now());
+  assert.equal(future.seen["a-1"], undefined);
+});
+
+test("blocked seen ids are dropped", () => {
+  const raw = { seen: Object.create(null) };
+  raw.seen["__proto__"] = 1_700_000_000_100;
+  raw.seen["ok-1"] = 1_700_000_000_200;
+  const clean = sanitizeProgress(raw);
+  assert.equal(clean.seen["ok-1"], 1_700_000_000_200);
+  assert.equal(Object.keys(clean.seen).indexOf("__proto__"), -1);
+  assert.equal(Object.prototype.admin, undefined);
 });

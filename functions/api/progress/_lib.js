@@ -9,6 +9,11 @@ export const RECENT_MISSES = 20;
 export const RECENT_QUIZZES = 5;
 export const WEAK_CAP = 8;
 export const BODY_MAX = 400000;
+/* The bank is about 1725 questions. 2000 leaves room for new ids.
+   SEEN_BODY_BUDGET keeps a full record postable under BODY_MAX. */
+export const SEEN_CAP = 2000;
+export const SEEN_REMOVED_CAP = 2000;
+export const SEEN_BODY_BUDGET = 380000;
 
 const QUESTION_LEN = 500;
 const ANSWER_LEN = 300;
@@ -59,6 +64,83 @@ function safeKey(value, max) {
   return text;
 }
 
+function seenTime(value) {
+  const at = value && typeof value === "object"
+    ? timeOf(value.at || value.timestamp)
+    : timeOf(value);
+  if (!at) return 0;
+  const ceiling = Date.now() + 86400000;
+  return at > ceiling ? ceiling : at;
+}
+
+function capNewest(rows, cap) {
+  rows.sort(function (a, b) {
+    return b.at - a.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  });
+  const out = {};
+  const seen = new Set();
+  for (let i = 0; i < rows.length && seen.size < cap; i++) {
+    if (seen.has(rows[i].id)) continue;
+    seen.add(rows[i].id);
+    out[rows[i].id] = rows[i].at;
+  }
+  return out;
+}
+
+function seenRows(source, clearedAt) {
+  const raw = source && typeof source === "object" && !Array.isArray(source) ? source : {};
+  const best = new Map();
+  Object.keys(raw).forEach(function (key) {
+    const id = safeKey(key, ID_LEN);
+    const at = seenTime(raw[key]);
+    if (!id || !at || (clearedAt && at <= clearedAt)) return;
+    const prev = best.get(id) || 0;
+    if (at > prev) best.set(id, at);
+  });
+  const rows = [];
+  best.forEach(function (at, id) { rows.push({ id: id, at: at }); });
+  return rows;
+}
+
+function sanitizeSeen(raw) {
+  const clearedAt = seenTime(raw && raw.seenClearedAt);
+  const removed = capNewest(seenRows(raw && raw.seenRemoved, clearedAt), SEEN_REMOVED_CAP);
+  const rows = seenRows(raw && raw.seen, clearedAt).filter(function (row) {
+    return !(removed[row.id] && row.at <= removed[row.id]);
+  });
+  return {
+    seen: capNewest(rows, SEEN_CAP),
+    seenRemoved: removed,
+    seenClearedAt: clearedAt
+  };
+}
+
+function shrinkSeen(record) {
+  function size() { return JSON.stringify(record).length; }
+  function dropOldest(field) {
+    const map = record[field];
+    if (!map) return;
+    let current = size();
+    if (current <= SEEN_BODY_BUDGET) return;
+    const rows = Object.keys(map).map(function (id) {
+      return { id: id, at: map[id] };
+    }).sort(function (a, b) {
+      return a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    });
+    let i = 0;
+    while (i < rows.length && current > SEEN_BODY_BUDGET) {
+      const sample = JSON.stringify(rows[i].id).length + String(rows[i].at).length + 3;
+      const step = Math.max(1, Math.min(rows.length - i, Math.ceil((current - SEEN_BODY_BUDGET) / sample)));
+      for (let n = 0; n < step; n++) delete map[rows[i++].id];
+      current = size();
+    }
+  }
+  if (size() <= SEEN_BODY_BUDGET) return record;
+  dropOldest("seenRemoved");
+  if (size() > SEEN_BODY_BUDGET) dropOldest("seen");
+  return record;
+}
+
 export function emptyProgress() {
   return {
     updatedAt: null,
@@ -66,7 +148,10 @@ export function emptyProgress() {
     missed: [],
     topicStats: {},
     removed: {},
-    clearedAt: 0
+    clearedAt: 0,
+    seen: {},
+    seenRemoved: {},
+    seenClearedAt: 0
   };
 }
 
@@ -222,14 +307,18 @@ export function sanitizeProgress(raw) {
   const missed = sanitizeMisses(raw).filter(function (row) {
     return !hiddenMiss(row, removed, clearedAt);
   });
-  return {
+  const seen = sanitizeSeen(raw);
+  return shrinkSeen({
     updatedAt: dateValue(raw && raw.updatedAt) || null,
     quizzes: sanitizeQuizzes(raw),
     missed: missed,
     topicStats: sanitizeTopics(raw),
     removed: removed,
-    clearedAt: clearedAt
-  };
+    clearedAt: clearedAt,
+    seen: seen.seen,
+    seenRemoved: seen.seenRemoved,
+    seenClearedAt: seen.seenClearedAt
+  });
 }
 
 function foldTopics(target, stats) {
@@ -267,6 +356,23 @@ export function mergeProgress(stored, incoming) {
   const topicStats = {};
   foldTopics(topicStats, local.topicStats);
   foldTopics(topicStats, remote.topicStats);
+  const seenClearedAt = Math.max(local.seenClearedAt || 0, remote.seenClearedAt || 0);
+  const seenRemoved = {};
+  Object.keys(local.seenRemoved || {}).forEach(function (id) {
+    seenRemoved[id] = Math.max(seenRemoved[id] || 0, local.seenRemoved[id] || 0);
+  });
+  Object.keys(remote.seenRemoved || {}).forEach(function (id) {
+    seenRemoved[id] = Math.max(seenRemoved[id] || 0, remote.seenRemoved[id] || 0);
+  });
+  const seen = {};
+  function takeSeen(src) {
+    Object.keys(src || {}).forEach(function (id) {
+      const at = src[id] || 0;
+      if (at > (seen[id] || 0)) seen[id] = at;
+    });
+  }
+  takeSeen(local.seen);
+  takeSeen(remote.seen);
   return sanitizeProgress({
     updatedAt: dateValue(local.updatedAt) && dateValue(remote.updatedAt)
       ? (timeOf(local.updatedAt) >= timeOf(remote.updatedAt) ? local.updatedAt : remote.updatedAt)
@@ -277,7 +383,10 @@ export function mergeProgress(stored, incoming) {
     }),
     topicStats: topicStats,
     removed: removed,
-    clearedAt: clearedAt
+    clearedAt: clearedAt,
+    seen: seen,
+    seenRemoved: seenRemoved,
+    seenClearedAt: seenClearedAt
   });
 }
 
@@ -289,7 +398,10 @@ export function publicProgress(record) {
     missed: clean.missed,
     topicStats: clean.topicStats,
     removed: clean.removed,
-    clearedAt: clean.clearedAt
+    clearedAt: clean.clearedAt,
+    seen: clean.seen,
+    seenRemoved: clean.seenRemoved,
+    seenClearedAt: clean.seenClearedAt
   };
 }
 
