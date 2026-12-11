@@ -1131,7 +1131,7 @@
       "Whether the one-line uses device numbers"
     ],
     "answer": 1,
-    "explanation": "The list includes overpotential sources, stored or mass energy, gas byproducts and electrolytes, asbestos, insulating gas, PCBs, and tetrachloroethylene. The test does not start until those are accounted for.",
+    "explanation": "The list includes stored energy, insulating gas, and PCBs. The test does not start until those are accounted for.",
     "reference": "NFPA 70B-2026, 8.2",
     "verified": true,
     "kb": "safety.md#nfpa70b"
@@ -3300,7 +3300,7 @@
   },
   {
     "id": "safety-186",
-    "level": "IV",
+    "level": "III",
     "topic": "electrical-safety",
     "domain": "systems",
     "question": "The longest time NFPA 70B-2026 allows between audits of an EMP is:",
@@ -3314,7 +3314,7 @@
     "explanation": "The program is audited at least every 5 years to confirm its principles and procedures still match the standard. An incident review is a separate feedback loop.",
     "reference": "NFPA 70B-2026 4.2.7",
     "verified": true,
-    "kb": "safety.md#nfpa70b-emp-oversight"
+    "kb": "safety.md#nfpa70b-emp"
   },
   {
     "id": "safety-187",
@@ -3347,7 +3347,7 @@
       "A vendor's price list"
     ],
     "answer": 1,
-    "explanation": "Safety incidents, equipment malfunctions, unintended operations, and protective-device operations are all used as feedback to improve the program.",
+    "explanation": "A protective-device operation is one event type the EMP learns from, alongside incidents and malfunctions.",
     "reference": "NFPA 70B-2026 4.2.6",
     "verified": true,
     "kb": "safety.md#nfpa70b-emp"
@@ -3375,7 +3375,7 @@
     "level": "IV",
     "topic": "electrical-safety",
     "domain": "safety",
-    "question": "How often, at minimum, does NFPA 70B-2026 have the employer confirm, by supervision or inspection, that each worker follows the maintenance procedures?",
+    "question": "NFPA 70B-2026 has the employer check worker compliance through regular supervision or through inspections. At minimum, how often must the inspections happen?",
     "choices": [
       "At least once a year",
       "Every 36 months",
@@ -3429,7 +3429,7 @@
     "level": "III",
     "topic": "electrical-safety",
     "domain": "systems",
-    "question": "In NFPA 70B-2026, the primary reference for system studies is:",
+    "question": "Which drawing does NFPA 70B-2026 put at the base of system studies?",
     "choices": [
       "The original construction bid drawings, as issued for pricing",
       "The utility's service letter",
@@ -3455,10 +3455,10 @@
       "Derated to half its nameplate rating until retested"
     ],
     "answer": 1,
-    "explanation": "Marking it lets the next person know the history of the device. Nothing in the chapter sets a derating.",
+    "explanation": "Marking it lets the next person know the history of the device.",
     "reference": "NFPA 70B-2026 4.7.2",
     "verified": true,
-    "kb": "safety.md#nfpa70b-emp"
+    "kb": "safety.md#nfpa70b-intervals"
   },
   {
     "id": "safety-195",
@@ -3512,7 +3512,7 @@
     "explanation": "The P-F curve looks at the time from when a failure can first be detected to when it actually fails. The interval has to be shorter than that window to catch the problem.",
     "reference": "NFPA 70B-2026 9.1.1.3",
     "verified": true,
-    "kb": "safety.md#nfpa70b-intervals"
+    "kb": "safety.md#nfpa70b-rcm"
   },
   {
     "id": "safety-198",
@@ -3563,7 +3563,7 @@
       "Doesn't hurt its protective function"
     ],
     "answer": 3,
-    "explanation": "Limited-service gear still works as designed for protection, but something needs attention. Nonserviceable gear has a problem that harms proper electrical or mechanical operation.",
+    "explanation": "Nonserviceable gear has a defect that keeps it from operating correctly.",
     "reference": "NFPA 70B-2026 3.3.11.2, 3.3.11.3 and 8.6.2",
     "verified": true,
     "kb": "safety.md#nfpa70b-intervals"
@@ -3618,7 +3618,7 @@
     ],
     "answer": 0,
     "explanation": "Each failure mode gets a ranking for how often it happens, how bad it is, and how hard it is to detect. Multiplying the three ranks the risks.",
-    "reference": "NFPA 70B-2026 I.6.4",
+    "reference": "NFPA 70B-2026 I.6.3 and I.6.6.4.1",
     "verified": true,
     "kb": "safety.md#nfpa70b-rcm"
   },
@@ -3636,7 +3636,7 @@
     ],
     "answer": 0,
     "explanation": "Reliability-centered maintenance spends effort where risk is high. A low-risk item can be allowed to fail and be replaced, which frees time for critical gear.",
-    "reference": "NFPA 70B-2026 I.6.6",
+    "reference": "NFPA 70B-2026 I.6.6.4.3",
     "verified": true,
     "kb": "safety.md#nfpa70b-rcm"
   },
@@ -3653,7 +3653,7 @@
       "Set the arc-flash label"
     ],
     "answer": 2,
-    "explanation": "Field tests check that the device can still do its job, decide whether corrective work or replacement is needed, document condition over its life, and feed the condition of maintenance.",
+    "explanation": "Field testing exists so someone can decide whether repair or replacement is needed.",
     "reference": "NFPA 70B-2026 8.1",
     "verified": true,
     "kb": "safety.md#nfpa70b-intervals"

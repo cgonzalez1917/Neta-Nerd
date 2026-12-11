@@ -1077,12 +1077,12 @@
     "domain": "component",
     "question": "For cable rated over 1000 V, NFPA 70B-2026 Table 18.3.5 also lists airborne ultrasonic acoustic emissions as a:",
     "choices": [
-      "Required withstand at rated kV",
-      "2, offline standard test",
       "1A, online enhanced test",
+      "2, offline standard test",
+      "Required withstand at rated kV",
       "Test for 1000 V and below only"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Ultrasonic listening is done with the cable in service, and it gathers extra diagnostic data, so it is online enhanced. It is not applicable at 1000 V and below.",
     "reference": "NFPA 70B-2026 Table 18.3.5",
     "verified": true,
@@ -1096,11 +1096,11 @@
     "question": "NFPA 70B-2026 Table 18.3.5 checks cable connection quality with which methods?",
     "choices": [
       "Tan delta only",
-      "Specific gravity",
+      "Millivolt drop, DLRO, or infrared",
       "A VLF withstand at the cable's rated voltage class",
-      "Millivolt drop, DLRO, or infrared"
+      "Specific gravity"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Connection quality can be checked with a millivolt drop, a low-resistance ohmmeter, or thermography. Which circuits get it depends on how critical they are.",
     "reference": "NFPA 70B-2026 Table 18.3.5",
     "verified": true,

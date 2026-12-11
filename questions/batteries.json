@@ -1497,7 +1497,7 @@
     "choices": [
       "Table 9.3.2 always wins, because it is the general interval table for all equipment",
       "The shorter of the two, so 3 months",
-      "The battery row of 36, 36, and 12 months",
+      "The 60, 36, and 12 month row used for most distribution gear",
       "Chapter 36 points to Table 36.2, which sets 12, 12, and 1 months"
     ],
     "answer": 3,
@@ -1511,11 +1511,11 @@
     "level": "II",
     "topic": "batteries",
     "domain": "component",
-    "question": "NFPA 70B-2026 Table 36.3.5 wants the thermal imaging of a stationary battery done:",
+    "question": "When does NFPA 70B-2026 Table 36.3.5 have you scan a stationary battery with a thermal camera?",
     "choices": [
       "Only on a new battery",
       "With the charger turned off overnight",
-      "Under full load during performance testing",
+      "While the performance test is pulling full current",
       "On float with no discharge current, so readings are stable"
     ],
     "answer": 2,
@@ -1529,9 +1529,9 @@
     "level": "II",
     "topic": "batteries",
     "domain": "component",
-    "question": "The ohmic test in NFPA 70B-2026 Table 36.3.5 can be measured as:",
+    "question": "NFPA 70B-2026 Table 36.3.5 accepts which readings for the ohmic check on a stationary battery?",
     "choices": [
-      "Resistance, impedance, or conductance",
+      "Internal resistance, impedance, or conductance",
       "Specific gravity",
       "Float current only",
       "Insulation resistance from the battery rack to ground"
@@ -1567,13 +1567,13 @@
     "domain": "systems",
     "question": "NFPA 70B-2026 36.4.2 has a stationary battery installation keep supporting documents. Which is one of them?",
     "choices": [
-      "A list of expendable parts such as filters and fuses",
+      "A list of consumable maintenance parts",
       "The original cell shipping crates",
       "The utility's billing history",
       "A weekly photo log of every cell in the string"
     ],
     "answer": 0,
-    "explanation": "The list includes as-built schematics, signage and labels, the commissioning test plan and results, O&M manuals, and a list of expendable maintenance items.",
+    "explanation": "The records kept on site are drawings, labels, commissioning records, manuals, and a consumables list.",
     "reference": "NFPA 70B-2026 36.4.2",
     "verified": true,
     "kb": "batteries.md#nfpa70b-batteries"

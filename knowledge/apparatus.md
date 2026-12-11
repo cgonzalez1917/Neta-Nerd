@@ -627,19 +627,19 @@ The reading gives the size of the angle, not whether one side leads or lags. Rea
 
 *Level: II*
 
-NFPA 70B-2026 Table 9.3.2 checks a UPS often: visual 6/3/1 months, electrical 12/6/3 months, and a special row of 24 months. For load-bank testing (25.3.6.2), batteries are fully charged first, critical loads move to bypass or another source, each module is tested alone before the parallel test, and the time to low-battery shutdown is recorded and compared with specifications.
+NFPA 70B-2026 Table 9.3.2 checks a UPS often: visual 6/3/1 months, electrical 12/6/3 months, and a special row of 24 months. For load-bank testing (25.3.6.2), batteries are fully charged first, critical loads move to bypass or another source, each module is tested alone before the parallel test, and how long it ran on batteries before shutting down is checked against the maker's specs.
 
 ## NFPA 70B fuses and switches {#nfpa70b-fuses-switches}
 
 *Level: II*
 
-In NFPA 70B-2026 chapter 16, fuses are scanned with infrared while in operation, through a viewing port or where they can be seen live (Table 16.3.5). At 1000 V and below, fuse resistance and connection resistance are offline enhanced tests. The fuseholder support check applies only above 1000 V (Table 16.3.4). Chapter 17 covers safety switches, bolted-pressure and high-pressure contact switches at 1000 V or less, and metal-enclosed load interrupter switches above 1000 V (17.1). The line-to-load pad resistance check is listed only above 1000 V (Table 17.3.5).
+In NFPA 70B-2026 chapter 16, fuses are scanned with infrared while in operation, through a viewing port or where they can be seen live (Table 16.3.5). At 1000 V and below, fuse resistance and connection resistance are offline enhanced tests. The check that each fuseholder is held firmly enough applies only above 1000 V (Table 16.3.4). Safety switches and BPS/HPC switches (1000 V or less) and load-interrupter switchgear (over 1000 V) fall here. Transfer switches and wiring devices have their own chapters (17.1). A line-to-load resistance check across each phase is listed only above 1000 V. Pole-by-pole contact resistance applies to both classes (Table 17.3.5).
 
 ## NFPA 70B motor control equipment {#nfpa70b-motor-control}
 
 *Level: II*
 
-NFPA 70B-2026 Table 28.3.5 splits motor control into low- and medium-voltage columns. The vacuum bottle or MAC test applies only to medium voltage, where vacuum contactors are used. Control-system operational tests, such as throw-overs and interlocks, are online enhanced in both columns.
+NFPA 70B-2026 Table 28.3.5 splits motor control into low- and medium-voltage columns. A vacuum-bottle test, including the MAC method, applies only to medium voltage, where vacuum contactors are used. Control-system operational tests, such as throw-overs and interlocks, are online enhanced in both columns.
 
 ## NFPA 70B rotating machines {#nfpa70b-rotating}
 

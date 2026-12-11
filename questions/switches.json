@@ -571,7 +571,7 @@
     "level": "II",
     "topic": "switches-fuses",
     "domain": "component",
-    "question": "In NFPA 70B-2026 Table 16.3.4, checking that each fuseholder has enough mechanical support applies to:",
+    "question": "NFPA 70B-2026 Table 16.3.4 has a check that each fuseholder is held firmly enough. That check applies to:",
     "choices": [
       "Every fuse, at any voltage, as an online check",
       "Only current-limiting Class J fuses",
@@ -579,7 +579,7 @@
       "Fuses 1000 V or less only"
     ],
     "answer": 2,
-    "explanation": "The support check is marked not applicable at 1000 V and below. Checking fuseholder terminations for tightness applies at both voltage classes.",
+    "explanation": "The holder-support check is marked not applicable at 1000 V and below. Looking at how tight the holder terminations are applies at both voltage classes.",
     "reference": "NFPA 70B-2026 Table 16.3.4",
     "verified": true,
     "kb": "apparatus.md#nfpa70b-fuses-switches"
@@ -597,7 +597,7 @@
       "Bolted-pressure switches"
     ],
     "answer": 3,
-    "explanation": "Chapter 17 covers enclosed and safety switches, bolted-pressure and high-pressure contact switches at 1000 V or less, and metal-enclosed load interrupter switches above 1000 V. Transfer switches and wiring devices have their own chapters.",
+    "explanation": "Safety switches and BPS/HPC switches (1000 V or less) and load-interrupter switchgear (over 1000 V) fall here. Transfer switches and wiring devices have their own chapters.",
     "reference": "NFPA 70B-2026 17.1",
     "verified": true,
     "kb": "apparatus.md#nfpa70b-fuses-switches"
@@ -607,7 +607,7 @@
     "level": "II",
     "topic": "switches-fuses",
     "domain": "component",
-    "question": "NFPA 70B-2026 Table 17.3.5 lists measuring resistance between the line and load terminal pads on each phase for:",
+    "question": "Table 17.3.5 lists a line-to-load resistance check across each phase for:",
     "choices": [
       "Only switches that have shunt trip",
       "Every switch, at any voltage, as an online test",
@@ -615,7 +615,7 @@
       "Switches over 1000 V"
     ],
     "answer": 3,
-    "explanation": "The pad-to-pad resistance check is not applicable at 1000 V and below. Contact resistance of each switching pole applies to both classes.",
+    "explanation": "The line-to-load resistance check across each phase is not applicable at 1000 V and below. Pole-by-pole contact resistance applies to both classes.",
     "reference": "NFPA 70B-2026 Table 17.3.5",
     "verified": true,
     "kb": "apparatus.md#nfpa70b-fuses-switches"

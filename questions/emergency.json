@@ -256,7 +256,7 @@
     "level": "II",
     "topic": "emergency-systems",
     "domain": "component",
-    "question": "Servicing a transfer switch under NFPA 70B-2026 includes manual operation, bolted connections, and interlocks. Those are not the same item as:",
+    "question": "Servicing a transfer switch under NFPA 70B-2026 includes manual operation, bolted connections, and interlocks. Which of these is a different set of checks?",
     "choices": [
       "The electrical list of insulation resistance, operators, sequence, and operation under load",
       "A job you may skip if the visual interval has not come due",
@@ -1516,11 +1516,11 @@
     "level": "II",
     "topic": "emergency-systems",
     "domain": "component",
-    "question": "NFPA 70B-2026 Table 32.3.5 says bolted connection resistance on a battery energy storage system includes:",
+    "question": "On a battery energy storage system, the bolted-joint resistance check in NFPA 70B-2026 Table 32.3.5 also covers:",
     "choices": [
       "The PV array connectors",
       "Only the main DC disconnect and the field terminations",
-      "Intercell resistance, where accessible",
+      "The links between cells, when you can reach them",
       "Ground-grid resistance"
     ],
     "answer": 2,
@@ -1534,11 +1534,11 @@
     "level": "II",
     "topic": "emergency-systems",
     "domain": "component",
-    "question": "Mechanical servicing of a battery energy storage system under NFPA 70B-2026 focuses on:",
+    "question": "What does the mechanical service of a battery energy storage system under NFPA 70B-2026 32.3.4 keep in line?",
     "choices": [
       "Topping off electrolyte",
       "Lubricating cell posts",
-      "Keeping ventilation airflow per the design",
+      "Airflow through the ventilation system, matching the design",
       "Tightening every intercell link back to full initial torque"
     ],
     "answer": 2,
@@ -1552,15 +1552,15 @@
     "level": "II",
     "topic": "emergency-systems",
     "domain": "component",
-    "question": "The NFPA 70B-2026 Table 32.3.1 visual inspection of a battery energy storage system includes fire systems. One item checked is:",
+    "question": "A visual look at a battery energy storage system under NFPA 70B-2026 Table 32.3.1 includes the fire equipment. Which finding belongs on that line?",
     "choices": [
       "The sprinkler water bill",
-      "That the suppression agent is charged",
+      "The suppression agent still has a full charge",
       "Smoke detector paint color",
       "Only that the fire marshal signed the last inspection tag"
     ],
     "answer": 1,
-    "explanation": "The fire alarm, detection, and suppression line looks for damaged heads, blocked spray, leaks, corrosion, and confirms the agent is charged.",
+    "explanation": "That line looks for damaged heads, spray that is blocked, leaks, and corrosion, and it checks that the suppression agent has not gone empty.",
     "reference": "NFPA 70B-2026 Table 32.3.1",
     "verified": true,
     "kb": "batteries.md#nfpa70b-bess"
@@ -1579,7 +1579,7 @@
     ],
     "answer": 1,
     "explanation": "A partly charged string would cut the run time short and give a false result. Critical loads are moved to isolation bypass or another source during the test.",
-    "reference": "NFPA 70B-2026 25.3.6.2",
+    "reference": "NFPA 70B-2026 25.3.6.2.1.2",
     "verified": true,
     "kb": "apparatus.md#nfpa70b-ups"
   },
@@ -1597,7 +1597,7 @@
     ],
     "answer": 1,
     "explanation": "Testing each module alone proves it works before the group is loaded together, so a weak module cannot hide behind the others.",
-    "reference": "NFPA 70B-2026 25.3.6.2",
+    "reference": "NFPA 70B-2026 25.3.6.2.1.5",
     "verified": true,
     "kb": "apparatus.md#nfpa70b-ups"
   },
@@ -1606,16 +1606,16 @@
     "level": "II",
     "topic": "emergency-systems",
     "domain": "component",
-    "question": "During a UPS low-battery-shutdown test under NFPA 70B-2026, what is recorded and compared with specifications?",
+    "question": "In a UPS low-battery shutdown test under NFPA 70B-2026, which result gets checked against the maker's specs?",
     "choices": [
       "The charger's paint condition",
       "The bypass breaker's serial number and trip-unit settings",
-      "Elapsed time to low-battery shutdown",
+      "How long it ran on batteries before shutting down",
       "Room humidity only"
     ],
     "answer": 2,
     "explanation": "The run time from full load to shutdown shows whether the battery can still carry the load as long as the design says.",
-    "reference": "NFPA 70B-2026 25.3.6.2",
+    "reference": "NFPA 70B-2026 25.3.6.2.2.4(B)",
     "verified": true,
     "kb": "apparatus.md#nfpa70b-ups"
   }

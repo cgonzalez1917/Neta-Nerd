@@ -92,11 +92,11 @@ Source: USBR FIST 3-6 (2020), 9.0.
 
 *Level: II*
 
-Chapter 36 of NFPA 70B-2026 uses Table 9.3.2 unless Table 36.2 sets its own interval, and for float voltage and connections it does (36.2). In Table 36.3.5, overall float is read at the battery and judged by the maker's numbers, the ohmic value can be resistance, impedance, or conductance, and thermal imaging is done under full load during the performance test. The site keeps drawings, labels, commissioning results, O&M manuals, and a list of expendable parts (36.4.2).
+Chapter 36 of NFPA 70B-2026 uses Table 9.3.2 unless Table 36.2 sets its own interval, and for float voltage and connections it does (36.2). In Table 36.3.5, overall float is read at the battery and judged by the maker's numbers. The ohmic check may be reported as internal resistance, impedance, or conductance, and the thermal scan is taken while the performance test is pulling full current. The site keeps drawings, labels, commissioning records, manuals, and a consumables list (36.4.2).
 
 
 ## NFPA 70B battery energy storage details {#nfpa70b-bess}
 
 *Level: II*
 
-For a battery energy storage system in NFPA 70B-2026 chapter 32, mechanical servicing is about keeping ventilation airflow at design (32.3.4). The visual list covers the fire alarm and suppression system, including that the agent is charged (Table 32.3.1). The bolted-connection test includes intercell links where you can reach them (Table 32.3.5).
+For a battery energy storage system in NFPA 70B-2026 chapter 32, the mechanical service keeps airflow through the ventilation system matching the design (32.3.4). The visual list covers the fire alarm and suppression gear, including that the suppression agent still has a full charge (Table 32.3.1). The bolted-joint resistance check also covers the links between cells when you can reach them (Table 32.3.5).

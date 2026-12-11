@@ -3994,7 +3994,7 @@
     "question": "In NFPA 70B-2026 Table 35.3.5, the zero check of the time dial applies to:",
     "choices": [
       "Every relay type",
-      "Electromechanical relays only, because their taps are set by hand",
+      "Electromechanical relays only",
       "Microprocessor relays only",
       "Solid-state and microprocessor relays"
     ],
@@ -4009,15 +4009,15 @@
     "level": "II",
     "topic": "protective-relays",
     "domain": "component",
-    "question": "After relay testing is finished, NFPA 70B-2026 Table 35.3.5 says to:",
+    "question": "Once relay tests are done, what does NFPA 70B-2026 Table 35.3.5 want taken off the relay?",
     "choices": [
       "Leave the test events so the next tech sees them",
       "Reset settings to factory default",
-      "Clear trip counters, targets, and test events",
+      "Trip counters, targets, and the events the test created",
       "Disable the self-test alarm"
     ],
     "answer": 2,
-    "explanation": "Test operations would clutter the counters and event records, so they are cleared before the relay goes back in service. That way the next real event is not mixed up with test shots.",
+    "explanation": "Test shots would clutter the counters and event records, so they are cleared before the relay goes back in service. That way the next real event is not mixed up with the test.",
     "reference": "NFPA 70B-2026 Table 35.3.5",
     "verified": true,
     "kb": "relays.md#nfpa70b-relays"
@@ -4027,7 +4027,7 @@
     "level": "II",
     "topic": "protective-relays",
     "domain": "component",
-    "question": "Under NFPA 70B-2026 Table 35.3.5, downloading or recording settings and logic when changes are made applies to:",
+    "question": "NFPA 70B-2026 Table 35.3.5 has you save a copy of the settings and logic after they change. That task applies to:",
     "choices": [
       "Solid-state and microprocessor relays",
       "No relay type",
@@ -4035,7 +4035,7 @@
       "Only relays over 69 kV"
     ],
     "answer": 0,
-    "explanation": "Electronic relays store settings and logic that can be changed, so those are saved when they change. Reviewing maintenance and statistical data applies to the same two types.",
+    "explanation": "Electronic relays keep settings and logic that people can change, so a copy is saved when those change. Looking over the relay's maintenance and operating statistics applies to the same two types.",
     "reference": "NFPA 70B-2026 Table 35.3.5",
     "verified": true,
     "kb": "relays.md#nfpa70b-relays"
@@ -4048,11 +4048,11 @@
     "question": "In NFPA 70B-2026 Table 35.3.5, checking each input and output against the control drawings is classed for all three relay types as:",
     "choices": [
       "1, online standard",
-      "NA for electromechanical",
+      "2A, offline enhanced",
       "2, offline standard",
-      "2A, offline enhanced"
+      "NA for electromechanical"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Proving every input and output does its intended job takes the relay out of normal service and gives extra information, so it is offline enhanced in every column.",
     "reference": "NFPA 70B-2026 Table 35.3.5",
     "verified": true,

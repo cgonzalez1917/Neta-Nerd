@@ -751,12 +751,12 @@
     "domain": "component",
     "question": "Vibration analysis and current signature analysis in NFPA 70B-2026 Table 27.3.5 are classed for every machine column as:",
     "choices": [
-      "2, offline standard",
-      "2A, offline enhanced",
       "1A, online enhanced",
+      "2A, offline enhanced",
+      "2, offline standard",
       "Not applicable below 200 hp"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Both are done with the machine running under load and add diagnostic data, so they are online enhanced in every column, low-voltage, dc, and medium-voltage.",
     "reference": "NFPA 70B-2026 Table 27.3.5",
     "verified": true,

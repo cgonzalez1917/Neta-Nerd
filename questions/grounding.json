@@ -248,7 +248,7 @@
     ],
     "answer": 0,
     "explanation": "The chapter also lists substation-grid integrity and voltage or current on grounding conductors. Connection resistance is still investigated when it exceeds the manufacturer\u2019s maximum, under the fundamental bolted-joint rule. The ohm value of the electrode, when someone has set one, comes from the project or from the NETA paragraph you are applying, not from a blank in this chapter.",
-    "reference": "NFPA 70B-2026, Table 20.3.5 and 7.2.1.3.2 through 7.2.1.3.3",
+    "reference": "NFPA 70B-2026, Table 20.3.5 and 7.2.1.3.3",
     "verified": true,
     "kb": "grounding.md#limits"
   },
@@ -1460,11 +1460,11 @@
     "question": "Low-voltage ground-fault protection systems in NFPA 70B-2026 Table 9.3.2: visual and electrical testing, condition 1, are:",
     "choices": [
       "Both 12 months",
-      "Visual 6 months, electrical 36 months",
+      "Visual 12 months, electrical 60 months",
       "Both 60 months, the same as most distribution gear",
-      "Visual 12 months, electrical 60 months"
+      "Visual 6 months, electrical 36 months"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "GFP visual is 12, 12, and 6 months. Electrical testing is 60, 36, and 12 months. The medium-voltage GFP row uses the same numbers.",
     "reference": "NFPA 70B-2026 Table 9.3.2",
     "verified": true,

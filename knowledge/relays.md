@@ -370,4 +370,4 @@ Example: two VI relays at the same fault. The downstream relay, factor 0.5 at \(
 
 *Level: II*
 
-NFPA 70B-2026 Table 35.3.5 splits tasks by relay type. The time-dial zero check is for electromechanical relays only. Settings and logic are downloaded or recorded when changed on solid-state and microprocessor relays, and their maintenance and statistical data are reviewed. Every type gets an offline enhanced check that each input and output does what the control drawings say. When testing is done, counters, targets, and test events are cleared.
+NFPA 70B-2026 Table 35.3.5 splits tasks by relay type. Only electromechanical relays get the check that the time dial reads zero. On solid-state and microprocessor relays, a copy of the settings and logic is saved when those change, and the relay's maintenance and operating statistics are reviewed. Every type gets an offline enhanced check that each input and output does what the control drawings say. When testing is done, counters, targets, and the events the test created are cleared.

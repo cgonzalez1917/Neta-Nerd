@@ -286,7 +286,7 @@
       "60, 60, and 12 months",
       "60, 36, and 12 months",
       "12, 12, and 6 months",
-      "36, 36, and 12 months, the same as the cleaning row"
+      "36, 36, and 12 months"
     ],
     "answer": 0,
     "explanation": "Busway visual stays at 60 months for both conditions 1 and 2. Its cleaning, lubrication, mechanical, and electrical rows drop to 36 months at condition 2.",

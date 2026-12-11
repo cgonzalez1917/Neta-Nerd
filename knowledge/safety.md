@@ -300,18 +300,18 @@ Source: NFPA 70E-2024 120.5(B)(6) and 120.5(B)(12) to (14).
 
 *Level: III*
 
-The equipment owner sets up and documents the electrical maintenance program (EMP) and names an EMP coordinator to run it (NFPA 70B-2026 4.2.1, 4.3.1). The program has to fit with the site's electrical safety program (4.2.4.1). Reports on safety incidents, malfunctions, unintended operations, and protective-device operations are fed back in to improve it (4.2.6). The program itself is audited at least every 5 years (4.2.7).
+The equipment owner sets up and documents the electrical maintenance program (EMP) and names an EMP coordinator to run it (NFPA 70B-2026 4.2.1, 4.3.1). The program has to fit with the site's electrical safety program (4.2.4.1). A protective-device operation is one event type the program learns from, alongside incidents and malfunctions (4.2.6). The program itself is audited at least every 5 years (4.2.7).
 
-Studies hang off a current single-line diagram, which is the base reference (6.2). The short-circuit study is updated when the system changes and reviewed at least every 5 years, and an update is followed by a check of equipment ratings (6.3.3, 6.3.5). Refurbished or remanufactured gear is marked as such (4.7.2).
+Studies hang off a current single-line diagram, which is the base reference (6.2). The short-circuit study is updated when the system changes and reviewed at least every 5 years, and an update is followed by a check of equipment ratings (6.3.3, 6.3.5).
 
 
 ## Condition, intervals and repairs {#nfpa70b-intervals}
 
 *Level: II*
 
-The overall equipment condition is the worst (highest) of the physical, criticality, and environment ratings, not an average (NFPA 70B-2026 9.2). A starting interval is held for at least two intervals unless something fails unexpectedly (9.1.2.1). Table 9.3.2 is used only where an equipment chapter points to it (9.3.2.1), and some chapters, like batteries, carry their own tables. The P-F curve, the window between first detectable sign and failure, may be used to set the longest interval (9.1.1.3). When testing finds a defect, how soon it gets fixed depends on how bad it is and the gear's condition (9.4.2).
+The overall equipment condition is the worst (highest) of the physical, criticality, and environment ratings, not an average (NFPA 70B-2026 9.2). A starting interval is held for at least two intervals unless something fails unexpectedly (9.1.2.1). Table 9.3.2 is used only where an equipment chapter points to it (9.3.2.1), and some chapters, like batteries, carry their own tables. When testing finds a defect, how soon it gets fixed depends on how bad it is and the gear's condition (9.4.2). Refurbished or remanufactured gear that goes into service is marked so the next person can see that history (4.7.2).
 
-Limited-service gear has a problem that does not hurt its protective job; nonserviceable gear has one that does (3.3.11). Field tests aim to show the device still works, decide on repair or replacement, track condition over its life, and feed the condition of maintenance (8.1).
+Limited-service gear has a problem that does not hurt its protective job. Nonserviceable gear has a defect that keeps it from operating correctly (3.3.11). Field testing exists so someone can decide whether repair or replacement is needed (8.1).
 
 A few Table 9.3.2 rows that differ from the usual 60/36/12 months: busway visual stays at 60 months through condition 2; GFCI visual and GFP visual run 12/12/6; wiring-device visual runs 12/3/1; corona detection on substation insulators runs 12/6/4.
 
@@ -320,7 +320,7 @@ A few Table 9.3.2 rows that differ from the usual 60/36/12 months: busway visual
 
 *Level: III*
 
-NFPA 70B-2026 Annex I describes RCM and FMECA. Each failure mode is ranked for occurrence, severity, and detection, and the risk priority number is the product of the three (I.6.4). High-risk items get the most attention; very low-risk items may be allowed to run to failure (I.6.6).
+NFPA 70B-2026 Annex I describes RCM and FMECA. Each failure mode is ranked for how often it happens, how bad it is, and how hard it is to catch, and the risk priority number is the product of those three ranks (I.6.3, I.6.6.4.1). Items with very low operational risk get little attention and may be left to fail and then be replaced (I.6.6.4.3). The potential-failure (P-F) curve can set the longest maintenance interval: the gap has to be shorter than the time from the first detectable sign to the failure (9.1.1.3).
 
 ## Maintenance program oversight {#nfpa70b-emp-oversight}
 

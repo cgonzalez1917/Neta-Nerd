@@ -334,7 +334,7 @@
     "level": "II",
     "topic": "drives-mcc",
     "domain": "component",
-    "question": "In NFPA 70B-2026 Table 28.3.5, a vacuum bottle integrity or magnetron atmospheric condition (MAC) test applies to:",
+    "question": "In NFPA 70B-2026 Table 28.3.5, a vacuum-bottle test, including the MAC method, applies to:",
     "choices": [
       "Both classes, as an online test",
       "Low-voltage motor control only",
@@ -354,12 +354,12 @@
     "domain": "component",
     "question": "NFPA 70B-2026 Table 28.3.5 classes control-system operational tests on motor control equipment as:",
     "choices": [
-      "2A, offline enhanced, medium-voltage only",
-      "Not applicable to low-voltage starters",
       "1A, online enhanced",
+      "Not applicable to low-voltage starters",
+      "2A, offline enhanced, medium-voltage only",
       "2, offline standard, with the starter isolated"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Operational tests of throw-overs, paralleling controls, and interlocks are run with the system live and give extra information, so both voltage classes mark them 1A.",
     "reference": "NFPA 70B-2026 Table 28.3.5",
     "verified": true,
