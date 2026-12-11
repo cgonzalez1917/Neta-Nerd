@@ -241,5 +241,131 @@
     "reference": "ANSI/NETA ATS-2025 7.24.1.D.3",
     "verified": true,
     "kb": "resistance.md#mv-drop-l3"
+  },
+  {
+    "id": "dlro-015",
+    "level": "II",
+    "topic": "contact-resistance",
+    "domain": "theory",
+    "question": "Why can't a handheld multimeter replace a low-resistance ohmmeter on a bolted bus joint?",
+    "choices": [
+      "It cannot push enough current to show how the joint behaves under load",
+      "It cannot measure direct current, so a dc reading on a bus joint is impossible with that meter",
+      "Joint resistance can only be read with alternating current, which a handheld multimeter will not produce",
+      "It reads only in megohms, so a microhm-scale joint sits below the bottom of the display"
+    ],
+    "answer": 0,
+    "explanation": "A good low-resistance ohmmeter supplies a high test current and measures only the small voltage drop across the joint. The voltage needed is tiny, but a multimeter's current is too small to stress a joint the way operating current does, so a poor joint can look fine. Lead and clip resistance also swamp the answer in a two-wire reading.",
+    "reference": "Megger, A Guide to Low Resistance Testing, 'Four-Wire Measurements'",
+    "verified": true,
+    "kb": "resistance.md#dlro-practice"
+  },
+  {
+    "id": "dlro-016",
+    "level": "III",
+    "topic": "contact-resistance",
+    "domain": "component",
+    "question": "On a round conductor, how does Megger suggest spacing the current and potential contacts to get a trustworthy low-resistance reading?",
+    "choices": [
+      "Short the potential and current leads together at the sample so all four clips share a single connection point",
+      "Put the current contacts inside and the potential contacts outside, with each pair touching the other",
+      "Clamp all four contacts on top of one another in one spot so the test can be finished faster",
+      "Potential contacts inside the current contacts, about one and a half circumferences out on a round conductor"
+    ],
+    "answer": 3,
+    "explanation": "The current has to spread out evenly before the voltage is read. Setting the current contacts well outside the potential contacts gives uniform current density where the voltage is sensed. The order of the clips within a pair does not matter, but a potential clip must never touch or be attached to a current clip, because the drop at the current contact would add error.",
+    "reference": "Megger, A Guide to Low Resistance Testing, 'Four-Wire Measurements' (p. 10-11; ASTM B193 practice)",
+    "verified": true,
+    "kb": "resistance.md#dlro-spacing"
+  },
+  {
+    "id": "dlro-017",
+    "level": "II",
+    "topic": "contact-resistance",
+    "domain": "theory",
+    "question": "Why do low-resistance ohmmeters take a forward and a reverse reading and average them?",
+    "choices": [
+      "To cancel standing thermal emfs at junctions of different metals that add or subtract a small false voltage",
+      "To bring the ohmmeter into calibration automatically each month",
+      "To double the test current",
+      "To measure insulation resistance as well"
+    ],
+    "answer": 0,
+    "explanation": "At the microvolt level, joints between unlike metals make their own small voltage. That voltage adds to the reading with one current direction and subtracts with the other. Averaging the forward and reverse readings leaves the true resistance. A meter with a reversible current is part of what makes a four-terminal low-resistance test dependable.",
+    "reference": "Megger, A Guide to Low Resistance Testing, 'Low Range Testing' (p. 11)",
+    "verified": true,
+    "kb": "resistance.md#dlro-practice"
+  },
+  {
+    "id": "dlro-018",
+    "level": "II",
+    "topic": "contact-resistance",
+    "domain": "safety",
+    "question": "Why should a low-resistance ohmmeter only be connected to a de-energized sample?",
+    "choices": [
+      "Live voltage cancels thermal emf, so an energized sample is actually the more accurate of the two tests",
+      "The display is built to work only at zero volts, and any leftover voltage just blanks the screen",
+      "An energized sample always reads zero, so the test is pointless but cannot hurt the meter",
+      "Its current source is low impedance, so on a live circuit it acts as a sink and the test is unsafe"
+    ],
+    "answer": 3,
+    "explanation": "The instrument is built to push a lot of current into almost no resistance. Put across a live conductor, that low impedance gives system voltage an easy path in. A few instruments have a fused input to survive a mistake, but testing on live circuits is a special procedure with special training and gear. Verify dead, lock out, then connect.",
+    "reference": "Megger, A Guide to Low Resistance Testing, 'Test on Dead Test Samples' (p. 12)",
+    "verified": true,
+    "kb": "resistance.md#dlro-practice"
+  },
+  {
+    "id": "dlro-019",
+    "level": "II",
+    "topic": "contact-resistance",
+    "domain": "theory",
+    "question": "A copper winding is measured at one temperature, and a later test on the same winding is at a different temperature. What does that do to comparing the two readings?",
+    "choices": [
+      "Both graphite and copper fall as temperature rises, so the warmer reading should be the lower one",
+      "Nothing; copper resistance does not change with temperature, so the two readings compare as they stand",
+      "Copper resistance rises with temperature, so bring both readings to one temperature before comparing",
+      "Throw out the first reading; the later one always stands, and temperature is left out of the comparison"
+    ],
+    "answer": 2,
+    "explanation": "Copper has a positive temperature coefficient, so a warm winding reads higher than a cool one. Carbon and graphite go the other way. Different materials need different correction equations, so write down the temperature (and the material) with each low-resistance reading. Without that, a seasonal swing can look like a deteriorating joint.",
+    "reference": "Megger, A Guide to Low Resistance Testing, 'Trending' (p. 14); 'Effects of Temperature' (p. 18)",
+    "verified": true,
+    "kb": "resistance.md#dlro-trend"
+  },
+  {
+    "id": "dlro-020",
+    "level": "II",
+    "topic": "contact-resistance",
+    "domain": "theory",
+    "question": "A joint carries the same load current every year. Why does a small rise in its resistance matter?",
+    "choices": [
+      "Load current falls in proportion to resistance, so a worse joint actually runs cooler at that same load",
+      "Joint resistance has no effect on heating when the load current is the same every year",
+      "Heating is current squared times resistance, so it rises in step with the joint resistance",
+      "Only the voltage rating marked on the joint changes; the heating itself stays exactly the same"
+    ],
+    "answer": 2,
+    "explanation": "With the load current fixed, heating at the joint is I squared times R, so it climbs right along with the resistance. Megger's own comparison is a high-current bus: a joint at one microhm makes tens of watts, while the same joint gone bad at a hundred microhms makes a hundred times more. The extra heat then speeds up oxidation and loosening, which pushes the resistance up further.",
+    "reference": "Megger, A Guide to Low Resistance Testing, 'Why Test Low Resistance' (p. 4)",
+    "verified": true,
+    "kb": "resistance.md#dlro-trend"
+  },
+  {
+    "id": "dlro-021",
+    "level": "II",
+    "topic": "contact-resistance",
+    "domain": "theory",
+    "question": "What is the main benefit of keeping each joint's earlier low-resistance readings?",
+    "choices": [
+      "A change from the earlier value can flag trouble before any fixed limit is crossed",
+      "An earlier reading proves that joint can never fail, so you can drop it from the test route",
+      "Once an earlier reading is on file, that joint never has to be measured again",
+      "They exist only to fill the cover sheet of the report and are not used to judge the joint"
+    ],
+    "answer": 0,
+    "explanation": "Periodic readings tell you the joint's own history. A steady value means nothing changed. A rising trend points at corrosion, vibration, thermal cycling, loss of torque or fatigue, and it can show up long before a joint fails. Compare under similar conditions and against reference values from the maker where they exist.",
+    "reference": "Megger, A Guide to Low Resistance Testing, 'Why Test Low Resistance' (pp. 3-4)",
+    "verified": true,
+    "kb": "resistance.md#dlro-trend"
   }
 ]

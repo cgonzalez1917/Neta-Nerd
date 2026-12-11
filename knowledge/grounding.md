@@ -92,3 +92,45 @@ Where it goes wrong:
 - Corroded neutral splices. Jaws that don't mate cleanly. Noise on high-resistance grounds. These meters also need frequent calibration.
 
 Use fall-of-potential when the result has to stand on its own.
+
+## What makes up a ground rod's resistance {#electrode-resistance}
+
+*Level: II*
+
+A driven rod's resistance to earth has three parts: the rod and its connection, the film where the rod meets the soil, and the surrounding earth. The surrounding earth is the big one. Picture it as thin concentric shells around the rod. Current has to cross every shell on its way out, and the shells closest to the rod are the smallest, so they hold most of the resistance.
+
+- **To lower a single rod**, go deeper. A longer rod reaches more soil, and deeper soil is usually moister, so doubling the length helps far more than doubling the diameter. Other options are several rods spaced well apart, or treating the soil.
+- **Seasons.** Moisture, salts and temperature set soil resistivity, and frozen soil is much worse than thawed soil. A deep electrode swings less through the year because deep soil stays moist and clear of frost. Record the season and soil condition with each test.
+
+Source: Megger, Getting Down to Earth, pp. 12-13, 22-23 and 36-38.
+
+## Ground testing: stay safe, check for current first {#ground-test-safety}
+
+*Level: II*
+
+A ground test is live work. If a fault happens on the power system while your leads are on the ground, fault current can raise the earth potential and put a hazardous voltage on the probes, leads and the test set. The person in charge judges the available fault current, and the crew wears rubber gloves rated for it and stands on an insulating mat while running the set.
+
+Before connecting, clamp a sensitive milliammeter around the electrode conductor. An unbalanced or faulted system can leave current flowing in the electrode all the time, from milliamps to amps, and the clamp shows it in seconds.
+
+An earth tester shunted across a bond is only a convenient backup continuity check, because its test current is kept low for safety. To prove a bond, stress it with a low-resistance ohmmeter that can deliver 10 A or more.
+
+Source: Megger, Getting Down to Earth, 'Safety' (p. 5) and 'Supplementary Tests' (p. 36).
+
+## Dead-earth (two-point) test {#dead-earth}
+
+*Level: II*
+
+The dead-earth test connects the electrode under test on one side and a large all-metallic water-pipe system on the other. The instrument reads both in series. If the pipe network is extensive its resistance is only a small fraction of an ohm, so the reading is a fair estimate of the electrode. It is the simplest ground test, and it is only as good as the reference. If the pipe system is small, partly plastic or otherwise not truly low resistance, the reading is not valid.
+
+Source: Megger, Getting Down to Earth, 'Dead Earth Method' (p. 30).
+
+## Ground-fault protection: polarity and control-wiring tests {#gfp-tests}
+
+*Level: III*
+
+Two ATS 7.14 checks:
+
+- **Neutral and phase sensors.** Where the scheme uses both, including a breaker whose neutral sensor is mounted outside the frame (7.14.B.5), drive current out on a phase conductor and back on the neutral, then check that the relay trips when both sensors pass current the same way relative to their marks, and does not trip when the directions are opposite (ATS-2025 7.14.D.5).
+- **Control-wiring insulation resistance.** ATS lists this test as optional (7.14.B.3). If you run it, hold for one minute: 1000 V dc when the cable is rated 600 V, and 500 V dc when the cable is rated 300 V. The floor in 7.14.D.3 is 2 megohms. If solid-state parts cannot take the voltage, follow the manufacturer.
+
+Source: ANSI/NETA ATS-2025 7.14.

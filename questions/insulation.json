@@ -794,5 +794,95 @@
     "reference": "IEEE 43-2013, 6.3.3.1 (thermoplastic insulation correction) and Table 2",
     "verified": true,
     "kb": "formulas-level-2.md#f2-ir"
+  },
+  {
+    "id": "ir-047",
+    "level": "II",
+    "topic": "insulation-resistance",
+    "domain": "theory",
+    "question": "What makes a time-resistance ratio such as DAR more portable between jobs than a single spot reading?",
+    "choices": [
+      "A ratio of two readings mainly reflects condition, not temperature or machine size.",
+      "It works only on equipment that is fully dry, and any moisture makes the ratio meaningless",
+      "It removes any need to record the test voltage, the temperature, or how large the machine is",
+      "Moisture, contamination, and how long you run the test never move the ratio, so those notes can be skipped"
+    ],
+    "answer": 0,
+    "explanation": "One spot megohm value swings with the temperature and the size of the insulation being tested. A ratio of two readings on the same insulation cancels much of that, so a small coil and a large one can be judged on the same scale. You still record temperature and humidity, but the ratio is a fair first indicator of condition.",
+    "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2.3.1.2 (p. 105); IEEE 43-2013, 5.4 and 6.3.4",
+    "verified": true,
+    "kb": "insulation.md#time-resistance"
+  },
+  {
+    "id": "ir-048",
+    "level": "II",
+    "topic": "insulation-resistance",
+    "domain": "theory",
+    "question": "A 10-minute insulation test is plotted as resistance against time on log-log paper. What does a healthy insulation system look like?",
+    "choices": [
+      "A scatter with no trend",
+      "A line that drops after the first minute",
+      "A line that flattens quickly",
+      "A line that keeps rising with time"
+    ],
+    "answer": 3,
+    "explanation": "On dry, sound insulation the absorption current keeps decaying, so the measured resistance keeps climbing as time passes, and the plot rises like a steady line. Contaminated or weak insulation lets leakage current dominate, so the curve flattens out. The polarization index and DAR are two single numbers taken from the same curve.",
+    "reference": "Gill, Electrical Power Equipment Maintenance and Testing, 2.4.2 (p. 110)",
+    "verified": true,
+    "kb": "insulation.md#time-resistance"
+  },
+  {
+    "id": "ir-049",
+    "level": "II",
+    "topic": "insulation-resistance",
+    "domain": "theory",
+    "question": "A motor has been idle with no space heater, so its windings sit below the dew point. Its insulation resistance and PI come in low. What does IEEE 43 suggest?",
+    "choices": [
+      "Ignore the low readings, because humidity and a cold winding cannot change insulation resistance or PI",
+      "Suspect surface moisture, and dry it per the manufacturer before high-voltage tests or return to service",
+      "Replace the winding immediately, because a low PI after sitting idle always means the insulation has failed",
+      "Keep raising the megohmmeter voltage until the reading climbs back to a number you expected"
+    ],
+    "answer": 1,
+    "explanation": "Condensation on a cold winding lowers the readings and pushes PI toward one. IEEE 43 notes that such a machine may need drying out before it goes back to service or sees high-voltage tests, and that a machine with low IR and PI should not just be pushed with more voltage. Use the machine's history, visual inspection and other tests to judge how risky it is.",
+    "reference": "IEEE 43-2013, 6.2",
+    "verified": true,
+    "kb": "insulation.md#dew-point"
+  },
+  {
+    "id": "ir-050",
+    "level": "II",
+    "topic": "insulation-resistance",
+    "domain": "theory",
+    "question": "Windings are below the dew point. Why does IEEE 43 warn against correcting the reading to 40 °C for trending?",
+    "choices": [
+      "Correct to 40 °C only while the windings are below the dew point, and skip the correction once they are warm and dry",
+      "Surface moisture does not follow the dry curve, so a 40 °C correction for trending would mislead",
+      "Below the dew point, temperature no longer affects the reading, so the raw megohms can be trended unchanged",
+      "The 40 °C reference is valid only for rotating machines that are already warm, dry, and carrying load"
+    ],
+    "answer": 1,
+    "explanation": "Temperature correction assumes dry insulation that changes with heat in a known way. Condensation on a winding below the dew point does not follow that curve, so forcing the reading to 40 °C for a trend would mislead. IEEE 43 also says there is no dependable way to convert a result from one humidity to another.",
+    "reference": "IEEE 43-2013, 6.3.1",
+    "verified": true,
+    "kb": "insulation.md#dew-point"
+  },
+  {
+    "id": "ir-051",
+    "level": "II",
+    "topic": "insulation-resistance",
+    "domain": "component",
+    "question": "How does IEEE 43 recommend building a field curve of insulation resistance against winding temperature?",
+    "choices": [
+      "Collect the points only while the windings are colder than the dew point, and throw out every reading taken after the winding warms",
+      "Use semi-log paper, repeat the test at other winding temperatures, and stay warmer than the dew point",
+      "Copy the finished curve from the nameplate; building one in the field is not required",
+      "Measure once at room temperature and extend the rest of the line with a straightedge"
+    ],
+    "answer": 1,
+    "explanation": "A semi-log plot of resistance against temperature straightens out the change, so you can read a machine-specific correction instead of a rule of thumb. Keeping every point above the dew point keeps condensation from distorting the curve.",
+    "reference": "IEEE 43-2013, 6.3.2",
+    "verified": true,
+    "kb": "insulation.md#dew-point"
   }
 ]

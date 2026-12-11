@@ -3185,5 +3185,167 @@
     "reference": "Engineering fundamentals (series impedance); IEEE C57.12.00-2021, 9.2 (impedance tolerance)",
     "verified": true,
     "kb": "formulas-level-2.md#f2-fault-run"
+  },
+  {
+    "id": "xfmr-176",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "Which oil test result most directly points at deterioration of the paper insulation rather than the oil itself?",
+    "choices": [
+      "Furans, which come from paper breaking down, with the trend over time being what counts",
+      "Oil temperature at sampling",
+      "Dielectric breakdown voltage of a clean sample",
+      "Color of the oil"
+    ],
+    "answer": 0,
+    "explanation": "Furan compounds in the oil form as paper insulation breaks down from overheating, oxidation, acid and moisture with oxygen. Because they speak for the solid insulation, the trend across several tests helps estimate remaining paper life. Breakdown voltage and color can look fine while the paper is aging.",
+    "reference": "USBR FIST 3-31 (2003), 6.1.4",
+    "verified": true,
+    "kb": "transformers.md#oil-aging"
+  },
+  {
+    "id": "xfmr-177",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "Why isn't a good dielectric breakdown voltage enough to call a transformer's insulation healthy?",
+    "choices": [
+      "Breakdown voltage is affected only by tank size",
+      "Breakdown voltage only measures the paint",
+      "Moisture, oxygen and heat damage the paper insulation first, and the oil can still pass a breakdown test",
+      "Oil breakdown voltage falls before anything else ever changes"
+    ],
+    "answer": 2,
+    "explanation": "The paper is what holds the winding together and insulates it, and moisture plus oxygen plus heat are what age it. Clean-looking oil can still pass a breakdown test while that is happening. Pair the oil screens with furan, interfacial tension and acid number trends, and with the Doble tests, and judge them together.",
+    "reference": "USBR FIST 3-31 (2003), 6.1.1",
+    "verified": true,
+    "kb": "transformers.md#diag-together"
+  },
+  {
+    "id": "xfmr-178",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "Interfacial tension and acid number are read together on aged oil. What do they tell you?",
+    "choices": [
+      "How much load current the transformer was carrying at the moment the oil sample was drawn",
+      "The tap position when the sample was taken, and nothing about the condition of the oil",
+      "The turns ratio, which these two oil tests are supposed to calculate for you",
+      "How far oxidation has gone, including when to reclaim the oil and whether sludge is a risk"
+    ],
+    "answer": 3,
+    "explanation": "As oil oxidizes it picks up acids and polar by-products. Interfacial tension drops and acid number rises. Taken together they track that aging and mark when the oil should be reclaimed before sludge starts to form on the windings, where it hurts cooling.",
+    "reference": "USBR FIST 3-31 (2003), 6.1.2 to 6.1.3",
+    "verified": true,
+    "kb": "transformers.md#diag-together"
+  },
+  {
+    "id": "xfmr-179",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "Why is oxidation-inhibitor content tracked in inhibited oil?",
+    "choices": [
+      "The additive gets used up protecting the oil, so a falling level means it should be replenished",
+      "It sets the oil flash point and nothing else",
+      "It is only a dye added so the sample is easier to see in the bottle",
+      "It piles up without limit and is never consumed, so a level that keeps climbing is what shows the oil is in trouble"
+    ],
+    "answer": 0,
+    "explanation": "Inhibited oil carries an additive that is used up as the transformer ages. While some remains, the oil and the paper age more slowly. A low result means the additive should be restored, and restoring it generally means treating the oil too. FIST 3-31 has you test for it every 3 to 5 years along with the annual DGA.",
+    "reference": "USBR FIST 3-31 (2003), 6.1.6",
+    "verified": true,
+    "kb": "transformers.md#oil-aging"
+  },
+  {
+    "id": "xfmr-180",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "Which transformer test is aimed at finding winding deformation by how much space sits between windings?",
+    "choices": [
+      "Dielectric breakdown of the oil, because a shifted winding always fails the cup test first",
+      "Insulation power factor, on the idea that the test is really reading the paint on the tank",
+      "One excitation-current reading at a single voltage, with no earlier result to set it against",
+      "Percent impedance (leakage reactance), which shifts if the winding gaps change"
+    ],
+    "answer": 3,
+    "explanation": "Leakage reactance is set by the magnetic path through the gaps between windings. If a through-fault moves or buckles a winding, those gaps change and so does the impedance. Compare to nameplate or a prior test. Capacitance changes can point to the same kind of deformation from another angle.",
+    "reference": "USBR FIST 3-31 (2003), 8.5 and 8.2",
+    "verified": true,
+    "kb": "transformers.md#diag-tests"
+  },
+  {
+    "id": "xfmr-181",
+    "level": "III",
+    "topic": "transformers",
+    "domain": "theory",
+    "question": "On an SFRA trace, how do you read where along the frequency axis a change appears?",
+    "choices": [
+      "Changes at low frequency point toward the core; changes at higher frequency point toward the windings",
+      "Frequency location has no meaning",
+      "Changes at low frequency mean tap changer; high means tank",
+      "Low frequency means oil moisture; high means bushing paint"
+    ],
+    "answer": 0,
+    "explanation": "The trace is a fingerprint. The low-frequency region is shaped mostly by the core and its magnetic circuit, while higher frequencies are shaped by the windings and their leads. So where the trace departs from the baseline gives a clue about where to look. Compare with a baseline from the same instrument and leads, and run it before and after a move or a through-fault.",
+    "reference": "USBR FIST 3-31 (2003), 8.6",
+    "verified": true,
+    "kb": "transformers.md#diag-together"
+  },
+  {
+    "id": "xfmr-182",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A conservator-type transformer shows a sudden jump in dissolved nitrogen, oxygen and carbon dioxide in its DGA. What does that suggest?",
+    "choices": [
+      "A hot spot in the winding paper producing nitrogen, oxygen, and carbon dioxide all at once",
+      "A wrong turns ratio that draws those atmospheric gases into the oil",
+      "Air getting in through a leak in the conservator bladder or diaphragm",
+      "Shorted core steel giving off nitrogen, oxygen, and carbon dioxide together"
+    ],
+    "answer": 2,
+    "explanation": "Atmospheric gases rising suddenly, and perhaps moisture, point to a leak in the conservator diaphragm or bladder. With the unit cleared, open the inspection port and look for oil where it shouldn't be: on the diaphragm or inside the bladder. Until it is replaced, take DGAs often. Never judge from a single sample.",
+    "reference": "USBR FIST 3-31 (2003), 9.4",
+    "verified": true,
+    "kb": "transformers.md#conservator-gas"
+  },
+  {
+    "id": "xfmr-183",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "The recorded pressure on a nitrogen-blanketed transformer has not changed all year through hot and cold weather. What should you suspect?",
+    "choices": [
+      "The nitrogen is acting as a heater",
+      "The blanket is perfect and needs no checks",
+      "The gauge is probably defective, and a nitrogen leak could be going unnoticed",
+      "The oil level is too high"
+    ],
+    "answer": 2,
+    "explanation": "A working blanket gauge should move with temperature. If the logged pressure never changes, the gauge is probably defective, and a leak can develop for years with nobody noticing. Once the nitrogen is gone, air with oxygen and moisture gets in and degrades the oil and insulation, so check the gauge and the bottle, and watch oxygen and moisture in the DGA.",
+    "reference": "USBR FIST 3-31 (2003), 9.6",
+    "verified": true,
+    "kb": "transformers.md#conservator-gas"
+  },
+  {
+    "id": "xfmr-184",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "How far gone should a conservator desiccant breather be before you renew the desiccant?",
+    "choices": [
+      "Do nothing until an oil sample fails its dielectric test, no matter how many beads have already changed color",
+      "Renew it while about one-third still has its proper color, and never let more than two-thirds discolor",
+      "Never; breather desiccant needs no maintenance, and the color of the beads can be ignored",
+      "Only after every bead has changed color and the breather has been left fully spent"
+    ],
+    "answer": 1,
+    "explanation": "The breather dries the air that moves in and out as oil temperature changes. A used-up desiccant lets damp air through to wet the oil and paper, so renew it well before it is spent. In an oil-type breather, also check that the oil level is at its line.",
+    "reference": "USBR FIST 3-31 (2003), 9.4 and 9.5",
+    "verified": true,
+    "kb": "transformers.md#conservator-gas"
   }
 ]
