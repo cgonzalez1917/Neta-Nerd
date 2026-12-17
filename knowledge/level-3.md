@@ -9,6 +9,8 @@ Level III is the certified technician who can run the test and defend the number
 - Component testing — 47%
 - Systems and commissioning — 17%
 
+For a phased plan through these notes, see the [study roadmap](#/study/roadmap.md).
+
 Systems is no longer a sliver. Expect control-schematic order, interlocks, ground-fault sensor routing, and more than one step of math (fault current from percent impedance, kvar from a power factor, a temperature rise converted without adding 32).
 
 ## What changes from Level II

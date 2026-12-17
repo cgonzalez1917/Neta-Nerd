@@ -4,6 +4,8 @@
 
 Level II here means the NETA Assistant Electrical Testing Technician: routine tests with supervision still available, enough judgment to keep yourself safe, and enough procedure memory to set up a test and compare it with a table. The bank is weighted to this level.
 
+For a phased plan through these notes, see the [study roadmap](#/study/roadmap.md).
+
 The December 2022 NETA detailed content outline, as summarized by the TestGuy study guide, splits Level II roughly like this:
 
 - Safety — 15%

@@ -10,8 +10,12 @@ Private copies used for lookup only. They are not in git.
 
 - ANSI/NETA ATS-2025. Acceptance limits and section numbers cited as ATS-2025.
 - ANSI/NETA MTS-2023. Maintenance limits cited as MTS-2023. Where a number differs from ATS, the question says so.
+- ANSI/NETA MTS-2023 June 20, 2023 errata. It moved the Communication content into Section 7.23, which had been marked reserved, and moved Automatic Circuit Reclosers and Line Sectionalizers to Section 7.24.1. Cite the corrected section numbers.
+- ANSI/NETA ETT-2026, Standard for Certification of Electrical Testing Technicians. Its Section 8 holds the detailed content outline used for the domain weights.
+- ANSI/NETA ECS-2024, Standard for Electrical Commissioning Specifications. Used for commissioning questions; cite by section.
 - NFPA 70E-2024. Article, section, and table numbers cited only after they were found in the owner’s text.
-- NFPA 70B-2026, chapters 7 through 9, from paraphrased notes of the free-access viewer. Cited by section, for example 7.2.1.4 or 9.3.2. Those chapters do not give PI, DAR, or infrared delta-T limits, so the bank does not invent them.
+- NFPA 70-2023 (NEC). Cited by article and section.
+- NFPA 70B-2026. Read from private notes of the free-access viewer. The notes cover the program, fundamental-test, record, and condition chapters (1 through 9), most equipment chapters (10 through 22, 24 through 36, and 39), and annex material. Cite by section or table. Where 70B gives no numeric limit, the bank does not invent one.
 - OSHA 3120 (2002 revised), lockout/tagout booklet, for the lock-versus-tag distinction.
 
 IEEE, NEC, and ASTM are cited generally unless the number also appears inside ATS or MTS (for example IEEE C57.106 as the source note under ATS Table 100.4.1).
@@ -56,6 +60,15 @@ Articles used as optional “Learn more” links, not as copied text:
 - https://wiki.testguy.net/t/test-equipment-101-the-basics-of-electrical-testing/57
 - https://wiki.testguy.net/t/important-nfpa-articles-for-electrical-test-technicians/250
 
+## NETA exam documents
+
+
+NETA documents held privately for lookup. Do not link the PDFs, and do not commit them.
+
+- Detailed content outline (DCO), December 2022. Still the active outline; ANSI/NETA ETT-2026 keeps it. Domain weights on the level pages come from it.
+- ETT Certification Exam Reference List, revised October 2023, for Levels 2, 3, and 4. It replaced the September 2017 list. The list names some older editions (for example ATS 2021, ECS 2020, NFPA 70B 2023); this bank checks the newer editions it holds and says so when a question depends on the edition.
+- ETT Exam Roadmaps for Level 2, Level 3, and Level 4, published June 2026. They are phased study plans, not new exam content. The site's own study roadmap is at [Study roadmap](#/study/roadmap.md).
+
 ## Also useful, not copied
 
 
@@ -66,7 +79,7 @@ Articles used as optional “Learn more” links, not as copied text:
 
 Manufacturer trip-unit manuals, relay manuals, and test-set manuals are cited as “per manufacturer data.” Job sheets and one-lines stay off this public repo. A time that was only calculated, and not read from the published curve, is not used as a quiz answer.
 
-Cite the ATS or MTS clause first. When that clause names an IEEE document, add the IEEE edition and clause that was actually read, for example `ATS-2025 7.2.2.D.15; ref. IEEE C57.104-2019, clause 6.2.1`. Standards named by ATS or MTS that are not in the lookup set are listed in `knowledge/reference-gaps.md`.
+Cite the ATS or MTS clause first. When that clause names an IEEE document, add the IEEE edition and clause that was actually read, for example `ATS-2025 7.2.2.D.15; ref. IEEE C57.104-2019, clause 6.2.1`. Standards named by ATS or MTS that are not among the private copies are listed in [knowledge/reference-gaps.md](#/study/reference-gaps.md).
 
 Lookups used for later questions, cited by title only. The files themselves are not in this repo.
 

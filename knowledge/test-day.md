@@ -78,6 +78,8 @@ Two hours for 100 items is about 72 seconds each. Level IV gives about 110 secon
 
 NETA's detailed content outline (the DCO, updated December 2022) is the closest thing to a syllabus. It sits in ANSI/NETA ETT Section 8, and NETA posts it on the exam-preparation page with the June 2026 roadmaps and the October 2023 reference list.
 
+For a phased plan that points at the study pages here, see the [study roadmap](#/study/roadmap.md).
+
 - Each level's outline is split into the same four domains with the weights above. Under each domain is a list of tasks and topics.
 - Use it as a checklist. For each line, find the matching study page or question set here, work it, and mark it. Lines you can't match are where to spend time.
 - The reference list tells you which documents the items are written from. ATS and MTS Section 2 (applicable references) lists the IEEE, NFPA, and other standards each test procedure leans on. That is how you find the book behind a test.
