@@ -35,4 +35,17 @@ assert.equal(new Set(allNames).size, allNames.length, "base and derived names ar
 assert.ok(derived.length > 0, "has derived forms");
 const per1000 = rows.find((r) => /per 1000 ft/i.test(r.name) && r.given);
 assert.ok(per1000 && /R_\{\\text\{measured\}\} \\times \\dfrac\{1000\}\{L\}/.test(per1000.formula), "per-1000-ft form");
+
+const given = rows.filter((r) => r.given);
+const examRows = ctx.NetaFormulas.listedRows(sections, true, true);
+assert.equal(examRows.length, given.length, "exam lock keeps given rows only");
+assert.ok(examRows.every((r) => r.given), "exam lock has no memorize rows");
+assert.equal(ctx.NetaFormulas.listedRows(sections, false, false).length, given.length);
+assert.equal(ctx.NetaFormulas.listedRows(sections, true, false).length, rows.length, "study view can show memorize rows");
+assert.equal(ctx.NetaFormulas.examMode(), false);
+ctx.NetaFormulas.setExamMode(true);
+assert.equal(ctx.NetaFormulas.examMode(), true);
+ctx.NetaFormulas.setExamMode(true);
+ctx.NetaFormulas.setExamMode(false);
+assert.equal(ctx.NetaFormulas.examMode(), false, "exam lock does not stick after it is cleared");
 console.log("formula-sheet ok: " + rows.length + " base rows, " + derived.length + " derived forms");

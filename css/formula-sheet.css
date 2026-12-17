@@ -64,6 +64,7 @@ body.calc-open .formula-panel:not(.is-moved) { right: 356px; }
   border-bottom: 1px solid var(--line);
   background: var(--bg-deep);
 }
+.formula-panel.is-exam .formula-toggle { display: none; }
 .formula-toggle {
   display: flex;
   align-items: center;
