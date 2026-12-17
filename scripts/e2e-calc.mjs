@@ -246,6 +246,9 @@ async function runViewport(browser, base, spec, ids) {
   await page.evaluate(function () { location.hash = "#/mock"; });
   await page.getByRole("button", { name: "Start practice exam" }).click();
   await page.getByRole("button", { name: "Next" }).click();
+  await page.locator(".td-agree input").check();
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Skip Tutorial" }).click();
   await page.getByRole("button", { name: "Yes" }).click();
   await page.locator(".td-choice").first().waitFor();
   const jumped = await page.evaluate(function (wanted) {

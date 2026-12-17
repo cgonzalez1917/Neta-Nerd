@@ -17,6 +17,20 @@ var NetaFormulas = (function () {
   var onResize = null;
   var obs = null;
   var showMemorize = readPref();
+  var examLock = false;
+  var tools = null;
+
+  /* Rows the panel lists. Exam lock shows given formulas only and does not read or write the study preference. */
+  function listedRows(sections, memorize, locked) {
+    var show = !locked && !!memorize;
+    var out = [];
+    (sections || []).forEach(function (section) {
+      (section.rows || []).forEach(function (row) {
+        if (show || row.given) out.push(row);
+      });
+    });
+    return out;
+  }
 
   function readPref() {
     try { return window.localStorage.getItem(STORE_KEY) === "1"; } catch (e) { return false; }
@@ -151,14 +165,16 @@ var NetaFormulas = (function () {
     var givenN = countRows(rows, true);
     var memN = countRows(rows, false);
     var derN = countDerived(rows);
-    body.append(el("p", { class: "fs-count" },
-      givenN + " given" + (showMemorize ? " \u00b7 " + memN + " to memorize \u00b7 " + derN + " derived" : " \u00b7 " + memN + " more hidden")));
+    var show = !examLock && showMemorize;
+    body.append(el("p", { class: "fs-count" }, examLock
+      ? givenN + " given \u00b7 exam formulas only"
+      : givenN + " given" + (show ? " \u00b7 " + memN + " to memorize \u00b7 " + derN + " derived" : " \u00b7 " + memN + " more hidden")));
     rows.forEach(function (section) {
-      var list = section.rows.filter(function (r) { return showMemorize || r.given; });
+      var list = section.rows.filter(function (r) { return show || r.given; });
       if (!list.length) return;
       var wrap = el("section", { class: "fs-section" }, el("h3", {}, section.title));
       var ul = el("ul", { class: "fs-list" });
-      list.forEach(function (r) { ul.append(renderRow(r, showMemorize)); });
+      list.forEach(function (r) { ul.append(renderRow(r, show)); });
       wrap.append(ul);
       body.append(wrap);
     });
@@ -218,10 +234,50 @@ var NetaFormulas = (function () {
     ev.stopPropagation();
   }
 
+  function buildTools() {
+    var node = el("div", { class: "formula-tools" });
+    if (examLock) {
+      node.append(el("p", { class: "formula-legend" },
+        "Exam formulas only. Memorize-only rows stay hidden, and your saved study preference is not changed."));
+      return node;
+    }
+    var toggleId = "formula-memorize";
+    var box = el("input", { type: "checkbox", id: toggleId });
+    box.checked = showMemorize;
+    box.addEventListener("change", function () {
+      if (examLock) return;
+      showMemorize = box.checked;
+      savePref(showMemorize);
+      paint();
+    });
+    node.append(
+      el("label", { class: "formula-toggle", for: toggleId }, box,
+        el("span", {}, "Show memorize-only formulas")),
+      el("p", { class: "formula-legend" },
+        el("span", { class: "fs-badge fs-badge-given" }, "Given"),
+        " is on the NETA exam sheet. ",
+        el("span", { class: "fs-badge fs-badge-memorize" }, "NOT GIVEN \u2014 MEMORIZE"),
+        " is not.")
+    );
+    return node;
+  }
+
+  function setExamMode(on) {
+    var next = !!on;
+    if (next === examLock) return;
+    examLock = next;
+    if (typeof document === "undefined" || !panel || !tools) return;
+    var fresh = buildTools();
+    tools.replaceWith(fresh);
+    tools = fresh;
+    panel.classList.toggle("is-exam", examLock);
+    paint();
+  }
+
   function build() {
     panel = el("div", {
       id: "formula-panel",
-      class: "formula-panel",
+      class: "formula-panel" + (examLock ? " is-exam" : ""),
       role: "dialog",
       "aria-modal": "false",
       "aria-labelledby": "formula-title",
@@ -231,23 +287,7 @@ var NetaFormulas = (function () {
       el("span", { id: "formula-title" }, "Formula sheet"),
       el("button", { type: "button", "data-formula-close": "true", "aria-label": "Close formula sheet" }, "Close")
     );
-    var toggleId = "formula-memorize";
-    var box = el("input", { type: "checkbox", id: toggleId });
-    box.checked = showMemorize;
-    box.addEventListener("change", function () {
-      showMemorize = box.checked;
-      savePref(showMemorize);
-      paint();
-    });
-    var toggle = el("label", { class: "formula-toggle", for: toggleId }, box,
-      el("span", {}, "Show memorize-only formulas"));
-    var legend = el("p", { class: "formula-legend" },
-      el("span", { class: "fs-badge fs-badge-given" }, "Given"),
-      " is on the NETA exam sheet. ",
-      el("span", { class: "fs-badge fs-badge-memorize" }, "NOT GIVEN \u2014 MEMORIZE"),
-      " is not."
-    );
-    var tools = el("div", { class: "formula-tools" }, toggle, legend);
+    tools = buildTools();
     body = el("div", { class: "formula-body" });
     panel.append(bar, tools, body);
     panel.addEventListener("click", function (ev) {
@@ -312,6 +352,7 @@ var NetaFormulas = (function () {
     panel.remove();
     panel = null;
     body = null;
+    tools = null;
     onKeyDown = null;
     onResize = null;
     document.body.classList.remove("formula-open");
@@ -331,5 +372,14 @@ var NetaFormulas = (function () {
 
   function isOpen() { return !!panel; }
 
-  return { open: open, close: close, toggle: toggle, isOpen: isOpen, parse: parse };
+  return {
+    open: open,
+    close: close,
+    toggle: toggle,
+    isOpen: isOpen,
+    parse: parse,
+    listedRows: listedRows,
+    setExamMode: setExamMode,
+    examMode: function () { return examLock; }
+  };
 })();

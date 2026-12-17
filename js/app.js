@@ -897,12 +897,11 @@
     return minutes * 60 * 1000;
   }
   function examClock(ms) {
-    var s = Math.ceil(Math.max(0, ms) / 1000);
-    var m = Math.floor(s / 60);
-    return m + ":" + String(s % 60).padStart(2, "0");
+    return window.NetaExamMarks.formatClock(ms);
   }
   function mockScreen(session) {
-    if (session.screen === "welcome" || session.screen === "item" || session.screen === "review" || session.screen === "thanks") return session.screen;
+    var name = session.screen;
+    if (name === "welcome" || name === "rules" || name === "tutorial" || name === "item" || name === "review" || name === "thanks") return name;
     return session.endsAt ? "item" : "welcome";
   }
   function usedText(seconds) {
@@ -1010,6 +1009,12 @@
       sectionOpen: true,
       hideClock: false,
       hideCount: false,
+      scratch: "",
+      agreed: false,
+      tutorialStep: 0,
+      fiveWarned: false,
+      fiveShow: false,
+      demo: { flagged: false, picked: null, eliminated: [], marks: [], comment: "" },
       tutorSession: (window.NetaTutorReview && window.NetaTutorReview.acceptPrefire(authUser())) ? draftSessionNew() : ""
     };
     state.examDialog = null;
@@ -1023,7 +1028,12 @@
     session.fromReview = false;
     session.startedAt = Date.now();
     session.endsAt = session.startedAt + mockAllottedMs(session.minutes);
+    session.fiveWarned = false;
+    session.fiveShow = false;
     state.examDialog = null;
+    state.strikeMode = false;
+    state.highlightMenu = false;
+    state.pendingSel = null;
     saveMockSession(session);
     render();
   }
@@ -1060,7 +1070,13 @@
       var q = sourceQuestion(item);
       var choice = pickedOriginal(item);
       var ok = choice === q.answer;
-      return { id: q.id, choice: choice, correct: !!ok && choice != null };
+      return {
+        id: q.id,
+        choice: choice,
+        correct: !!ok && choice != null,
+        flagged: !!item.flagged,
+        comment: typeof item.comment === "string" ? item.comment : ""
+      };
     });
     var correct = rows.filter(function (r) { return r.correct; }).length;
     rows.forEach(function (row) {
@@ -3410,7 +3426,7 @@
     app.append(
       h("p", { class: "kicker" }, "Practice simulation"),
       h("h1", {}, "Mock exam"),
-      h("p", { class: "lede" }, "A closed-book practice exam. Level II and Level III: a full exam is 100 questions and 2 hours, and a half exam is 50 questions and 60 minutes. Level IV: a full exam is 65 questions and 2 hours, and a half exam is 33 questions and 60 minutes. You can change answers until you end the exam. The on-screen calculator mirrors the exam's TI-30XS MultiView in CLASSIC and DEG. The Formulas button opens our own formula sheet. It is not NETA's sheet. The scratch pad is not in this build. This is not an official NETA exam."),
+      h("p", { class: "lede" }, "A closed-book practice exam. Level II and Level III: a full exam is 100 questions and 2 hours, and a half exam is 50 questions and 60 minutes. Level IV: a full exam is 65 questions and 2 hours, and a half exam is 33 questions and 60 minutes. You can change answers until you end the exam. The on-screen calculator mirrors the exam's TI-30XS MultiView in CLASSIC and DEG. The Formulas button opens our own formula sheet. During the exam it shows the given formulas only and leaves your memorize-only preference unchanged. It is not NETA's sheet. Before the clock starts you get a practice agreement and a short tutorial for highlight, strikethrough, the scratch pad, and review. This is not an official NETA exam."),
       h("div", { class: "panel stack" },
         levels.length ? null : h("p", {}, "None of the levels has enough questions for a mock exam yet."),
         h("div", { class: "filter-label" }, "Level"),
@@ -3497,6 +3513,7 @@
       caret: '<path d="M3 6.5 8 12 3 17.5" fill="none" stroke="currentColor" stroke-width="1.6"/>',
       book: '<path d="M4 5h7a3 3 0 0 1 3 3v12H7a3 3 0 0 0-3 3V5zm16 0h-7a3 3 0 0 0-3 3v12h7a3 3 0 0 1 3 3V5z" fill="none" stroke="currentColor" stroke-width="1.3"/>',
       x: '<path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7"/>',
+      comment: '<path d="M5 5h14v9H9l-4 3.5V5z" fill="none" stroke="currentColor" stroke-width="1.5"/>',
       into: '<path d="M5 7h8v10H5M13 12h6M16 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6"/>'
     };
     return h("span", { class: "td-ico", html: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' + (paths[name] || "") + "</svg>" });
@@ -3523,64 +3540,581 @@
     }, dialog);
   }
 
-  function footBtn(label, icon, onclick, split) {
+  function footBtn(label, icon, onclick, split, extra) {
     return h("button", {
       type: "button",
-      class: "td-foot" + (split ? " td-split" : ""),
+      class: "td-foot" + (split ? " td-split" : "") + (extra ? " " + extra : ""),
       onclick: onclick
     }, icon ? ico(icon) : null, label);
   }
 
-  function soonTool(name, iconName, swatch, label) {
+  /* Practice-exam tools. Wording here is original and is not a testing-vendor agreement. */
+  var DEMO_STEM = "This tutorial line is here so you can highlight it, strike words, and try the tools. It is not a scored question.";
+  var DEMO_CHOICES = [
+    "Flag it and move on",
+    "Cross this choice out",
+    "Keep it as the answer",
+    "Come back from review"
+  ];
+  var TUTORIAL = [
+    { id: "nav", target: "next", title: "Navigation", body: "Next moves you forward and Previous moves you back. Navigator opens the item list. On this tutorial, Next and Previous move through these tips. During the exam, Alt+N is Next and Alt+P is Previous." },
+    { id: "status", target: "status", title: "Timer and counter", body: "The clock reads hours, minutes, and seconds. Select the time to hide it, then select Show time to bring it back. Select the counter to hide or show which item you are on. Hiding either one does not stop the clock. The clock starts only after you confirm you are ready." },
+    { id: "mark", target: "mark", title: "Mark for Review", body: "Mark for Review flags this item so you can find it later. It does not answer the item. Select it again to clear the flag. Alt+M does the same thing. Try the flag on this sample." },
+    { id: "highlight", target: "highlight", title: "Highlight", body: "Select words in the question or in an answer, then select Highlight. The chip is the color that will be used. Open the menu for yellow, pink, or Remove highlight. Highlights stay on that item for this attempt. Alt+J applies the color. Try it on the sample line." },
+    { id: "strike", target: "strike", title: "Strikethrough", body: "Select words and select Strikethrough to cross them out. Select those words again to remove the line. To drop a whole answer, use the crossed ab control, right-click the answer, or turn Strikethrough on and then select the answer. A crossed-out answer is not chosen. Alt+W strikes selected words, or turns answer cross-out on when nothing is selected." },
+    { id: "pad", target: "pad", title: "Scratch Pad", body: "Scratch Pad is a typed notepad for the whole attempt. The same notes stay with you on every item. They are saved while the attempt is in progress and cleared when you end the attempt or start a new one. Alt+D opens it." },
+    { id: "calc", target: "calc", title: "Calculator", body: "Calculator opens the on-screen TI-30XS MultiView in CLASSIC and DEG. Closing it clears the entry. Alt+C opens it, and Alt+C closes it again. Other shortcuts wait while it is open." },
+    { id: "formula", target: "formula", title: "Formulas", body: "Formulas opens the given formulas for this practice exam. Memorize-only formulas stay hidden here, and the preference you saved for study is left as it is. Alt+F opens the sheet." },
+    { id: "review", target: "next", title: "Item Review", body: "After the last item, Next opens the Item Review screen. Navigator opens it too. Filter All, Incomplete, or Flagged, then select Review to reopen one item. The footer says End Review when you are ready to finish. Comment, on a real item, saves an optional note on your practice result. Alt+H opens Help. Select Next for the ready check. That confirmation starts the clock." }
+  ];
+
+  function tutorialIndex(session) {
+    var n = session.tutorialStep || 0;
+    if (n < 0) n = 0;
+    if (n > TUTORIAL.length - 1) n = TUTORIAL.length - 1;
+    return n;
+  }
+  function coachClass(session, id) {
+    if (mockScreen(session) !== "tutorial") return "";
+    var step = TUTORIAL[tutorialIndex(session)];
+    return step && step.target === id ? "is-coached" : "";
+  }
+  function coachSuffix(session, id) {
+    var cls = coachClass(session, id);
+    return cls ? " " + cls : "";
+  }
+  function ensureDemo(session) {
+    if (!session.demo || typeof session.demo !== "object") {
+      session.demo = { flagged: false, picked: null, eliminated: [], marks: [], comment: "" };
+    }
+    return session.demo;
+  }
+  function keepSelection(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+  }
+  function typingTarget(el) {
+    if (!el || !el.tagName) return false;
+    if (el.isContentEditable) return true;
+    var tag = el.tagName;
+    if (tag === "TEXTAREA" || tag === "SELECT") return true;
+    if (tag !== "INPUT") return false;
+    var type = (el.getAttribute("type") || "text").toLowerCase();
+    return type !== "button" && type !== "checkbox" && type !== "radio" && type !== "submit" && type !== "reset" && type !== "file";
+  }
+  function offsetWithin(root, node, offset) {
+    if (!root || !node) return 0;
+    if (node.nodeType === 1) {
+      var countEl = 0;
+      var kids = node.childNodes;
+      var last = offset < kids.length ? offset : kids.length;
+      for (var i = 0; i < last; i++) countEl += kids[i].textContent.length;
+      return countEl;
+    }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var count = 0;
+    var cur;
+    while ((cur = walker.nextNode())) {
+      if (cur === node) return count + offset;
+      count += cur.textContent.length;
+    }
+    return count;
+  }
+  function readSelection() {
+    var sel = window.getSelection ? window.getSelection() : null;
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+    var range = sel.getRangeAt(0);
+    var startNode = range.startContainer;
+    var el = startNode.nodeType === 1 ? startNode : startNode.parentElement;
+    if (!el || !el.closest) return null;
+    var region = el.closest(".td-stem, .td-choice-text");
+    if (!region || !region.contains(range.startContainer) || !region.contains(range.endContainer)) return null;
+    var start = offsetWithin(region, range.startContainer, range.startOffset);
+    var end = offsetWithin(region, range.endContainer, range.endOffset);
+    if (end < start) {
+      var swap = start;
+      start = end;
+      end = swap;
+    }
+    if (end <= start) return null;
+    var where = region.classList.contains("td-stem") ? "stem" : "choice";
+    var choice = where === "choice" ? parseInt(region.getAttribute("data-choice") || "0", 10) : 0;
+    if (!isFinite(choice)) choice = 0;
+    return { where: where, choice: choice, start: start, end: end, length: region.textContent.length };
+  }
+  function currentSel() {
+    return readSelection() || state.pendingSel;
+  }
+  function marksFor(item, where, choice) {
+    var list = item && Array.isArray(item.marks) ? item.marks : [];
+    return list.filter(function (m) {
+      return m && m.where === where && (where !== "choice" || m.choice === choice);
+    });
+  }
+  function markedChildren(text, marks) {
+    var src = text == null ? "" : String(text);
+    var segs = window.NetaExamMarks.segments(src, marks || []);
+    if (!segs.length) return src;
+    return segs.map(function (seg) {
+      var node = seg.strike ? h("s", { class: "td-strike" }, seg.text) : seg.text;
+      if (!seg.hl) return node;
+      return h("mark", { class: "td-hl td-hl-" + seg.hl }, node);
+    });
+  }
+  function eliminateChoice(item, index) {
+    item.eliminated = window.NetaExamMarks.toggleEliminated(item.eliminated, index);
+    if (window.NetaExamMarks.isEliminated(item.eliminated, index) && item.picked === index) item.picked = null;
+  }
+  function choiceClick(session, item, index) {
+    var sel = readSelection();
+    if (sel && sel.where === "choice" && sel.choice === index) return;
+    if (state.strikeMode || window.NetaExamMarks.isEliminated(item.eliminated, index)) eliminateChoice(item, index);
+    else item.picked = index;
+    state.highlightMenu = false;
+    saveMockSession(session);
+    render();
+  }
+  function choiceRow(session, item, text, index) {
+    var eliminated = window.NetaExamMarks.isEliminated(item.eliminated, index);
+    var on = item.picked === index;
+    var letter = String.fromCharCode(65 + index);
+    return h("div", {
+      class: "td-choice-row",
+      oncontextmenu: function (ev) {
+        ev.preventDefault();
+        eliminateChoice(item, index);
+        saveMockSession(session);
+        render();
+      }
+    },
+      h("button", {
+        type: "button",
+        class: "td-elim" + (eliminated ? " is-out" : ""),
+        "aria-pressed": eliminated ? "true" : "false",
+        "aria-label": (eliminated ? "Restore choice " : "Cross out choice ") + letter,
+        title: eliminated ? "Restore this answer" : "Cross out this answer",
+        onclick: function () {
+          eliminateChoice(item, index);
+          saveMockSession(session);
+          render();
+        }
+      }, "ab"),
+      h("div", {
+        class: "td-choice" + (eliminated ? " is-out" : ""),
+        role: "radio",
+        tabindex: "0",
+        "aria-checked": on ? "true" : "false",
+        onclick: function () { choiceClick(session, item, index); },
+        onkeydown: function (ev) {
+          if (ev.key !== "Enter" && ev.key !== " ") return;
+          ev.preventDefault();
+          choiceClick(session, item, index);
+        }
+      },
+        h("span", { class: "td-radio", "aria-hidden": "true" }),
+        h("span", { class: "td-letter" }, letter + "."),
+        h("span", { class: "td-choice-text", "data-choice": String(index) }, markedChildren(text, marksFor(item, "choice", index)))
+      )
+    );
+  }
+  function paintHighlight(item, sel, color) {
+    item.marks = window.NetaExamMarks.addMark(item.marks || [], {
+      where: sel.where,
+      choice: sel.choice || 0,
+      start: sel.start,
+      end: sel.end,
+      kind: "hl",
+      color: color || "yellow"
+    }, sel.length);
+  }
+  function applyHighlight(session, item) {
+    var sel = currentSel();
+    state.pendingSel = null;
+    var color = state.highlightColor || "yellow";
+    if (!sel) {
+      state.highlightMenu = !state.highlightMenu;
+      render();
+      return;
+    }
+    state.highlightMenu = false;
+    paintHighlight(item, sel, color);
+    saveMockSession(session);
+    render();
+  }
+  function chooseColor(session, item, color) {
+    var sel = currentSel();
+    state.highlightColor = color;
+    state.highlightMenu = false;
+    state.pendingSel = null;
+    if (sel) paintHighlight(item, sel, color);
+    saveMockSession(session);
+    render();
+  }
+  function clearHighlight(session, item) {
+    var sel = currentSel();
+    state.pendingSel = null;
+    state.highlightMenu = false;
+    if (sel) {
+      item.marks = window.NetaExamMarks.removeOverlaps(item.marks || [], {
+        where: sel.where,
+        choice: sel.choice || 0,
+        start: sel.start,
+        end: sel.end,
+        kind: "hl",
+        color: ""
+      }, sel.length);
+    } else {
+      item.marks = (item.marks || []).filter(function (m) { return !m || m.kind !== "hl"; });
+    }
+    saveMockSession(session);
+    render();
+  }
+  function applyStrike(session, item) {
+    var sel = currentSel();
+    state.pendingSel = null;
+    if (sel) {
+      var area = { where: sel.where, choice: sel.choice || 0, start: sel.start, end: sel.end, kind: "strike" };
+      if (window.NetaExamMarks.covered(item.marks || [], area, sel.length)) {
+        item.marks = window.NetaExamMarks.removeOverlaps(item.marks || [], area, sel.length);
+      } else {
+        item.marks = window.NetaExamMarks.addMark(item.marks || [], area, sel.length);
+      }
+      state.strikeMode = false;
+    } else {
+      state.strikeMode = !state.strikeMode;
+    }
+    saveMockSession(session);
+    render();
+  }
+  function snapshotSel(ev) {
+    keepSelection(ev);
+    var sel = readSelection();
+    if (sel) state.pendingSel = sel;
+  }
+  function highlightControl(session, item) {
+    var color = state.highlightColor || "yellow";
+    var menu = null;
+    if (state.highlightMenu) {
+      menu = h("div", { class: "td-hlmenu", role: "menu", "aria-label": "Highlight colors" },
+        ["yellow", "pink"].map(function (id) {
+          var label = id === "yellow" ? "Yellow" : "Pink";
+          return h("button", {
+            type: "button",
+            class: "td-hlpick" + (color === id ? " is-on" : ""),
+            role: "menuitemradio",
+            "aria-checked": color === id ? "true" : "false",
+            onmousedown: snapshotSel,
+            onclick: function () { chooseColor(session, item, id); }
+          }, h("span", { class: "td-swatch td-swatch-" + id, "aria-hidden": "true" }), label);
+        }),
+        h("button", {
+          type: "button",
+          class: "td-hlpick",
+          role: "menuitem",
+          onmousedown: snapshotSel,
+          onclick: function () { clearHighlight(session, item); }
+        }, "Remove highlight")
+      );
+    }
+    return h("span", { class: "td-toolsplit" + coachSuffix(session, "highlight") },
+      h("button", {
+        type: "button",
+        class: "td-tool",
+        "data-exam-tool": "highlight",
+        onmousedown: snapshotSel,
+        onclick: function () { applyHighlight(session, item); }
+      }, h("span", { class: "td-swatch td-swatch-" + color, "aria-hidden": "true" }), h("span", { class: "td-label" }, "Highlight (", k("J"), ")")),
+      h("button", {
+        type: "button",
+        class: "td-tool td-caretbtn",
+        "aria-label": "Highlight colors",
+        "aria-expanded": state.highlightMenu ? "true" : "false",
+        "aria-haspopup": "menu",
+        onmousedown: snapshotSel,
+        onclick: function () { state.highlightMenu = !state.highlightMenu; render(); }
+      }, h("span", { class: "td-caret", "aria-hidden": "true" })),
+      menu
+    );
+  }
+  function strikeControl(session, item) {
     return h("button", {
       type: "button",
-      class: "td-tool",
-      onclick: function () { state.soonTool = name; state.examDialog = "soon"; render(); }
-    }, swatch ? h("span", { class: "td-swatch", "aria-hidden": "true" }) : null, iconName ? ico(iconName) : null, label, swatch ? h("span", { class: "td-caret", "aria-hidden": "true" }) : null);
+      class: "td-tool" + (state.strikeMode ? " is-on" : "") + coachSuffix(session, "strike"),
+      "data-exam-tool": "strike",
+      "aria-pressed": state.strikeMode ? "true" : "false",
+      onmousedown: snapshotSel,
+      onclick: function () { applyStrike(session, item); }
+    }, ico("pencil"), h("span", { class: "td-label" }, "Strikethrough (", k("W"), ")"));
+  }
+  function closeScratchPad() {
+    state.scratchOpen = false;
+    state.scratchFocus = false;
+    var pad = document.getElementById("scratch-pad");
+    if (pad) pad.remove();
+  }
+  function placeScratch(pad) {
+    if (!pad || !pad.classList.contains("is-moved")) return;
+    if (window.innerWidth <= 700) {
+      pad.classList.remove("is-moved");
+      pad.style.left = "";
+      pad.style.top = "";
+      pad.style.right = "";
+      pad.style.bottom = "";
+    }
+  }
+  function scratchDrag(ev) {
+    if (ev.target.closest && ev.target.closest("button")) return;
+    if (window.innerWidth <= 700) return;
+    var pad = document.getElementById("scratch-pad");
+    if (!pad) return;
+    var originX = ev.clientX;
+    var originY = ev.clientY;
+    var rect = pad.getBoundingClientRect();
+    function move(e) {
+      var x = rect.left + (e.clientX - originX);
+      var y = rect.top + (e.clientY - originY);
+      x = Math.min(Math.max(8, x), Math.max(8, window.innerWidth - rect.width - 8));
+      y = Math.min(Math.max(8, y), Math.max(8, window.innerHeight - rect.height - 8));
+      pad.classList.add("is-moved");
+      pad.style.left = x + "px";
+      pad.style.top = y + "px";
+      pad.style.right = "auto";
+      pad.style.bottom = "auto";
+    }
+    function up() {
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerup", up);
+    }
+    document.addEventListener("pointermove", move);
+    document.addEventListener("pointerup", up);
+    ev.preventDefault();
+  }
+  function toggleScratch() {
+    if (state.scratchOpen) closeScratchPad();
+    else {
+      state.scratchOpen = true;
+      state.scratchFocus = true;
+    }
+    render();
+  }
+  function syncScratchPad(session) {
+    if (!state.scratchOpen || !session) {
+      var old = document.getElementById("scratch-pad");
+      if (old && !state.scratchOpen) old.remove();
+      return;
+    }
+    var pad = document.getElementById("scratch-pad");
+    var created = !pad;
+    if (!pad) {
+      pad = h("div", { id: "scratch-pad", class: "scratch-pad", role: "dialog", "aria-label": "Scratch Pad" },
+        h("div", { class: "scratch-bar", "data-scratch-drag": "true" },
+          h("span", {}, "Scratch Pad"),
+          h("button", {
+            type: "button",
+            "aria-label": "Close scratch pad",
+            onclick: function () { closeScratchPad(); render(); }
+          }, "Close")
+        ),
+        h("p", { class: "scratch-note" }, "Notes for this whole attempt. Cleared when you end it or start a new one."),
+        h("textarea", {
+          id: "scratch-pad-text",
+          maxlength: "8000",
+          "aria-label": "Scratch pad notes",
+          oninput: function (ev) {
+            var live = state.liveMock;
+            if (!live) return;
+            live.scratch = String(ev.target.value || "").slice(0, 8000);
+            saveMockSession(live);
+          }
+        })
+      );
+      document.documentElement.appendChild(pad);
+      pad.querySelector("[data-scratch-drag]").addEventListener("pointerdown", scratchDrag);
+      if (!state._scratchResize) {
+        state._scratchResize = function () { placeScratch(document.getElementById("scratch-pad")); };
+        window.addEventListener("resize", state._scratchResize);
+      }
+    }
+    placeScratch(pad);
+    var box = pad.querySelector("textarea");
+    var text = session.scratch || "";
+    if (document.activeElement !== box && box.value !== text) box.value = text;
+    if (created && state.scratchFocus) {
+      state.scratchFocus = false;
+      box.focus();
+    }
+  }
+  function itemTools(session, item, real) {
+    var comment = "";
+    if (real && item.comment && String(item.comment).trim()) comment = " has-note";
+    var tools = [
+      highlightControl(session, item),
+      strikeControl(session, item),
+      h("button", {
+        type: "button",
+        class: "td-tool" + coachSuffix(session, "calc"),
+        "data-exam-tool": "calc",
+        "data-calc-open": "true",
+        "aria-expanded": window.NetaCalc && window.NetaCalc.isOpen && window.NetaCalc.isOpen() ? "true" : "false",
+        "aria-controls": "calc-panel",
+        "aria-haspopup": "dialog",
+        onclick: openSiteCalculator
+      }, ico("calc"), h("span", { class: "td-label" }, k("C"), "alculator")),
+      h("button", {
+        type: "button",
+        class: "td-tool" + coachSuffix(session, "formula"),
+        "data-exam-tool": "formula",
+        "data-formula-open": "true",
+        "aria-expanded": window.NetaFormulas && window.NetaFormulas.isOpen && window.NetaFormulas.isOpen() ? "true" : "false",
+        "aria-controls": "formula-panel",
+        "aria-haspopup": "dialog",
+        onclick: openFormulaSheet
+      }, ico("formula"), h("span", { class: "td-label" }, k("F"), "ormulas")),
+      h("button", {
+        type: "button",
+        class: "td-tool" + coachSuffix(session, "pad"),
+        "data-exam-tool": "scratch",
+        "data-scratch-open": "true",
+        "aria-expanded": state.scratchOpen ? "true" : "false",
+        "aria-controls": "scratch-pad",
+        onclick: toggleScratch
+      }, ico("pad"), h("span", { class: "td-label" }, "Scratch Pa", k("d"))),
+      real ? h("button", {
+        type: "button",
+        class: "td-tool" + comment,
+        "data-exam-tool": "comment",
+        onclick: function () { state.examDialog = "comment"; render(); }
+      }, ico("comment"), h("span", { class: "td-label" }, "C", k("o"), "mment")) : null,
+      h("button", {
+        type: "button",
+        class: "td-tool td-mark" + (item.flagged ? " is-marked" : "") + coachSuffix(session, "mark"),
+        "data-exam-tool": "mark",
+        "aria-pressed": item.flagged ? "true" : "false",
+        onclick: function () {
+          item.flagged = !item.flagged;
+          saveMockSession(session);
+          render();
+        }
+      }, markerIcon(item.flagged), h("span", { class: "td-label" }, k("M"), "ark for Review"))
+    ];
+    return h("div", { class: "td-tools" }, tools);
+  }
+  function strikeHint() {
+    if (!state.strikeMode) return null;
+    return h("p", { class: "td-hint" }, "Cross-out is on. Select an answer to cross it out. Select a crossed-out answer to restore it without choosing it. Select Strikethrough to turn cross-out off.");
+  }
+  function dismissFive(session) {
+    var live = session || state.liveMock;
+    if (live) {
+      live.fiveShow = false;
+      saveMockSession(live);
+    }
+    var node = document.getElementById("td-five");
+    if (node) node.remove();
+  }
+  function fiveBanner(session) {
+    if (!session || !session.fiveShow) return null;
+    return h("div", { id: "td-five", class: "td-five", role: "status" },
+      h("p", {}, "5 minutes remaining."),
+      h("button", { type: "button", onclick: function () { dismissFive(session); } }, "Dismiss")
+    );
+  }
+  function showFiveBanner() {
+    if (document.getElementById("td-five")) return;
+    var host = document.querySelector(".td");
+    var live = state.liveMock;
+    if (!host || !live) return;
+    var bar = fiveBanner(live);
+    if (!bar) return;
+    var title = host.querySelector(".td-title");
+    if (title && title.nextSibling) host.insertBefore(bar, title.nextSibling);
+    else host.insertBefore(bar, host.firstChild);
+  }
+  function examChrome(session, parts) {
+    return h("div", { class: "td" + (parts.review ? " is-review" : "") },
+      h("header", { class: "td-title" },
+        h("span", { class: "td-title-text" }, "NETA Nerd Practice Exam"),
+        parts.status || null
+      ),
+      fiveBanner(session),
+      parts.tools || h("div", { class: "td-tools" }),
+      parts.strip || null,
+      parts.hint ? strikeHint() : null,
+      parts.main,
+      h("footer", { class: "td-nav" },
+        h("div", { class: "td-nav-left" }, parts.left || []),
+        h("div", { class: "td-nav-right" }, parts.right || [])
+      )
+    );
+  }
+  function endExamBtn(session) {
+    return footBtn("End Exam", "exit", function () { openMockEnd(session); }, false);
+  }
+  function helpDialog() {
+    return examOverlay(h("div", { class: "td-help", role: "dialog", "aria-modal": "true", "aria-label": "Help" },
+      h("div", { class: "td-help-bar" },
+        h("span", {}, ico("help"), " Help"),
+        h("button", { type: "button", "aria-label": "Close", onclick: closeExamDialog }, ico("x"))
+      ),
+      h("div", { class: "td-help-body" },
+        h("h3", {}, "Answering"),
+        h("p", {}, "Each item is one multiple-choice question. Select one answer with the pointer, or press A, B, C, or D. You can change it until you end the practice exam."),
+        h("p", {}, "A crossed-out answer is not selected by a click or by its letter. Restore it with the ab control, a right-click, or another click, then select it if you want it."),
+        h("h3", {}, "Highlight"),
+        h("p", {}, "Select text in the question or an answer, then select Highlight or press Alt+J. Open the color menu for yellow, pink, or Remove highlight. With text selected, Remove clears that highlight. With nothing selected, Remove clears every highlight on the item."),
+        h("h3", {}, "Strikethrough"),
+        h("p", {}, "Select text and press Alt+W, or select Strikethrough, to cross those words out. Do it again to remove the line. With nothing selected, Alt+W turns answer cross-out on and off."),
+        h("h3", {}, "Scratch Pad"),
+        h("p", {}, "Alt+D opens a typed notepad shared by every item in this attempt. It is saved while the attempt is in progress and cleared when you end the attempt or start a new one."),
+        h("h3", {}, "Calculator and formulas"),
+        h("p", {}, "Alt+C opens the TI-30XS MultiView in CLASSIC and DEG, and closes it if it is already open. Alt+F opens the given formulas only. Your memorize-only study preference is not changed."),
+        h("h3", {}, "Mark, comment, and review"),
+        h("p", {}, "Alt+M flags the item for review. Alt+O opens an optional comment, saved with this attempt's practice result. Alt+V opens the Item Review screen. Alt+N is Next and Alt+P is Previous. Alt+H opens this Help. On the review screen, Alt+I opens Instructions."),
+        h("h3", {}, "Timer"),
+        h("p", {}, "The countdown is hours, minutes, and seconds, such as 02:00:00. Select the time or the counter to hide it. A note appears when 5 minutes remain. Shortcuts stay off while you are typing in the scratch pad or a comment.")
+      )
+    ));
+  }
+  function commentDialog(session) {
+    var item = session.items && session.items[session.index];
+    if (!item) return null;
+    var box = h("textarea", {
+      maxlength: "2000",
+      "data-dialog-focus": "true",
+      "aria-label": "Question comment",
+      oninput: function (ev) {
+        item.comment = String(ev.target.value || "").slice(0, 2000);
+        saveMockSession(session);
+      }
+    }, item.comment || "");
+    return examOverlay(h("div", { class: "td-help td-comment", role: "dialog", "aria-modal": "true", "aria-label": "Comment" },
+      h("div", { class: "td-help-bar" },
+        h("span", {}, "Comment"),
+        h("button", { type: "button", "aria-label": "Close", onclick: closeExamDialog }, ico("x"))
+      ),
+      h("div", { class: "td-help-body" },
+        h("p", {}, "Optional note for this question. It stays on your practice result on this device. It is not sent anywhere as an official comment."),
+        box,
+        h("div", { class: "td-note-actions" },
+          h("button", { type: "button", class: "td-teal", onclick: closeExamDialog }, "Done")
+        )
+      )
+    ));
   }
 
   function renderMockDialog(session) {
     var kind = state.examDialog;
-    if (kind === "soon") {
-      return examOverlay(h("div", { class: "td-endbox", role: "dialog", "aria-modal": "true", "aria-label": "Coming soon" },
-        h("h2", {}, "Coming soon"),
-        h("p", {}, (state.soonTool || "This tool") + " is not in this practice build yet."),
-        h("div", { class: "td-yesno" },
-          h("button", { type: "button", "data-dialog-focus": "true", onclick: closeExamDialog }, "Close")
-        )
-      ));
-    }
     if (kind === "ready") {
       return examOverlay(h("div", { class: "td-endbox is-ready", role: "dialog", "aria-modal": "true", "aria-label": "Ready to Begin Exam" },
         h("h2", {}, "Ready to Begin Exam"),
-        h("p", {}, "If you are ready to begin this practice exam, select Yes. The timer starts when you select Yes. Select No to return to the welcome screen."),
+        h("p", {}, "If you are ready to begin this practice exam, select Yes. The timer starts when you select Yes. Select No to return to the tutorial."),
         h("div", { class: "td-yesno" },
           h("button", { type: "button", onclick: function () { beginMockExam(session); } }, "Yes"),
           h("button", { type: "button", "data-dialog-focus": "true", onclick: closeExamDialog }, "No")
         )
       ));
     }
-    if (kind === "help") {
-      return examOverlay(h("div", { class: "td-help", role: "dialog", "aria-modal": "true", "aria-label": "Help" },
-        h("div", { class: "td-help-bar" },
-          h("span", {}, ico("help"), " Help"),
-          h("button", { type: "button", "aria-label": "Close", onclick: closeExamDialog }, ico("x"))
-        ),
-        h("div", { class: "td-help-body" },
-          h("h3", {}, "Introduction"),
-          h("p", {}, "This practice item is one multiple-choice question. Select one answer."),
-          h("p", {}, "The question and the answers are text."),
-          h("h3", {}, "Answering the Item"),
-          h("p", {}, "Select one answer by doing one of the following:"),
-          h("ul", {},
-            h("li", {}, "Selecting the choice with the mouse."),
-            h("li", {}, "Pressing A, B, C, or D on the keyboard.")
-          ),
-          h("p", {}, "You can change the answer until you end the practice exam."),
-          h("p", {}, "Highlight, Strikethrough, and Scratch Pad are not in this practice build yet.")
-        )
-      ));
-    }
+    if (kind === "help") return helpDialog();
+    if (kind === "comment") return commentDialog(session);
     if (kind === "instructions") {
       return examOverlay(h("div", { class: "td-note", role: "dialog", "aria-modal": "true", "aria-label": "Instructions" },
         h("h2", {}, "Instructions"),
@@ -3590,8 +4124,8 @@
           h("li", {}, "Review questions that are incomplete."),
           h("li", {}, "Review questions that are flagged for review.")
         ),
-        h("p", {}, "Select a row’s Review link to open that question."),
-        h("p", {}, "This is a NETA Nerd practice screen, not an official exam."),
+        h("p", {}, "Select a row’s Review link to open that question. End Review on the footer starts the end of this practice exam."),
+        h("p", {}, "This is a Neta Nerd practice screen, not an official exam."),
         h("div", { class: "td-note-actions" },
           h("button", { type: "button", class: "td-teal", "data-dialog-focus": "true", onclick: closeExamDialog }, "Close")
         )
@@ -3615,7 +4149,7 @@
       body = [
         h("div", { class: "td-end-row" },
           ico("warn"),
-          h("p", {}, "Please confirm that you want to end this practice exam. If you continue, your answers will be scored on NETA Nerd. This is not an official exam.")
+          h("p", {}, "Please confirm that you want to end this practice exam. If you continue, your answers will be scored on Neta Nerd. This is not an official exam.")
         ),
         h("p", {}, "Are you sure you want to end this practice exam?")
       ];
@@ -3683,6 +4217,29 @@
     }
     return h("div", { class: "td-status" }, clockBtn, countBtn);
   }
+  function sampleStatus(session) {
+    var mark = coachSuffix(session, "status");
+    return h("div", { class: "td-status" },
+      h("button", {
+        type: "button",
+        class: "td-clock" + mark,
+        onclick: function () {
+          session.hideClock = !session.hideClock;
+          saveMockSession(session);
+          render();
+        }
+      }, ico("clock"), session.hideClock ? "Show time" : h("span", {}, "Time Remaining 02:00:00")),
+      h("button", {
+        type: "button",
+        class: "td-count" + mark,
+        onclick: function () {
+          session.hideCount = !session.hideCount;
+          saveMockSession(session);
+          render();
+        }
+      }, ico("list"), session.hideCount ? "Show count" : ("1 of " + session.items.length))
+    );
+  }
 
   function openMockEnd(session) {
     if (!session.endsAt) state.examDialog = "leave";
@@ -3690,17 +4247,18 @@
     else state.examDialog = "end1";
     render();
   }
-
   function goMockReview(session) {
     session.screen = "review";
     session.fromReview = false;
     state.examDialog = null;
+    state.highlightMenu = false;
     saveMockSession(session);
     render();
   }
-
   function examNext(session) {
     state.examDialog = null;
+    state.highlightMenu = false;
+    state.pendingSel = null;
     if (session.index >= session.items.length - 1) {
       goMockReview(session);
       return;
@@ -3709,91 +4267,153 @@
     saveMockSession(session);
     render();
   }
-
   function examPrev(session) {
     if (session.index <= 0) return;
     state.examDialog = null;
+    state.highlightMenu = false;
+    state.pendingSel = null;
     session.index -= 1;
+    saveMockSession(session);
+    render();
+  }
+  function goRules(session) {
+    session.screen = "rules";
+    state.examDialog = null;
+    saveMockSession(session);
+    render();
+  }
+  function goTutorial(session) {
+    if (!session.agreed) return;
+    ensureDemo(session);
+    session.screen = "tutorial";
+    session.tutorialStep = tutorialIndex(session);
+    state.examDialog = null;
+    saveMockSession(session);
+    render();
+  }
+  function tutorialNext(session) {
+    var step = tutorialIndex(session);
+    if (step >= TUTORIAL.length - 1) {
+      state.examDialog = "ready";
+      saveMockSession(session);
+      render();
+      return;
+    }
+    session.tutorialStep = step + 1;
+    state.examDialog = null;
+    state.highlightMenu = false;
+    saveMockSession(session);
+    render();
+  }
+  function tutorialPrev(session) {
+    var step = tutorialIndex(session);
+    if (step <= 0) return;
+    session.tutorialStep = step - 1;
+    state.examDialog = null;
+    state.highlightMenu = false;
+    saveMockSession(session);
+    render();
+  }
+  function skipTutorial(session) {
+    ensureDemo(session);
+    state.examDialog = "ready";
     saveMockSession(session);
     render();
   }
 
   function renderMockWelcome(session) {
-    app.append(h("div", { class: "td" },
-      h("header", { class: "td-title" }, h("span", { class: "td-title-text" }, "NETA Nerd Practice Exam")),
-      h("div", { class: "td-tools" }),
-      h("div", { class: "td-main" },
+    app.append(examChrome(session, {
+      main: h("div", { class: "td-main" },
         h("div", { class: "td-welcome" },
           h("div", { class: "td-wordmark" }, "Practice Exam"),
           h("h1", {}, "Welcome!"),
           h("p", {}, "This is a practice exam in a test-driver layout. It is not an official NETA exam."),
-          h("p", {}, "Press ", h("span", { class: "td-ulink" }, "Next"), " to continue.")
+          h("p", {}, "Press ", h("span", { class: "td-ulink" }, "Next"), " to read the practice rules. The clock does not start yet.")
         )
       ),
-      h("footer", { class: "td-nav" },
-        h("div", { class: "td-nav-left" },
-          footBtn("End Exam", "exit", function () { openMockEnd(session); }, false)
-        ),
-        h("div", { class: "td-nav-right" },
-          footBtn(h("span", { class: "td-label" }, k("N"), "ext"), "next", function () { state.examDialog = "ready"; render(); }, true)
-        )
-      )
-    ));
+      left: [endExamBtn(session)],
+      right: [footBtn(h("span", { class: "td-label" }, k("N"), "ext"), "next", function () { goRules(session); }, true)]
+    }));
   }
-
+  function renderMockRules(session) {
+    var box = h("input", {
+      type: "checkbox",
+      onchange: function (ev) {
+        session.agreed = !!ev.target.checked;
+        saveMockSession(session);
+        render();
+      }
+    });
+    box.checked = !!session.agreed;
+    var next = h("button", {
+      type: "button",
+      class: "td-foot td-split",
+      onclick: function () { goTutorial(session); }
+    }, ico("next"), h("span", { class: "td-label" }, k("N"), "ext"));
+    if (!session.agreed) next.disabled = true;
+    app.append(examChrome(session, {
+      main: h("div", { class: "td-main" },
+        h("div", { class: "td-rules" },
+          h("h1", {}, "Practice rules"),
+          h("p", {}, "This is a Neta Nerd practice exam. It is not a certification exam, and finishing it does not earn a credential."),
+          h("ol", {},
+            h("li", {}, "Use this sitting only to practice. The percent at the end is a raw score on these questions. It is not a scaled score and it is not a pass or fail decision."),
+            h("li", {}, "The questions are original. Do not pass them off as items from a real exam."),
+            h("li", {}, "The timer, highlight, strikethrough, scratch pad, calculator, formula list, and item review are practice tools on this site."),
+            h("li", {}, "Highlights, flags, and comments stay with each question for this attempt. The scratch pad is shared by every question and is deleted when you end the attempt or start another one. Comments are kept on the practice result."),
+            h("li", {}, "You can change an answer until you end the exam. A blank answer is scored as not correct.")
+          ),
+          h("p", {}, "Next opens a short tutorial. The clock starts only after that, when you confirm you are ready."),
+          h("label", { class: "td-agree" }, box, h("span", {}, "I have read these practice rules and I want to continue."))
+        )
+      ),
+      left: [endExamBtn(session)],
+      right: [next]
+    }));
+  }
+  function renderMockTutorial(session) {
+    var demo = ensureDemo(session);
+    var step = tutorialIndex(session);
+    var info = TUTORIAL[step];
+    var right = [];
+    if (step > 0) right.push(footBtn(h("span", { class: "td-label" }, k("P"), "revious"), "prev", function () { tutorialPrev(session); }, true));
+    right.push(footBtn(h("span", { class: "td-label" }, k("N"), "ext"), "next", function () { tutorialNext(session); }, true, coachClass(session, "next")));
+    app.append(examChrome(session, {
+      status: sampleStatus(session),
+      tools: itemTools(session, demo, false),
+      strip: h("div", { class: "td-strip" }, "Tutorial"),
+      hint: true,
+      main: h("div", { class: "td-main" },
+        h("div", { class: "td-coach", "data-tutorial-step": info.id },
+          h("p", { class: "td-coach-k" }, "Tutorial " + (step + 1) + " of " + TUTORIAL.length),
+          h("h2", {}, info.title),
+          h("p", {}, info.body)
+        ),
+        h("div", { class: "td-item" },
+          h("p", { class: "td-stem" }, markedChildren(DEMO_STEM, marksFor(demo, "stem"))),
+          h("div", { class: "td-choices", role: "radiogroup", "aria-label": "Sample answers" },
+            DEMO_CHOICES.map(function (text, i) { return choiceRow(session, demo, text, i); })
+          )
+        )
+      ),
+      left: [
+        endExamBtn(session),
+        footBtn(h("span", { class: "td-label" }, k("S"), "kip Tutorial"), null, skipTutorial.bind(null, session), true)
+      ],
+      right: right
+    }));
+  }
   function renderMockThanks(session) {
-    app.append(h("div", { class: "td" },
-      h("header", { class: "td-title" }, h("span", { class: "td-title-text" }, "NETA Nerd Practice Exam")),
-      h("div", { class: "td-tools" }),
-      h("div", { class: "td-main" },
+    app.append(examChrome(session, {
+      main: h("div", { class: "td-main" },
         h("div", { class: "td-thanks" },
           h("div", { class: "td-logo-bar" }, "Practice Exam"),
           h("h1", {}, "Thank you!")
         )
       ),
-      h("footer", { class: "td-nav" },
-        h("div", { class: "td-nav-left" },
-          footBtn("End Exam", "exit", function () { openMockEnd(session); }, false)
-        ),
-        h("div", { class: "td-nav-right" })
-      )
-    ));
-  }
-
-  function itemTools(session, item) {
-    return h("div", { class: "td-tools" },
-      soonTool("Highlight (J)", null, true, h("span", { class: "td-label" }, "Highlight (", k("J"), ")")),
-      soonTool("Strikethrough (W)", "pencil", false, h("span", { class: "td-label" }, "Strikethrough (", k("W"), ")")),
-      h("button", {
-        type: "button",
-        class: "td-tool",
-        "data-calc-open": "true",
-        "aria-expanded": window.NetaCalc && window.NetaCalc.isOpen && window.NetaCalc.isOpen() ? "true" : "false",
-        "aria-controls": "calc-panel",
-        "aria-haspopup": "dialog",
-        onclick: openSiteCalculator
-      }, ico("calc"), h("span", { class: "td-label" }, k("C"), "alculator")),
-      h("button", {
-        type: "button",
-        class: "td-tool",
-        "data-formula-open": "true",
-        "aria-expanded": window.NetaFormulas && window.NetaFormulas.isOpen && window.NetaFormulas.isOpen() ? "true" : "false",
-        "aria-controls": "formula-panel",
-        "aria-haspopup": "dialog",
-        onclick: openFormulaSheet
-      }, ico("formula"), h("span", { class: "td-label" }, "Formulas")),
-      soonTool("Scratch Pad", "pad", false, h("span", { class: "td-label" }, "Scratch Pa", k("d"))),
-      h("button", {
-        type: "button",
-        class: "td-tool td-mark" + (item.flagged ? " is-marked" : ""),
-        "aria-pressed": item.flagged ? "true" : "false",
-        onclick: function () {
-          item.flagged = !item.flagged;
-          saveMockSession(session);
-          render();
-        }
-      }, markerIcon(item.flagged), h("span", { class: "td-label" }, k("M"), "ark for Review"))
-    );
+      left: [endExamBtn(session)],
+      right: []
+    }));
   }
 
   function renderMockItem(session) {
@@ -3802,65 +4422,34 @@
     if (!q) { clearMockSession(); location.hash = "#/mock"; return false; }
     var choices = shownChoices(item);
     var left = [
-      footBtn("Help", "help", function () { state.examDialog = "help"; render(); }, false)
+      footBtn(h("span", { class: "td-label" }, k("H"), "elp"), "help", function () { state.examDialog = "help"; render(); }, false)
     ];
-    if (session.fromReview) {
-      left.push(footBtn("Review Screen", "into", function () { goMockReview(session); }, true));
-    }
+    if (session.fromReview) left.push(footBtn("Review Screen", "into", function () { goMockReview(session); }, true));
     var right = [];
-    if (session.index > 0) right.push(footBtn("Previous", "prev", function () { examPrev(session); }, true));
-    if (!session.fromReview) right.push(footBtn(h("span", { class: "td-label" }, "Na", k("v"), "igator"), "gear", function () { goMockReview(session); }, true));
+    if (session.index > 0) {
+      right.push(footBtn(h("span", { class: "td-label" }, k("P"), "revious"), "prev", function () { examPrev(session); }, true));
+    }
+    if (!session.fromReview) {
+      right.push(footBtn(h("span", { class: "td-label" }, "Na", k("v"), "igator"), "gear", function () { goMockReview(session); }, true));
+    }
     right.push(footBtn(h("span", { class: "td-label" }, k("N"), "ext"), "next", function () { examNext(session); }, true));
-    app.append(h("div", { class: "td" },
-      h("header", { class: "td-title" },
-        h("span", { class: "td-title-text" }, "NETA Nerd Practice Exam"),
-        mockStatus(session, true)
-      ),
-      itemTools(session, item),
-      h("div", { class: "td-strip" }, "Multiple Choice Item - Single Select"),
-      h("div", { class: "td-main" },
+    app.append(examChrome(session, {
+      status: mockStatus(session, true),
+      tools: itemTools(session, item, true),
+      strip: h("div", { class: "td-strip" }, "Multiple Choice Item - Single Select"),
+      hint: true,
+      main: h("div", { class: "td-main" },
         h("div", { class: "td-item" },
           questionFigure(q, "td-figure"),
-          h("p", { class: "td-stem" }, q.question),
-          h("div", { class: "td-choices", role: "radiogroup", "aria-label": "Answer choices" }, choices.map(function (text, i) {
-            var on = item.picked === i;
-            return h("button", {
-              type: "button",
-              class: "td-choice",
-              role: "radio",
-              "aria-checked": on ? "true" : "false",
-              onclick: function () {
-                item.picked = i;
-                saveMockSession(session);
-                render();
-              }
-            },
-              h("span", { class: "td-radio", "aria-hidden": "true" }),
-              h("span", { class: "td-letter" }, String.fromCharCode(65 + i) + "."),
-              h("span", { class: "td-choice-text" }, text)
-            );
-          }))
+          h("p", { class: "td-stem" }, markedChildren(q.question, marksFor(item, "stem"))),
+          h("div", { class: "td-choices", role: "radiogroup", "aria-label": "Answer choices" },
+            choices.map(function (text, i) { return choiceRow(session, item, text, i); })
+          )
         )
       ),
-      h("footer", { class: "td-nav" },
-        h("div", { class: "td-nav-left" }, left),
-        h("div", { class: "td-nav-right" }, right)
-      )
-    ));
-    state._key = function (ev) {
-      if (window.NetaCalc && window.NetaCalc.isOpen && window.NetaCalc.isOpen()) return;
-      if (state.examDialog) {
-        if (ev.key === "Escape") closeExamDialog();
-        return;
-      }
-      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
-      var idx = ev.key.toUpperCase().charCodeAt(0) - 65;
-      if (idx < 0 || idx >= choices.length) return;
-      item.picked = idx;
-      saveMockSession(session);
-      render();
-    };
-    document.addEventListener("keydown", state._key);
+      left: left,
+      right: right
+    }));
     return true;
   }
 
@@ -3889,19 +4478,17 @@
         }
       }, label, tip ? h("i", { class: "td-info", title: tip }, "i") : null);
     }
-    app.append(h("div", { class: "td is-review" },
-      h("header", { class: "td-title" },
-        h("span", { class: "td-title-text" }, "NETA Nerd Practice Exam"),
-        mockStatus(session, false)
-      ),
-      h("div", { class: "td-tools" },
+    app.append(examChrome(session, {
+      review: true,
+      status: mockStatus(session, false),
+      tools: h("div", { class: "td-tools" },
         h("button", {
           type: "button",
           class: "td-tool",
           onclick: function () { state.examDialog = "instructions"; render(); }
         }, ico("book"), h("span", { class: "td-label" }, k("I"), "nstructions"))
       ),
-      h("div", { class: "td-main" },
+      main: h("div", { class: "td-main" },
         h("div", { class: "td-review" },
           h("div", { class: "td-rev-head" },
             h("h1", {}, "Item Review Screen"),
@@ -3953,23 +4540,25 @@
           )
         )
       ),
-      h("footer", { class: "td-nav" },
-        h("div", { class: "td-nav-left" },
-          footBtn("End Section", "exit", function () { openMockEnd(session); }, false)
-        ),
-        h("div", { class: "td-nav-right" })
-      )
-    ));
+      left: [footBtn("End Review", "exit", function () { openMockEnd(session); }, false)],
+      right: []
+    }));
   }
 
   function armMockClock(session) {
-    if (!session.endsAt || mockScreen(session) === "welcome") return;
+    if (!session.endsAt) return;
     var tick = function () {
-      var live = loadMockSession();
+      var live = state.liveMock && state.liveMock.mode === "mock" ? state.liveMock : loadMockSession();
       if (!live || !live.endsAt) return;
       var left = live.endsAt - Date.now();
       var el = document.getElementById("td-clock-value");
       if (el) el.textContent = examClock(left);
+      if (left > 0 && left <= 5 * 60 * 1000 && !live.fiveWarned) {
+        live.fiveWarned = true;
+        live.fiveShow = true;
+        saveMockSession(live);
+        showFiveBanner();
+      }
       if (left <= 0) {
         if (state._timer) { clearInterval(state._timer); state._timer = null; }
         finishMock(live, "time");
@@ -3979,27 +4568,122 @@
     state._timer = setInterval(tick, 250);
   }
 
+  function examAlt(ev) {
+    if (!ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.repeat) return "";
+    if (!ev.code || ev.code.indexOf("Key") !== 0 || ev.code.length !== 4) return "";
+    return ev.code.charAt(3).toLowerCase();
+  }
+  function runExamShortcut(session, letter) {
+    var screen = mockScreen(session);
+    var item = screen === "tutorial" ? ensureDemo(session) : (screen === "item" ? session.items[session.index] : null);
+    if (letter === "n") {
+      if (screen === "welcome") { goRules(session); return true; }
+      if (screen === "rules") { goTutorial(session); return true; }
+      if (screen === "tutorial") { tutorialNext(session); return true; }
+      if (screen === "item") { examNext(session); return true; }
+      return false;
+    }
+    if (letter === "p") {
+      if (screen === "tutorial") { tutorialPrev(session); return true; }
+      if (screen === "item") { examPrev(session); return true; }
+      return false;
+    }
+    if (letter === "s" && screen === "tutorial") { skipTutorial(session); return true; }
+    if (letter === "i" && screen === "review") { state.examDialog = "instructions"; render(); return true; }
+    if (screen !== "item" && screen !== "tutorial") return false;
+    if (letter === "j") { applyHighlight(session, item); return true; }
+    if (letter === "w") { applyStrike(session, item); return true; }
+    if (letter === "c") { openSiteCalculator(); return true; }
+    if (letter === "f") { openFormulaSheet(); return true; }
+    if (letter === "d") { toggleScratch(); return true; }
+    if (letter === "m") {
+      item.flagged = !item.flagged;
+      saveMockSession(session);
+      render();
+      return true;
+    }
+    if (letter === "h") { state.examDialog = "help"; render(); return true; }
+    if (letter === "v" && screen === "item") { goMockReview(session); return true; }
+    if (letter === "o" && screen === "item") { state.examDialog = "comment"; render(); return true; }
+    return false;
+  }
+  function bindExamKeys(session) {
+    state._key = function (ev) {
+      if (typingTarget(ev.target)) {
+        if (ev.key === "Escape") {
+          if (state.examDialog) closeExamDialog();
+          else if (ev.target.closest && ev.target.closest("#scratch-pad")) {
+            closeScratchPad();
+            render();
+          }
+        }
+        return;
+      }
+      if (window.NetaCalc && window.NetaCalc.isOpen && window.NetaCalc.isOpen()) {
+        if (examAlt(ev) === "c") {
+          ev.preventDefault();
+          openSiteCalculator();
+        }
+        return;
+      }
+      if (state.examDialog) {
+        if (ev.key === "Escape") {
+          ev.preventDefault();
+          closeExamDialog();
+        }
+        return;
+      }
+      if (state.highlightMenu && ev.key === "Escape") {
+        state.highlightMenu = false;
+        state.pendingSel = null;
+        render();
+        return;
+      }
+      var letter = examAlt(ev);
+      if (letter && runExamShortcut(session, letter)) {
+        ev.preventDefault();
+        return;
+      }
+      if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.repeat) return;
+      if (!ev.key || ev.key.length !== 1) return;
+      var screen = mockScreen(session);
+      if (screen !== "item" && screen !== "tutorial") return;
+      var item = screen === "tutorial" ? ensureDemo(session) : session.items[session.index];
+      var count = screen === "tutorial" ? DEMO_CHOICES.length : shownChoices(item).length;
+      var idx = ev.key.toUpperCase().charCodeAt(0) - 65;
+      if (idx < 0 || idx >= count) return;
+      if (state.strikeMode) eliminateChoice(item, idx);
+      else if (window.NetaExamMarks.isEliminated(item.eliminated, idx)) return;
+      else item.picked = idx;
+      saveMockSession(session);
+      render();
+    };
+    document.addEventListener("keydown", state._key);
+  }
+
   function renderMockRun() {
     var session = loadMockSession();
     if (!session || session.mode !== "mock") { location.hash = "#/mock"; return; }
+    state.liveMock = session;
     if (session.endsAt && session.endsAt <= Date.now()) { finishMock(session, "time"); return; }
     document.title = "NETA Nerd Practice Exam";
     var screen = mockScreen(session);
     var ok = true;
     if (screen === "welcome") renderMockWelcome(session);
+    else if (screen === "rules") renderMockRules(session);
+    else if (screen === "tutorial") renderMockTutorial(session);
     else if (screen === "review") renderMockReview(session);
     else if (screen === "thanks") renderMockThanks(session);
     else ok = renderMockItem(session);
     if (ok === false) return;
-    if (state.examDialog) app.append(renderMockDialog(session));
-    if (!state._key) {
-      state._key = function (ev) {
-        if (state.examDialog && ev.key === "Escape") closeExamDialog();
-      };
-      document.addEventListener("keydown", state._key);
+    if (state.examDialog) {
+      var dialog = renderMockDialog(session);
+      if (dialog) app.append(dialog);
     }
+    bindExamKeys(session);
     var focus = app.querySelector("[data-dialog-focus]");
     if (focus) focus.focus();
+    syncScratchPad(session);
     armMockClock(session);
   }
 
@@ -4014,9 +4698,44 @@
     }
     var ranOut = result.reason === "time";
     var weightName = officialLevelName(result.level);
-    var missed = (result.rows || []).map(function (row, idx) {
+    var entries = (result.rows || []).map(function (row, idx) {
       return { row: row, n: idx + 1 };
-    }).filter(function (entry) { return !entry.row.correct; });
+    });
+    var missed = entries.filter(function (entry) { return !entry.row.correct; });
+    var view = state.mockResultView === "all" ? "all" : "missed";
+    var shown = view === "all" ? entries : missed;
+    function viewBtn(id, label) {
+      var on = view === id;
+      return h("button", {
+        type: "button",
+        class: "btn small" + (on ? " primary" : ""),
+        "aria-pressed": on ? "true" : "false",
+        onclick: function () { state.mockResultView = id; render(); }
+      }, label);
+    }
+    function card(entry) {
+      var row = entry.row;
+      var q = state.bank.byId[row.id];
+      if (!q) return null;
+      var yours = row.choice == null ? "No answer" : q.choices[row.choice];
+      var link = safeHttps(q.link || "");
+      var note = row.comment && String(row.comment).trim();
+      return h("li", {},
+        h("p", { class: "meta" }, "Question " + entry.n),
+        h("span", { class: row.correct ? "tag" : "tag bad" }, row.correct ? "Correct" : "Missed"),
+        row.flagged ? h("span", { class: "tag" }, "Flagged for review") : null,
+        questionTags(q),
+        questionFigure(q, "q-figure q-figure-sm"),
+        h("p", {}, q.question),
+        note ? h("p", { class: "ref" }, "Your comment: " + note) : null,
+        h("p", {}, "Your answer: " + yours),
+        h("p", {}, "Correct answer: " + q.choices[q.answer]),
+        explanationEl(q),
+        h("p", { class: "ref" }, q.reference),
+        q.kb ? h("p", {}, h("a", { href: studyHref(q.kb) }, "Study this section")) : null,
+        link ? h("p", {}, h("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, "Learn more")) : null
+      );
+    }
     app.append(
       h("p", { class: "kicker" }, "Mock exam · " + levelLabel(result.level) + " · " + (result.format === "half" ? "Half" : "Full") + " · Standard"),
       h("h1", {}, "Practice results"),
@@ -4051,11 +4770,14 @@
         h("p", {}, practiceScoreNote(result.level)),
         scoreSourceLine()
       ),
-      h("div", { class: "panel", style: "margin-top:14px" },
-        h("h2", {}, "Review the questions you missed"),
-        h("p", {}, missed.length
-          ? "These are the questions you missed on this practice exam."
-          : "You answered every question correctly."),
+      h("div", { class: "panel", style: "margin-top:14px", "data-review-view": view },
+        h("h2", {}, view === "all" ? "Review all questions" : "Review the questions you missed"),
+        h("div", { class: "actions" }, viewBtn("missed", "Missed only"), viewBtn("all", "All questions")),
+        h("p", {}, view === "all"
+          ? "Every question on this practice exam, including ones you got right. Flags and comments from the attempt are shown on the question."
+          : (missed.length
+            ? "These are the questions you missed on this practice exam. Flags and comments from the attempt are shown on the question."
+            : "You answered every question correctly.")),
         missed.length ? h("div", { class: "actions" },
           h("button", {
             class: "btn ghost",
@@ -4065,31 +4787,11 @@
             }
           }, "Drill these in practice")
         ) : null,
-        missed.length ? h("ul", { class: "miss-list" }, missed.map(function (entry) {
-          var row = entry.row;
-          var q = state.bank.byId[row.id];
-          if (!q) return null;
-          var yours = row.choice == null ? "No answer" : q.choices[row.choice];
-          var link = safeHttps(q.link || "");
-          return h("li", {},
-            h("p", { class: "meta" }, "Question " + entry.n),
-            h("span", { class: "tag bad" }, "Missed"),
-            questionTags(q),
-            questionFigure(q, "q-figure q-figure-sm"),
-            h("p", {}, q.question),
-            h("p", {}, "Your answer: " + yours),
-            h("p", {}, "Correct answer: " + q.choices[q.answer]),
-            explanationEl(q),
-            h("p", { class: "ref" }, q.reference),
-            q.kb ? h("p", {}, h("a", { href: studyHref(q.kb) }, "Study this section")) : null,
-            link ? h("p", {}, h("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, "Learn more")) : null
-          );
-        })) : null
+        shown.length ? h("ul", { class: "miss-list" }, shown.map(card)) : null
       )
     );
     mountTutorDrafts(result);
   }
-
   function renderRun() {
     var session = loadSession();
     if (!session) { location.hash = "#/drills"; return; }
@@ -4535,7 +5237,17 @@
     document.body.classList.toggle("is-tutor", path === "/tutor");
     if (path !== "/progress") state.progressConfirm = false;
     document.body.classList.toggle("exam-driver", path === "/mock/run" && !state.error);
-    if (path !== "/mock/run") state.examDialog = null;
+    state.liveMock = null;
+    if (path !== "/mock/run") {
+      state.examDialog = null;
+      state.highlightMenu = false;
+      state.strikeMode = false;
+      state.pendingSel = null;
+      closeScratchPad();
+    }
+    if (window.NetaFormulas && typeof window.NetaFormulas.setExamMode === "function") {
+      window.NetaFormulas.setExamMode(path === "/mock/run" && !state.error);
+    }
     markNav(path);
     app.innerHTML = "";
     if (state.error) {
