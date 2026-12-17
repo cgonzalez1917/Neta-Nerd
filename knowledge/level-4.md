@@ -4,6 +4,8 @@
 
 Level IV is the senior certified technician: the person who can run the test, defend the number, and also judge a system. That means walking scheme logic, reading a coordination study against the as-left file, commissioning to ECS, and making a call on paralleling, CT application, or an ester-fluid sample without inventing a limit.
 
+For a phased plan through these notes, see the [study roadmap](#/study/roadmap.md).
+
 The December 2022 NETA detailed content outline, as summarized on the [test-day page](#/study/test-day.md/format), weights Level IV about:
 
 - Safety — 10%

@@ -33,6 +33,16 @@
       ]
     },
     {
+      "file": "roadmap.md",
+      "title": "Study roadmap: Levels II, III and IV",
+      "level": "II, III, IV",
+      "levels": [
+        "II",
+        "III",
+        "IV"
+      ]
+    },
+    {
       "file": "safety.md",
       "title": "Safety, LOTO, and NFPA 70E-2024",
       "level": "II, III",
