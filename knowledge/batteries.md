@@ -100,3 +100,17 @@ Chapter 36 of NFPA 70B-2026 uses Table 9.3.2 unless Table 36.2 sets its own inte
 *Level: II*
 
 For a battery energy storage system in NFPA 70B-2026 chapter 32, the mechanical service keeps airflow through the ventilation system matching the design (32.3.4). The visual list covers the fire alarm and suppression gear, including that the suppression agent still has a full charge (Table 32.3.1). The bolted-joint resistance check also covers the links between cells when you can reach them (Table 32.3.5).
+
+## Station battery charger acceptance tests {#dc-chargers-l2}
+
+*Level: II*
+
+ANSI/NETA ATS-2025 7.18.2 covers stationary DC battery chargers (7.18.3 for rectifiers is reserved). Key required electrical tests include bolted-connection resistance (50% of lowest screen), verifying float and equalize voltage settings against the **battery** manufacturer's published data, verifying high-voltage shutdown settings, verifying parallel charger load sharing per system design, checking meters and alarms, and measuring and recording AC ripple current and voltage imposed on the battery. Ripple must stay within both the charger manufacturer's specification and the battery manufacturer's published limits.
+
+## VRLA chargers and static rectifier troubleshooting {#dc-chargers-l3}
+
+*Level: III*
+
+USBR FIST 3-6 warns not to use a standard flooded lead-acid charger on VRLA cells. A VRLA charger needs extra electrical filtering to protect the cells from AC ripple and temperature compensation to prevent thermal runaway.
+
+When troubleshooting a static rectifier charger, abnormally high AC ripple voltage on the DC bus points to a failed SCR—use an oscilloscope to inspect the output waveform. Light-load voltage oscillations caused by battery-charger resonance can be damped with a small (~100 W) load resistor across the charger output.

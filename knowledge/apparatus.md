@@ -418,6 +418,30 @@ Sources: NFPA 70-2023 (NEC), Article 100, 110.9, 110.10, 110.24, 408.6, 409.22 a
 
 Infinite-bus and cable-run estimates are in [fault current: multiplier, cable runs, and motors](#/study/formulas-level-2.md/f2-fault-run).
 
+## Circuit switcher acceptance checks {#circuit-switchers-l2}
+
+*Level: II*
+
+ANSI/NETA ATS-2025 7.7 covers circuit switchers. Acceptance testing includes verifying SF6 interrupter operation and gas pressure, performing contact-resistance tests on both the interrupters and the isolating switches (50% of lowest screen when manufacturer data is absent), verifying minimum pickup voltage on trip/close coils (Table 100.20 fallback), and tripping the circuit switcher via every protective device.
+
+## Open air switch electrical tests, Level II {#air-switches-tests-l2}
+
+*Level: II*
+
+Under ANSI/NETA ATS-2025 7.5.1.3 for medium- and high-voltage open air switches, 1-minute insulation-resistance tests are run phase-to-phase and phase-to-ground (switch closed) and across each open pole; dielectric withstand testing must not proceed until IR is above minimum values. On fused open air switches, measure fuse resistance and investigate values that deviate from each other by more than 15% (tighter than the 50% screen used for bolted connections and switchblade contacts).
+
+## Fiber-optic loss testing and OTDR traces {#fiber-testing-l2}
+
+*Level: II*
+
+On an installed fiber-optic cable plant, double-ended optical loss testing (using both a launch cable and a receive cable) measures both end connectors plus the fiber and splices against the link's loss budget; single-ended testing excludes the far-end connector loss and is mainly for patch cords. Under ATS-2025 7.25, OTDR reflected power-versus-distance traces are analyzed for cable backscatter (length, breaks, defects) and for excessive connector or splice attenuation.
+
+## EVSE personnel protection and mounting height {#evse-install-l2}
+
+*Level: II*
+
+NEC 625.22 requires EVSE to include a listed personnel protection system against electric shock, with an exception for EVSE supplying less than 60 V dc. Unless specifically listed and marked for the location (and excluding portable EVSE), NEC 625.50 requires the EVSE coupling means to be stored or located at least 18 in. (450 mm) above floor level indoors or 24 in. (600 mm) above grade outdoors.
+
 ## Level III {#apparatus-level-iii}
 
 *Level: III*
@@ -579,6 +603,36 @@ Sources: NFPA 70-2023 (NEC), 110.24 Exception, 430.99, 440.10, 670.3(A) and 670.
 - **Industrial machinery (670.3(A), 670.5).** The SCCR is on the machine's nameplate. The machine may not go where the available fault current exceeds it, and it is field-marked with the available fault current and the calculation date.
 - The pattern is the same in every article: a marked rating, an available fault current with a date, and a rating that is at least as big.
 
+## Circuit switcher fault ratings and TRV {#circuit-switchers-l3}
+
+*Level: III*
+
+IEEE C37.016-2018 assigns a circuit switcher two distinct fault-breaking ratings: primary-bus fault breaking current (`Ipbf`, 5.12) and transformer-limited fault breaking current (`Itf`, 5.14). Each rating is paired with its own transient recovery voltage (TRV) requirement (5.13 for primary-bus faults and 5.15 for transformer-limited faults) because the two interrupting duties have different fault currents and recovery-voltage conditions.
+
+## Sectionalizer bushing tests {#sectionalizers-l3}
+
+*Level: III*
+
+On oil-filled automatic line sectionalizers (ATS-2025 7.24.2.B.10 and D.10), optional bushing power-factor/dissipation-factor and capacitance tests must stay within 10% of nameplate rating. Where a bushing has no PF/capacitance tap, hot-collar tests are performed and evaluated on a milliampere/milliwatt loss basis against similar bushings.
+
+## Open air switch dielectric and control-wiring tests, Level III {#air-switches-tests-l3}
+
+*Level: III*
+
+Under ATS-2025 7.5.1.3.B.5, the dielectric withstand test on an MV/HV open air switch is performed with the switch closed, testing each pole-to-ground with all other poles grounded (Table 100.19 voltage when manufacturer data is absent). The optional control-wiring IR test (7.5.1.3.B.4 and D.4) applies 500 V dc for 300 V cable or 1000 V dc for 600 V cable for 1 minute with a 2 MΩ minimum, following manufacturer guidance around solid-state components.
+
+## Fiber wavelengths and OM1 vs OM3 {#fiber-testing-l3}
+
+*Level: III*
+
+Common optical link wavelengths map to fiber type and reach: 850 nm VCSEL sources drive short-reach multimode links (e.g., 1000BASE-SX, 10GBASE-S), 1310 nm lasers drive medium-reach single-mode links (e.g., 10GBASE-L to 10 km), and 1550 nm lasers drive long-reach single-mode links (e.g., 10GBASE-E to 40 km). Gigabit networks migrated from 62.5/125 µm OM1 to laser-optimized 50/125 µm OM3 because OM1's low bandwidth with 850 nm VCSEL lasers severely limited link distance.
+
+## EVSE output checks and indoor ventilation {#evse-install-l3}
+
+*Level: III*
+
+ATS-2025 7.26.B.2.8–2.9 require measuring EVSE output voltage plus either output frequency (AC chargers only) or ripple (DC chargers). For indoor enclosed charging spaces, NEC 625.52(A) waives mechanical ventilation when the equipment is listed for indoor charging without ventilation, while 625.52(B) requires mechanical ventilation when the equipment is listed as requiring it.
+
 ## Level IV {#apparatus-level-iv}
 
 *Level: IV*
@@ -622,6 +676,36 @@ The reading gives the size of the angle, not whether one side leads or lags. Rea
 **Impedance window.** With taps matched, the guide wants the two \(\%Z\) values within 92.5% to 107.5% of each other. For a 5.75% unit, the window is \(0.925 \times 5.75 \approx 5.32\%\) to \(1.075 \times 5.75 \approx 6.18\%\). A 6.25% unit is outside.
 
 **Load sharing.** Parallel paths split load in inverse proportion to impedance on a common base. Two 1000 kVA units at 5.0% and 6.0% carrying 1800 kVA split about \(\frac{1800 \times 6}{11} \approx 982\ \mathrm{kVA}\) and \(\frac{1800 \times 5}{11} \approx 818\ \mathrm{kVA}\). The lower-impedance unit takes more of the load.
+
+## Written energization plans and commissioning lifecycle {#energization-plan-l4}
+
+*Level: IV*
+
+Under ANSI/NETA ECS-2024 6.4, the commissioning plan is developed by the commissioning authority during the design phase, updated through construction, acceptance, and occupancy, and all parties must work from the latest revision. Before energizing a substation (ECS-2024 7.3.A.36–38), the team compiles as-left setting files, submits test data, as-built drawings, and relay as-left files to the owner, and develops a written energization plan. During energization (7.3.B.1–5), access is restricted, temporary protective grounds are confirmed removed, breaker/switch/test-switch positions are verified against the plan, and each step is followed and documented.
+
+## Recloser sequence coordination and cold load pickup {#reclosers-l4}
+
+*Level: IV*
+
+When two reclosers operate in series on a feeder (IEEE C37.230-2020 6.4.4), sequence coordination prevents the upstream device's fast curve from miscoordinating on faults beyond the downstream recloser: whenever the upstream element picks up and drops out before tripping, it recognizes that the downstream device cleared the fault and advances its reclosing sequence without tripping so both units stay in step.
+
+After an extended feeder outage (IEEE C37.230-2020 6.5), loss of load diversity causes cyclical loads (HVAC, heaters, refrigerators) to run together on re-energization. Beyond the few-second motor-starting inrush, this cold load pickup surge can keep feeder current above normal pickup for 30 minutes or more until diversity returns.
+
+## Inverter-fed motor spikes and IEEE 519 PCC harmonics {#drives-l4}
+
+*Level: IV*
+
+PWM drives impress steep-fronted voltage spikes on motor terminals. Under ANSI/NEMA MG 1-2016 (R2018) Part 31 (31.4.4.2), definite-purpose inverter-fed polyphase motors rated ≤ 600 V must have stator insulation designed to withstand zero-to-peak line-to-line spikes up to 3.1 × Vrated (rise time ≥ 0.1 µs) and operate partial-discharge-free up to 2.23 × Vrated.
+
+At the Point of Common Coupling (PCC), IEEE 519-2022 Table 1 limits weekly 95th-percentile (10-min) line-to-neutral voltage distortion for bus voltages ≤ 1.0 kV to 5.0% individual harmonic (up to the 50th) and 8.0% THD (tightening to 3.0% individual / 5.0% THD for 1 kV < V ≤ 69 kV).
+
+## UPS commissioning checks and high-rate batteries {#emergency-l4}
+
+*Level: IV*
+
+Beyond static transfer testing, ANSI/NETA ATS-2025 7.22.2 requires setting the UPS oscillator free-running frequency within tolerance, testing DC undervoltage tripping of the inverter input breaker, testing alarm circuits, and verifying synchronizing indicators for the static and bypass switches.
+
+IEEE 1184-2022 Clause 3 notes that IT UPS systems backed by automatic standby generators typically use short-duration, high-rate batteries (often 5–15 min backup). AGM VRLA cells support very high-rate short-duration discharge better than gel VRLA cells, which have higher internal resistance.
 
 ## NFPA 70B UPS maintenance {#nfpa70b-ups}
 

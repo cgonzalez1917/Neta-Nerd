@@ -160,3 +160,27 @@ Source: Eaton AP02602002EN (Sept 2018).
 *Level: II*
 
 In NFPA 70B-2026 Tables 15.3.4 and 15.3.5, trip-bar force is measured on insulated-case and LV power breakers but not molded-case. Draw-out breakers get a shutter check. The 300 percent thermal-magnetic test applies to molded-case frames only, while the electronic-trip version covers all four columns. Instantaneous is found by run-up or pulse. Millivolt drop is an enhanced test, online or offline. A note takes an adjustable breaker's rating at its maximum setting.
+
+## NEC 240.87 arc energy reduction triggers {#nec-240-87-l2}
+
+*Level: II*
+
+NEC 240.87 applies to any circuit breaker where the highest continuous current trip setting for which the installed overcurrent device is rated **or can be adjusted** is 1200 A or higher. Dialing an adjustable 1600 A electronic trip unit down to 1000 A does not exempt the breaker from 240.87.
+
+Approved methods under 240.87(B) include zone-selective interlocking, differential relaying, an energy-reducing maintenance switch (ERMS) with a local status indicator, an active arc-flash mitigation system, a permanent instantaneous trip setting below available arcing current, an instantaneous override, or an approved equivalent. Temporarily turning down the standard instantaneous trip dial during maintenance is explicitly prohibited by 240.87(B)(5).
+
+## NEC 240.87 and 240.67 documentation and field testing {#nec-240-87-l3}
+
+*Level: III*
+
+Both NEC 240.87 (breakers ≥ 1200 A) and NEC 240.67 (fuses ≥ 1200 A) require documentation showing device location and proving that the chosen clearing-time reduction method is set to operate below the available arcing current. For fuses under 240.67(B), a fuse that clears in 0.07 s or less at the available arcing current satisfies the rule; otherwise one of the listed mitigation methods (differential relaying, ERMS with local status indicator, active arc-flash mitigation, current-limiting electronically actuated fuses, or an approved equivalent) must be provided.
+
+Both sections also require on-site performance testing when first installed—by primary current injection or another approved method—performed by a qualified person in accordance with the manufacturer's instructions. Under both 240.67(C) and 240.87(C), a written record of this test must be made and kept available to the authority having jurisdiction.
+
+## LVPCB short-time ratings and ZSI schemes {#lv-breakers-l4}
+
+*Level: IV*
+
+An unfused low-voltage power circuit breaker applied with short-time delay for selective coordination relies on its rated short-time current capability. Under IEEE C37.13-2015 5.7.1, the standard short-time duty cycle is two periods of rated short-time current of at least 0.5 s (0.5 s preferred), separated by a 15 s zero-current interval.
+
+In main-tie-main switchgear using zone-selective interlocking (ZSI), steering diodes are wired into the restraint circuits so a downstream feeder's restraint signal reaches only the upstream breaker(s) feeding the fault and cannot backfeed through self-interlock jumpers into other feeders or the opposite main.

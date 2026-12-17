@@ -160,5 +160,77 @@
     "reference": "IEEE C37.30.1-2022, Annex D, D.3.2.2",
     "verified": true,
     "kb": "apparatus.md#air-switches-l3"
+  },
+  {
+    "id": "airsw-012",
+    "level": "II",
+    "topic": "air-switches",
+    "domain": "component",
+    "question": "You measure the resistance of three identical power fuses on a medium-voltage open air switch per ANSI/NETA ATS-2025 7.5.1.3. At what deviation between fuse resistance values must you investigate?",
+    "choices": [
+      "More than 50% deviation from the lowest value",
+      "More than 15% deviation from each other",
+      "More than 5% deviation from the highest value",
+      "Fuse resistance is not evaluated unless a fuse is completely open"
+    ],
+    "answer": 1,
+    "explanation": "While bolted connections and switchblade contacts use the 50% of lowest value screen, ATS-2025 7.5.1.3.B.6 and D.6 require investigating fuse resistance values that deviate from each other by more than 15%. Source: ANSI/NETA ATS-2025, 7.5.1.3.B.6 and 7.5.1.3.D.6.",
+    "reference": "ANSI/NETA ATS-2025, 7.5.1.3.B.6 and 7.5.1.3.D.6",
+    "verified": true,
+    "kb": "apparatus.md#air-switches-tests-l2"
+  },
+  {
+    "id": "airsw-013",
+    "level": "II",
+    "topic": "air-switches",
+    "domain": "component",
+    "question": "During acceptance testing of a medium-voltage open air switch under ANSI/NETA ATS-2025 7.5.1.3, one pole's 1-minute insulation resistance falls below the Table 100.1 minimum. What must happen before the dielectric withstand test?",
+    "choices": [
+      "Proceed with the dielectric withstand test immediately to dry out the insulator",
+      "Lower the withstand test voltage by 50% and continue",
+      "Investigate and do not proceed with the dielectric withstand test until insulation resistance is raised above minimum values",
+      "Record the low reading as informational only because open air switches use porcelain insulators"
+    ],
+    "answer": 2,
+    "explanation": "ATS-2025 7.5.1.3.B.3 specifies 1-minute insulation-resistance tests phase-to-phase, phase-to-ground (switch closed), and across each open pole, and 7.5.1.3.D.3 states that dielectric withstand voltage tests should not proceed until insulation-resistance levels are raised above minimum values. Source: ANSI/NETA ATS-2025, 7.5.1.3.B.3 and 7.5.1.3.D.3.",
+    "reference": "ANSI/NETA ATS-2025, 7.5.1.3.B.3 and 7.5.1.3.D.3",
+    "verified": true,
+    "kb": "apparatus.md#air-switches-tests-l2"
+  },
+  {
+    "id": "airsw-014",
+    "level": "III",
+    "topic": "air-switches",
+    "domain": "component",
+    "question": "How is the dielectric withstand voltage test configured on a three-pole medium- or high-voltage open air switch under ANSI/NETA ATS-2025 7.5.1.3 when manufacturer data is unavailable?",
+    "choices": [
+      "Switch closed, testing each pole-to-ground with all other poles grounded, using Table 100.19 test voltage",
+      "Switch closed, testing all three phases tied together to ground at 1000 V dc",
+      "Switch open, applying Table 100.1 voltage across the open air gap only",
+      "Switch closed, leaving the adjacent poles floating to avoid capacitive coupling"
+    ],
+    "answer": 0,
+    "explanation": "ATS-2025 7.5.1.3.B.5 requires performing the dielectric withstand test on each pole with the switch closed, pole-to-ground with all other poles grounded, using manufacturer voltage or Table 100.19 when manufacturer data is absent. Source: ANSI/NETA ATS-2025, 7.5.1.3.B.5 and 7.5.1.3.D.5.",
+    "reference": "ANSI/NETA ATS-2025, 7.5.1.3.B.5 and 7.5.1.3.D.5",
+    "verified": true,
+    "kb": "apparatus.md#air-switches-tests-l3"
+  },
+  {
+    "id": "airsw-015",
+    "level": "III",
+    "topic": "air-switches",
+    "domain": "component",
+    "question": "You perform the optional control-wiring insulation-resistance test on a motor-operated high-voltage open air switch with 600 V rated control cable per ANSI/NETA ATS-2025 7.5.1.3. What test voltage, duration, and minimum acceptable resistance apply?",
+    "choices": [
+      "2500 V dc for 10 minutes, minimum 100 MΩ",
+      "500 V dc for 30 seconds, minimum 1 MΩ",
+      "1000 V ac for 1 minute, minimum 10 MΩ",
+      "1000 V dc for 1 minute (500 V dc for 300 V cable), minimum 2 MΩ, following manufacturer guidance around solid-state components"
+    ],
+    "answer": 3,
+    "explanation": "ATS-2025 7.5.1.3.B.4 and D.4 specify 500 V dc for 300 V cable and 1000 V dc for 600 V cable for 1 minute, with a minimum acceptable value of 2 MΩ, while following manufacturer recommendations for solid-state components or sensitive control devices. Source: ANSI/NETA ATS-2025, 7.5.1.3.B.4 and 7.5.1.3.D.4.",
+    "reference": "ANSI/NETA ATS-2025, 7.5.1.3.B.4 and 7.5.1.3.D.4",
+    "verified": true,
+    "kb": "apparatus.md#air-switches-tests-l3"
   }
 ]

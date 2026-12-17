@@ -1483,5 +1483,59 @@
     "reference": "NFPA 70B-2026 Table 9.3.2",
     "verified": true,
     "kb": "safety.md#nfpa70b-intervals"
+  },
+  {
+    "id": "sys-083",
+    "level": "IV",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "Before executing the written energization plan (MOP) on a new substation under ANSI/NETA ECS-2024, which documentation package must be compiled and submitted to the owner?",
+    "choices": [
+      "Acceptance test data, as-built drawings, and as-left relay setting files",
+      "Only the switchgear factory test reports and purchase orders",
+      "The single-line diagram alone, with relay settings uploaded after load is picked up",
+      "Only the utility interconnect agreement and site safety sign-in sheet"
+    ],
+    "answer": 0,
+    "explanation": "ECS-2024 pre-energization steps require compiling as-left setting files and submitting test data, as-built drawings, and relay as-left files to the owner before energizing equipment, alongside developing the written energization plan. Source: ANSI/NETA ECS-2024, 7.3.A.36–7.3.A.38.",
+    "reference": "ANSI/NETA ECS-2024, 7.3.A.36–7.3.A.38",
+    "verified": true,
+    "kb": "apparatus.md#energization-plan-l4"
+  },
+  {
+    "id": "sys-084",
+    "level": "IV",
+    "topic": "systems",
+    "domain": "safety",
+    "question": "During the energization phase of a written MOP under ANSI/NETA ECS-2024, which sequence of checks must be verified and documented before closing the source breaker?",
+    "choices": [
+      "Leave temporary protective grounds installed until bus voltage is confirmed on the metering",
+      "Open all CT shorting switches so relay current circuits remain isolated during initial pickup",
+      "Allow unrestricted contractor access so mechanical trades can verify motor rotation simultaneously",
+      "Restrict access to the area, confirm temporary protective grounds are removed, verify breaker/switch/test-switch positions match the plan, and document each step"
+    ],
+    "answer": 3,
+    "explanation": "ECS-2024 energization procedures require restricting substation access during energization, confirming removal of temporary protective grounding equipment, verifying power/control/instrument-transformer switches and test switches match the energization plan, and following and documenting every step of the plan. Source: ANSI/NETA ECS-2024, 7.3.B.1–7.3.B.5; ANSI/NETA ETT-2026, 8.4.1.G.1.",
+    "reference": "ANSI/NETA ECS-2024, 7.3.B.1–7.3.B.5; ANSI/NETA ETT-2026, 8.4.1.G.1",
+    "verified": true,
+    "kb": "apparatus.md#energization-plan-l4"
+  },
+  {
+    "id": "sys-085",
+    "level": "IV",
+    "topic": "systems",
+    "domain": "systems",
+    "question": "Under ANSI/NETA ECS-2024, when should the project commissioning plan first be developed, and how is it maintained across the project?",
+    "choices": [
+      "Written after all acceptance testing is finished to serve as a closeout summary",
+      "Developed by the commissioning authority during the design phase, updated through construction, acceptance, and occupancy, with all parties working from the latest version",
+      "Frozen at contract award so no field changes can alter the original checklist",
+      "Drafted only during energization week by the electrical contractor"
+    ],
+    "answer": 1,
+    "explanation": "ECS-2024 6.4 defines the commissioning plan as a living document developed by the commissioning authority in the design phase and updated and expanded by the commissioning team through construction, acceptance, and occupancy; every party executing the plan must work from the most current version. Source: ANSI/NETA ECS-2024, 6.4.",
+    "reference": "ANSI/NETA ECS-2024, 6.4",
+    "verified": true,
+    "kb": "apparatus.md#energization-plan-l4"
   }
 ]

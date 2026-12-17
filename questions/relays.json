@@ -4057,5 +4057,41 @@
     "reference": "NFPA 70B-2026 Table 35.3.5",
     "verified": true,
     "kb": "relays.md#nfpa70b-relays"
+  },
+  {
+    "id": "relay-224",
+    "level": "III",
+    "topic": "protective-relays",
+    "domain": "theory",
+    "question": "A relay logic equation is set as OUT1 := IN1 OR IN2 AND NOT IN3, using normal operator precedence (NOT, then AND, then OR). With IN1 = 0, IN2 = 1 and IN3 = 1, what is OUT1?",
+    "choices": [
+      "1, because IN1 OR IN2 is solved first and then ANDed with IN3",
+      "The relay rejects it, because AND and OR can't be mixed without parentheses",
+      "0, because NOT IN3 is 0, IN2 AND 0 is 0, and 0 OR 0 is 0",
+      "1, because IN2 = 1 overrides NOT IN3"
+    ],
+    "answer": 2,
+    "explanation": "Precedence runs parentheses first, then NOT, then AND, then OR. NOT IN3 = 0. IN2 AND 0 = 0. IN1 OR 0 = 0, so OUT1 = 0. Source: SEL-751 Instruction Manual, Table 4.72 (SELOGIC operator precedence).",
+    "reference": "SEL-751 Instruction Manual, Table 4.72",
+    "verified": true,
+    "kb": "relays.md#boolean-logic-l3"
+  },
+  {
+    "id": "relay-225",
+    "level": "IV",
+    "topic": "protective-relays",
+    "domain": "theory",
+    "question": "A relay seal-in equation is SV04 := (SV04 OR IN102) AND (PB01_LED OR RB01). SV04 starts at 0, PB01_LED = 1 and RB01 = 0. IN102 pulses to 1 and then drops back to 0 while PB01_LED stays 1. What is SV04 now, and how does an R_TRIG term behave differently?",
+    "choices": [
+      "SV04 drops to 0 as soon as IN102 drops; R_TRIG stays at 1 until someone resets it",
+      "SV04 stays 0 because RB01 is 0; R_TRIG can be applied to a whole parenthesized group",
+      "SV04 toggles every processing interval; R_TRIG only catches 1-to-0 changes",
+      "SV04 stays latched at 1 until PB01_LED and RB01 are both 0; R_TRIG on a single bit is 1 for only one processing interval when that bit goes from 0 to 1"
+    ],
+    "answer": 3,
+    "explanation": "SV04 feeds back into its own OR term. Once IN102 makes the first group true while PB01_LED holds the second group true, SV04 = 1 keeps the first group true after IN102 drops. It only unlatches when both PB01_LED and RB01 are 0. R_TRIG works on individual Relay Word bits only, not parenthesized groups, and asserts for a single processing interval on a 0-to-1 change. Source: SEL-751 Instruction Manual, Table 4.72, parentheses operator and rising-edge operator (R_TRIG); ANSI/NETA ETT-2026, 8.4.2.B.2.",
+    "reference": "SEL-751 Instruction Manual, Table 4.72 and Boolean Rising-Edge Operator (R_TRIG); ANSI/NETA ETT-2026, 8.4.2.B.2",
+    "verified": true,
+    "kb": "relays.md#boolean-logic-l4"
   }
 ]

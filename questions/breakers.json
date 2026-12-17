@@ -1531,5 +1531,95 @@
     "reference": "NFPA 70B-2026 Table 15.3.4",
     "verified": true,
     "kb": "breakers.md#nfpa70b-lv-breakers"
+  },
+  {
+    "id": "brkr-085",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "safety",
+    "question": "A 1600 A frame circuit breaker has an electronic trip unit whose continuous current setting can be adjusted up to 1600 A, but the engineer dials it down to 1000 A. Does NEC 240.87 arc energy reduction still apply?",
+    "choices": [
+      "No, because the active long-time pickup is currently below 1200 A",
+      "Yes, because the highest continuous current trip setting to which the installed overcurrent device can be adjusted is 1200 A or higher",
+      "No, because NEC 240.87 applies only to medium-voltage breakers above 1000 V",
+      "Only if the breaker protects a service entrance rather than a feeder"
+    ],
+    "answer": 1,
+    "explanation": "NEC 240.87 triggers whenever the highest continuous current trip setting for which the actual overcurrent device installed in the breaker is rated or can be adjusted is 1200 A or higher. Dialing an adjustable 1600 A trip unit down to 1000 A does not exempt it. Source: NFPA 70-2023 (NEC), 240.87.",
+    "reference": "NFPA 70-2023 (NEC), 240.87",
+    "verified": true,
+    "kb": "breakers.md#nec-240-87-l2"
+  },
+  {
+    "id": "brkr-086",
+    "level": "II",
+    "topic": "lv-breakers",
+    "domain": "safety",
+    "question": "To satisfy NEC 240.87 on a 2000 A feeder breaker, a contractor proposes temporarily turning down the breaker's standard instantaneous trip dial whenever technicians work on the downstream switchboard. Is that permitted?",
+    "choices": [
+      "Yes, as long as the technician writes the original setting on tape inside the door",
+      "Only if the switchboard has an arc-flash warning label",
+      "Yes, because any instantaneous setting below 1200 A satisfies 240.87(B)",
+      "No; NEC 240.87(B)(5) specifically prohibits temporary adjustment of the instantaneous trip setting to achieve arc energy reduction"
+    ],
+    "answer": 3,
+    "explanation": "A permanent instantaneous trip setting set below the available arcing current is an allowed method under 240.87(B)(5), but the NEC explicitly forbids temporarily adjusting the instantaneous trip setting to achieve arc energy reduction. For temporary reduction during maintenance, a listed energy-reducing maintenance switch with a local status indicator is used under 240.87(B)(3). Source: NFPA 70-2023 (NEC), 240.87(B)(5).",
+    "reference": "NFPA 70-2023 (NEC), 240.87(B)(5)",
+    "verified": true,
+    "kb": "breakers.md#nec-240-87-l2"
+  },
+  {
+    "id": "brkr-087",
+    "level": "III",
+    "topic": "lv-breakers",
+    "domain": "systems",
+    "question": "A new 2500 A low-voltage main breaker uses an energy-reducing maintenance switch to meet NEC 240.87. What documentation and field testing does NEC 240.87 require at initial installation?",
+    "choices": [
+      "Documentation of breaker location and proof the method operates below available arcing current, plus on-site performance testing by a qualified person with a written record available to the AHJ",
+      "Only a secondary-injection bench check performed by the switchgear vendor before shipment",
+      "Factory calibration certificates alone are sufficient, with no field test required",
+      "A visual check that the blue indicator light turns on when the switch is flipped"
+    ],
+    "answer": 0,
+    "explanation": "NEC 240.87(A) requires documentation showing the breaker location and proving the clearing-time reduction method is set below the available arcing current. NEC 240.87(C) requires on-site performance testing when first installed—by primary current injection or another approved method—performed by a qualified person per manufacturer instructions, with a written record available to the authority having jurisdiction. Source: NFPA 70-2023 (NEC), 240.87(A) and 240.87(C).",
+    "reference": "NFPA 70-2023 (NEC), 240.87(A) and 240.87(C)",
+    "verified": true,
+    "kb": "breakers.md#nec-240-87-l3"
+  },
+  {
+    "id": "brkr-088",
+    "level": "IV",
+    "topic": "lv-breakers",
+    "domain": "component",
+    "question": "An unfused low-voltage power circuit breaker is applied with short-time delay for selective coordination. Under IEEE C37.13-2015, what is the standard rated short-time current duty cycle and preferred duration?",
+    "choices": [
+      "One single 0.1 s pulse of symmetrical current",
+      "Three 1.0 s periods of current separated by 60 s intervals",
+      "Two periods of rated short-time current of at least 0.5 s (0.5 s preferred), separated by a 15 s zero-current interval",
+      "Continuous current carry for 30 s without tripping"
+    ],
+    "answer": 2,
+    "explanation": "IEEE C37.13-2015 5.7.1 defines the unfused LVPCB short-time duty cycle as two periods of rated short-time current flow (preferred duration 0.5 s, and never less than 0.5 s) separated by a 15 s interval of zero current at rated maximum voltage. Source: IEEE C37.13-2015, 5.7.1.",
+    "reference": "IEEE C37.13-2015, 5.7.1",
+    "verified": true,
+    "kb": "breakers.md#lv-breakers-l4"
+  },
+  {
+    "id": "brkr-089",
+    "level": "IV",
+    "topic": "lv-breakers",
+    "domain": "systems",
+    "question": "In a main-tie-main low-voltage switchgear lineup wired for zone-selective interlocking (ZSI), why are steering diodes installed in the restraint wiring between feeders, mains, and the tie breaker?",
+    "choices": [
+      "To bypass the short-time pickup on all feeders simultaneously during a bus fault",
+      "To convert the 120 V ac control supply into 125 V dc for the trip coils",
+      "To intentionally delay the tie breaker by 30 cycles on every bus fault",
+      "To prevent a downstream feeder's restraint output signal from backfeeding into other feeders or into the wrong main breaker's zone input"
+    ],
+    "answer": 3,
+    "explanation": "In a main-tie-main ZSI scheme, steering diodes isolate the ZSI restraint paths so a faulted feeder's restraint signal reaches only the upstream breaker(s) feeding that fault instead of backfeeding through self-interlock jumpers into other feeders or the opposite main. Source: Eaton AP02602002EN, Zone Selective Interlocking (2018).",
+    "reference": "Eaton AP02602002EN, Zone Selective Interlocking (2018)",
+    "verified": true,
+    "kb": "breakers.md#lv-breakers-l4"
   }
 ]

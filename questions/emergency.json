@@ -1618,5 +1618,41 @@
     "reference": "NFPA 70B-2026 25.3.6.2.2.4(B)",
     "verified": true,
     "kb": "apparatus.md#nfpa70b-ups"
+  },
+  {
+    "id": "emg-090",
+    "level": "IV",
+    "topic": "emergency-systems",
+    "domain": "systems",
+    "question": "During systems-level acceptance testing of a double-conversion UPS under ANSI/NETA ATS-2025 7.22.2, which set of electrical checks is required in addition to static transfer testing?",
+    "choices": [
+      "Setting the oscillator free-running frequency within tolerance, verifying DC undervoltage trips the inverter input breaker, and verifying synchronizing indicators for static and bypass switches",
+      "Disabling the DC undervoltage trip so the inverter runs until the battery reaches 0 V",
+      "Only battery float voltage and a visual check of the bypass breaker handle",
+      "Bypassing all alarm circuits during commissioning so they do not latch"
+    ],
+    "answer": 0,
+    "explanation": "ATS-2025 7.22.2.B.3–B.6 and D.3–D.6 require setting the oscillator free-running frequency within manufacturer tolerance, testing the DC undervoltage trip on the inverter input breaker, testing alarm circuits, and verifying synchronizing indicators for the static switch and bypass switches. Source: ANSI/NETA ATS-2025, 7.22.2.B.3–7.22.2.B.6 and 7.22.2.D.3–7.22.2.D.6.",
+    "reference": "ANSI/NETA ATS-2025, 7.22.2.B.3–7.22.2.B.6 and 7.22.2.D.3–7.22.2.D.6",
+    "verified": true,
+    "kb": "apparatus.md#emergency-l4"
+  },
+  {
+    "id": "emg-091",
+    "level": "IV",
+    "topic": "emergency-systems",
+    "domain": "component",
+    "question": "An IT UPS is backed by an automatic standby generator. Per IEEE 1184-2022, why are high-rate AGM VRLA cells usually preferred over gel VRLA cells for its battery?",
+    "choices": [
+      "Gel cells cannot operate in float service at all",
+      "AGM cells have higher internal resistance, which limits fault current during short discharges",
+      "IT UPS batteries are usually short-duration, high-rate designs (about 15 minutes or less before the generator takes over), and AGM cells' low internal resistance suits very high-rate discharge better than gel cells",
+      "IT UPS batteries must always be sized for at least 8 hours of autonomy"
+    ],
+    "answer": 2,
+    "explanation": "IEEE 1184-2022 says IT UPS batteries have mostly been sized for 15 minutes or less, with an automatic transition to a generator, and that high-rate batteries are the most common UPS choice. Absorbed-electrolyte (AGM) VRLA cells have inherently low internal resistance and can be built for very high-rate, short discharges. Gel cells have higher internal resistance and are used less for high-rate, short-duration duty. Source: IEEE 1184-2022, Clause 3 (battery types, 3.5.3.3).",
+    "reference": "IEEE 1184-2022, Clause 3 (battery types, 3.5.3.3)",
+    "verified": true,
+    "kb": "apparatus.md#emergency-l4"
   }
 ]
