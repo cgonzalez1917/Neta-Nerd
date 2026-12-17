@@ -215,5 +215,77 @@
     "reference": "FOA Reference Guide to Premises Cabling (J. Hayes), ch. 5 (fiber primer)",
     "verified": true,
     "kb": "apparatus.md#fiber-l3"
+  },
+  {
+    "id": "fbr-013",
+    "level": "II",
+    "topic": "fiber-optic",
+    "domain": "component",
+    "question": "When testing an installed fiber-optic cable plant with an optical loss test set (OLTS), why is double-ended loss testing used instead of single-ended testing?",
+    "choices": [
+      "Double-ended testing uses both a launch cable and a receive cable so the measurement includes the loss of connectors on both ends of the installed link",
+      "Single-ended testing cannot measure fiber attenuation at all",
+      "Double-ended testing eliminates the need to set a reference power level",
+      "Single-ended testing works only on single-mode fiber, not multimode"
+    ],
+    "answer": 0,
+    "explanation": "In single-ended testing, aiming the far-end connector directly at the meter detector excludes that connector's mated loss (useful for patch cords). Double-ended testing uses both a launch cable and a receive cable so both end connectors plus the fiber and splices are measured against the link's loss budget. Source: FOA Reference Guide to Premises Cabling (Hayes), Ch. 5 (Fiber Optic Cabling).",
+    "reference": "FOA Reference Guide to Premises Cabling (Hayes), Ch. 5 (Fiber Optic Cabling)",
+    "verified": true,
+    "kb": "apparatus.md#fiber-testing-l2"
+  },
+  {
+    "id": "fbr-014",
+    "level": "II",
+    "topic": "fiber-optic",
+    "domain": "component",
+    "question": "Under ANSI/NETA ATS-2025 7.25, what two features are evaluated on an OTDR reflected power-versus-distance graph during fiber-optic cable acceptance testing?",
+    "choices": [
+      "Conductor DC resistance and insulation polarization index",
+      "Shield continuity and cable sheath dielectric withstand",
+      "Optical transmitter bias current and DC supply ripple",
+      "Cable backscatter for fiber continuity/defects and excessive connection or splice attenuation"
+    ],
+    "answer": 3,
+    "explanation": "ATS-2025 7.25.D.1 and D.2 require analyzing the OTDR reflected power/distance graph for cable backscatter (length, fractures, construction defects) and for excessive connection or splice attenuation. Source: ANSI/NETA ATS-2025, 7.25.B.1, 7.25.B.2, 7.25.D.1, and 7.25.D.2.",
+    "reference": "ANSI/NETA ATS-2025, 7.25.B.1, 7.25.B.2, 7.25.D.1, and 7.25.D.2",
+    "verified": true,
+    "kb": "apparatus.md#fiber-testing-l2"
+  },
+  {
+    "id": "fbr-015",
+    "level": "III",
+    "topic": "fiber-optic",
+    "domain": "theory",
+    "question": "In common Ethernet optical links, how do the 850 nm, 1310 nm and 1550 nm wavelengths line up with fiber type and reach?",
+    "choices": [
+      "850 nm is used for 40 km single-mode links, while 1550 nm is used only for short multimode patch cords",
+      "850 nm VCSELs serve short-reach multimode links, 1310 nm serves medium-reach single-mode (e.g., 10 km), and 1550 nm serves long-reach single-mode (e.g., 40 km)",
+      "All three wavelengths are interchangeable on OM1 multimode fiber with identical reach",
+      "1310 nm and 1550 nm are visible red wavelengths used only with visual fault locators"
+    ],
+    "answer": 1,
+    "explanation": "Premises and utility optical standards use 850 nm VCSEL sources on multimode fiber for short distances (e.g., 1000BASE-SX / 10GBASE-S), 1310 nm lasers on single-mode fiber for medium reach (e.g., 10GBASE-L to 10 km), and 1550 nm lasers on single-mode fiber for long reach (e.g., 10GBASE-E to 40 km). Source: FOA Reference Guide to Premises Cabling (Hayes), Ch. 5 and Appendix D.",
+    "reference": "FOA Reference Guide to Premises Cabling (Hayes), Ch. 5 and Appendix D",
+    "verified": true,
+    "kb": "apparatus.md#fiber-testing-l3"
+  },
+  {
+    "id": "fbr-016",
+    "level": "III",
+    "topic": "fiber-optic",
+    "domain": "component",
+    "question": "Why did gigabit and 10-gigabit premises networks migrate from OM1 (62.5/125 µm) multimode fiber to laser-optimized OM3 (50/125 µm) multimode fiber?",
+    "choices": [
+      "OM1 fiber cannot physically fit inside standard LC or SC connectors",
+      "OM3 fiber is immune to bend-radius limits and needs no splicing",
+      "OM1's low bandwidth with 850 nm VCSEL laser transmitters restricted link lengths at gigabit speeds, whereas laser-optimized 50/125 µm OM3 delivers much higher bandwidth",
+      "OM1 fiber works only at 1550 nm, whereas OM3 works at 650 nm"
+    ],
+    "answer": 2,
+    "explanation": "Older 62.5/125 µm OM1 fiber was designed for slower LED sources; with 850 nm VCSEL lasers used in gigabit and 10-gigabit transmitters, OM1's low modal bandwidth severely limited link length. Laser-optimized 50/125 µm OM3 was developed for higher bandwidth and longer reach at 850 nm. Source: FOA Reference Guide to Premises Cabling (Hayes), Ch. 5 (Fiber Optic Cabling).",
+    "reference": "FOA Reference Guide to Premises Cabling (Hayes), Ch. 5 (Fiber Optic Cabling)",
+    "verified": true,
+    "kb": "apparatus.md#fiber-testing-l3"
   }
 ]

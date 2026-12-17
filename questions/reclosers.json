@@ -292,5 +292,77 @@
     "reference": "IEEE C37.60-2018, Annex F, F.3",
     "verified": true,
     "kb": "apparatus.md#reclosers-l3"
+  },
+  {
+    "id": "recl-017",
+    "level": "II",
+    "topic": "reclosers",
+    "domain": "component",
+    "question": "When acceptance testing an oil-filled automatic line sectionalizer under ANSI/NETA ATS-2025 7.24.2, which insulating-liquid tests and actuator timing check are required?",
+    "choices": [
+      "Test oil moisture content only and verify an inverse-time trip curve",
+      "Dissolved gas analysis only, with no reset-timing check",
+      "No oil sampling is required on new sectionalizers, only a contact-resistance check",
+      "Sample oil per ASTM D923 for dielectric breakdown (ASTM D877), color (ASTM D1500), and visual condition (ASTM D1524), plus test reset timing on the trip actuator"
+    ],
+    "answer": 3,
+    "explanation": "ATS-2025 7.24.2.B.4 requires sampling the insulating liquid per ASTM D923 and testing dielectric breakdown (ASTM D877), color (ASTM D1500), and visual condition (ASTM D1524) against Table 100.4. Section 7.24.2.B.8 requires testing the reset timing on the trip actuator per manufacturer data. Source: ANSI/NETA ATS-2025, 7.24.2.B.4, 7.24.2.B.8, 7.24.2.D.4, and 7.24.2.D.8.",
+    "reference": "ANSI/NETA ATS-2025, 7.24.2.B.4, 7.24.2.B.8, 7.24.2.D.4, and 7.24.2.D.8",
+    "verified": true,
+    "kb": "apparatus.md#sectionalizers"
+  },
+  {
+    "id": "recl-018",
+    "level": "III",
+    "topic": "reclosers",
+    "domain": "component",
+    "question": "During optional bushing testing on an oil-filled automatic line sectionalizer under ANSI/NETA ATS-2025 7.24.2, what is the acceptance criterion for bushings with a PF/capacitance tap, and what is done if no tap is present?",
+    "choices": [
+      "PF/dissipation factor and capacitance must be within 10% of nameplate; without a tap, perform hot-collar tests evaluated on a mA/mW loss basis against similar bushings",
+      "PF and capacitance must be within 25% of nameplate; bushings without taps cannot be tested",
+      "PF must be below 0.5% regardless of nameplate; without a tap, run a DC hipot across the porcelain",
+      "Capacitance is ignored and only bolted-connection microhm values are compared"
+    ],
+    "answer": 0,
+    "explanation": "ATS-2025 7.24.2.B.10 and D.10 specify that bushing power-factor/dissipation-factor and capacitance values must be within 10% of nameplate rating, and when a bushing lacks a PF/capacitance tap, hot-collar tests are performed and evaluated on a milliampere/milliwatt loss basis against similar bushings. Source: ANSI/NETA ATS-2025, 7.24.2.B.10 and 7.24.2.D.10.",
+    "reference": "ANSI/NETA ATS-2025, 7.24.2.B.10 and 7.24.2.D.10",
+    "verified": true,
+    "kb": "apparatus.md#sectionalizers-l3"
+  },
+  {
+    "id": "recl-019",
+    "level": "IV",
+    "topic": "reclosers",
+    "domain": "systems",
+    "question": "Two automatic circuit reclosers are applied in series on a distribution feeder, both using fuse-saving fast curves. When a fault occurs beyond the downstream recloser, how does sequence coordination in IEEE C37.230-2020 keep the upstream recloser from miscoordinating?",
+    "choices": [
+      "The upstream recloser trips instantaneously on every downstream fault and locks out first",
+      "The upstream recloser permanently disables its slow curve until manually reset",
+      "When the upstream element picks up and drops out before tripping (showing the downstream device cleared the fault), the upstream recloser does not trip but advances its reclosing sequence to stay in step",
+      "The downstream recloser sends a fiber-optic blocking signal to turn off the upstream recloser completely"
+    ],
+    "answer": 2,
+    "explanation": "IEEE C37.230-2020 6.4.4 explains that sequence coordination advances the upstream recloser's autoreclosing sequence whenever its protective element picks up and drops out before reaching its trip characteristic—meaning a downstream recloser cleared the fault. The upstream device stays closed and stays in step (moving past its fast curve) so it will not miscoordinate on subsequent shots. Source: IEEE C37.230-2020, 6.4.4.",
+    "reference": "IEEE C37.230-2020, 6.4.4",
+    "verified": true,
+    "kb": "apparatus.md#reclosers-l4"
+  },
+  {
+    "id": "recl-020",
+    "level": "IV",
+    "topic": "reclosers",
+    "domain": "systems",
+    "question": "After a 30-minute outage on a residential/commercial distribution feeder, reclosing restores power and feeder current surges above normal time-overcurrent pickup even though no fault remains. Per IEEE C37.230-2020, what causes this cold load pickup surge and how long can the elevated load last?",
+    "choices": [
+      "Transformer magnetizing inrush only, which decays completely in 6 cycles",
+      "Loss of load diversity causing cyclical loads (HVAC, heaters, refrigerators) to run together on restoration; after the few-second motor inrush, elevated load can persist for 30 minutes or more",
+      "Fault current from a still-grounded phase conductor that will never decay",
+      "Capacitor bank switching transients that last less than 1 second"
+    ],
+    "answer": 1,
+    "explanation": "IEEE C37.230-2020 6.5 explains that during an extended outage, diversity among thermostatic/cyclical loads is lost. On re-energization, an initial few-second motor-starting inrush is followed by sustained elevated load as most cyclical loads run simultaneously, decaying back toward normal over 30 minutes or more as diversity returns. Source: IEEE C37.230-2020, 6.5.",
+    "reference": "IEEE C37.230-2020, 6.5",
+    "verified": true,
+    "kb": "apparatus.md#reclosers-l4"
   }
 ]

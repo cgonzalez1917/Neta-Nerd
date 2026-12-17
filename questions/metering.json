@@ -487,5 +487,41 @@
     "reference": "Adamiak, Baigent, and Mackiewicz, IEC 61850 Communication Networks and Systems in Substations: An Overview for Users, section 9.1",
     "verified": true,
     "kb": "relays.md#iec61850"
+  },
+  {
+    "id": "mtr-028",
+    "level": "III",
+    "topic": "metering-automation",
+    "domain": "systems",
+    "question": "Under ANSI/NETA ATS-2025 7.23, what is required when acceptance testing the digital outputs and internal control logic of a substation PLC or automation controller?",
+    "choices": [
+      "Verify analog metering inputs only, leaving digital outputs to the SCADA integrator after energization",
+      "Check only the LED status lights on the controller front panel without operating field devices",
+      "Verify every digital output by actually operating the controlled device, and verify all internal logic functions including tagging, lockouts, and local/remote control",
+      "Confirm firmware revisions match the purchase order and skip internal logic tests"
+    ],
+    "answer": 2,
+    "explanation": "ATS-2025 7.23.B.3 requires verifying all digital outputs by operating the controlled device, and 7.23.B.5 requires verifying all internal logic functions including tagging, lockouts, and local/remote control per design. Source: ANSI/NETA ATS-2025, 7.23.B.3, 7.23.B.5, 7.23.D.3, and 7.23.D.5.",
+    "reference": "ANSI/NETA ATS-2025, 7.23.B.3, 7.23.B.5, 7.23.D.3, and 7.23.D.5",
+    "verified": true,
+    "kb": "relays.md#boolean-logic-l3"
+  },
+  {
+    "id": "mtr-029",
+    "level": "IV",
+    "topic": "metering-automation",
+    "domain": "systems",
+    "question": "When commissioning a redundant substation SCADA/PLC automation system under ANSI/NETA ATS-2025 7.23, which set of system-level checks is required?",
+    "choices": [
+      "Ping the primary IP address once and leave redundant link failover untested to avoid nuisance alarms",
+      "Skip event-log clearing after testing so commissioning faults remain stored as permanent history",
+      "Disable deadband reporting so every analog value transmits continuously",
+      "Function-test redundant communication link failovers against manufacturer failover times, verify deadband/zero-deadband operation, and confirm accurate date/time event timestamping"
+    ],
+    "answer": 3,
+    "explanation": "ATS-2025 7.23 requires verifying error-free communication links and function-testing redundant link failovers within manufacturer failover times (B.4/D.4), verifying deadband and zero-deadband operation (B.7/D.7), verifying correct date/time and accurate event timestamping (A.10/C.4), and clearing test events/alarms upon completion (B.8). Source: ANSI/NETA ATS-2025, 7.23.A.10, 7.23.B.4, 7.23.B.7, 7.23.B.8, 7.23.C.4, 7.23.D.4, and 7.23.D.7.",
+    "reference": "ANSI/NETA ATS-2025, 7.23.A.10, 7.23.B.4, 7.23.B.7, 7.23.B.8, 7.23.C.4, 7.23.D.4, and 7.23.D.7",
+    "verified": true,
+    "kb": "relays.md#boolean-logic-l4"
   }
 ]

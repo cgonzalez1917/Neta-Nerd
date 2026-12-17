@@ -1577,5 +1577,77 @@
     "reference": "NFPA 70B-2026 36.4.2",
     "verified": true,
     "kb": "batteries.md#nfpa70b-batteries"
+  },
+  {
+    "id": "batt-088",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "component",
+    "question": "During acceptance testing of a stationary DC battery charger under ANSI/NETA ATS-2025 7.18.2, how are AC ripple current and voltage imposed on the battery evaluated?",
+    "choices": [
+      "They are ignored if the DC bus voltmeter reads nominal float voltage",
+      "They must be measured, recorded, and verified within both the charger manufacturer's specification and the battery manufacturer's published data",
+      "They are tested only on nickel-cadmium systems, not lead-acid",
+      "Any ripple below 10% of nominal DC bus voltage is automatically acceptable"
+    ],
+    "answer": 1,
+    "explanation": "ATS-2025 7.18.2.B.8 requires measuring and recording AC ripple current and voltage imposed on the battery, and 7.18.2.D.8 requires those values to fall within both the charger manufacturer's specification and the battery manufacturer's published data. Source: ANSI/NETA ATS-2025, 7.18.2.B.8 and 7.18.2.D.8.",
+    "reference": "ANSI/NETA ATS-2025, 7.18.2.B.8 and 7.18.2.D.8",
+    "verified": true,
+    "kb": "batteries.md#dc-chargers-l2"
+  },
+  {
+    "id": "batt-089",
+    "level": "II",
+    "topic": "batteries",
+    "domain": "component",
+    "question": "You are acceptance testing two parallel station battery chargers under ANSI/NETA ATS-2025 7.18.2. What authority governs the float and equalize voltage settings, and what parallel-operation check is mandatory?",
+    "choices": [
+      "Verify float and equalize settings against the battery manufacturer's published data, and verify correct load sharing between the parallel chargers per system design",
+      "Use the switchgear nameplate voltage and skip load sharing unless an alarm activates",
+      "Use Table 100.12 for voltage settings and test parallel sharing only as an optional check",
+      "Set float voltage to exactly 125.0 V dc and verify only that one charger carries 100% of load while the other stays idle"
+    ],
+    "answer": 0,
+    "explanation": "ATS-2025 7.18.2.B.2 and D.2 require float and equalize settings to match the battery manufacturer's published data, and 7.18.2.B.4 and D.4 make load-sharing verification between parallel chargers a required electrical test judged against system design specifications. Source: ANSI/NETA ATS-2025, 7.18.2.B.2, 7.18.2.B.4, 7.18.2.D.2, and 7.18.2.D.4.",
+    "reference": "ANSI/NETA ATS-2025, 7.18.2.B.2, 7.18.2.B.4, 7.18.2.D.2, and 7.18.2.D.4",
+    "verified": true,
+    "kb": "batteries.md#dc-chargers-l2"
+  },
+  {
+    "id": "batt-090",
+    "level": "III",
+    "topic": "batteries",
+    "domain": "component",
+    "question": "Why does USBR FIST 3-6 warn against using a standard flooded lead-acid battery charger on a valve-regulated lead-acid (VRLA) battery string?",
+    "choices": [
+      "A VRLA charger needs extra electrical filtering against AC ripple and temperature compensation to prevent thermal runaway",
+      "VRLA cells require higher equalize voltages than flooded cells every month",
+      "Flooded chargers produce pure DC with zero ripple, which dries out VRLA separators",
+      "VRLA strings cannot be floated continuously and must be disconnected once charged"
+    ],
+    "answer": 0,
+    "explanation": "USBR FIST 3-6 Section 4.4.3 states that a VRLA charger must have at least two capabilities—extra electrical filtering to protect cells from AC ripple (which can drive thermal runaway) and temperature compensation to prevent thermal runaway—and warns not to charge VRLA cells with a charger built for flooded lead-acid cells. Source: USBR FIST 3-6, 4.4.3.",
+    "reference": "USBR FIST 3-6, 4.4.3",
+    "verified": true,
+    "kb": "batteries.md#dc-chargers-l3"
+  },
+  {
+    "id": "batt-091",
+    "level": "III",
+    "topic": "batteries",
+    "domain": "component",
+    "question": "While troubleshooting a static rectifier battery charger, you measure abnormally high AC ripple voltage on the DC output. Per USBR FIST 3-6, what component failure is a likely cause, and how should the output waveform be evaluated?",
+    "choices": [
+      "An open equalizing timer; check only with a DC clamp-on ammeter",
+      "A failed SCR (silicon-controlled rectifier); evaluate the output waveform with an oscilloscope",
+      "High battery specific gravity; verify with a hydrometer alone",
+      "A normal float-mode condition that disappears once the battery is disconnected"
+    ],
+    "answer": 1,
+    "explanation": "FIST 3-6 says ripple voltage on a static rectifier charger can come from a failed SCR, and the waveform should be checked with an oscilloscope. It also notes that light-load output oscillation from battery-charger resonance can be damped with a small load resistor (about 100 W) across the output. Source: USBR FIST 3-6, 6.0 Battery Charging Equipment (troubleshooting static rectifier chargers).",
+    "reference": "USBR FIST 3-6, 6.0 (troubleshooting static rectifier chargers)",
+    "verified": true,
+    "kb": "batteries.md#dc-chargers-l3"
   }
 ]

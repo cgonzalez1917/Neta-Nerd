@@ -228,6 +228,14 @@ Source: Blackburn, Protective Relaying, 4th ed., 3.10 and 5.14.
 - Microprocessor relays need a minimum polarizing voltage or current before they trust a direction. A blown VT fuse removes the reference, and the relay's loss-of-potential logic decides what happens. Read the manual.
 - A swapped CT or VT lead can make forward and reverse trade places. Finish with an in-service direction check.
 
+## Boolean logic precedence and automation I/O tests {#boolean-logic-l3}
+
+*Level: III*
+
+In microprocessor relay equations (such as SEL SELogic, Table 4.72), operator precedence runs from parentheses (highest), to NOT and edge triggers (`R_TRIG`, `F_TRIG`), to AND, to OR (lowest). Evaluating `A OR B AND NOT C` without parentheses computes `NOT C` first, then `B AND (NOT C)`, and finally ORs that result with `A`.
+
+Under ANSI/NETA ATS-2025 7.23 (Automation Systems and Communications), verifying digital outputs on a PLC or substation automation controller means actually operating the controlled device—not just watching front-panel LEDs—and verifying all internal logic functions including tagging, lockouts, and local/remote control.
+
 ## Level IV {#relays-level-iv}
 
 *Level: IV*
@@ -365,6 +373,14 @@ Example: two VI relays at the same fault. The downstream relay, factor 0.5 at \(
 **Fuse saving with a recloser.** The fast curve saves the fuse only where it is below the fuse's minimum-melt curve. If those curves cross at 800 A, a 1500 A fault melts the fuse and trips the fast curve too, so every customer still gets a blink. Partial-range fuse saving stops the fast curve's reach near the crossing so higher faults are left to the fuse.
 
 **Reset and reclosing.** If an upstream induction-disk relay has not fully reset when the recloser closes back in, its next run starts partway along. Over several shots it can catch up with the downstream device. Fixes include matching reset behavior, adding margin, or lengthening the dead time beyond the relay's reset time.
+
+## Latch equations, edge triggers, and redundant SCADA failover {#boolean-logic-l4}
+
+*Level: IV*
+
+A seal-in latch equation such as `SV04 := (SV04 OR IN102) AND (PB01_LED OR RB01)` feeds its own output back into the OR term: once `IN102` asserts `1` while a hold bit is `1`, `SV04` remains latched at `1` after `IN102` drops out until both hold bits go to `0`. By contrast, a rising-edge trigger (`R_TRIG`) applies only to an individual Relay Word bit (not a parenthesized group) and asserts `1` for a single processing interval on a `0` to `1` transition.
+
+At the systems level, ATS-2025 7.23 requires testing redundant communication link failovers against manufacturer failover times, verifying deadband and zero-deadband settings, confirming accurate date/time event timestamping, and clearing test events and alarms when testing is complete.
 
 ## NFPA 70B relay test details {#nfpa70b-relays}
 

@@ -235,5 +235,77 @@
     "reference": "NFPA 70-2023 (NEC) 625.41 and 625.42(B)",
     "verified": true,
     "kb": "apparatus.md#evse-l3"
+  },
+  {
+    "id": "evse-014",
+    "level": "II",
+    "topic": "ev-charging",
+    "domain": "safety",
+    "question": "Under NFPA 70 (NEC) 625.22, when is a listed personnel protection system against electric shock NOT required on electric vehicle supply equipment (EVSE)?",
+    "choices": [
+      "Whenever the EVSE is installed indoors in a commercial garage",
+      "Whenever the EVSE is hardwired instead of cord-and-plug connected",
+      "When the EVSE supplies less than 60 V dc",
+      "When the branch circuit is protected by a standard thermal-magnetic breaker"
+    ],
+    "answer": 2,
+    "explanation": "NEC 625.22 requires EVSE to have a listed personnel protection system against electric shock, with an explicit exception for EVSE that supplies less than 60 V dc. Source: NFPA 70-2023 (NEC), 625.22.",
+    "reference": "NFPA 70-2023 (NEC), 625.22",
+    "verified": true,
+    "kb": "apparatus.md#evse-install-l2"
+  },
+  {
+    "id": "evse-015",
+    "level": "II",
+    "topic": "ev-charging",
+    "domain": "component",
+    "question": "Unless specifically listed and marked for the location (and excluding portable EVSE), what minimum height above floor or grade does NEC 625.50 require for storing or locating the EVSE coupling means?",
+    "choices": [
+      "12 in. (300 mm) indoors and 18 in. (450 mm) outdoors",
+      "18 in. (450 mm) above floor level indoors and 24 in. (600 mm) above grade outdoors",
+      "36 in. (900 mm) indoors and 48 in. (1200 mm) outdoors",
+      "No minimum height applies to outdoor pedestals"
+    ],
+    "answer": 1,
+    "explanation": "NEC 625.50 requires the coupling means of non-portable EVSE to be stored or located at least 450 mm (18 in.) above floor level indoors or 600 mm (24 in.) above grade level outdoors unless specifically listed and marked otherwise. Source: NFPA 70-2023 (NEC), 625.50.",
+    "reference": "NFPA 70-2023 (NEC), 625.50",
+    "verified": true,
+    "kb": "apparatus.md#evse-install-l2"
+  },
+  {
+    "id": "evse-016",
+    "level": "III",
+    "topic": "ev-charging",
+    "domain": "component",
+    "question": "When acceptance testing a DC fast charger versus an AC Level 2 charger under ANSI/NETA ATS-2025 7.26, how does the output measurement in 7.26.B.2.9 differ?",
+    "choices": [
+      "Both AC and DC chargers require output frequency measurement only",
+      "Output voltage is measured only on AC chargers, not DC fast chargers",
+      "Ripple is measured only on single-phase AC chargers",
+      "Both require output voltage measurement (B.2.8), while B.2.9 measures output frequency on AC chargers and ripple on DC chargers"
+    ],
+    "answer": 3,
+    "explanation": "ATS-2025 7.26.B.2.8 requires charger output voltage measurement on EVSE, and 7.26.B.2.9 specifies charger output frequency (AC only) or ripple measurement (DC), evaluated against manufacturer published data. Source: ANSI/NETA ATS-2025, 7.26.B.2.8, 7.26.B.2.9, 7.26.D.2.8, and 7.26.D.2.9.",
+    "reference": "ANSI/NETA ATS-2025, 7.26.B.2.8, 7.26.B.2.9, 7.26.D.2.8, and 7.26.D.2.9",
+    "verified": true,
+    "kb": "apparatus.md#evse-install-l3"
+  },
+  {
+    "id": "evse-017",
+    "level": "III",
+    "topic": "ev-charging",
+    "domain": "safety",
+    "question": "Under NFPA 70 (NEC) 625.52, when is mechanical ventilation required for charging electric vehicles inside an enclosed indoor space?",
+    "choices": [
+      "When the equipment is listed for charging vehicles that require ventilation for indoor charging; it is not required where equipment is listed for indoor charging without ventilation",
+      "Never, because modern vehicles do not use flooded batteries",
+      "Only when the charger is rated above 48 A",
+      "Always, for every indoor EV charger regardless of equipment listing"
+    ],
+    "answer": 0,
+    "explanation": "NEC 625.52(A) waives mechanical ventilation where equipment is listed for charging indoors without ventilation (or where EV storage batteries are used per 625.52(A)), whereas 625.52(B) requires mechanical ventilation when the equipment is listed for charging vehicles that require ventilation indoors. Source: NFPA 70-2023 (NEC), 625.52(A) and 625.52(B).",
+    "reference": "NFPA 70-2023 (NEC), 625.52(A) and 625.52(B)",
+    "verified": true,
+    "kb": "apparatus.md#evse-install-l3"
   }
 ]

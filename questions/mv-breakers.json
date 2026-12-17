@@ -833,5 +833,41 @@
     "reference": "ANSI/NETA MTS-2023 7.6.1.3.A.4 and C.1",
     "verified": true,
     "kb": "neta-wording.md#settings-review"
+  },
+  {
+    "id": "mvbr-047",
+    "level": "II",
+    "topic": "mv-breakers",
+    "domain": "component",
+    "question": "Under ANSI/NETA ATS-2025 7.7, which combination of checks is required during acceptance testing of an SF6 circuit switcher?",
+    "choices": [
+      "Only visual inspection and nameplate verification, since circuit switchers are not fault-interrupting devices",
+      "SF6 interrupter operation and gas pressure checks, contact resistance of both interrupters and isolating switches, and tripping by each protective device",
+      "SF6 gas pressure verification alone, with no contact-resistance or protective-device trip tests",
+      "Only an optional insulation power-factor test with the interrupter closed"
+    ],
+    "answer": 1,
+    "explanation": "ATS-2025 7.7 requires verifying SF6 interrupter operation (A.7) and SF6 pressure (A.8), performing contact-resistance tests on both the interrupters and isolating switches (B.2), and tripping the circuit switcher by operating each protective device (B.7). Source: ANSI/NETA ATS-2025, 7.7.A.7, 7.7.A.8, 7.7.B.2, and 7.7.B.7.",
+    "reference": "ANSI/NETA ATS-2025, 7.7.A.7, 7.7.A.8, 7.7.B.2, and 7.7.B.7",
+    "verified": true,
+    "kb": "apparatus.md#circuit-switchers-l2"
+  },
+  {
+    "id": "mvbr-048",
+    "level": "III",
+    "topic": "mv-breakers",
+    "domain": "component",
+    "question": "In IEEE C37.016-2018, why is a circuit switcher assigned both a rated primary-bus fault breaking current (Ipbf) and a separate rated transformer-limited fault breaking current (Itf)?",
+    "choices": [
+      "Because a fault on the primary bus and a fault limited by the transformer's impedance are different interrupting duties, and each rating is tied to its own transient recovery voltage (TRV) requirement",
+      "Because circuit switchers cannot interrupt normal load current without a separate breaker",
+      "Because Itf is always higher than Ipbf due to transformer impedance",
+      "Because Ipbf applies only to DC circuits and Itf applies only to AC circuits"
+    ],
+    "answer": 0,
+    "explanation": "IEEE C37.016-2018 defines the circuit switcher as able to interrupt specified primary-bus fault current and transformer-limited fault current. It rates them separately: Ipbf (5.12) with its TRV in 5.13, and Itf (5.14) with its TRV in 5.15. Source: IEEE C37.016-2018, Clause 3 (definition of circuit switcher) and 5.12 to 5.15.",
+    "reference": "IEEE C37.016-2018, Clause 3 and 5.12 to 5.15",
+    "verified": true,
+    "kb": "apparatus.md#circuit-switchers-l3"
   }
 ]

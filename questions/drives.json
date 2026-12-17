@@ -364,5 +364,41 @@
     "reference": "NFPA 70B-2026 Table 28.3.5",
     "verified": true,
     "kb": "apparatus.md#nfpa70b-motor-control"
+  },
+  {
+    "id": "asd-021",
+    "level": "IV",
+    "topic": "drives-mcc",
+    "domain": "theory",
+    "question": "A 480 V definite-purpose inverter-fed polyphase motor is powered by a PWM adjustable-speed drive over a long cable run. Under ANSI/NEMA MG 1-2016 (R2018) Part 31, what terminal voltage-spike withstand and partial-discharge-free limits must its stator insulation (≤ 600 V) be designed to handle at rise times ≥ 0.1 µs?",
+    "choices": [
+      "Withstand only sinusoidal line voltage, since PWM spikes do not stress turn-to-turn insulation",
+      "Withstand up to 1.1 × Vrated peak, with no partial-discharge-free requirement",
+      "Withstand up to 5.0 × Vrated rms at any rise time down to 1 ns",
+      "Withstand up to 3.1 × Vrated zero-to-peak line-to-line, and operate partial-discharge-free up to 2.23 × Vrated"
+    ],
+    "answer": 3,
+    "explanation": "NEMA MG 1 Part 31 (31.4.4.2) specifies that definite-purpose inverter-fed polyphase motors rated ≤ 600 V must have stator insulation designed to withstand single-amplitude zero-to-peak line-to-line spikes up to 3.1 × Vrated (rise time ≥ 0.1 µs) and operate partial-discharge-free up to 2.23 × Vrated (rise time ≥ 0.1 µs). Source: ANSI/NEMA MG 1-2016 (R2018), Part 31, 31.4.4.2.",
+    "reference": "ANSI/NEMA MG 1-2016 (R2018), Part 31, 31.4.4.2",
+    "verified": true,
+    "kb": "apparatus.md#drives-l4"
+  },
+  {
+    "id": "asd-022",
+    "level": "IV",
+    "topic": "drives-mcc",
+    "domain": "systems",
+    "question": "You evaluate harmonic voltage distortion at the Point of Common Coupling (PCC) of a 480 V industrial facility with multiple adjustable-speed drives. Under IEEE 519-2022 Table 1, what are the weekly 95th-percentile (10-minute) line-to-neutral voltage distortion limits for bus voltages ≤ 1.0 kV?",
+    "choices": [
+      "3.0% individual harmonic and 5.0% THD",
+      "5.0% individual harmonic (up to the 50th) and 8.0% THD",
+      "1.5% individual harmonic and 2.5% THD",
+      "10.0% individual harmonic and 15.0% THD"
+    ],
+    "answer": 1,
+    "explanation": "IEEE 519-2022 Table 1 sets weekly 95th-percentile (10-min) voltage distortion limits at the PCC for V ≤ 1.0 kV at 5.0% individual harmonic (h ≤ 50) and 8.0% THD. (For 1 kV < V ≤ 69 kV, the limits tighten to 3.0% individual and 5.0% THD.) Source: IEEE 519-2022, 5.1 and Table 1.",
+    "reference": "IEEE 519-2022, 5.1 and Table 1",
+    "verified": true,
+    "kb": "apparatus.md#drives-l4"
   }
 ]

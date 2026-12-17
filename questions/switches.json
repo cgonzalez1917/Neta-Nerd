@@ -619,5 +619,23 @@
     "reference": "NFPA 70B-2026 Table 17.3.5",
     "verified": true,
     "kb": "apparatus.md#nfpa70b-fuses-switches"
+  },
+  {
+    "id": "sw-035",
+    "level": "III",
+    "topic": "switches-fuses",
+    "domain": "safety",
+    "question": "A 2000 A fused disconnect switch does not clear within 0.07 s at the calculated available arcing current. Under NEC 240.67(B) and (C), which requirement applies when an energy-reducing active arc-flash mitigation system is added?",
+    "choices": [
+      "The mitigation system requires no field testing because the switch uses fuses instead of a breaker",
+      "The mitigation system must be switched manually into maintenance mode before any work begins",
+      "The system must be set to operate below the available arcing current and be performance tested on site when first installed by a qualified person",
+      "Only differential relaying is allowed when fuses exceed 0.07 s clearing time"
+    ],
+    "answer": 2,
+    "explanation": "Under NEC 240.67(B), when fuses rated 1200 A or higher do not clear in 0.07 s or less at the available arcing current, an approved method—such as an energy-reducing active arc-flash mitigation system—must be provided and set to operate below the available arcing current. NEC 240.67(C) requires on-site performance testing at initial installation by a qualified person per manufacturer instructions. Source: NFPA 70-2023 (NEC), 240.67(B) and 240.67(C).",
+    "reference": "NFPA 70-2023 (NEC), 240.67(B) and 240.67(C)",
+    "verified": true,
+    "kb": "breakers.md#nec-240-87-l3"
   }
 ]

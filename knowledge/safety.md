@@ -327,3 +327,11 @@ NFPA 70B-2026 Annex I describes RCM and FMECA. Each failure mode is ranked for h
 *Level: IV*
 
 Two NFPA 70B-2026 duties sit with management. The program itself is audited at least every 5 years to confirm it still matches the standard (4.2.7). And the employer confirms, through regular supervision or inspections at least once a year, that each worker is following the maintenance and testing procedures for their tasks; falling short is a reason for retraining (4.3.3.2, 4.3.3.3).
+
+## Methods of procedure and complex LOTO {#mop-l4}
+
+*Level: IV*
+
+At Level IV, ANSI/NETA ETT-2026 expects a senior technician to write a Method of Procedure (MOP) and supervise isolation and temporary protective grounding on site. Whenever work involves multiple energy sources, multiple crews or crafts, multiple employers, multiple locations, multiple disconnects, a required switching sequence, or more than one shift, NFPA 70E-2024 120.5(A)(5) requires a complex lockout/tagout procedure.
+
+A complex LOTO plan is always written. It names the person in charge, vests primary accountability for safe execution in that authorized person, requires every authorized worker to apply a personal lock to the group lockbox or lockout device before starting work, and defines how all exposed personnel are accounted for before re-energization.

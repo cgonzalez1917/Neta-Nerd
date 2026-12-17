@@ -3657,5 +3657,23 @@
     "reference": "NFPA 70B-2026 8.1",
     "verified": true,
     "kb": "safety.md#nfpa70b-intervals"
+  },
+  {
+    "id": "safety-206",
+    "level": "IV",
+    "topic": "electrical-safety",
+    "domain": "safety",
+    "question": "A substation outage involves two utility feeds, three electrical contractors, and a required switching sequence spanning two shifts. Under NFPA 70E-2024, what does a complex lockout/tagout procedure require?",
+    "choices": [
+      "Simple lockout/tagout rules, since each contractor is already qualified",
+      "A single supervisor lock on the main disconnect with verbal shift handoff between foremen",
+      "A written plan of execution identifying a person in charge with primary responsibility, personal locks on a group lockbox, and a method to account for all exposed personnel",
+      "Tags only on the upstream switches so the night shift can restore power quickly"
+    ],
+    "answer": 2,
+    "explanation": "Multiple energy sources, multiple employers, a specific sequence, and multi-shift work each trigger complex lockout/tagout. NFPA 70E-2024 requires a written plan of execution (often built into a Method of Procedure) that names the person in charge, vests primary accountability in that authorized person, requires each authorized worker to place a personal lock on the group lockbox or lockout device, and defines how all exposed personnel are accounted for. Source: NFPA 70E-2024, 120.5(A)(5); ANSI/NETA ETT-2026, 8.4.1.C and 8.4.1.G.1.",
+    "reference": "NFPA 70E-2024, 120.5(A)(5); ANSI/NETA ETT-2026, 8.4.1.C and 8.4.1.G.1",
+    "verified": true,
+    "kb": "safety.md#mop-l4"
   }
 ]
