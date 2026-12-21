@@ -175,7 +175,11 @@ h2 { font-size: 1.25rem; margin: 0 0 8px; }
 .feedback h3 { margin: 0 0 6px; }
 .ref { font-family: var(--mono); font-size: 0.82rem; color: var(--text-dim); }
 
-.dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.dots {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  height: auto; max-height: none; overflow: visible;
+  margin: 8px 0 12px;
+}
 .dot { width: 36px; height: 36px; padding: 0; text-align: center; font-family: var(--mono); font-size: 0.72rem; }
 .dot.on { color: var(--text); border-color: var(--text-dim); }
 .dot.here { border-color: var(--amber); color: var(--amber); }

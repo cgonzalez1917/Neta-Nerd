@@ -1645,7 +1645,7 @@
     "level": "II",
     "topic": "meters-math",
     "domain": "systems",
-    "question": "A plant's 480 V service runs a little outside its normal voltage band during a few heavy-load periods but stays inside the wider band. In the ANSI C84.1 tables the Red Book reprints, which range describes those short excursions?",
+    "question": "A plant's 480 V service runs a little outside its normal voltage band during a few heavy-load periods but stays inside the wider band. In the ANSI C84.1 tables IEEE 141 (the Red Book) reprints, which range describes those short excursions?",
     "choices": [
       "Range A",
       "Range B",
@@ -1663,7 +1663,7 @@
     "level": "II",
     "topic": "meters-math",
     "domain": "component",
-    "question": "A power-factor capacitor bank sees a lot of harmonic voltage. Per the Red Book's capacitor ratings, what continuous reactive power, fundamental plus harmonics, should a capacitor unit be able to carry?",
+    "question": "A power-factor capacitor bank sees a lot of harmonic voltage. Per IEEE 141 (Red Book)'s capacitor ratings, what continuous reactive power, fundamental plus harmonics, should a capacitor unit be able to carry?",
     "choices": [
       "100% of rated kvar",
       "110% of rated kvar",

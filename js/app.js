@@ -4841,14 +4841,14 @@
           formulasButton("btn small")
         )
       ),
-      bar,
-      h("div", { class: "dots" }, session.items.map(function (it, idx) {
-        return h("button", {
-          type: "button", class: "dot" + (it.picked != null ? " on" : "") + (idx === session.index ? " here" : ""),
-          onclick: function () { session.index = idx; persist(); }
-        }, String(idx + 1));
-      }))
+      bar
     );
+    var dots = h("div", { class: "dots" }, session.items.map(function (it, idx) {
+      return h("button", {
+        type: "button", class: "dot" + (it.picked != null ? " on" : "") + (idx === session.index ? " here" : ""),
+        onclick: function () { session.index = idx; persist(); }
+      }, String(idx + 1));
+    }));
 
     var choiceEls = choices.map(function (text, i) {
       var cls = "choice";
@@ -4889,6 +4889,7 @@
     }
     app.append(
       head,
+      dots,
       h("div", { class: "panel" },
         questionTags(q),
         questionFigure(q, "q-figure"),
