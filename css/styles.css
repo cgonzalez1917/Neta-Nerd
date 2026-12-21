@@ -300,3 +300,22 @@ h2 { font-size: 1.25rem; margin: 0 0 8px; }
 .qref-card .trick strong { color: var(--cyan); }
 .qref-card .src { color: var(--text-faint); font-size: 0.85rem; }
 .qref-card table { width: auto; max-width: 100%; margin: 8px 0; }
+
+/* Schematic diagrams on questions fill the column so labels stay readable.
+   Photo height caps in desk.css, exam.css, and auth.css stay on equipment photos. */
+.q-figure.q-figure-diagram,
+.td-figure.q-figure-diagram,
+.tutor-q-figure.q-figure-diagram {
+  width: 100%;
+  max-width: 100%;
+}
+.q-figure.q-figure-diagram img,
+.q-figure-sm.q-figure-diagram img,
+.td-figure.q-figure-diagram img,
+.tutor-q-figure.q-figure-diagram img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+}

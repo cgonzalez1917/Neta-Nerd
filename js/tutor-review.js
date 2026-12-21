@@ -72,7 +72,8 @@
     if (!image || typeof image !== "object") return "";
     var src = safeReviewSrc(image.src);
     if (!src) return "";
-    var html = '<figure class="tutor-q-figure"><img src="' + esc(src) + '" alt="' + esc(image.alt || "") + '" loading="lazy" decoding="async"';
+    var diagram = /\.svg$/i.test(src);
+    var html = '<figure class="tutor-q-figure' + (diagram ? " q-figure-diagram" : "") + '"><img src="' + esc(src) + '" alt="' + esc(image.alt || "") + '" loading="lazy" decoding="async"';
     if (Number.isInteger(image.width) && image.width > 0 && image.width < 10000) html += ' width="' + image.width + '"';
     if (Number.isInteger(image.height) && image.height > 0 && image.height < 10000) html += ' height="' + image.height + '"';
     html += ">";

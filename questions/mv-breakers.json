@@ -869,5 +869,113 @@
     "reference": "IEEE C37.016-2018, Clause 3 and 5.12 to 5.15",
     "verified": true,
     "kb": "apparatus.md#circuit-switchers-l3"
+  },
+  {
+    "id": "mvbr-049",
+    "level": "II",
+    "topic": "mv-breakers",
+    "domain": "component",
+    "question": "A contact-timing test is run on a medium-voltage vacuum breaker at acceptance. What are the timing values judged against?",
+    "choices": [
+      "Table 100.20 control-voltage ranges",
+      "The 2 ms typical spread used by analyzer makers",
+      "The manufacturer's published data",
+      "The relay time-dial setting"
+    ],
+    "answer": 2,
+    "explanation": "ATS-2025 7.6.3.C.4 says contact timing values shall be in accordance with the manufacturer's published data. Table 100.20 covers control-voltage ranges for coil pickup tests, not timing. Analyzer guidance about pole spread is not an ATS acceptance value.",
+    "reference": "ANSI/NETA ATS-2025 7.6.3.A.12 and C.4",
+    "verified": true,
+    "kb": "apparatus.md#breaker-timing-travel-l2"
+  },
+  {
+    "id": "mvbr-050",
+    "level": "II",
+    "topic": "mv-breakers",
+    "domain": "component",
+    "question": "A breaker analyzer reports the opening and closing synchronization of the three poles. How is that synchronization defined?",
+    "choices": [
+      "The average operating time of the three poles",
+      "The time from trip-coil energizing to arc extinction",
+      "The total bounce time of the slowest pole",
+      "The time difference between the fastest and slowest pole"
+    ],
+    "answer": 3,
+    "explanation": "Gill defines breaker synchronization as the time difference between the fastest and slowest phase (contact make or break) during an opening or closing operation. It shows whether the poles operate together. The book notes the difference should normally be no more than 2 ms for most breakers, but the manufacturer's data governs.",
+    "reference": "Gill, Electrical Power Equipment Maintenance and Testing, MV breaker analyzer tests (synchronization)",
+    "verified": true,
+    "kb": "apparatus.md#breaker-timing-travel-l2"
+  },
+  {
+    "id": "mvbr-051",
+    "level": "II",
+    "topic": "mv-breakers",
+    "domain": "component",
+    "question": "On a closing timing record, one pole's contact trace makes, breaks briefly, and makes again before it stays closed. What is this called, and how is it used?",
+    "choices": [
+      "Contact bounce; the bounce times are recorded and compared with future tests to spot mechanism wear",
+      "Pole discrepancy; it shows the poles are closing at different times",
+      "Trip-free operation; it shows the breaker tripped while closing",
+      "Overtravel; it shows the contact moved past its closed position"
+    ],
+    "answer": 0,
+    "explanation": "Contact bounce is the brief making and breaking as contacts first touch on closing. Breaker analyzers report a bounce time for each pole, and Gill notes these bounce times can be compared with future tests to see whether the contact mechanism is degrading.",
+    "reference": "Gill, Electrical Power Equipment Maintenance and Testing, MV breaker analyzer tests (contact bounce)",
+    "verified": true,
+    "kb": "apparatus.md#breaker-timing-travel-l2"
+  },
+  {
+    "id": "mvbr-052",
+    "level": "II",
+    "topic": "mv-breakers",
+    "domain": "component",
+    "question": "A timing test checks trip-free operation. How is that operation done?",
+    "choices": [
+      "The closed breaker is tripped, then reclosed after a set delay",
+      "Starting with the breaker open, it is closed and then immediately given an open command",
+      "The breaker is closed slowly by hand to check for binding",
+      "The trip coil is pulsed with the breaker already open"
+    ],
+    "answer": 1,
+    "explanation": "Gill describes the trip-free test as simulating a breaker that is closed into a fault and then tripped by a protective relay: the breaker starts open, is closed, and is immediately sent an open command (a close-open sequence). It confirms the breaker can clear a fault it closes into.",
+    "reference": "Gill, Electrical Power Equipment Maintenance and Testing, MV breaker analyzer tests (trip-free operation); ANSI/NETA ATS-2025 7.6.3.B.5",
+    "verified": true,
+    "kb": "apparatus.md#breaker-timing-travel-l2"
+  },
+  {
+    "id": "mvbr-053",
+    "level": "II",
+    "topic": "mv-breakers",
+    "domain": "component",
+    "question": "A motion analysis gives a closing speed from the breaker travel curve. How is that closing speed defined?",
+    "choices": [
+      "The peak speed reached anywhere on the curve",
+      "The total stroke divided by the total closing time",
+      "The average speed between two points on the motion curve that the manufacturer specifies",
+      "The speed at the instant the contacts touch, measured at the trip coil"
+    ],
+    "answer": 2,
+    "explanation": "Gill explains that closing speed is the average speed calculated between two defined points on the motion curve, and that the manufacturer specifies where those two points are set. Using different points gives a different speed, so speeds are only comparable when measured between the same points.",
+    "reference": "Gill, Electrical Power Equipment Maintenance and Testing, MV breaker analyzer tests (closing speed); ANSI/NETA ATS-2025 7.6.3.C.6",
+    "verified": true,
+    "kb": "apparatus.md#breaker-timing-travel-l2"
+  },
+  {
+    "id": "mvbr-054",
+    "level": "II",
+    "topic": "mv-breakers",
+    "domain": "component",
+    "question": "A vacuum breaker with 125 V dc controls is indoors, and the manufacturer gives no coil data. Its close coil picks up reliably at 80 V dc. Using ATS Table 100.20, how is this judged?",
+    "choices": [
+      "Acceptable, because 80 V is inside the 70–140 V opening range",
+      "Acceptable, because any close coil that picks up below its rated 125 V passes",
+      "Not acceptable, because 80 V is below the 100 V lower end of the indoor closing range",
+      "Acceptable, because the close coil operates at or below the 100 V minimum of the 125 V dc indoor closing range"
+    ],
+    "answer": 3,
+    "explanation": "ATS tests coil pickup and, with Table 100.20, requires the mechanism to operate throughout the listed range. On the 125 V dc row, indoor closing and auxiliary functions are listed as 100–140 V, so the close coil must pick up at or below 100 V. A close coil that picks up reliably at 80 V will operate at every voltage in that range, so it passes. The 70–140 V range is for opening (trip) functions, and picking up below 125 V rated is not by itself the test.",
+    "reference": "ANSI/NETA ATS-2025 7.6.3.B.4 and D.4; Table 100.20.1",
+    "verified": true,
+    "kb": "apparatus.md#breaker-timing-travel-l2"
   }
 ]

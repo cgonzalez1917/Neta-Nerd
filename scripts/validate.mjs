@@ -88,23 +88,48 @@ function webpSize(data) {
   throw new Error("WebP size not found");
 }
 
+// SVG diagrams store size on the root width/height, or on viewBox when those are missing.
+function svgSize(text) {
+  const width = /\bwidth="(\d+)"/.exec(text);
+  const height = /\bheight="(\d+)"/.exec(text);
+  if (width && height) return [Number(width[1]), Number(height[1])];
+  const vb = /\bviewBox="\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)\s*"/.exec(text);
+  if (!vb) throw new Error("SVG size not found");
+  const w = Number(vb[1]);
+  const h = Number(vb[2]);
+  if (!Number.isInteger(w) || !Number.isInteger(h) || w <= 0 || h <= 0) throw new Error("SVG size not found");
+  return [w, h];
+}
+
 async function validateQuestionImage(q, where) {
   if (!IMAGE_FIELDS.some((key) => key in q)) return;
   for (const key of IMAGE_FIELDS) if (!(key in q)) fail(`${where} image requires ${key}`);
   for (const key of ["image_alt", "image_credit"]) {
     if (typeof q[key] !== "string" || !q[key].trim()) fail(`${where} ${key} must be non-empty text`);
   }
-  if (typeof q.image_credit === "string" && !/^Photo: \S/.test(q.image_credit)) fail(`${where} image_credit must be Photo: <maker or distributor>`);
   for (const key of ["image_width", "image_height"]) {
     if (!Number.isInteger(q[key]) || q[key] <= 0) fail(`${where} ${key} must be a positive integer`);
   }
-  if (typeof q.image !== "string" || !/^img\/questions\/[a-z0-9-]+\.webp$/.test(q.image)) {
-    fail(`${where} image must be img/questions/<lowercase-name>.webp`);
+  const photo = typeof q.image === "string" && /^img\/questions\/[a-z0-9-]+\.webp$/.test(q.image);
+  const diagram = typeof q.image === "string" && /^knowledge\/img\/schematics\/[a-z0-9-]+\.svg$/.test(q.image);
+  if (!photo && !diagram) {
+    fail(`${where} image must be img/questions/<lowercase-name>.webp or knowledge/img/schematics/<lowercase-name>.svg`);
     return;
   }
+  if (typeof q.image_credit === "string") {
+    if (photo && !/^Photo: \S/.test(q.image_credit)) fail(`${where} image_credit must be Photo: <maker or distributor>`);
+    if (diagram && !/^Diagram: \S/.test(q.image_credit)) fail(`${where} image_credit must be Diagram: <source>`);
+  }
   try {
-    const size = webpSize(await readFile(join(root, q.image)));
-    if (size[0] !== q.image_width || size[1] !== q.image_height) fail(`${where} image dimensions ${q.image_width}x${q.image_height} != file ${size[0]}x${size[1]}`);
+    if (photo) {
+      const size = webpSize(await readFile(join(root, q.image)));
+      if (size[0] !== q.image_width || size[1] !== q.image_height) fail(`${where} image dimensions ${q.image_width}x${q.image_height} != file ${size[0]}x${size[1]}`);
+    } else {
+      const text = await readFile(join(root, q.image), "utf8");
+      if (/<script|<foreignObject|href\s*=\s*["']https?:/i.test(text)) fail(`${where} image ${q.image}: SVG must be self-contained`);
+      const size = svgSize(text);
+      if (size[0] !== q.image_width || size[1] !== q.image_height) fail(`${where} image dimensions ${q.image_width}x${q.image_height} != file ${size[0]}x${size[1]}`);
+    }
   } catch (e) { fail(`${where} image ${q.image}: ${e.message}`); }
 }
 
