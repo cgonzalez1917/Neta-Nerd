@@ -3347,5 +3347,95 @@
     "reference": "USBR FIST 3-31 (2003), 9.4 and 9.5",
     "verified": true,
     "kb": "transformers.md#conservator-gas"
+  },
+  {
+    "id": "xfmr-185",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A large dry-type transformer is acceptance tested. Its winding resistance is measured at each tap and corrected for temperature. ATS says the corrected values shall compare within 1 percent of:",
+    "choices": [
+      "Previously obtained results",
+      "The adjacent phases, and the values shall compare within 2 percent",
+      "The calculated resistance from the nameplate impedance",
+      "Similar bolted connections, using the 50 percent rule"
+    ],
+    "answer": 0,
+    "explanation": "For large dry-type transformers, ATS-2025 7.2.1.2.D.7 says the temperature-corrected winding-resistance values shall compare within 1 percent of previously obtained results. The 2 percent screen that also allows a phase-to-phase comparison is the liquid-filled rule in 7.2.2.D.8. The 50 percent rule is for bolted-connection resistance, not windings.",
+    "reference": "ANSI/NETA ATS-2025 7.2.1.2.D.7; compare 7.2.2.D.8",
+    "verified": true,
+    "kb": "transformers.md#winding-resistance-practice-l2"
+  },
+  {
+    "id": "xfmr-186",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "A transformer has aluminum windings. When you correct its winding resistance to a reference temperature, which material constant goes into the correction?",
+    "choices": [
+      "234.5 °C",
+      "225 °C",
+      "75 °C",
+      "20 °C"
+    ],
+    "answer": 1,
+    "explanation": "The resistance-temperature correction uses a material constant: 234.5 °C for copper and 225 °C for aluminum. Using the copper constant on an aluminum winding gives the wrong corrected value. The guide notes the aluminum constant can be as high as 230 °C for alloyed aluminum. 75 °C and 20 °C are reference temperatures, not material constants.",
+    "reference": "IEEE C57.152-2025, 7.2.7.1, Equation (1)",
+    "verified": true,
+    "kb": "transformers.md#winding-resistance-practice-l2"
+  },
+  {
+    "id": "xfmr-187",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "Right after dc current is applied for a transformer winding resistance test, the current and voltage readings keep drifting. What causes this, and when should the reading be recorded?",
+    "choices": [
+      "The winding is heating, so wait until it cools back down",
+      "The test leads are loose, so retighten them and read at once",
+      "The winding inductance gives a long dc time constant, so record only after current and voltage reach steady state",
+      "The core is demagnetizing, so record the first reading before it changes"
+    ],
+    "answer": 2,
+    "explanation": "A transformer winding is highly inductive, so the dc current takes time to settle. The guide warns that a long dc time constant can leave current and voltage readings unstable for some time, and says not to record readings until both have reached steady state. A dc source made to saturate inductive loads settles faster.",
+    "reference": "IEEE C57.152-2025, 7.2.7.3 item e)",
+    "verified": true,
+    "kb": "transformers.md#winding-resistance-practice-l2"
+  },
+  {
+    "id": "xfmr-188",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "While taking a set of winding resistance readings on one transformer, why should the direction of core magnetization stay the same from reading to reading?",
+    "choices": [
+      "Reversing it swaps the polarity marks on the bushings",
+      "Reversing it discharges the winding and trips the test set",
+      "The direction sets whether copper or aluminum constants apply",
+      "Reversing the magnetization can change the time constant and give wrong readings"
+    ],
+    "answer": 3,
+    "explanation": "The guide lists keeping the core magnetization polarity constant during the resistance measurements as a precaution, and notes that a reversal can change the time constant and lead to erroneous readings. It has nothing to do with bushing marks or the material constant.",
+    "reference": "IEEE C57.152-2025, 7.2.7.3 item b)",
+    "verified": true,
+    "kb": "transformers.md#winding-resistance-practice-l2"
+  },
+  {
+    "id": "xfmr-189",
+    "level": "II",
+    "topic": "transformers",
+    "domain": "component",
+    "question": "Winding resistance is measured on every tap of a de-energized tap changer (DETC). One tap reads substantially higher than the factory value, while the other taps match. What does IEEE C57.152 say the high reading could point to?",
+    "choices": [
+      "Improper contact pressure in the tap changer",
+      "Low insulating-liquid dielectric strength",
+      "A failed surge arrester on that phase",
+      "Normal tap-to-tap variation that needs no follow-up"
+    ],
+    "answer": 0,
+    "explanation": "The guide uses resistance measurements, corrected to factory values, as a contact-pressure check on a DETC, and says a substantial increase over factory values could mean improper contact pressure. Readings are taken on each DETC tap. If results are abnormal, the tap changer can be isolated and measured on its own to confirm the defect.",
+    "reference": "IEEE C57.152-2025, 7.4.3.2 items c) and d)",
+    "verified": true,
+    "kb": "transformers.md#winding-resistance-practice-l2"
   }
 ]

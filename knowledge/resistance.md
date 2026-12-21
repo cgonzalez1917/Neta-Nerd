@@ -67,6 +67,25 @@ Source: Megger, A Guide to Low Resistance Testing, pp. 3-11.
 
 Source: Megger, A Guide to Low Resistance Testing, 'Trending' (p. 14); 'Effects of Temperature' (p. 18).
 
+## Bolt torque and Table 100.12 {#bolt-torque-l2}
+
+*Level: II*
+
+ATS checks the tightness of accessible bolted electrical connections with a calibrated torque wrench. Use the manufacturer's published torque. **Table 100.12 is the fallback, used only when the manufacturer gives no torque data.** The tables are for US standard fasteners with national coarse threads; for metric fasteners, ask the manufacturer.
+
+Table 100.12 has four parts (ATS-2025 and MTS-2023 use the same values):
+
+| Table | Hardware | Columns |
+| --- | --- | --- |
+| 100.12.1 | Heat-treated steel, cadmium or zinc plated | SAE Grade 1&2, 5, 7, 8 (read the grade from the head marks) |
+| 100.12.2 | Silicon bronze | Nonlubricated and lubricated |
+| 100.12.3 | Aluminum alloy | Lubricated only |
+| 100.12.4 | Stainless steel | Uncoated; includes 18-8 bolts, nuts and washers and 302 alloy Belleville washers |
+
+Example: a 1/2 inch silicon bronze bolt is 40 lb-ft dry and 25 lb-ft lubricated (Table 100.12.2). A lubricated thread turns more easily, so the same torque makes a higher clamping force. Don't use a dry value on a lubricated bolt.
+
+MTS looks for high-resistance bolted connections with one or more of three methods: a low-resistance ohmmeter, a calibrated torque wrench (manufacturer data or Table 100.12), or a thermographic survey (MTS-2023 7.1.A.8). A bad joint can show up as high microhms, low torque, or heat, so the methods back each other up.
+
 ## Level III {#resistance-level-iii}
 
 *Level: III*

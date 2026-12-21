@@ -200,6 +200,24 @@ ATS-2025 7.6.3, in a workable order:
 10. Overall withstand per the manufacturer, or Table 100.19 (B.11). The 15 kV class row is 20.4 kV ac or 28.8 kV dc maximum in the field.
 11. Heaters (B.12) and the breaker's instrument transformers per 7.10 (B.13).
 
+## Breaker timing and travel {#breaker-timing-travel-l2}
+
+*Level: II*
+
+ATS lists a contact-timing test on medium-voltage air and vacuum breakers, and an optional mechanism motion analysis that records travel and velocity. Both timing values and travel/velocity values are judged against the manufacturer's published data (ATS-2025 7.6.1.3 and 7.6.3).
+
+A breaker analyzer records each pole's contact trace. Common results:
+
+- **Closing and opening time.** Time from the close or trip command until the contacts touch or part, for each pole.
+- **Synchronization (pole spread).** The time difference between the fastest and slowest pole on a close or an open. It shows whether the poles operate together. Gill notes the difference is normally no more than 2 ms for most breakers; the manufacturer's data governs.
+- **Contact bounce.** Contacts can make, separate briefly, and make again as they first touch on closing. The analyzer reports bounce time per pole, and later tests can be compared with it to spot wear.
+- **Trip-free (close-open).** Starting open, the breaker is closed and immediately given an open command. This simulates closing into a fault and proves the breaker can still trip.
+- **Trip-reclose (open-close-open).** Checks that closing time after a trip is still within limits.
+- **Closing speed.** The average speed between two points on the motion curve. The manufacturer says where those points go, so only compare speeds measured between the same points.
+- **Travel terms.** Stroke is the full contact movement. Overtravel is movement past the normal closed position; on some vacuum breakers, overtravel is measured to judge contact erosion against the manufacturer's limit.
+
+Coil pickup is a separate check. Minimum pickup voltage of the trip and close coils is tested to the manufacturer's data, or Table 100.20 if there is none. On the 125 V dc row, indoor closing and auxiliary functions are 100–140 V, while opening (trip) functions are 70–140 V. "Throughout" means the coil has to operate at the bottom of its range, so a close coil on an indoor 125 V dc breaker must pick up at or below 100 V. A close coil whose minimum pickup is lower than that, for example 80 V, still operates at 100 V and passes.
+
 ## Field guide: transfer switch functional test {#ats-functional}
 
 *Level: II*

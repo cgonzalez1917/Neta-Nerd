@@ -611,7 +611,8 @@
   function questionFigure(q, cls) {
     var src = questionImageSrc(q);
     if (!src) return null;
-    return h("figure", { class: cls },
+    var diagram = /\.svg$/i.test(src);
+    return h("figure", { class: diagram ? cls + " q-figure-diagram" : cls },
       h("img", {
         src: src,
         alt: q.image_alt || "",

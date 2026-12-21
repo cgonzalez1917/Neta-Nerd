@@ -98,6 +98,48 @@ Different drawings answer different questions. Grab the right one.
 
 Almost every ATS section starts with "compare equipment nameplate data with drawings." Settings and test values come from the drawings and studies, so a mismatch caught there saves everything after it.
 
+## Print reading with drawings {#schematic-reading-l2}
+
+*Level: II*
+
+The drawings below are original practice drawings. Contacts are drawn in their normal state: breaker open, relays de-energized, lockout reset.
+
+### Feeder one-line
+
+![Feeder one-line: 13.8 kV bus, feeder breaker 52, three CTs to a feeder relay with 50/51 and 50N/51N, a VT feeding 27 and 59, and dashed trip lines from the relay to lockout 86 and from 86 to the breaker](knowledge/img/schematics/feeder-oneline.svg "Follow the dashed trip lines: the feeder relay trips lockout 86, and 86 trips breaker 52. The CTs feed the current elements; the VT feeds the voltage elements 27 and 59.")
+
+Read a one-line from source to load. The dashed lines are trip signals, not power wiring. Here the relay does not trip the breaker directly: it operates the 86 lockout, and the lockout trips the breaker.
+
+### Transformer differential three-line
+
+![Three-line of a delta-wye transformer between breakers 52-1 and 52-2, with HV CTs connected in wye and LV CTs connected in delta feeding 87T, and 86T tripping both breakers](knowledge/img/schematics/xfmr-diff-three-line.svg "HV CTs (delta side of the transformer) are wired in wye; LV CTs (wye side) are wired in delta. 87T operates 86T, and 86T trips both breakers.")
+
+A delta-wye transformer shifts current by 30 degrees from one side to the other. Wiring the CTs in wye on the delta side and in delta on the wye side matches that shift, so through current lines up at the 87T. The delta CT connection also keeps zero-sequence current from an outside ground fault from looking like a differential. Because a transformer fault is fed from both sides, the lockout trips both breakers and blocks closing until it is reset. (IEEE C37.91-2021)
+
+### DC breaker trip circuit
+
+![DC trip circuit: trip fuse, parallel trip contacts CS-T, 50/51 and 86, a 52a contact in series with trip coil 52TC, a red light with resistor across the trip contacts, and a green light through 52b](knowledge/img/schematics/dc-trip-circuit.svg "Any one of CS-T, 50/51 or 86 can energize the trip coil through 52a. When the breaker opens, 52a opens and cuts off the trip coil. With the breaker closed, the red light current flows through 52a and the trip coil.")
+
+- The trip contacts are in parallel, so any one of them trips the breaker.
+- **52a in series with the trip coil:** 52a is closed only while the breaker is closed. When the breaker opens, 52a opens and drops out the trip coil, so the coil isn't left energized and the relay contact doesn't have to break trip-coil current.
+- **Red light:** wired around the trip contacts and through 52a and the trip coil. With the breaker closed, a lit red light shows dc is available to the trip coil and the trip path is continuous.
+- **Green light:** wired through 52b, so it is lit when the breaker is open. (Blackburn, Protective Relaying, 4th ed., 14.22, Figure 14.10)
+
+### DC close and anti-pump circuit
+
+![DC close circuit: close fuse, CS-C, 86b, spring-charged limit switch LS, then 52b and a normally closed 52Y contact to close coil 52CC; a branch through 52a, with a 52Y seal-in contact in parallel, feeds the 52Y anti-pump relay](knowledge/img/schematics/dc-close-antipump.svg "The close path needs CS-C, 86b (lockout reset), LS (springs charged), 52b (breaker open) and the normally closed 52Y contact. Once the breaker closes with CLOSE held, 52Y picks up through 52a, seals in, and opens its contact in the close path.")
+
+- **86b:** opens when the lockout trips, so the breaker can't be closed until the lockout is reset.
+- **LS:** closed only when the closing spring is charged.
+- **52b:** closed only while the breaker is open.
+- **Anti-pump (52Y):** if the breaker closes and then trips while CLOSE is still held, 52Y is still sealed in, and its open contact in the close path stops another close. Releasing CLOSE drops out 52Y. (IEEE C37.13-2015, anti-pump device)
+
+### Motor starter control circuit
+
+![Motor starter control circuit: control fuse, STOP pushbutton, START pushbutton with an M seal-in contact in parallel, OL overload contact, a 27 contact, and starter coil M](knowledge/img/schematics/motor-starter-control.svg "STOP, OL and 27 are in series with coil M. The M seal-in contact is in parallel with START and keeps the coil energized after START is released.")
+
+The starter coil M picks up only when every series contact is closed: STOP not pressed, OL not tripped, and the 27 undervoltage relay reset, with its contact closed under normal voltage. The M seal-in contact closes with the starter and holds the coil in after START is released. Pressing STOP, or an overload trip, opens the series path and drops the coil.
+
 ## Logic for relay and control work {#logic}
 
 *Level: II*

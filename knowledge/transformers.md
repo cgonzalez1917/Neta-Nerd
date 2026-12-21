@@ -238,6 +238,18 @@ Source: USBR FIST 3-31 (2003), 8.2, 8.3, 8.5.
 
 Source: USBR FIST 3-31 (2003), 9.4 to 9.6.
 
+## Winding resistance in practice {#winding-resistance-practice-l2}
+
+*Level: II*
+
+Winding resistance finds loose joints, broken strands, and high-resistance tap-changer contacts. The basics (two percent screen, discharge before removing leads, test order) are in [winding resistance](#/study/resistance.md/winding). These are the field details that go with them.
+
+- **Let it settle.** A winding is inductive, so dc current takes time to build. Current and voltage can drift for a while after the test starts. Write down the reading only after both have stopped moving. A dc source designed to saturate inductive loads gets there faster. Keep the direction of core magnetization the same from one reading to the next, because reversing it can change the time constant and throw the readings off. (IEEE C57.152-2025, 7.2.7.3)
+- **Test current.** Too much dc heats the winding and changes the resistance being measured. IEEE C57.152-2025 limits the current to 15 percent of rated winding current. ATS-2025 is tighter for acceptance: 10 percent for liquid-filled units (7.2.2.B.8) and for large dry-type units (7.2.1.2.B.7).
+- **Temperature correction.** Compare readings at the same temperature. The correction uses 234.5 °C for copper and 225 °C for aluminum (IEEE C57.152-2025, 7.2.7.1). Phase-to-phase comparisons on the same unit usually don't need it, because all phases are at about the same temperature. Comparison with factory or earlier results does.
+- **Which screen.** Liquid-filled transformers: temperature-corrected values shall compare within two percent of previous results or between adjacent phases (ATS-2025 7.2.2.D.8). Large dry-type transformers: within one percent of previously obtained results (ATS-2025 7.2.1.2.D.7).
+- **Tap changers.** Measure at each tap. On a de-energized tap changer, a reading well above the factory value on one tap can mean poor contact pressure. If results look abnormal, the tap changer can be isolated and measured by itself to confirm. (IEEE C57.152-2025, 7.4.3.2)
+
 ## Reading diagnostics together {#diag-together}
 
 *Level: III*

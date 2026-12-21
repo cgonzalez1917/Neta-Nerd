@@ -367,5 +367,95 @@
     "reference": "Megger, A Guide to Low Resistance Testing, 'Why Test Low Resistance' (pp. 3-4)",
     "verified": true,
     "kb": "resistance.md#dlro-trend"
+  },
+  {
+    "id": "dlro-022",
+    "level": "II",
+    "topic": "contact-resistance",
+    "domain": "component",
+    "question": "During an ATS inspection, when do the bolt-torque values in Table 100.12 apply?",
+    "choices": [
+      "Whenever the bolts are metric",
+      "Only when the manufacturer publishes no torque data for those connections",
+      "Only on maintenance tests, never at acceptance",
+      "Only when a torque seal is missing"
+    ],
+    "answer": 1,
+    "explanation": "ATS inspection items call for checking bolted electrical connections with a calibrated torque wrench. The torque values come from the manufacturer's published data; Table 100.12 is used only when the manufacturer gives none. The tables also say to consult the manufacturer for equipment with metric fasteners.",
+    "reference": "ANSI/NETA ATS-2025 7.1.1.A.9 and C.1; Table 100.12 notes",
+    "verified": true,
+    "kb": "resistance.md#bolt-torque-l2"
+  },
+  {
+    "id": "dlro-023",
+    "level": "II",
+    "topic": "contact-resistance",
+    "domain": "component",
+    "question": "A 1/2 inch silicon bronze bolt is used on an electrical connection, and the manufacturer gives no torque. The bolt is lubricated. Which torque does Table 100.12.2 give?",
+    "choices": [
+      "40 lb-ft",
+      "48 lb-ft",
+      "25 lb-ft",
+      "30 lb-ft"
+    ],
+    "answer": 2,
+    "explanation": "Table 100.12.2 (silicon bronze) lists separate nonlubricated and lubricated columns. For a 1/2 inch bolt the nonlubricated value is 40 lb-ft and the lubricated value is 25 lb-ft. 48 lb-ft is the plated-steel SAE Grade 5 value from Table 100.12.1, and 30 lb-ft is Grade 1 and 2 in that table.",
+    "reference": "ANSI/NETA ATS-2025 Table 100.12.2",
+    "verified": true,
+    "kb": "resistance.md#bolt-torque-l2"
+  },
+  {
+    "id": "dlro-024",
+    "level": "II",
+    "topic": "contact-resistance",
+    "domain": "component",
+    "question": "Which statement about Table 100.12.3, aluminum alloy fasteners, is correct?",
+    "choices": [
+      "It lists nonlubricated values only",
+      "It lists both lubricated and nonlubricated values",
+      "It applies to stainless steel Belleville washers",
+      "It lists lubricated values only"
+    ],
+    "answer": 3,
+    "explanation": "Table 100.12.3 has a single torque column, headed Lubricated. Table 100.12.2 for silicon bronze is the one with both nonlubricated and lubricated columns, and Table 100.12.4 for stainless steel is headed Uncoated. The stainless table is the one that names Belleville washers.",
+    "reference": "ANSI/NETA ATS-2025 Tables 100.12.2, 100.12.3 and 100.12.4",
+    "verified": true,
+    "kb": "resistance.md#bolt-torque-l2"
+  },
+  {
+    "id": "dlro-025",
+    "level": "II",
+    "topic": "contact-resistance",
+    "domain": "component",
+    "question": "Table 100.12.4 covers stainless steel fasteners. Besides bolts, nuts and flat washers, which hardware does its note include?",
+    "choices": [
+      "Belleville washers (302 alloy)",
+      "Aluminum alloy bolts",
+      "Silicon bronze bolts",
+      "Metric fasteners of any material"
+    ],
+    "answer": 0,
+    "explanation": "The note under Table 100.12.4 says it is used for bolts, cap screws, nuts, flat washers and locknuts of 18-8 alloy, and for Belleville washers of 302 alloy. Aluminum and silicon bronze fasteners have their own tables, and metric fasteners go back to the manufacturer.",
+    "reference": "ANSI/NETA ATS-2025 Table 100.12.4, note 3",
+    "verified": true,
+    "kb": "resistance.md#bolt-torque-l2"
+  },
+  {
+    "id": "dlro-026",
+    "level": "II",
+    "topic": "contact-resistance",
+    "domain": "component",
+    "question": "Under MTS, bolted electrical connections are inspected for high resistance. Which set of methods does MTS list for that inspection?",
+    "choices": [
+      "Insulation resistance, polarization index, and dielectric absorption",
+      "A low-resistance ohmmeter, a calibrated torque wrench, or a thermographic survey",
+      "Turns ratio, excitation current, and power factor",
+      "Only a visual check for discoloration"
+    ],
+    "answer": 1,
+    "explanation": "MTS says to inspect bolted electrical connections for high resistance using one or more of: a low-resistance ohmmeter, verifying tightness with a calibrated torque wrench to manufacturer data or Table 100.12, or a thermographic survey. The three methods back each other up: a loose or high-resistance joint can show up as high microhms, low torque, or a hot spot.",
+    "reference": "ANSI/NETA MTS-2023 7.1.A.8",
+    "verified": true,
+    "kb": "resistance.md#bolt-torque-l2"
   }
 ]
